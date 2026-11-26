@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Home" xml:space="preserve"><value>Strona główna</value></data>
+  <data name="WelcomeToYourNewApp" xml:space="preserve"><value>Witamy w nowej aplikacji</value></data>
+  <data name="YourSuccessIsOurBiggestPriority" xml:space="preserve"><value>Twój sukces jest dla nas najważniejszy</value></data>
+  <data name="AppDescription" xml:space="preserve"><value>Radzen Blazor Studio pozwala tworzyć aplikacje za pomocą jednego kliknięcia.</value></data>
+  <data name="EasyToSetup" xml:space="preserve"><value>Łatwa konfiguracja, konserwacja i aktualizacja.</value></data>
+  <data name="LearnFundamentals" xml:space="preserve"><value>Poznaj podstawy</value></data>
+  <data name="Documentation" xml:space="preserve"><value>Dokumentacja</value></data>
+  <data name="Videos" xml:space="preserve"><value>Filmy</value></data>
+  <data name="RadzenComponents" xml:space="preserve"><value>Komponenty Radzen Blazor</value></data>
+  <data name="Demos" xml:space="preserve"><value>Przykłady</value></data>
+  <data name="RadzenCommunity" xml:space="preserve"><value>Społeczność Radzen</value></data>
+  <data name="RadzenForums" xml:space="preserve"><value>Forum Radzen Blazor Studio</value></data>
+  <data name="Login" xml:space="preserve"><value>Logowanie</value></data>
+  <data name="SignIn" xml:space="preserve"><value>Zaloguj się</value></data>
+  <data name="UserName" xml:space="preserve"><value>Nazwa użytkownika</value></data>
+  <data name="UserNameRequired" xml:space="preserve"><value>Nazwa użytkownika jest wymagana</value></data>
+  <data name="Password" xml:space="preserve"><value>Hasło</value></data>
+  <data name="PasswordRequired" xml:space="preserve"><value>Hasło jest wymagane</value></data>
+  <data name="Email" xml:space="preserve"><value>Adres e-mail</value></data>
+  <data name="EmailRequired" xml:space="preserve"><value>Adres e-mail jest wymagany</value></data>
+  <data name="InvalidEmail" xml:space="preserve"><value>Wpisz prawidłowy adres e-mail</value></data>
+  <data name="ConfirmPassword" xml:space="preserve"><value>Potwierdź hasło</value></data>
+  <data name="ConfirmPasswordRequired" xml:space="preserve"><value>Potwierdzenie hasła jest wymagane</value></data>
+  <data name="PasswordsMustMatch" xml:space="preserve"><value>Hasła muszą być zgodne</value></data>
+  <data name="Register" xml:space="preserve"><value>Zarejestruj</value></data>
+  <data name="Registering" xml:space="preserve"><value>Rejestrowanie...</value></data>
+  <data name="RegistrationAccepted" xml:space="preserve"><value>Rejestracja została przyjęta. Sprawdź pocztę e-mail, aby uzyskać dalsze instrukcje.</value></data>
+  <data name="NoAccountYet" xml:space="preserve"><value>Nie masz jeszcze konta?</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Anuluj</value></data>
+  <data name="Save" xml:space="preserve"><value>Zapisz</value></data>
+  <data name="Add" xml:space="preserve"><value>Dodaj</value></data>
+  <data name="Users" xml:space="preserve"><value>Użytkownicy</value></data>
+  <data name="Roles" xml:space="preserve"><value>Role</value></data>
+  <data name="CannotDeleteUser" xml:space="preserve"><value>Nie można usunąć użytkownika</value></data>
+  <data name="CannotDeleteRole" xml:space="preserve"><value>Nie można usunąć roli</value></data>
+  <data name="CannotCreateUser" xml:space="preserve"><value>Nie można utworzyć użytkownika</value></data>
+  <data name="CannotCreateRole" xml:space="preserve"><value>Nie można utworzyć roli</value></data>
+  <data name="CannotUpdateUser" xml:space="preserve"><value>Nie można zaktualizować użytkownika</value></data>
+  <data name="Name" xml:space="preserve"><value>Nazwa</value></data>
+  <data name="NameRequired" xml:space="preserve"><value>Nazwa jest wymagana</value></data>
+  <data name="AddApplicationUser" xml:space="preserve"><value>Dodaj użytkownika aplikacji</value></data>
+  <data name="EditApplicationUser" xml:space="preserve"><value>Edytuj użytkownika aplikacji</value></data>
+  <data name="AddApplicationRole" xml:space="preserve"><value>Dodaj rolę aplikacji</value></data>
+  <data name="DeleteUserConfirmation" xml:space="preserve"><value>Czy na pewno chcesz usunąć tego użytkownika?</value></data>
+  <data name="DeleteRoleConfirmation" xml:space="preserve"><value>Czy na pewno chcesz usunąć tę rolę?</value></data>
+  <data name="ResetPassword" xml:space="preserve"><value>Zresetuj hasło</value></data>
+  <data name="Reset" xml:space="preserve"><value>Resetuj</value></data>
+  <data name="Resetting" xml:space="preserve"><value>Resetowanie...</value></data>
+  <data name="PasswordResetAccepted" xml:space="preserve"><value>Hasło zostało zresetowane. Sprawdź pocztę e-mail, aby uzyskać dalsze instrukcje.</value></data>
+  <data name="VerifyItIsYou" xml:space="preserve"><value>Potwierdź swoją tożsamość</value></data>
+  <data name="VerificationCodeSent" xml:space="preserve"><value>Wysłaliśmy kod weryfikacyjny na adres {0}. Wpisz poniżej kod z wiadomości e-mail.</value></data>
+  <data name="SecurityCodeSubmitFailed" xml:space="preserve"><value>Nie udało się wysłać kodu weryfikacyjnego. Spróbuj ponownie.</value></data>
+  <data name="Unauthorized" xml:space="preserve"><value>Brak autoryzacji</value></data>
+  <data name="NotAuthorizedMessage" xml:space="preserve"><value>Nie masz uprawnień do wyświetlenia tej strony.</value></data>
+  <data name="NotFound" xml:space="preserve"><value>Nie znaleziono</value></data>
+  <data name="PageUnavailable" xml:space="preserve"><value>Ta strona jest niedostępna. Przepraszamy.</value></data>
+  <data name="PageNotFoundMessage" xml:space="preserve"><value>Nie możemy znaleźć strony o podanym adresie URL.</value></data>
+  <data name="GoToHomepage" xml:space="preserve"><value>Przejdź do strony głównej</value></data>
+  <data name="Profile" xml:space="preserve"><value>Profil</value></data>
+  <data name="ChangePassword" xml:space="preserve"><value>Zmień hasło</value></data>
+  <data name="CannotChangePassword" xml:space="preserve"><value>Nie można zmienić hasła</value></data>
+  <data name="PasswordChanged" xml:space="preserve"><value>Hasło zostało zmienione.</value></data>
+  <data name="OldPassword" xml:space="preserve"><value>Obecne hasło</value></data>
+  <data name="EnterCurrentPassword" xml:space="preserve"><value>Wpisz obecne hasło</value></data>
+  <data name="NewPassword" xml:space="preserve"><value>Nowe hasło</value></data>
+  <data name="EnterNewPassword" xml:space="preserve"><value>Wpisz nowe hasło</value></data>
+  <data name="ConfirmNewPassword" xml:space="preserve"><value>Potwierdź nowe hasło</value></data>
+  <data name="PasswordsShouldMatch" xml:space="preserve"><value>Hasła muszą być takie same</value></data>
+  <data name="Logout" xml:space="preserve"><value>Wyloguj</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Witaj!</value></data>
+  <data name="LoginInstruction" xml:space="preserve"><value>Wpisz dane logowania, aby kontynuować.</value></data>
+  <data name="ApplicationLogo" xml:space="preserve"><value>Logo aplikacji</value></data>
+  <data name="InvalidUserOrPassword" xml:space="preserve"><value>Nieprawidłowa nazwa użytkownika lub hasło</value></data>
+  <data name="UserEmailNotConfirmed" xml:space="preserve"><value>Adres e-mail użytkownika nie został potwierdzony</value></data>
+  <data name="InvalidSecurityCode" xml:space="preserve"><value>Nieprawidłowy kod zabezpieczający</value></data>
+  <data name="RejoiningServer" xml:space="preserve"><value>Ponowne łączenie z serwerem...</value></data>
+  <data name="RejoinFailedPrefix" xml:space="preserve"><value>Nie udało się połączyć. Ponawianie za</value></data>
+  <data name="Seconds" xml:space="preserve"><value>sek.</value></data>
+  <data name="FailedToRejoin" xml:space="preserve"><value>Nie udało się ponownie połączyć.</value></data>
+  <data name="RetryOrReload" xml:space="preserve"><value>Spróbuj ponownie lub odśwież stronę.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Ponów próbę</value></data>
+  <data name="SessionPaused" xml:space="preserve"><value>Serwer wstrzymał sesję.</value></data>
+  <data name="Resume" xml:space="preserve"><value>Wznów</value></data>
+  <data name="FailedToResumeSession" xml:space="preserve"><value>Nie udało się wznowić sesji.</value></data>
+  <data name="PleaseReloadPage" xml:space="preserve"><value>Odśwież stronę.</value></data>
+</root>

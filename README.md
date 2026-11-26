@@ -1,0 +1,87 @@
+# RadzenBlazorTemplate
+
+Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na Radzen.Blazor. Repo pełni rolę czystego szablonu bazowego do powielania w kolejnych projektach.
+
+## Funkcje
+
+- Logowanie, rejestracja, potwierdzanie adresu e-mail, weryfikacja kodem, reset hasła i profil użytkownika.
+- Zarządzanie użytkownikami i rolami z użyciem ASP.NET Core Identity oraz SQLite.
+- Endpointy OData dla użytkowników i ról; migracje bazy danych są uruchamiane przy starcie aplikacji.
+- Interfejs po polsku (domyślnie) i angielsku, z przełącznikiem języka także na ekranie logowania.
+- Walidacja danych użytkownika i roli przez FluentValidation.
+- Logowanie Serilog do konsoli oraz ujednolicony format błędów API `Result<T>`.
+- Eksport arkuszy Excel przez Open XML SDK. MiniExcel i QuestPDF są dodane jako zależności, ale ich funkcje eksportu nie są jeszcze podłączone do aplikacji.
+
+## Start nowego projektu z tego szablonu
+
+1. Utwórz nowe repozytorium na bazie `RadzenBlazorTemplate` (*Use this template* na GitHubie lub klon bez historii poprzednich zmian i podpięcie nowego `origin`).
+2. Zmień nazwę solucji, pliku `.csproj` oraz głównej przestrzeni nazw (`RadzenBlazorTemplate` $\rightarrow$ nazwa nowego projektu).
+3. Zaktualizuj `appsettings.json` (nowa nazwa pliku/bazy SQLite w `ConnectionStrings`, ewentualny typ licencji `QuestPDF:License`) oraz skonfiguruj sekrety (`Smtp__Password`) poza repozytorium.
+4. Jeśli zmieniasz schemat bazy danych na starcie, wygeneruj nową migrację EF Core i usuń lokalny plik testowej bazy `DataBase`.
+5. Dodaj pierwszy dedykowany pion funkcjonalny w `Features/[NazwaModulu]/` oraz opisz domenę nowego projektu w tym pliku `README.md` (i opcjonalnie w `.github/copilot-instructions.md`).
+
+## Architektura
+
+Kod backendu jest organizowany według **Vertical Slice Architecture**: każdy obszar funkcjonalny trzyma swoje endpointy, logikę oraz powiązaną walidację razem w katalogu `Features/`.
+
+- Przykładowo `Features/Identity/Users` zawiera endpointy i walidator użytkownika, a `Features/Identity/Roles` endpointy i walidator ról.
+- Pozostałe obszary to `Account`, `Culture`, `Exports`, `Reports` i `Uploads`.
+- Nowe funkcjonalności biznesowe dodawaj jako osobne podfoldery w `Features/` zamiast rozbudowywać generyczne warstwy serwisów/repozytoriów.
+- Modele, konteksty EF Core, lokalizacja i infrastruktura pozostają współdzielonymi elementami aplikacji. Trasy HTTP/OData i kontrakty API pozostają bez zmian.
+
+## Wymagania
+
+- .NET SDK 11.0
+- Dostęp do NuGet podczas pierwszego przywracania pakietów
+
+## Uruchomienie
+
+W katalogu z plikiem `.csproj` wykonaj:
+
+```powershell
+dotnet restore
+dotnet build
+dotnet run --project .\RadzenBlazorTemplate.csproj
+```
+
+## Konfiguracja
+
+Ustawienia aplikacji znajdują się w `appsettings.json` oraz `appsettings.Development.json`.
+
+| Ustawienie | Zastosowanie |
+|---|---|
+| `ConnectionStrings:RadzenBlazorTemplateConnection` | SQLite; domyślny plik lokalny to `DataBase`. |
+| `Smtp:Host`, `Smtp:Port`, `Smtp:Ssl`, `Smtp:User`, `Smtp:Password` | Wysyłka potwierdzeń rejestracji i wiadomości do resetowania hasła. Wartości w repozytorium są przykładowe; skonfiguruj właściwe dane poza repozytorium, np. przez User Secrets lub zmienne środowiskowe (`Smtp__Password`). |
+| `Serilog` | Poziomy logowania, wzbogacanie kontekstem i wyjście do konsoli. |
+| `QuestPDF:License` | Typ licencji ustawiany przy starcie aplikacji; obecnie `Community`. |
+
+Nowe klucze tłumaczeń dodawaj do `LocalizationResource.resx` (angielski) i `LocalizationResource.pl.resx` (polski). Teksty wbudowanych kontrolek Radzen znajdują się w `ApplicationRadzenLocalizer.cs`.
+
+## Obsługa błędów
+
+`Result<T>` udostępnia pola `IsSuccess`, `Value` i `Error` i jest standardowym typem zwracanym przez operacje w poszczególnych pionach `Features/`. Nieobsłużone wyjątki endpointów API są logowane przez Serilog; odpowiedź zawiera bezpieczny komunikat błędu w tym samym formacie.
+
+## Zewnętrzne biblioteki i licencje
+
+Poniższa tabela obejmuje bezpośrednie zależności z `RadzenBlazorTemplate.csproj`. Wersje „rozwiązane” opisują aktualny stan restore; wpisy z wildcardem mogą wskazać nowsze wersje przy kolejnym restore.
+
+| Biblioteka | Wersja zadeklarowana (rozwiązana obecnie) | Zastosowanie | Licencja upstream |
+|---|---|---|---|
+| `Radzen.Blazor` | `*` (`13.3.0`) | Komponenty interfejsu i lokalizacja kontrolek Radzen. | [MIT](https://opensource.org/license/mit) |
+| `DocumentFormat.OpenXml` | `2.20.0` | Tworzenie eksportów Excel w `ExportController`. | [MIT](https://opensource.org/license/mit) |
+| `Microsoft.EntityFrameworkCore`, `Microsoft.EntityFrameworkCore.Sqlite`, `Microsoft.EntityFrameworkCore.Design` | `11.*-*` (`11.0.0`) | ORM, SQLite i narzędzia projektowe/migracje. | [MIT](https://opensource.org/license/mit) |
+| `Microsoft.AspNetCore.Identity.EntityFrameworkCore`, `Microsoft.AspNetCore.HeaderPropagation` | `11.*-*` (`11.0.0`) | Tożsamość użytkowników i przekazywanie nagłówka cookie. | [MIT](https://opensource.org/license/mit) |
+| `Microsoft.AspNetCore.OData` | `9.*-*` (`9.5.0`) | Endpointy OData dla użytkowników i ról. | [MIT](https://opensource.org/license/mit) |
+| `FluentValidation`, `FluentValidation.DependencyInjectionExtensions` | `12.2.0` | Reguły walidacji oraz rejestracja walidatorów w DI. | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| `Serilog.AspNetCore` | `11.0.0` | Integracja Serilog z hostem ASP.NET Core. | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| `Serilog.Sinks.Console` | `6.1.1` | Zapis logów Serilog do konsoli. | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| `MiniExcel` | `2.0.0` | Biblioteka do odczytu i zapisu arkuszy Excel; nie jest jeszcze używana w kodzie aplikacji. | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| `QuestPDF` | `2026.9.2` | Biblioteka generowania PDF; nie jest jeszcze używana przez endpoint eksportu. | QuestPDF Community License (własne warunki, bez identyfikatora SPDX) |
+
+Microsoft .NET i ASP.NET Core są dostarczane przez SDK/framework, a nie jako bezpośrednie pakiety powyższej tabeli. Projekt nie zawiera obecnie własnego pliku `LICENSE`, więc licencje wymienione w tabeli dotyczą bibliotek i **nie określają licencji kodu tego repozytorium**.
+
+### Warunki QuestPDF Community
+
+`QuestPDF:License` jest ustawiony na `Community`. Według aktualnych warunków QuestPDF licencja Community jest dostępna m.in. dla osób i organizacji o rocznych przychodach brutto poniżej 1 mln USD. Niezależnie od przychodów mogą kwalifikować się określone organizacje charytatywne, publiczne lub non-profit instytucje akademickie oraz projekty open source rozpowszechniane na licencji zatwierdzonej przez OSI. Organizacje rządowe i sektora publicznego oraz spółki giełdowe nie kwalifikują się; wyjątkiem są kwalifikujące się publiczne instytucje akademickie. Przed wdrożeniem sprawdź aktualne kryteria i warunki: [QuestPDF — licencje i kwalifikacja](https://www.questpdf.com/pricing.html).
+
+Przed dystrybucją aplikacji sprawdź warunki wszystkich bibliotek bezpośrednich i przechodnich oraz dołącz wymagane informacje o prawach autorskich/licencjach. Listę pakietów przechodnich można uzyskać poleceniem `dotnet list RadzenBlazorTemplate.csproj package --include-transitive`.

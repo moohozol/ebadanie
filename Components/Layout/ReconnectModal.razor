@@ -1,0 +1,32 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
+<script type="module" src="@Assets["Components/Layout/ReconnectModal.razor.js"]"></script>
+
+<dialog id="components-reconnect-modal" data-nosnippet>
+    <div class="components-reconnect-container">
+        <div class="components-rejoining-animation" aria-hidden="true">
+            <div></div>
+            <div></div>
+        </div>
+        <p class="components-reconnect-first-attempt-visible">
+            @L["RejoiningServer"]
+        </p>
+        <p class="components-reconnect-repeated-attempt-visible">
+            @L["RejoinFailedPrefix"] <span id="components-seconds-to-next-attempt"></span> @L["Seconds"]
+        </p>
+        <p class="components-reconnect-failed-visible">
+            @L["FailedToRejoin"]<br />@L["RetryOrReload"]
+        </p>
+        <button id="components-reconnect-button" class="rz-button rz-button-sm rz-variant-flat rz-primary rz-shade-default components-reconnect-failed-visible">
+            @L["Retry"]
+        </button>
+        <p class="components-pause-visible">
+            @L["SessionPaused"]
+        </p>
+        <button id="components-resume-button" class="rz-button rz-button-sm rz-variant-flat rz-primary rz-shade-default components-pause-visible">
+            @L["Resume"]
+        </button>
+        <p class="components-resume-failed-visible">
+            @L["FailedToResumeSession"]<br />@L["PleaseReloadPage"]
+        </p>
+    </div>
+</dialog>

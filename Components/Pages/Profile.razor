@@ -1,0 +1,58 @@
+@page "/profile"
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
+@attribute [Authorize]
+
+<PageTitle>@L["Profile"]</PageTitle>
+<RadzenStack>
+    <RadzenRow AlignItems="AlignItems.Center">
+        <RadzenColumn Size="12">
+            <RadzenText Text="@(L["Profile"])" TextStyle="TextStyle.H3" TagName="TagName.H1" style="margin: 0" />
+        </RadzenColumn>
+    </RadzenRow>
+    <RadzenRow>
+        <RadzenColumn SizeMD="12">
+            <RadzenTemplateForm Method="post" Submit="@FormSubmit" TItem="RadzenBlazorTemplate.Models.ApplicationUser" Data="@user"
+                Visible="@(user != null)">
+                <RadzenAlert Size="AlertSize.Large" Shade="Shade.Light" AlertStyle="AlertStyle.Danger" Variant="Variant.Flat" Title="@(L["CannotChangePassword"])" Visible="@errorVisible">@error</RadzenAlert>
+                <RadzenAlert Size="AlertSize.Large" Shade="Shade.Light" AlertStyle="AlertStyle.Success" Variant="Variant.Flat" Visible="@successVisible">
+                    @L["PasswordChanged"]
+                </RadzenAlert>
+
+                <RadzenRow style="margin-bottom: 1rem">
+                    <RadzenColumn SizeMD="3">
+                        <RadzenLabel Component="OldPassword" style="width: 100%" Text="@(L["OldPassword"])" />
+                    </RadzenColumn>
+                    <RadzenColumn SizeMD="9">
+                        <RadzenPassword @bind-Value="@oldPassword" style="display: block; width: 100%"
+                            Name="OldPassword" />
+                        <RadzenRequiredValidator Component="OldPassword" Text="@(L["EnterCurrentPassword"])" />
+                    </RadzenColumn>
+                </RadzenRow>
+                <RadzenRow style="margin-bottom: 1rem">
+                    <RadzenColumn SizeMD="3">
+                        <RadzenLabel Component="NewPassword" style="width: 100%" Text="@(L["NewPassword"])" />
+                    </RadzenColumn>
+                    <RadzenColumn SizeMD="9">
+                        <RadzenPassword @bind-Value="@newPassword" style="display: block; width: 100%"
+                            Name="NewPassword" />
+                        <RadzenRequiredValidator Component="NewPassword" Text="@(L["EnterNewPassword"])" />
+                    </RadzenColumn>
+                </RadzenRow>
+                <RadzenRow style="margin-bottom: 1rem">
+                    <RadzenColumn SizeMD="3">
+                        <RadzenLabel Component="ConfirmPassword" style="width: 100%" Text="@(L["ConfirmPassword"])" />
+                    </RadzenColumn>
+                    <RadzenColumn SizeMD="9">
+                        <RadzenPassword @bind-Value="@confirmPassword" style="display: block; width: 100%"
+                            Name="ConfirmPassword" />
+                        <RadzenRequiredValidator Component="ConfirmPassword" Text="@(L["ConfirmNewPassword"])" />
+                        <RadzenCompareValidator Component="ConfirmPassword" Text="@(L["PasswordsShouldMatch"])" Value="@newPassword" />
+                    </RadzenColumn>
+                </RadzenRow>
+                <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End">
+                        <RadzenButton ButtonType="ButtonType.Submit" Text="@(L["ChangePassword"])" Variant="Variant.Flat" />
+                </RadzenStack>
+            </RadzenTemplateForm>
+        </RadzenColumn>
+    </RadzenRow>
+</RadzenStack>

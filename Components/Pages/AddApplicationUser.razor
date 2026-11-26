@@ -1,0 +1,56 @@
+@page "/add-application-user"
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
+@attribute [Authorize]
+
+<PageTitle>@L["AddApplicationUser"]</PageTitle>
+<RadzenRow>
+    <RadzenColumn SizeMD="12">
+        <RadzenTemplateForm TItem="RadzenBlazorTemplate.Models.ApplicationUser" Data="@user" Visible="@(user != null)" Submit="@FormSubmit">
+            <RadzenAlert Title="@(L["CannotCreateUser"])" Shade="Shade.Lighter" Variant="Variant.Flat" Size="AlertSize.Small" AlertStyle="AlertStyle.Danger" Visible="@errorVisible">@error</RadzenAlert>
+
+             <RadzenRow style="margin-bottom: 1rem">
+                <RadzenColumn SizeMD="3">
+                    <RadzenLabel Component="Email" style="width: 100%" Text="@(L["Email"])" />
+                </RadzenColumn>
+                <RadzenColumn SizeMD="9">
+                    <RadzenTextBox style="display: block; width: 100%" @bind-Value="@(user.Email)" Name="Email" />
+                    <RadzenRequiredValidator Component="Email" Text="@(L["EmailRequired"])" />
+                </RadzenColumn>
+            </RadzenRow>
+            <RadzenRow style="margin-bottom: 1rem">
+                <RadzenColumn SizeMD="3">
+                    <RadzenLabel Component="RoleNames" style="width: 100%" Text="@(L["Roles"])" />
+                </RadzenColumn>
+                <RadzenColumn SizeMD="9">
+                    <RadzenDropDown Data="@roles" Multiple="true" style="width: 100%" TextProperty="Name"
+                        @bind-Value="@(userRoles)" ValueProperty="Id" Name="Roles" />
+                </RadzenColumn>
+            </RadzenRow>
+             <RadzenRow style="margin-bottom: 1rem">
+                <RadzenColumn SizeMD="3">
+                    <RadzenLabel Component="Password" style="width: 100%" Text="@(L["Password"])" />
+                </RadzenColumn>
+                <RadzenColumn SizeMD="9">
+                    <RadzenPassword style="display: block; width: 100%" @bind-Value="@(user.Password)"
+                        Name="Password" />
+                    <RadzenRequiredValidator Component="Password" Text="@(L["PasswordRequired"])" />
+                </RadzenColumn>
+            </RadzenRow>
+             <RadzenRow style="margin-bottom: 1rem">
+                <RadzenColumn SizeMD="3">
+                    <RadzenLabel Component="ConfirmPassword" style="width: 100%" Text="@(L["ConfirmPassword"])" />
+                </RadzenColumn>
+                <RadzenColumn SizeMD="9">
+                    <RadzenPassword style="display: block; width: 100%" @bind-Value="@(user.ConfirmPassword)"
+                        Name="ConfirmPassword" />
+                    <RadzenRequiredValidator Component="ConfirmPassword" Text="@(L["ConfirmPasswordRequired"])" />
+                    <RadzenCompareValidator Text="@(L["PasswordsMustMatch"])" Component="ConfirmPassword" Value="@user.Password" />
+                </RadzenColumn>
+            </RadzenRow>
+            <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
+                    <RadzenButton ButtonType="ButtonType.Submit" Icon="save" Text="@(L["Save"])" Variant="Variant.Flat" />
+                    <RadzenButton ButtonStyle="ButtonStyle.Light" Text="@(L["Cancel"])" Click="@CancelClick" Variant="Variant.Flat" />
+            </RadzenStack>
+        </RadzenTemplateForm>
+    </RadzenColumn>
+</RadzenRow>

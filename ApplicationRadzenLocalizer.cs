@@ -1,0 +1,101 @@
+using System.Globalization;
+using Radzen;
+
+namespace RadzenBlazorTemplate;
+
+public sealed class ApplicationRadzenLocalizer : ILocalizer
+{
+    private static readonly IReadOnlyDictionary<string, string> PolishTranslations = new Dictionary<string, string>
+    {
+        ["CompareValidator_Text"] = "Wartości muszą być zgodne",
+        ["DataGrid_AndOperatorText"] = "Oraz",
+        ["DataGrid_ApplyFilterText"] = "Zastosuj",
+        ["DataGrid_AllColumnsText"] = "Wszystkie",
+        ["DataGrid_ClearFilterText"] = "Wyczyść",
+        ["DataGrid_ColumnsText"] = "Kolumny",
+        ["DataGrid_ColumnsShowingText"] = "widocznych kolumn",
+        ["DataGrid_ContainsText"] = "Zawiera",
+        ["DataGrid_CollapseAllGroupsTitle"] = "Zwiń wszystkie grupy",
+        ["DataGrid_CollapseAllTitle"] = "Zwiń wszystko",
+        ["DataGrid_CustomText"] = "Niestandardowe",
+        ["DataGrid_DoesNotContainText"] = "Nie zawiera",
+        ["DataGrid_EmptyText"] = "Brak danych do wyświetlenia.",
+        ["DataGrid_EndsWithText"] = "Kończy się na",
+        ["DataGrid_EqualsText"] = "Równa się",
+        ["DataGrid_EnumFilterSelectText"] = "Wybierz...",
+        ["DataGrid_EnumNullFilterText"] = "Brak wartości",
+        ["DataGrid_ExpandAllGroupsTitle"] = "Rozwiń wszystkie grupy",
+        ["DataGrid_ExpandAllTitle"] = "Rozwiń wszystko",
+        ["DataGrid_ExpandChildItemAriaLabel"] = "Rozwiń element podrzędny",
+        ["DataGrid_ExpandGroupAriaLabel"] = "Rozwiń grupę",
+        ["DataGrid_FilterText"] = "Filtruj",
+        ["DataGrid_FilterToggleAriaLabel"] = "Przełącz filtr",
+        ["DataGrid_FilterOperatorAriaLabel"] = " operator filtru ",
+        ["DataGrid_FilterValueAriaLabel"] = " wartość filtru ",
+        ["DataGrid_GreaterThanOrEqualsText"] = "Większe lub równe",
+        ["DataGrid_GreaterThanText"] = "Większe niż",
+        ["DataGrid_GroupPanelText"] = "Przeciągnij nagłówek kolumny tutaj, aby pogrupować dane według tej kolumny",
+        ["DataGrid_InText"] = "Zawiera się w",
+        ["DataGrid_IsEmptyText"] = "Jest puste",
+        ["DataGrid_IsNotEmptyText"] = "Nie jest puste",
+        ["DataGrid_IsNotNullText"] = "Nie jest null",
+        ["DataGrid_IsNullText"] = "Jest null",
+        ["DataGrid_LessThanOrEqualsText"] = "Mniejsze lub równe",
+        ["DataGrid_LessThanText"] = "Mniejsze niż",
+        ["DataGrid_LogicalOperatorAriaLabel"] = " operator logiczny filtru ",
+        ["DataGrid_NotEqualsText"] = "Nie równa się",
+        ["DataGrid_NotInText"] = "Nie zawiera się w",
+        ["DataGrid_OrOperatorText"] = "Lub",
+        ["DataGrid_RemoveGroupAriaLabel"] = "Usuń grupowanie",
+        ["DataGrid_SecondFilterOperatorAriaLabel"] = " drugi operator filtru ",
+        ["DataGrid_SecondFilterValueAriaLabel"] = " druga wartość filtru ",
+        ["DataGrid_SelectVisibleColumnsAriaLabel"] = "Wybierz widoczne kolumny",
+        ["DataGrid_StartsWithText"] = "Zaczyna się od",
+        ["Dialog_AlertTitle"] = "Komunikat",
+        ["Dialog_CancelText"] = "Anuluj",
+        ["Dialog_CloseAriaLabel"] = "Zamknij okno dialogowe",
+        ["Dialog_CloseSideDialogAriaLabel"] = "Zamknij boczne okno dialogowe",
+        ["Dialog_ConfirmMessage"] = "Potwierdzić?",
+        ["Dialog_ConfirmTitle"] = "Potwierdzenie",
+        ["Dialog_OkText"] = "OK",
+        ["Dialog_ResizeBarAriaLabel"] = "Zmień rozmiar bocznego okna dialogowego",
+        ["Dialog_ResizeBarTitle"] = "Przeciągnij, aby zmienić rozmiar",
+        ["DropDown_ClearAriaLabel"] = "Wyczyść",
+        ["DropDown_EmptyAriaLabel"] = "Puste",
+        ["DropDown_RemoveChipTitle"] = "Usuń",
+        ["DropDown_SearchAriaLabel"] = "Szukaj",
+        ["DropDown_SelectedItemsText"] = "wybranych elementów",
+        ["Login_LoginText"] = "Zaloguj się",
+        ["Login_PasswordRequired"] = "Hasło jest wymagane",
+        ["Login_PasswordText"] = "Hasło",
+        ["Login_RegisterMessageText"] = "Nie masz jeszcze konta?",
+        ["Login_RegisterText"] = "Zarejestruj się",
+        ["Login_RememberMeText"] = "Zapamiętaj mnie",
+        ["Login_ResetPasswordText"] = "Nie pamiętasz hasła?",
+        ["Login_UserRequired"] = "Nazwa użytkownika jest wymagana",
+        ["Login_UserText"] = "Nazwa użytkownika",
+        ["Pager_FirstPageTitle"] = "Pierwsza strona",
+        ["Pager_FirstPageAriaLabel"] = "Przejdź do pierwszej strony.",
+        ["Pager_LastPageTitle"] = "Ostatnia strona",
+        ["Pager_LastPageAriaLabel"] = "Przejdź do ostatniej strony.",
+        ["Pager_NextPageTitle"] = "Następna strona",
+        ["Pager_NextPageAriaLabel"] = "Przejdź do następnej strony.",
+        ["Pager_PageSizeText"] = "elementów na stronę",
+        ["Pager_PageTitleFormat"] = "Strona {0}",
+        ["Pager_PageAriaLabelFormat"] = "Przejdź do strony {0}.",
+        ["Pager_PagingSummaryFormat"] = "Strona {0} z {1} ({2} elementów)",
+        ["Pager_PrevPageTitle"] = "Poprzednia strona",
+        ["Pager_PrevPageAriaLabel"] = "Przejdź do poprzedniej strony.",
+        ["Pager_ReloadTitle"] = "Odśwież",
+        ["Pager_ReloadAriaLabel"] = "Odśwież bieżącą stronę.",
+        ["Pager_NavigationAriaLabel"] = "Paginacja",
+        ["RequiredValidator_Text"] = "Pole jest wymagane"
+    };
+
+    public string Get(string key, CultureInfo culture)
+    {
+        return culture.TwoLetterISOLanguageName == "pl" && PolishTranslations.TryGetValue(key, out var translation)
+            ? translation
+            : null;
+    }
+}
