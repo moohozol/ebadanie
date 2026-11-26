@@ -3,15 +3,15 @@ using System.Linq;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
-namespace RadzenBlazorTemplate.Data
+namespace MindColors.Data
 {
-    public partial class RadzenBlazorTemplateContext : DbContext
+    public partial class MindColorsContext : DbContext
     {
-        public RadzenBlazorTemplateContext()
+        public MindColorsContext()
         {
         }
 
-        public RadzenBlazorTemplateContext(DbContextOptions<RadzenBlazorTemplateContext> options) : base(options)
+        public MindColorsContext(DbContextOptions<MindColorsContext> options) : base(options)
         {
         }
 

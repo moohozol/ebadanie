@@ -1,7 +1,7 @@
 using System.Globalization;
 using Radzen;
 
-namespace RadzenBlazorTemplate;
+namespace MindColors;
 
 public sealed class ApplicationRadzenLocalizer : ILocalizer
 {

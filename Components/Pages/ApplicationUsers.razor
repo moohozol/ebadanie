@@ -17,11 +17,11 @@
         <RadzenColumn SizeMD="12">
             <RadzenAlert Size="AlertSize.Large" Shade="Shade.Light" AlertStyle="AlertStyle.Danger" Variant="Variant.Flat" Title="@(L["CannotDeleteUser"])" Visible="@errorVisible">@error</RadzenAlert>
             <RadzenDataGrid @ref="grid0" AllowFiltering="true" AllowPaging="true" ShowPagingSummary="true" PageSizeOptions=@(new int[]{5, 10, 20, 30}) AllowSorting="true" Data="@users"
-                TItem="RadzenBlazorTemplate.Models.ApplicationUser" RowSelect="@RowSelect">
+                TItem="MindColors.Models.ApplicationUser" RowSelect="@RowSelect">
                 <Columns>
-                    <RadzenDataGridColumn TItem="RadzenBlazorTemplate.Models.ApplicationUser" Property="UserName" Title="@(L["UserName"])" />
-                    <RadzenDataGridColumn TItem="RadzenBlazorTemplate.Models.ApplicationUser" Property="Email" Title="@(L["Email"])" />
-                    <RadzenDataGridColumn TItem="RadzenBlazorTemplate.Models.ApplicationUser" Filterable="false" Sortable="false" TextAlign="TextAlign.Center" Width="70px">
+                    <RadzenDataGridColumn TItem="MindColors.Models.ApplicationUser" Property="UserName" Title="@(L["UserName"])" />
+                    <RadzenDataGridColumn TItem="MindColors.Models.ApplicationUser" Property="Email" Title="@(L["Email"])" />
+                    <RadzenDataGridColumn TItem="MindColors.Models.ApplicationUser" Filterable="false" Sortable="false" TextAlign="TextAlign.Center" Width="70px">
                         <Template Context="user">
                             <RadzenButton ButtonStyle="ButtonStyle.Danger" Icon="close" Size="ButtonSize.Small"
                                 Variant="Variant.Flat" Shade="Shade.Lighter" Click="@(() => DeleteClick(user))" @onclick:stopPropagation="true" />

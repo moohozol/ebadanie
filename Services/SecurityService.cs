@@ -14,13 +14,13 @@ using Microsoft.AspNetCore.Components.Authorization;
 
 using Radzen;
 
-using RadzenBlazorTemplate.Models;
+using MindColors.Models;
 
-namespace RadzenBlazorTemplate
+namespace MindColors
 {
     public partial class SecurityService
     {
-        private const string UserStateKey = "RadzenBlazorTemplate.ApplicationUser";
+        private const string UserStateKey = "MindColors.ApplicationUser";
         private readonly HttpClient httpClient;
         private readonly Uri baseUri;
         private readonly NavigationManager navigationManager;
@@ -32,7 +32,7 @@ namespace RadzenBlazorTemplate
         public SecurityService(NavigationManager navigationManager, IHttpClientFactory factory, PersistentComponentState persistentComponentState)
         {
             this.baseUri = new Uri($"{navigationManager.BaseUri}odata/Identity/");
-            this.httpClient = factory.CreateClient("RadzenBlazorTemplate");
+            this.httpClient = factory.CreateClient("MindColors");
             this.navigationManager = navigationManager;
             this.persistentComponentState = persistentComponentState;
         }

@@ -6,7 +6,7 @@
 <PageTitle>@L["Register"]</PageTitle>
 <RadzenRow>
     <RadzenColumn SizeMD="12">
-        <RadzenTemplateForm Data="@user" TItem="RadzenBlazorTemplate.Models.ApplicationUser"
+        <RadzenTemplateForm Data="@user" TItem="MindColors.Models.ApplicationUser"
             Visible="@(user != null)" Submit="@FormSubmit">
             <RadzenAlert Title="@(L["Register"])" Shade="Shade.Lighter" Variant="Variant.Flat" Size="AlertSize.Small" AlertStyle="AlertStyle.Danger" Visible="@errorVisible">@error</RadzenAlert>
 

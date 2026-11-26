@@ -1,6 +1,6 @@
-using RadzenBlazorTemplate.Models;
+using MindColors.Models;
 
-namespace RadzenBlazorTemplate.Middleware;
+namespace MindColors.Middleware;
 
 public sealed class ResultExceptionMiddleware
 {

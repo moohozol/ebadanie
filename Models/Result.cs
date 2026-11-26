@@ -1,4 +1,4 @@
-namespace RadzenBlazorTemplate.Models;
+namespace MindColors.Models;
 
 public sealed class Result<T>
 {

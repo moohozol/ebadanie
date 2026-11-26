@@ -3,9 +3,9 @@ using System.IO;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Hosting;
-using RadzenBlazorTemplate.Models;
+using MindColors.Models;
 
-namespace RadzenBlazorTemplate.Features.Uploads
+namespace MindColors.Features.Uploads
 {
     public partial class UploadController : Controller
     {

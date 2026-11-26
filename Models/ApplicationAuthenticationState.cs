@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace RadzenBlazorTemplate.Models
+namespace MindColors.Models
 {
     public class ApplicationClaim
     {

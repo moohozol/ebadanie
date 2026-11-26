@@ -13,10 +13,10 @@ using Microsoft.AspNetCore.OData.Deltas;
 using System.ComponentModel.DataAnnotations.Schema;
 using FluentValidation;
 
-using RadzenBlazorTemplate.Data;
-using RadzenBlazorTemplate.Models;
+using MindColors.Data;
+using MindColors.Models;
 
-namespace RadzenBlazorTemplate.Features.Identity.Users
+namespace MindColors.Features.Identity.Users
 {
     [Authorize]
     [Route("odata/Identity/ApplicationUsers")]

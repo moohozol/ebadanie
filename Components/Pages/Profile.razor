@@ -11,7 +11,7 @@
     </RadzenRow>
     <RadzenRow>
         <RadzenColumn SizeMD="12">
-            <RadzenTemplateForm Method="post" Submit="@FormSubmit" TItem="RadzenBlazorTemplate.Models.ApplicationUser" Data="@user"
+            <RadzenTemplateForm Method="post" Submit="@FormSubmit" TItem="MindColors.Models.ApplicationUser" Data="@user"
                 Visible="@(user != null)">
                 <RadzenAlert Size="AlertSize.Large" Shade="Shade.Light" AlertStyle="AlertStyle.Danger" Variant="Variant.Flat" Title="@(L["CannotChangePassword"])" Visible="@errorVisible">@error</RadzenAlert>
                 <RadzenAlert Size="AlertSize.Large" Shade="Shade.Light" AlertStyle="AlertStyle.Success" Variant="Variant.Flat" Visible="@successVisible">

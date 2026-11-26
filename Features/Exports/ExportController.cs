@@ -14,7 +14,7 @@ using DocumentFormat.OpenXml.Spreadsheet;
 using System.Reflection;
 using Microsoft.AspNetCore.Http;
 
-namespace RadzenBlazorTemplate.Features.Exports
+namespace MindColors.Features.Exports
 {
     public partial class ExportController : Controller
     {

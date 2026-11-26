@@ -8,7 +8,7 @@
     }
   },
   "profiles": {
-    "RadzenBlazorTemplate.Server": {
+    "MindColors.Server": {
       "commandName": "Project",
       "dotnetRunMessages": true,
       "launchBrowser": true,

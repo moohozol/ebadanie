@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Query;
 using Microsoft.AspNetCore.OData.Routing.Controllers;
 using FluentValidation;
-using RadzenBlazorTemplate.Models;
+using MindColors.Models;
 
-namespace RadzenBlazorTemplate.Features.Identity.Roles
+namespace MindColors.Features.Identity.Roles
 {
     [Authorize]
     [Route("odata/Identity/ApplicationRoles")]

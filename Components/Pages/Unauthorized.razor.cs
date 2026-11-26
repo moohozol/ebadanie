@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Components.Web;
 using Radzen;
 using Radzen.Blazor;
 
-namespace RadzenBlazorTemplate.Components.Pages
+namespace MindColors.Components.Pages
 {
     public partial class Unauthorized
     {

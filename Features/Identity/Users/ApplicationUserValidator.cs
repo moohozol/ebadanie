@@ -1,8 +1,8 @@
 using FluentValidation;
 using Microsoft.Extensions.Localization;
-using RadzenBlazorTemplate.Models;
+using MindColors.Models;
 
-namespace RadzenBlazorTemplate.Features.Identity.Users;
+namespace MindColors.Features.Identity.Users;
 
 public sealed class ApplicationUserValidator : AbstractValidator<ApplicationUser>
 {

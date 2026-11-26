@@ -6,7 +6,7 @@ using System.Runtime.Serialization;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Identity;
 
-namespace RadzenBlazorTemplate.Models
+namespace MindColors.Models
 {
     public partial class ApplicationUser : IdentityUser
     {

@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Radzen;
 using Radzen.Blazor;
-using RadzenBlazorTemplate.Models;
+using MindColors.Models;
 
-namespace RadzenBlazorTemplate.Components.Pages
+namespace MindColors.Components.Pages
 {
     public partial class AddApplicationRole
     {
@@ -31,7 +31,7 @@ namespace RadzenBlazorTemplate.Components.Pages
         [Inject]
         protected NotificationService NotificationService { get; set; }
 
-        protected RadzenBlazorTemplate.Models.ApplicationRole role;
+        protected MindColors.Models.ApplicationRole role;
         protected string error;
         protected bool errorVisible;
 
@@ -40,10 +40,10 @@ namespace RadzenBlazorTemplate.Components.Pages
 
         protected override async Task OnInitializedAsync()
         {
-            role = new RadzenBlazorTemplate.Models.ApplicationRole();
+            role = new MindColors.Models.ApplicationRole();
         }
 
-        protected async Task FormSubmit(RadzenBlazorTemplate.Models.ApplicationRole role)
+        protected async Task FormSubmit(MindColors.Models.ApplicationRole role)
         {
             try
             {

@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
-namespace RadzenBlazorTemplate.Data.Migrations
+namespace MindColors.Data.Migrations
 {
     [DbContext(typeof(ApplicationIdentityDbContext))]
     [Migration("00000000000000_CreateIdentitySchema")]
@@ -20,7 +20,7 @@ namespace RadzenBlazorTemplate.Data.Migrations
                  .HasAnnotation("ProductVersion", "3.0.0")
                  .HasAnnotation("Sqlite:Autoincrement", true);
 
-            modelBuilder.Entity("RadzenBlazorTemplate.Models.ApplicationRole", b =>
+            modelBuilder.Entity("MindColors.Models.ApplicationRole", b =>
                 {
                     b.Property<string>("Id");
 
@@ -125,7 +125,7 @@ namespace RadzenBlazorTemplate.Data.Migrations
                     b.ToTable("AspNetUserTokens");
                 });
 
-            modelBuilder.Entity("RadzenBlazorTemplate.Models.ApplicationUser", b =>
+            modelBuilder.Entity("MindColors.Models.ApplicationUser", b =>
                 {
                     b.Property<string>("Id");
 
@@ -177,7 +177,7 @@ namespace RadzenBlazorTemplate.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityRoleClaim<string>", b =>
                 {
-                    b.HasOne("RadzenBlazorTemplate.Models.ApplicationRole")
+                    b.HasOne("MindColors.Models.ApplicationRole")
                         .WithMany("Claims")
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade);
@@ -185,7 +185,7 @@ namespace RadzenBlazorTemplate.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("RadzenBlazorTemplate.Models.ApplicationUser")
+                    b.HasOne("MindColors.Models.ApplicationUser")
                         .WithMany("Claims")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade);
@@ -193,7 +193,7 @@ namespace RadzenBlazorTemplate.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("RadzenBlazorTemplate.Models.ApplicationUser")
+                    b.HasOne("MindColors.Models.ApplicationUser")
                         .WithMany("Logins")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade);
@@ -201,7 +201,7 @@ namespace RadzenBlazorTemplate.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("RadzenBlazorTemplate.Models.ApplicationUser")
+                    b.HasOne("MindColors.Models.ApplicationUser")
                         .WithMany("Tokens")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade);
@@ -209,12 +209,12 @@ namespace RadzenBlazorTemplate.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityUserRole<string>", b =>
                 {
-                    b.HasOne("RadzenBlazorTemplate.Models.ApplicationRole")
+                    b.HasOne("MindColors.Models.ApplicationRole")
                         .WithMany("Users")
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade);
 
-                    b.HasOne("RadzenBlazorTemplate.Models.ApplicationUser")
+                    b.HasOne("MindColors.Models.ApplicationUser")
                         .WithMany("Roles")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade);

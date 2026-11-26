@@ -10,7 +10,7 @@ using Microsoft.JSInterop;
 using Radzen;
 using Radzen.Blazor;
 
-namespace RadzenBlazorTemplate.Components.Layout
+namespace MindColors.Components.Layout
 {
     public partial class MainLayout
     {

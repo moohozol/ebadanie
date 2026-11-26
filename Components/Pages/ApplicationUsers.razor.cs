@@ -8,9 +8,9 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.Localization;
 using Radzen;
 using Radzen.Blazor;
-using RadzenBlazorTemplate.Models;
+using MindColors.Models;
 
-namespace RadzenBlazorTemplate.Components.Pages
+namespace MindColors.Components.Pages
 {
     public partial class ApplicationUsers
     {
@@ -32,8 +32,8 @@ namespace RadzenBlazorTemplate.Components.Pages
         [Inject]
         protected NotificationService NotificationService { get; set; }
 
-        protected IEnumerable<RadzenBlazorTemplate.Models.ApplicationUser> users;
-        protected RadzenDataGrid<RadzenBlazorTemplate.Models.ApplicationUser> grid0;
+        protected IEnumerable<MindColors.Models.ApplicationUser> users;
+        protected RadzenDataGrid<MindColors.Models.ApplicationUser> grid0;
         protected string error;
         protected bool errorVisible;
 
@@ -55,14 +55,14 @@ namespace RadzenBlazorTemplate.Components.Pages
             users = await Security.GetUsers();
         }
 
-        protected async Task RowSelect(RadzenBlazorTemplate.Models.ApplicationUser user)
+        protected async Task RowSelect(MindColors.Models.ApplicationUser user)
         {
             await DialogService.OpenAsync<EditApplicationUser>(L["EditApplicationUser"], new Dictionary<string, object>{ {"Id", user.Id} });
 
             users = await Security.GetUsers();
         }
 
-        protected async Task DeleteClick(RadzenBlazorTemplate.Models.ApplicationUser user)
+        protected async Task DeleteClick(MindColors.Models.ApplicationUser user)
         {
             try
             {

@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.AspNetCore.Mvc.Filters;
 
-namespace RadzenBlazorTemplate.Filters
+namespace MindColors.Filters
 {
     public class ApplicationAuthorizeFilter : AuthorizeFilter
     {

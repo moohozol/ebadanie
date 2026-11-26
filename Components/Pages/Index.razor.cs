@@ -10,7 +10,7 @@ using Microsoft.JSInterop;
 using Radzen;
 using Radzen.Blazor;
 
-namespace RadzenBlazorTemplate.Components.Pages
+namespace MindColors.Components.Pages
 {
     public partial class Index
     {

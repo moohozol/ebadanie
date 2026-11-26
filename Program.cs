@@ -1,18 +1,18 @@
 using Radzen;
-using RadzenBlazorTemplate.Components;
+using MindColors.Components;
 using Microsoft.EntityFrameworkCore;
-using RadzenBlazorTemplate.Data;
+using MindColors.Data;
 using Microsoft.AspNetCore.Identity;
-using RadzenBlazorTemplate.Models;
+using MindColors.Models;
 using Microsoft.AspNetCore.OData;
 using Microsoft.OData.ModelBuilder;
 using Microsoft.AspNetCore.Components.Authorization;
-using RadzenBlazorTemplate;
+using MindColors;
 using Serilog;
 using FluentValidation;
-using RadzenBlazorTemplate.Features.Identity.Users;
+using MindColors.Features.Identity.Users;
 using QuestPDF.Infrastructure;
-using RadzenBlazorTemplate.Middleware;
+using MindColors.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 var questPdfLicenseSetting = builder.Configuration["QuestPDF:License"];
@@ -36,24 +36,24 @@ builder.Services.AddScoped<ILocalizer, ApplicationRadzenLocalizer>();
 builder.Services.AddRadzenComponents();
 builder.Services.AddRadzenCookieThemeService(options =>
 {
-    options.Name = "RadzenBlazorTemplateTheme";
+    options.Name = "MindColorsTheme";
     options.Duration = TimeSpan.FromDays(365);
 });
 builder.Services.AddHttpClient();
 builder.Services.AddLocalization();
-builder.Services.AddScoped<RadzenBlazorTemplate.RadzenBlazorTemplateService>();
-builder.Services.AddDbContext<RadzenBlazorTemplate.Data.RadzenBlazorTemplateContext>(options =>
+builder.Services.AddScoped<MindColors.MindColorsService>();
+builder.Services.AddDbContext<MindColors.Data.MindColorsContext>(options =>
 {
-    options.UseSqlite(builder.Configuration.GetConnectionString("RadzenBlazorTemplateConnection"));
+    options.UseSqlite(builder.Configuration.GetConnectionString("MindColorsConnection"));
 });
-builder.Services.AddHttpClient("RadzenBlazorTemplate").ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { UseCookies = false }).AddHeaderPropagation(o => o.Headers.Add("Cookie"));
+builder.Services.AddHttpClient("MindColors").ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { UseCookies = false }).AddHeaderPropagation(o => o.Headers.Add("Cookie"));
 builder.Services.AddHeaderPropagation(o => o.Headers.Add("Cookie"));
 builder.Services.AddAuthentication();
 builder.Services.AddAuthorization();
-builder.Services.AddScoped<RadzenBlazorTemplate.SecurityService>();
+builder.Services.AddScoped<MindColors.SecurityService>();
 builder.Services.AddDbContext<ApplicationIdentityDbContext>(options =>
 {
-    options.UseSqlite(builder.Configuration.GetConnectionString("RadzenBlazorTemplateConnection"));
+    options.UseSqlite(builder.Configuration.GetConnectionString("MindColorsConnection"));
 });
 builder.Services.AddIdentity<ApplicationUser, ApplicationRole>().AddEntityFrameworkStores<ApplicationIdentityDbContext>().AddDefaultTokenProviders();
 builder.Services.AddControllers().AddOData(o =>
@@ -66,7 +66,7 @@ builder.Services.AddControllers().AddOData(o =>
     oDataBuilder.EntitySet<ApplicationRole>("ApplicationRoles");
     o.AddRouteComponents("odata/Identity", oDataBuilder.GetEdmModel()).Count().Filter().OrderBy().Expand().Select().SetMaxTop(null).TimeZone = TimeZoneInfo.Utc;
 });
-builder.Services.AddScoped<AuthenticationStateProvider, RadzenBlazorTemplate.ApplicationAuthenticationStateProvider>();
+builder.Services.AddScoped<AuthenticationStateProvider, MindColors.ApplicationAuthenticationStateProvider>();
 var app = builder.Build();
 var forwardingOptions = new ForwardedHeadersOptions()
 {

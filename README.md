@@ -1,4 +1,4 @@
-# RadzenBlazorTemplate
+# MindColors
 
 Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na Radzen.Blazor. Repo pełni rolę czystego szablonu bazowego do powielania w kolejnych projektach.
 
@@ -14,8 +14,8 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 
 ## Start nowego projektu z tego szablonu
 
-1. Utwórz nowe repozytorium na bazie `RadzenBlazorTemplate` (*Use this template* na GitHubie lub klon bez historii poprzednich zmian i podpięcie nowego `origin`).
-2. Zmień nazwę solucji, pliku `.csproj` oraz głównej przestrzeni nazw (`RadzenBlazorTemplate` $\rightarrow$ nazwa nowego projektu).
+1. Utwórz nowe repozytorium na bazie `MindColors` (*Use this template* na GitHubie lub klon bez historii poprzednich zmian i podpięcie nowego `origin`).
+2. Zmień nazwę solucji, pliku `.csproj` oraz głównej przestrzeni nazw (`MindColors` $\rightarrow$ nazwa nowego projektu).
 3. Zaktualizuj `appsettings.json` (nowa nazwa pliku/bazy SQLite w `ConnectionStrings`, ewentualny typ licencji `QuestPDF:License`) oraz skonfiguruj sekrety (`Smtp__Password`) poza repozytorium.
 4. Jeśli zmieniasz schemat bazy danych na starcie, wygeneruj nową migrację EF Core i usuń lokalny plik testowej bazy `DataBase`.
 5. Dodaj pierwszy dedykowany pion funkcjonalny w `Features/[NazwaModulu]/` oraz opisz domenę nowego projektu w tym pliku `README.md` (i opcjonalnie w `.github/copilot-instructions.md`).
@@ -41,7 +41,7 @@ W katalogu z plikiem `.csproj` wykonaj:
 ```powershell
 dotnet restore
 dotnet build
-dotnet run --project .\RadzenBlazorTemplate.csproj
+dotnet run --project .\MindColors.csproj
 ```
 
 ## Konfiguracja
@@ -50,7 +50,7 @@ Ustawienia aplikacji znajdują się w `appsettings.json` oraz `appsettings.Devel
 
 | Ustawienie | Zastosowanie |
 |---|---|
-| `ConnectionStrings:RadzenBlazorTemplateConnection` | SQLite; domyślny plik lokalny to `DataBase`. |
+| `ConnectionStrings:MindColorsConnection` | SQLite; domyślny plik lokalny to `DataBase`. |
 | `Smtp:Host`, `Smtp:Port`, `Smtp:Ssl`, `Smtp:User`, `Smtp:Password` | Wysyłka potwierdzeń rejestracji i wiadomości do resetowania hasła. Wartości w repozytorium są przykładowe; skonfiguruj właściwe dane poza repozytorium, np. przez User Secrets lub zmienne środowiskowe (`Smtp__Password`). |
 | `Serilog` | Poziomy logowania, wzbogacanie kontekstem i wyjście do konsoli. |
 | `QuestPDF:License` | Typ licencji ustawiany przy starcie aplikacji; obecnie `Community`. |
@@ -63,7 +63,7 @@ Nowe klucze tłumaczeń dodawaj do `LocalizationResource.resx` (angielski) i `Lo
 
 ## Zewnętrzne biblioteki i licencje
 
-Poniższa tabela obejmuje bezpośrednie zależności z `RadzenBlazorTemplate.csproj`. Wersje „rozwiązane” opisują aktualny stan restore; wpisy z wildcardem mogą wskazać nowsze wersje przy kolejnym restore.
+Poniższa tabela obejmuje bezpośrednie zależności z `MindColors.csproj`. Wersje „rozwiązane” opisują aktualny stan restore; wpisy z wildcardem mogą wskazać nowsze wersje przy kolejnym restore.
 
 | Biblioteka | Wersja zadeklarowana (rozwiązana obecnie) | Zastosowanie | Licencja upstream |
 |---|---|---|---|
@@ -84,4 +84,4 @@ Microsoft .NET i ASP.NET Core są dostarczane przez SDK/framework, a nie jako be
 
 `QuestPDF:License` jest ustawiony na `Community`. Według aktualnych warunków QuestPDF licencja Community jest dostępna m.in. dla osób i organizacji o rocznych przychodach brutto poniżej 1 mln USD. Niezależnie od przychodów mogą kwalifikować się określone organizacje charytatywne, publiczne lub non-profit instytucje akademickie oraz projekty open source rozpowszechniane na licencji zatwierdzonej przez OSI. Organizacje rządowe i sektora publicznego oraz spółki giełdowe nie kwalifikują się; wyjątkiem są kwalifikujące się publiczne instytucje akademickie. Przed wdrożeniem sprawdź aktualne kryteria i warunki: [QuestPDF — licencje i kwalifikacja](https://www.questpdf.com/pricing.html).
 
-Przed dystrybucją aplikacji sprawdź warunki wszystkich bibliotek bezpośrednich i przechodnich oraz dołącz wymagane informacje o prawach autorskich/licencjach. Listę pakietów przechodnich można uzyskać poleceniem `dotnet list RadzenBlazorTemplate.csproj package --include-transitive`.
+Przed dystrybucją aplikacji sprawdź warunki wszystkich bibliotek bezpośrednich i przechodnich oraz dołącz wymagane informacje o prawach autorskich/licencjach. Listę pakietów przechodnich można uzyskać poleceniem `dotnet list MindColors.csproj package --include-transitive`.

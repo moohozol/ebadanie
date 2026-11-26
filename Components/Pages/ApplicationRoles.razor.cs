@@ -8,9 +8,9 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.Localization;
 using Radzen;
 using Radzen.Blazor;
-using RadzenBlazorTemplate.Models;
+using MindColors.Models;
 
-namespace RadzenBlazorTemplate.Components.Pages
+namespace MindColors.Components.Pages
 {
     public partial class ApplicationRoles
     {
@@ -32,8 +32,8 @@ namespace RadzenBlazorTemplate.Components.Pages
         [Inject]
         protected NotificationService NotificationService { get; set; }
 
-        protected IEnumerable<RadzenBlazorTemplate.Models.ApplicationRole> roles;
-        protected RadzenDataGrid<RadzenBlazorTemplate.Models.ApplicationRole> grid0;
+        protected IEnumerable<MindColors.Models.ApplicationRole> roles;
+        protected RadzenDataGrid<MindColors.Models.ApplicationRole> grid0;
         protected string error;
         protected bool errorVisible;
 
@@ -55,7 +55,7 @@ namespace RadzenBlazorTemplate.Components.Pages
             roles = await Security.GetRoles();
         }
 
-        protected async Task DeleteClick(RadzenBlazorTemplate.Models.ApplicationRole role)
+        protected async Task DeleteClick(MindColors.Models.ApplicationRole role)
         {
             try
             {

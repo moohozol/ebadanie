@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Radzen;
 using Radzen.Blazor;
-using RadzenBlazorTemplate.Models;
+using MindColors.Models;
 
-namespace RadzenBlazorTemplate.Components.Pages
+namespace MindColors.Components.Pages
 {
     public partial class EditApplicationUser
     {
@@ -31,8 +31,8 @@ namespace RadzenBlazorTemplate.Components.Pages
         [Inject]
         protected NotificationService NotificationService { get; set; }
 
-        protected IEnumerable<RadzenBlazorTemplate.Models.ApplicationRole> roles;
-        protected RadzenBlazorTemplate.Models.ApplicationUser user;
+        protected IEnumerable<MindColors.Models.ApplicationRole> roles;
+        protected MindColors.Models.ApplicationUser user;
         protected IEnumerable<string> userRoles;
         protected string error;
         protected bool errorVisible;
@@ -52,7 +52,7 @@ namespace RadzenBlazorTemplate.Components.Pages
             roles = await Security.GetRoles();
         }
 
-        protected async Task FormSubmit(RadzenBlazorTemplate.Models.ApplicationUser user)
+        protected async Task FormSubmit(MindColors.Models.ApplicationUser user)
         {
             try
             {

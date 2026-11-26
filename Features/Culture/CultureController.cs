@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace RadzenBlazorTemplate.Features.Culture
+namespace MindColors.Features.Culture
 {
     [Route("Culture/[action]")]
     public partial class CultureController : Controller

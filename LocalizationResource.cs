@@ -1,4 +1,4 @@
-namespace RadzenBlazorTemplate;
+namespace MindColors;
 
 public sealed class LocalizationResource
 {

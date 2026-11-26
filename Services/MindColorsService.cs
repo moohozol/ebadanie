@@ -9,13 +9,13 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.EntityFrameworkCore;
 using Radzen;
 
-using RadzenBlazorTemplate.Data;
+using MindColors.Data;
 
-namespace RadzenBlazorTemplate
+namespace MindColors
 {
-    public partial class RadzenBlazorTemplateService
+    public partial class MindColorsService
     {
-        RadzenBlazorTemplateContext Context
+        MindColorsContext Context
         {
            get
            {
@@ -23,10 +23,10 @@ namespace RadzenBlazorTemplate
            }
         }
 
-        private readonly RadzenBlazorTemplateContext context;
+        private readonly MindColorsContext context;
         private readonly NavigationManager navigationManager;
 
-        public RadzenBlazorTemplateService(RadzenBlazorTemplateContext context, NavigationManager navigationManager)
+        public MindColorsService(MindColorsContext context, NavigationManager navigationManager)
         {
             this.context = context;
             this.navigationManager = navigationManager;

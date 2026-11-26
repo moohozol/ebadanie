@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Radzen;
 using Radzen.Blazor;
-using RadzenBlazorTemplate.Models;
+using MindColors.Models;
 
-namespace RadzenBlazorTemplate.Components.Pages
+namespace MindColors.Components.Pages
 {
     public partial class RegisterApplicationUser
     {
@@ -31,7 +31,7 @@ namespace RadzenBlazorTemplate.Components.Pages
         [Inject]
         protected NotificationService NotificationService { get; set; }
 
-        protected RadzenBlazorTemplate.Models.ApplicationUser user;
+        protected MindColors.Models.ApplicationUser user;
         protected bool isBusy;
         protected bool errorVisible;
         protected string error;
@@ -41,7 +41,7 @@ namespace RadzenBlazorTemplate.Components.Pages
 
         protected override async Task OnInitializedAsync()
         {
-            user = new RadzenBlazorTemplate.Models.ApplicationUser();
+            user = new MindColors.Models.ApplicationUser();
         }
 
         protected async Task FormSubmit()
