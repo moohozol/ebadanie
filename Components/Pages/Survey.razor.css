@@ -115,22 +115,32 @@
 }
 
 .survey-ranking {
+    min-width: 0;
+}
+
+.survey-ranking ::deep .survey-ranking-list {
     display: grid;
     gap: 0.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+}
+
+.survey-ranking ::deep .rz-dropzone-item {
+    min-width: 0;
 }
 
 .survey-trait {
     display: grid;
-    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 0.65rem;
     min-height: 3.25rem;
     padding: 0.4rem 0.45rem;
     border: 1px solid var(--rz-border-color, #d0d7de);
     border-radius: 0.5rem;
+    cursor: grab;
+}
+
+.survey-trait:active {
+    cursor: grabbing;
 }
 
 .color-red {
@@ -147,17 +157,6 @@
 
 .color-green {
     --trait-color: #1a7f37;
-}
-
-.survey-rank {
-    display: inline-grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    color: #fff;
-    background: #59636e;
-    font-weight: 700;
 }
 
 .survey-trait-text {

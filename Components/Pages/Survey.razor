@@ -3,6 +3,7 @@
 @using System.Globalization
 @using Microsoft.AspNetCore.Authorization
 @using Microsoft.Extensions.Localization
+@using Radzen.Blazor
 @using MindColors.Features.Survey
 @inject SurveyDefinitionProvider DefinitionProvider
 @inject IStringLocalizer<LocalizationResource> L
@@ -67,33 +68,43 @@
                     </span>
                 </div>
                 <p class="survey-order-hint">@L["SurveyOrderInstruction"]</p>
-                <ol class="survey-ranking">
-                    @for (var traitIndex = 0; traitIndex < entry.Traits.Count; traitIndex++)
-                    {
-                        var currentIndex = traitIndex;
-                        var trait = entry.Traits[currentIndex];
-                        <li class="survey-trait">
-                            <span class="survey-rank" aria-label="@L["SurveyRankLabel", currentIndex + 1]">@(currentIndex + 1)</span>
-                            <span class="survey-trait-text">@trait.Text</span>
-                            <div class="survey-move-controls">
-                                <button type="button"
-                                        class="survey-move-button"
-                                        aria-label="@L["SurveyMoveUp", trait.Text]"
-                                        disabled="@(currentIndex == 0)"
-                                        @onclick="() => MoveTrait(entry, currentIndex, -1)">
-                                    <RadzenIcon Icon="keyboard_arrow_up" aria-hidden="true" />
-                                </button>
-                                <button type="button"
-                                        class="survey-move-button"
-                                        aria-label="@L["SurveyMoveDown", trait.Text]"
-                                        disabled="@(currentIndex == entry.Traits.Count - 1)"
-                                        @onclick="() => MoveTrait(entry, currentIndex, 1)">
-                                    <RadzenIcon Icon="keyboard_arrow_down" aria-hidden="true" />
-                                </button>
+                <div class="survey-ranking">
+                    <RadzenDropZoneContainer TItem="SurveyTrait"
+                                             Data="@entry.Traits"
+                                             ItemSelector="@SelectTraitForZone"
+                                             Drop="@((args) => ReorderTrait(entry, args))">
+                        <ChildContent>
+                            <RadzenDropZone Value="@entry.Definition.Id"
+                                            class="survey-ranking-list"
+                                            role="list"
+                                            aria-label="@L["SurveyOrderInstruction"]" />
+                        </ChildContent>
+                        <Template Context="trait">
+                            @{
+                                var currentIndex = entry.Traits.IndexOf(trait);
+                            }
+                            <div class="survey-trait" role="listitem">
+                                <span class="survey-trait-text">@trait.Text</span>
+                                <div class="survey-move-controls">
+                                    <button type="button"
+                                            class="survey-move-button"
+                                            aria-label="@L["SurveyMoveUp", trait.Text]"
+                                            disabled="@(currentIndex == 0)"
+                                            @onclick="() => MoveTrait(entry, currentIndex, -1)">
+                                        <RadzenIcon Icon="keyboard_arrow_up" aria-hidden="true" />
+                                    </button>
+                                    <button type="button"
+                                            class="survey-move-button"
+                                            aria-label="@L["SurveyMoveDown", trait.Text]"
+                                            disabled="@(currentIndex == entry.Traits.Count - 1)"
+                                            @onclick="() => MoveTrait(entry, currentIndex, 1)">
+                                        <RadzenIcon Icon="keyboard_arrow_down" aria-hidden="true" />
+                                    </button>
+                                </div>
                             </div>
-                        </li>
-                    }
-                </ol>
+                        </Template>
+                    </RadzenDropZoneContainer>
+                </div>
                 <div class="survey-question-footer">
                     @if (entry.IsConfirmed)
                     {
@@ -125,6 +136,8 @@
         _rows.AddRange(_definition.Rows.Select(row => new SurveyRowState(row)));
     }
 
+    private static bool SelectTraitForZone(SurveyTrait trait, RadzenDropZone<SurveyTrait> zone) => true;
+
     private void MoveTrait(SurveyRowState entry, int traitIndex, int offset)
     {
         var targetIndex = traitIndex + offset;
@@ -135,6 +148,28 @@
 
         (entry.Traits[traitIndex], entry.Traits[targetIndex]) =
             (entry.Traits[targetIndex], entry.Traits[traitIndex]);
+
+        _session.SetRanking(entry.Definition.Id, entry.Traits.Select(trait => trait.Id).ToArray());
+        entry.IsConfirmed = _session.GetAnswer(entry.Definition.Id).IsConfirmed;
+        UpdateResult();
+    }
+
+    private void ReorderTrait(SurveyRowState entry, RadzenDropZoneItemEventArgs<SurveyTrait> args)
+    {
+        if (args.FromZone != args.ToZone || args.ToItem is null || ReferenceEquals(args.Item, args.ToItem))
+        {
+            return;
+        }
+
+        var sourceIndex = entry.Traits.IndexOf(args.Item);
+        var targetIndex = entry.Traits.IndexOf(args.ToItem);
+        if (sourceIndex < 0 || targetIndex < 0)
+        {
+            return;
+        }
+
+        entry.Traits.RemoveAt(sourceIndex);
+        entry.Traits.Insert(entry.Traits.IndexOf(args.ToItem), args.Item);
 
         _session.SetRanking(entry.Definition.Id, entry.Traits.Select(trait => trait.Id).ToArray());
         entry.IsConfirmed = _session.GetAnswer(entry.Definition.Id).IsConfirmed;
