@@ -1,0 +1,23 @@
+using Microsoft.Extensions.Options;
+
+namespace MindColors.Features.Survey;
+
+public sealed class SurveySettings
+{
+    public bool ShuffleOrder { get; set; }
+}
+
+public sealed class SurveyDefinitionProvider(
+    IWebHostEnvironment environment,
+    IOptionsMonitor<SurveySettings> settings)
+{
+    public SurveyDefinition Load(string cultureName)
+    {
+        var filePath = SurveyDataLoader.GetDataFilePath(
+            Path.Combine(environment.ContentRootPath, "Features", "Survey", "Data"),
+            cultureName);
+
+        var definition = SurveyDataLoader.Load(filePath);
+        return SurveyRandomizer.Apply(definition, settings.CurrentValue.ShuffleOrder);
+    }
+}

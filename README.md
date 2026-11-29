@@ -11,6 +11,7 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 - Walidacja danych użytkownika i roli przez FluentValidation.
 - Logowanie Serilog do konsoli oraz ujednolicony format błędów API `Result<T>`.
 - Eksport arkuszy Excel przez Open XML SDK. MiniExcel i QuestPDF są dodane jako zależności, ale ich funkcje eksportu nie są jeszcze podłączone do aplikacji.
+- Logika biznesowa anonimowej ankiety kolorów osobowości: ranking cech w 15 wierszach, jawne potwierdzanie odpowiedzi oraz obliczanie i sortowanie wyniku. Interfejs ankiety i wykres nie są jeszcze zaimplementowane; odpowiedzi nie są zapisywane.
 
 ## Start nowego projektu z tego szablonu
 
@@ -25,6 +26,7 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 Kod backendu jest organizowany według **Vertical Slice Architecture**: każdy obszar funkcjonalny trzyma swoje endpointy, logikę oraz powiązaną walidację razem w katalogu `Features/`.
 
 - Przykładowo `Features/Identity/Users` zawiera endpointy i walidator użytkownika, a `Features/Identity/Roles` endpointy i walidator ról.
+- Logika ankiety znajduje się w `Features/Survey`; edytowalne dane polskie i robocze tłumaczenia angielskie są w plikach `Features/Survey/Data/survey.pl.json` i `survey.en.json`.
 - Pozostałe obszary to `Account`, `Culture`, `Exports`, `Reports` i `Uploads`.
 - Nowe funkcjonalności biznesowe dodawaj jako osobne podfoldery w `Features/` zamiast rozbudowywać generyczne warstwy serwisów/repozytoriów.
 - Modele, konteksty EF Core, lokalizacja i infrastruktura pozostają współdzielonymi elementami aplikacji. Trasy HTTP/OData i kontrakty API pozostają bez zmian.
@@ -46,7 +48,7 @@ dotnet run --project .\MindColors.csproj
 
 ## Konfiguracja
 
-Ustawienia aplikacji znajdują się w `appsettings.json` oraz `appsettings.Development.json`.
+Ustawienia aplikacji znajdują się w `appsettings.json`, `appsettings.Development.json` oraz `application.json` (ustawienia ankiety).
 
 | Ustawienie | Zastosowanie |
 |---|---|
@@ -54,6 +56,7 @@ Ustawienia aplikacji znajdują się w `appsettings.json` oraz `appsettings.Devel
 | `Smtp:Host`, `Smtp:Port`, `Smtp:Ssl`, `Smtp:User`, `Smtp:Password` | Wysyłka potwierdzeń rejestracji i wiadomości do resetowania hasła. Wartości w repozytorium są przykładowe; skonfiguruj właściwe dane poza repozytorium, np. przez User Secrets lub zmienne środowiskowe (`Smtp__Password`). |
 | `Serilog` | Poziomy logowania, wzbogacanie kontekstem i wyjście do konsoli. |
 | `QuestPDF:License` | Typ licencji ustawiany przy starcie aplikacji; obecnie `Community`. |
+| `Survey:ShuffleOrder` w `application.json` | Opcjonalne losowanie kolejności 15 wierszy oraz cech w wierszu; domyślnie wyłączone. Losowanie nie zmienia składu wierszy, przypisania kolorów ani wyniku. |
 
 Nowe klucze tłumaczeń dodawaj do `LocalizationResource.resx` (angielski) i `LocalizationResource.pl.resx` (polski). Teksty wbudowanych kontrolek Radzen znajdują się w `ApplicationRadzenLocalizer.cs`.
 

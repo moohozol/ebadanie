@@ -1,0 +1,226 @@
+using System.Text.Json;
+using MindColors.Features.Survey;
+using Xunit;
+
+namespace MindColors.Tests;
+
+public sealed class SurveyTests
+{
+    private static readonly string[][] ExpectedPolishRows =
+    [
+        ["konkurujący", "zorganizowany", "optymista", "wrażliwy na innych"],
+        ["skuteczny", "przestrzega zasad", "sympatyczny", "uległy"],
+        ["dominujący", "krytyczny", "inspirujący", "potrafi słuchać"],
+        ["stanowczy", "obiektywny", "spontaniczny", "unika zmian"],
+        ["ambitny", "systematyczny", "przekonujący", "wyrozumiały"],
+        ["kontrolujący", "ostrożny", "otwarty", "ceni bezpieczeństwo"],
+        ["nastawiony na wyniki", "dokładny", "szybko się nudzi", "wspierający"],
+        ["niezależny", "perfekcjonista", "towarzyski", "taktowny"],
+        ["panuje nad sytuacją", "lubi pracować samotnie", "ma poczucie humoru", "współpracujący"],
+        ["rozwiązuje problemy", "pesymistyczny", "pomysłowy", "obowiązkowy"],
+        ["szybko podejmuje decyzje", "logiczny", "ma intuicję", "opanowany"],
+        ["lubi wyzwania", "prawdomówny", "entuzjastyczny", "ugodowy"],
+        ["przywódca", "analityczny", "czarujący", "życzliwy"],
+        ["lubi zwyciężać", "konsekwentny", "chaotyczny", "ma bliskich przyjaciół"],
+        ["lubi ryzyko", "konkretny", "rozmowny", "unika konfliktów"]
+    ];
+
+    [Fact]
+    public void PolishSourceMatchesTheCompleteWorkbookMatrix()
+    {
+        var definition = Load("pl");
+
+        Assert.Equal(15, definition.Rows.Count);
+        Assert.Equal(ExpectedPolishRows.Length, definition.Rows.Count);
+        for (var rowIndex = 0; rowIndex < ExpectedPolishRows.Length; rowIndex++)
+        {
+            Assert.Equal(ExpectedPolishRows[rowIndex], definition.Rows[rowIndex].Traits.Select(trait => trait.Text));
+            Assert.Equal(
+                new[] { SurveyColor.Red, SurveyColor.Blue, SurveyColor.Yellow, SurveyColor.Green },
+                definition.Rows[rowIndex].Traits.Select(trait => trait.Color));
+        }
+    }
+
+    [Fact]
+    public void EnglishTranslationUsesTheSameStableTraitIdsAndColors()
+    {
+        var polish = Load("pl");
+        var english = Load("en");
+
+        Assert.Equal(polish.Rows.Select(row => row.Id), english.Rows.Select(row => row.Id));
+        for (var rowIndex = 0; rowIndex < polish.Rows.Count; rowIndex++)
+        {
+            Assert.Equal(
+                polish.Rows[rowIndex].Traits.Select(trait => (trait.Id, trait.Color)),
+                english.Rows[rowIndex].Traits.Select(trait => (trait.Id, trait.Color)));
+            Assert.All(english.Rows[rowIndex].Traits, trait => Assert.False(string.IsNullOrWhiteSpace(trait.Text)));
+        }
+    }
+
+    [Fact]
+    public void ApplicationConfigurationKeepsShufflingDisabledByDefault()
+    {
+        using var configuration = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "application.json")));
+
+        Assert.False(configuration.RootElement.GetProperty("Survey").GetProperty("ShuffleOrder").GetBoolean());
+    }
+
+    [Fact]
+    public void ResultRequiresEveryRowToBeRankedAndExplicitlyConfirmed()
+    {
+        var definition = Load("pl");
+        var session = new SurveySession(definition);
+
+        Assert.Throws<InvalidOperationException>(() => session.CalculateResult());
+        foreach (var row in definition.Rows)
+        {
+            session.SetRanking(row.Id, row.Traits.Select(trait => trait.Id).ToArray());
+        }
+
+        Assert.Throws<InvalidOperationException>(() => session.CalculateResult());
+        session.ConfirmRow(definition.Rows[0].Id);
+        Assert.Throws<InvalidOperationException>(() => session.CalculateResult());
+        foreach (var row in definition.Rows.Skip(1))
+        {
+            session.ConfirmRow(row.Id);
+        }
+
+        Assert.NotNull(session.CalculateResult());
+    }
+
+    [Fact]
+    public void EditingARankingAfterConfirmationRequiresConfirmationAgain()
+    {
+        var definition = Load("pl");
+        var session = new SurveySession(definition);
+        var row = definition.Rows[0];
+        var originalRanking = row.Traits.Select(trait => trait.Id).ToArray();
+
+        session.SetRanking(row.Id, originalRanking);
+        session.ConfirmRow(row.Id);
+        Assert.True(session.GetAnswer(row.Id).IsConfirmed);
+
+        session.SetRanking(row.Id, originalRanking.Reverse().ToArray());
+
+        Assert.False(session.GetAnswer(row.Id).IsConfirmed);
+        Assert.Throws<InvalidOperationException>(() => session.CalculateResult());
+        session.ConfirmRow(row.Id);
+        Assert.True(session.GetAnswer(row.Id).IsConfirmed);
+    }
+
+    [Fact]
+    public void RankingMustContainEveryTraitExactlyOnce()
+    {
+        var definition = Load("pl");
+        var session = new SurveySession(definition);
+        var row = definition.Rows[0];
+
+        Assert.Throws<ArgumentException>(() => session.SetRanking(
+            row.Id,
+            [row.Traits[0].Id, row.Traits[0].Id, row.Traits[2].Id, row.Traits[3].Id]));
+        Assert.Throws<ArgumentException>(() => session.SetRanking(row.Id, [row.Traits[0].Id]));
+    }
+
+    [Fact]
+    public void ScoringUsesFourToOneWeightsAndProducesExpectedBoundsAndPercentages()
+    {
+        var definition = Load("pl");
+        var session = new SurveySession(definition);
+
+        foreach (var row in definition.Rows)
+        {
+            session.SetRanking(
+                row.Id,
+                row.Traits.OrderBy(trait => trait.Color).Select(trait => trait.Id).ToArray());
+            session.ConfirmRow(row.Id);
+        }
+
+        var result = session.CalculateResult();
+        var scores = result.Scores.ToDictionary(score => score.Color);
+
+        Assert.Equal(60, scores[SurveyColor.Red].Points);
+        Assert.Equal(45, scores[SurveyColor.Blue].Points);
+        Assert.Equal(30, scores[SurveyColor.Yellow].Points);
+        Assert.Equal(15, scores[SurveyColor.Green].Points);
+        Assert.Equal(100d, scores[SurveyColor.Red].Percentage);
+        Assert.Equal(75d, scores[SurveyColor.Blue].Percentage);
+        Assert.Equal(50d, scores[SurveyColor.Yellow].Percentage);
+        Assert.Equal(25d, scores[SurveyColor.Green].Percentage);
+        Assert.All(result.Scores, score => Assert.InRange(score.Points, 15, 60));
+        Assert.Equal(150, result.Scores.Sum(score => score.Points));
+        Assert.Equal(SurveyColor.Red, result.DominantColor);
+    }
+
+    [Fact]
+    public void ScoresAreSortedAndTopTieHasNoSingleDominantColor()
+    {
+        var definition = Load("pl");
+        var answers = definition.Rows.Select((row, index) =>
+        {
+            var colors = index < 12
+                ? Enumerable.Range(0, 4).Select(offset => (SurveyColor)(((4 - index % 4) + offset) % 4)).ToArray()
+                : index == 12
+                    ? [SurveyColor.Red, SurveyColor.Blue, SurveyColor.Yellow, SurveyColor.Green]
+                    : index == 13
+                        ? [SurveyColor.Yellow, SurveyColor.Red, SurveyColor.Blue, SurveyColor.Green]
+                        : [SurveyColor.Blue, SurveyColor.Green, SurveyColor.Red, SurveyColor.Yellow];
+            var traitsByColor = row.Traits.ToDictionary(trait => trait.Color);
+            return new SurveyRowAnswer(row.Id, colors.Select(color => traitsByColor[color].Id).ToArray(), true);
+        });
+
+        var result = SurveyScoring.Calculate(definition, answers);
+
+        Assert.Equal(39, result.Scores[0].Points);
+        Assert.Equal(39, result.Scores[1].Points);
+        Assert.Equal(1, result.Scores[0].Rank);
+        Assert.Equal(1, result.Scores[1].Rank);
+        Assert.Equal(SurveyColor.Red, result.Scores[0].Color);
+        Assert.Equal(SurveyColor.Blue, result.Scores[1].Color);
+        Assert.Null(result.DominantColor);
+        Assert.Equal(result.Scores.OrderByDescending(score => score.Points), result.Scores);
+    }
+
+    [Fact]
+    public void ShufflingRowsAndTraitsDoesNotChangeTheCalculatedResult()
+    {
+        var definition = Load("pl");
+        var expected = CalculateRedFirst(definition);
+        var shuffled = SurveyRandomizer.Apply(definition, true, new Random(42));
+        var withoutShuffle = SurveyRandomizer.Apply(definition, false, new Random(42));
+        var actual = CalculateRedFirst(shuffled);
+
+        Assert.NotEqual(definition.Rows.Select(row => row.Id), shuffled.Rows.Select(row => row.Id));
+        Assert.Same(definition, withoutShuffle);
+        Assert.Equal(expected.Scores, actual.Scores);
+        Assert.Equal(expected.DominantColor, actual.DominantColor);
+    }
+
+    [Fact]
+    public void UnknownCulturesAreNotSilentlyMappedToAnotherTranslation()
+    {
+        Assert.Throws<NotSupportedException>(() =>
+            SurveyDataLoader.GetDataFilePath("SurveyData", "fr-FR"));
+    }
+
+    private static SurveyDefinition Load(string language)
+    {
+        return SurveyDataLoader.Load(Path.Combine(
+            AppContext.BaseDirectory,
+            "SurveyData",
+            $"survey.{language}.json"));
+    }
+
+    private static SurveyResult CalculateRedFirst(SurveyDefinition definition)
+    {
+        var colorOrder = new[] { SurveyColor.Red, SurveyColor.Blue, SurveyColor.Yellow, SurveyColor.Green };
+        var answers = definition.Rows.Select(row =>
+        {
+            var traitsByColor = row.Traits.ToDictionary(trait => trait.Color);
+            return new SurveyRowAnswer(
+                row.Id,
+                colorOrder.Select(color => traitsByColor[color].Id).ToArray(),
+                true);
+        });
+        return SurveyScoring.Calculate(definition, answers);
+    }
+}

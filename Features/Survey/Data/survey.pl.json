@@ -1,0 +1,95 @@
+{
+  "language": "pl",
+  "rows": [
+    { "id": "row-01", "traits": [
+      { "id": "competing", "color": "Red", "text": "konkurujący" },
+      { "id": "organized", "color": "Blue", "text": "zorganizowany" },
+      { "id": "optimist", "color": "Yellow", "text": "optymista" },
+      { "id": "sensitive-to-others", "color": "Green", "text": "wrażliwy na innych" }
+    ] },
+    { "id": "row-02", "traits": [
+      { "id": "effective", "color": "Red", "text": "skuteczny" },
+      { "id": "follows-rules", "color": "Blue", "text": "przestrzega zasad" },
+      { "id": "likeable", "color": "Yellow", "text": "sympatyczny" },
+      { "id": "compliant", "color": "Green", "text": "uległy" }
+    ] },
+    { "id": "row-03", "traits": [
+      { "id": "dominant", "color": "Red", "text": "dominujący" },
+      { "id": "critical", "color": "Blue", "text": "krytyczny" },
+      { "id": "inspiring", "color": "Yellow", "text": "inspirujący" },
+      { "id": "good-listener", "color": "Green", "text": "potrafi słuchać" }
+    ] },
+    { "id": "row-04", "traits": [
+      { "id": "assertive", "color": "Red", "text": "stanowczy" },
+      { "id": "objective", "color": "Blue", "text": "obiektywny" },
+      { "id": "spontaneous", "color": "Yellow", "text": "spontaniczny" },
+      { "id": "avoids-change", "color": "Green", "text": "unika zmian" }
+    ] },
+    { "id": "row-05", "traits": [
+      { "id": "ambitious", "color": "Red", "text": "ambitny" },
+      { "id": "systematic", "color": "Blue", "text": "systematyczny" },
+      { "id": "persuasive", "color": "Yellow", "text": "przekonujący" },
+      { "id": "understanding", "color": "Green", "text": "wyrozumiały" }
+    ] },
+    { "id": "row-06", "traits": [
+      { "id": "controlling", "color": "Red", "text": "kontrolujący" },
+      { "id": "cautious", "color": "Blue", "text": "ostrożny" },
+      { "id": "open", "color": "Yellow", "text": "otwarty" },
+      { "id": "values-security", "color": "Green", "text": "ceni bezpieczeństwo" }
+    ] },
+    { "id": "row-07", "traits": [
+      { "id": "results-oriented", "color": "Red", "text": "nastawiony na wyniki" },
+      { "id": "accurate", "color": "Blue", "text": "dokładny" },
+      { "id": "gets-bored-quickly", "color": "Yellow", "text": "szybko się nudzi" },
+      { "id": "supportive", "color": "Green", "text": "wspierający" }
+    ] },
+    { "id": "row-08", "traits": [
+      { "id": "independent", "color": "Red", "text": "niezależny" },
+      { "id": "perfectionist", "color": "Blue", "text": "perfekcjonista" },
+      { "id": "sociable", "color": "Yellow", "text": "towarzyski" },
+      { "id": "tactful", "color": "Green", "text": "taktowny" }
+    ] },
+    { "id": "row-09", "traits": [
+      { "id": "in-control", "color": "Red", "text": "panuje nad sytuacją" },
+      { "id": "works-alone", "color": "Blue", "text": "lubi pracować samotnie" },
+      { "id": "humorous", "color": "Yellow", "text": "ma poczucie humoru" },
+      { "id": "cooperative", "color": "Green", "text": "współpracujący" }
+    ] },
+    { "id": "row-10", "traits": [
+      { "id": "problem-solver", "color": "Red", "text": "rozwiązuje problemy" },
+      { "id": "pessimistic", "color": "Blue", "text": "pesymistyczny" },
+      { "id": "imaginative", "color": "Yellow", "text": "pomysłowy" },
+      { "id": "dutiful", "color": "Green", "text": "obowiązkowy" }
+    ] },
+    { "id": "row-11", "traits": [
+      { "id": "decisive", "color": "Red", "text": "szybko podejmuje decyzje" },
+      { "id": "logical", "color": "Blue", "text": "logiczny" },
+      { "id": "intuitive", "color": "Yellow", "text": "ma intuicję" },
+      { "id": "calm", "color": "Green", "text": "opanowany" }
+    ] },
+    { "id": "row-12", "traits": [
+      { "id": "challenge-seeking", "color": "Red", "text": "lubi wyzwania" },
+      { "id": "truthful", "color": "Blue", "text": "prawdomówny" },
+      { "id": "enthusiastic", "color": "Yellow", "text": "entuzjastyczny" },
+      { "id": "accommodating", "color": "Green", "text": "ugodowy" }
+    ] },
+    { "id": "row-13", "traits": [
+      { "id": "leader", "color": "Red", "text": "przywódca" },
+      { "id": "analytical", "color": "Blue", "text": "analityczny" },
+      { "id": "charming", "color": "Yellow", "text": "czarujący" },
+      { "id": "kind", "color": "Green", "text": "życzliwy" }
+    ] },
+    { "id": "row-14", "traits": [
+      { "id": "likes-winning", "color": "Red", "text": "lubi zwyciężać" },
+      { "id": "consistent", "color": "Blue", "text": "konsekwentny" },
+      { "id": "chaotic", "color": "Yellow", "text": "chaotyczny" },
+      { "id": "close-friends", "color": "Green", "text": "ma bliskich przyjaciół" }
+    ] },
+    { "id": "row-15", "traits": [
+      { "id": "risk-taking", "color": "Red", "text": "lubi ryzyko" },
+      { "id": "specific", "color": "Blue", "text": "konkretny" },
+      { "id": "talkative", "color": "Yellow", "text": "rozmowny" },
+      { "id": "avoids-conflict", "color": "Green", "text": "unika konfliktów" }
+    ] }
+  ]
+}

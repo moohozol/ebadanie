@@ -15,6 +15,7 @@ using QuestPDF.Infrastructure;
 using MindColors.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Configuration.AddJsonFile("application.json", optional: false, reloadOnChange: true);
 var questPdfLicenseSetting = builder.Configuration["QuestPDF:License"];
 if (!Enum.TryParse<LicenseType>(questPdfLicenseSetting, true, out var questPdfLicense) ||
     !Enum.IsDefined(typeof(LicenseType), questPdfLicense))
@@ -41,6 +42,9 @@ builder.Services.AddRadzenCookieThemeService(options =>
 });
 builder.Services.AddHttpClient();
 builder.Services.AddLocalization();
+builder.Services.Configure<MindColors.Features.Survey.SurveySettings>(
+    builder.Configuration.GetSection("Survey"));
+builder.Services.AddScoped<MindColors.Features.Survey.SurveyDefinitionProvider>();
 builder.Services.AddScoped<MindColors.MindColorsService>();
 builder.Services.AddDbContext<MindColors.Data.MindColorsContext>(options =>
 {
