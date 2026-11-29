@@ -19,6 +19,7 @@
 
 :root {
     font-size: var(--rz-root-font-size);
+    --app-heading-font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 }
 
 body {
@@ -27,6 +28,30 @@ body {
     font-size: var(--rz-body-font-size);
     line-height: var(--rz-body-line-height);
     background-color: var(--rz-body-background-color);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.rz-text-display-h1,
+.rz-text-display-h2,
+.rz-text-display-h3,
+.rz-text-display-h4,
+.rz-text-display-h5,
+.rz-text-display-h6,
+.rz-text-h1,
+.rz-text-h2,
+.rz-text-h3,
+.rz-text-h4,
+.rz-text-h5,
+.rz-text-h6,
+.rz-text-subtitle1,
+.rz-text-subtitle2 {
+    font-family: var(--app-heading-font-family);
+    font-weight: 300;
 }
 
 .rz-body {
