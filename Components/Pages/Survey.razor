@@ -116,6 +116,11 @@
         }
     </div>
 
+    <section class="survey-progress" aria-live="off">
+        <span>@L["SurveyProgress", _confirmedCount, _rows.Count]</span>
+        <progress value="@_confirmedCount" max="@_rows.Count" aria-label="@L["SurveyProgressLabel"]"></progress>
+    </section>
+
     <div class="survey-report-actions">
         <button type="button"
                 class="survey-confirm-button"
