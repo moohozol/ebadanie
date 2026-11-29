@@ -2,6 +2,8 @@ using System.Globalization;
 using System.Resources;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Hosting;
 using MindColors.Features.Survey;
 using Xunit;
 
@@ -310,6 +312,38 @@ public sealed class SurveyTests
     }
 
     [Fact]
+    public void DevelopmentShortcutIsUnavailableAndDoesNotConfirmRowsOutsideDevelopment()
+    {
+        var definition = Load("pl");
+        var state = new SurveyFlowState();
+        state.StartOrResume("pl", definition);
+        var environment = new TestHostEnvironment("Production");
+        var rankings = definition.Rows.Select(row =>
+            (row.Id, (IReadOnlyList<string>)row.Traits.Select(trait => trait.Id).ToArray()));
+
+        Assert.False(SurveyDevelopmentActions.IsAvailable(environment));
+        Assert.False(SurveyDevelopmentActions.ConfirmAllRows(environment, state.Session, rankings));
+        Assert.All(definition.Rows, row => Assert.False(state.Session.GetAnswer(row.Id).IsConfirmed));
+        Assert.Null(state.Result);
+    }
+
+    [Fact]
+    public void DevelopmentShortcutConfirmsEveryRowThroughTheStandardSessionRules()
+    {
+        var definition = Load("pl");
+        var state = new SurveyFlowState();
+        state.StartOrResume("pl", definition);
+        var environment = new TestHostEnvironment("Development");
+        var rankings = definition.Rows.Select(row =>
+            (row.Id, (IReadOnlyList<string>)row.Traits.Select(trait => trait.Id).ToArray()));
+
+        Assert.True(SurveyDevelopmentActions.IsAvailable(environment));
+        Assert.True(SurveyDevelopmentActions.ConfirmAllRows(environment, state.Session, rankings));
+        Assert.All(definition.Rows, row => Assert.True(state.Session.GetAnswer(row.Id).IsConfirmed));
+        Assert.NotNull(state.Result);
+    }
+
+    [Fact]
     public void ReportLabelsAreLocalizedInPolishAndEnglish()
     {
         var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
@@ -320,6 +354,10 @@ public sealed class SurveyTests
         Assert.Equal("Complete all traits", resources.GetString("SurveyCompleteAllTraits", CultureInfo.GetCultureInfo("en")));
         Assert.Equal("Poznaj raport", resources.GetString("SurveyViewReport", CultureInfo.GetCultureInfo("pl")));
         Assert.Equal("Explore report", resources.GetString("SurveyViewReport", CultureInfo.GetCultureInfo("en")));
+        Assert.Equal("Potwierdź wszystkie zestawy (tylko wersja deweloperska)",
+            resources.GetString("SurveyConfirmAllRowsDevelopment", CultureInfo.GetCultureInfo("pl")));
+        Assert.Equal("Confirm all sets (development only)",
+            resources.GetString("SurveyConfirmAllRowsDevelopment", CultureInfo.GetCultureInfo("en")));
     }
 
     [Fact]
@@ -359,5 +397,13 @@ public sealed class SurveyTests
                 true);
         });
         return SurveyScoring.Calculate(definition, answers);
+    }
+
+    private sealed class TestHostEnvironment(string environmentName) : IHostEnvironment
+    {
+        public string EnvironmentName { get; set; } = environmentName;
+        public string ApplicationName { get; set; } = "MindColors.Tests";
+        public string ContentRootPath { get; set; } = AppContext.BaseDirectory;
+        public IFileProvider ContentRootFileProvider { get; set; } = new NullFileProvider();
     }
 }

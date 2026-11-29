@@ -1,12 +1,14 @@
 @page "/survey"
 @attribute [AllowAnonymous]
 @using System.Globalization
+@using Microsoft.AspNetCore.Hosting
 @using Microsoft.AspNetCore.Authorization
 @using Microsoft.Extensions.Localization
 @using Radzen.Blazor
 @using MindColors.Features.Survey
 @inject SurveyDefinitionProvider DefinitionProvider
 @inject SurveyFlowState FlowState
+@inject IWebHostEnvironment HostEnvironment
 @inject NavigationManager Navigation
 @inject IStringLocalizer<LocalizationResource> L
 
@@ -30,6 +32,15 @@
                 @onclick="GoToReport">
             @L[IsReportAvailable ? "SurveyViewReport" : "SurveyCompleteAllTraits"]
         </button>
+        @if (SurveyDevelopmentActions.IsAvailable(HostEnvironment))
+        {
+            <button type="button"
+                    class="survey-dev-button"
+                    disabled="@IsReportAvailable"
+                    @onclick="ConfirmAllRowsForDevelopment">
+                @L["SurveyConfirmAllRowsDevelopment"]
+            </button>
+        }
     </div>
 
     <section class="survey-progress" aria-live="polite">
@@ -112,6 +123,15 @@
                 @onclick="GoToReport">
             @L[IsReportAvailable ? "SurveyViewReport" : "SurveyCompleteAllTraits"]
         </button>
+        @if (SurveyDevelopmentActions.IsAvailable(HostEnvironment))
+        {
+            <button type="button"
+                    class="survey-dev-button"
+                    disabled="@IsReportAvailable"
+                    @onclick="ConfirmAllRowsForDevelopment">
+                @L["SurveyConfirmAllRowsDevelopment"]
+            </button>
+        }
     </div>
 </main>
 
@@ -175,6 +195,23 @@
         _session.SetRanking(entry.Definition.Id, entry.Traits.Select(trait => trait.Id).ToArray());
         _session.ConfirmRow(entry.Definition.Id);
         entry.IsConfirmed = true;
+        UpdateResult();
+    }
+
+    private void ConfirmAllRowsForDevelopment()
+    {
+        var rowRankings = _rows.Select(entry =>
+            (entry.Definition.Id, (IReadOnlyList<string>)entry.Traits.Select(trait => trait.Id).ToArray()));
+        if (!SurveyDevelopmentActions.ConfirmAllRows(HostEnvironment, _session, rowRankings))
+        {
+            return;
+        }
+
+        foreach (var entry in _rows)
+        {
+            entry.IsConfirmed = _session.GetAnswer(entry.Definition.Id).IsConfirmed;
+        }
+
         UpdateResult();
     }
 
