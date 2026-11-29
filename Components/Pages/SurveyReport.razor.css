@@ -29,8 +29,8 @@
     padding: 1rem;
     border: 1px solid var(--rz-border-color, #d0d7de);
     border-radius: 0.75rem;
-    background: var(--rz-panel-background-color, var(--rz-body-background-color, #fff));
-    box-shadow: 0 1px 2px rgb(27 31 36 / 6%);
+    background: var(--app-surface-background, var(--app-glass-solid, var(--rz-panel-background-color, var(--rz-body-background-color, #fff))));
+    box-shadow: var(--app-glass-shadow, 0 1px 2px rgb(27 31 36 / 6%));
 }
 
 .survey-report-incomplete h1 {
@@ -49,23 +49,23 @@
     border: 1px solid var(--rz-border-color, #d0d7de);
     border-radius: 0.45rem;
     color: var(--rz-text-color, #1f2328);
-    background: var(--rz-base-background-color, #fff);
+    background: var(--app-neutral-background-1, var(--rz-base-background-color, #fff));
     cursor: pointer;
 }
 
 .survey-report-button {
     border-color: var(--rz-primary, #0969da);
-    color: #fff;
-    background: var(--rz-primary, #0969da);
+    color: var(--app-brand-on-background, #fff);
+    background: var(--app-brand-background, var(--rz-primary, #0969da));
     font-weight: 700;
 }
 
 .survey-report-button:hover {
-    filter: brightness(0.92);
+    background: var(--app-brand-hover, var(--rz-primary-dark, #005a9e));
 }
 
 .survey-secondary-button:hover {
-    background: var(--rz-base-100, #f6f8fa);
+    background: var(--app-neutral-background-3, var(--rz-base-100, #f6f8fa));
 }
 
 .survey-report-button:focus-visible,
@@ -139,6 +139,6 @@
 @media (prefers-reduced-motion: no-preference) {
     .survey-results,
     .survey-score {
-        transition: border-color 120ms ease, box-shadow 120ms ease;
+        transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
     }
 }
