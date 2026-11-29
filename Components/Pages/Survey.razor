@@ -72,7 +72,7 @@
                     {
                         var currentIndex = traitIndex;
                         var trait = entry.Traits[currentIndex];
-                        <li class="survey-trait @GetColorClass(trait.Color)">
+                        <li class="survey-trait">
                             <span class="survey-rank" aria-label="@L["SurveyRankLabel", currentIndex + 1]">@(currentIndex + 1)</span>
                             <span class="survey-trait-text">@trait.Text</span>
                             <div class="survey-move-controls">

@@ -59,6 +59,30 @@ public sealed class SurveyTests
     }
 
     [Fact]
+    public void PolishAndEnglishTraitLabelsDoNotExposeColorNames()
+    {
+        var colorNames = new[]
+        {
+            "czerwony", "czerwona", "czerwone",
+            "niebieski", "niebieska", "niebieskie",
+            "żółty", "żółta", "żółte",
+            "zielony", "zielona", "zielone",
+            "red", "blue", "yellow", "green"
+        };
+
+        foreach (var language in new[] { "pl", "en" })
+        {
+            foreach (var trait in Load(language).Rows.SelectMany(row => row.Traits))
+            {
+                var words = trait.Text
+                    .ToLowerInvariant()
+                    .Split([' ', '-', ',', '.', '\'', '’'], StringSplitOptions.RemoveEmptyEntries);
+                Assert.DoesNotContain(words, word => colorNames.Contains(word, StringComparer.Ordinal));
+            }
+        }
+    }
+
+    [Fact]
     public void ApplicationConfigurationKeepsShufflingDisabledByDefault()
     {
         using var configuration = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "application.json")));

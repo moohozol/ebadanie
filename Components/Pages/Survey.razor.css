@@ -130,7 +130,6 @@
     min-height: 3.25rem;
     padding: 0.4rem 0.45rem;
     border: 1px solid var(--rz-border-color, #d0d7de);
-    border-left: 4px solid var(--trait-color);
     border-radius: 0.5rem;
 }
 
@@ -157,7 +156,7 @@
     height: 2rem;
     border-radius: 50%;
     color: #fff;
-    background: var(--trait-color);
+    background: #59636e;
     font-weight: 700;
 }
 
