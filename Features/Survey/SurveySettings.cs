@@ -18,6 +18,8 @@ public sealed class SurveyDefinitionProvider(
             cultureName);
 
         var definition = SurveyDataLoader.Load(filePath);
-        return SurveyRandomizer.Apply(definition, settings.CurrentValue.ShuffleOrder);
+        return settings.CurrentValue.ShuffleOrder
+            ? SurveyRandomizer.Apply(definition, enabled: true)
+            : SurveyAlphabetizer.Apply(definition);
     }
 }

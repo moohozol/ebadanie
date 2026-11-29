@@ -61,6 +61,37 @@ public sealed class SurveyTests
     }
 
     [Fact]
+    public void AlphabetizerUsesEachTranslationAndPreservesTraitAssignments()
+    {
+        foreach (var language in new[] { "pl", "en" })
+        {
+            var definition = Load(language);
+            var originalTraitIds = definition.Rows.Select(row => row.Traits.Select(trait => trait.Id).ToArray()).ToArray();
+            var sorted = SurveyAlphabetizer.Apply(definition);
+            var comparer = StringComparer.Create(CultureInfo.GetCultureInfo(language), ignoreCase: true);
+
+            Assert.Equal(definition.Rows.Select(row => row.Id), sorted.Rows.Select(row => row.Id));
+            for (var rowIndex = 0; rowIndex < definition.Rows.Count; rowIndex++)
+            {
+                var originalRow = definition.Rows[rowIndex];
+                var sortedRow = sorted.Rows[rowIndex];
+                Assert.Equal(
+                    originalRow.Traits
+                        .OrderBy(trait => trait.Text, comparer)
+                        .ThenBy(trait => trait.Id, StringComparer.Ordinal)
+                        .Select(trait => (trait.Id, trait.Color, trait.Text)),
+                    sortedRow.Traits.Select(trait => (trait.Id, trait.Color, trait.Text)));
+                Assert.Equal(
+                    originalRow.Traits.OrderBy(trait => trait.Id, StringComparer.Ordinal)
+                        .Select(trait => (trait.Id, trait.Color)),
+                    sortedRow.Traits.OrderBy(trait => trait.Id, StringComparer.Ordinal)
+                        .Select(trait => (trait.Id, trait.Color)));
+                Assert.Equal(originalTraitIds[rowIndex], originalRow.Traits.Select(trait => trait.Id));
+            }
+        }
+    }
+
+    [Fact]
     public void PolishAndEnglishTraitLabelsDoNotExposeColorNames()
     {
         var colorNames = new[]
