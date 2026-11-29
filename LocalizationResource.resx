@@ -105,6 +105,7 @@
   <data name="SurveyNeedsConfirmation" xml:space="preserve"><value>Needs confirmation</value></data>
   <data name="SurveyConfirmedNote" xml:space="preserve"><value>Changing the order requires confirmation again.</value></data>
   <data name="SurveyConfirmButton" xml:space="preserve"><value>Confirm order</value></data>
+  <data name="SurveyCompleteAllTraits" xml:space="preserve"><value>Complete all traits</value></data>
   <data name="SurveyViewReport" xml:space="preserve"><value>Explore report</value></data>
   <data name="SurveyReportTitle" xml:space="preserve"><value>Survey report</value></data>
   <data name="SurveyReportIncompleteTitle" xml:space="preserve"><value>Your report will be available after you confirm every trait set</value></data>

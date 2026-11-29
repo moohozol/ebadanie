@@ -28,7 +28,7 @@
                 class="survey-confirm-button"
                 disabled="@(!IsReportAvailable)"
                 @onclick="GoToReport">
-            @L["SurveyViewReport"]
+            @L[IsReportAvailable ? "SurveyViewReport" : "SurveyCompleteAllTraits"]
         </button>
     </div>
 
@@ -110,7 +110,7 @@
                 class="survey-confirm-button"
                 disabled="@(!IsReportAvailable)"
                 @onclick="GoToReport">
-            @L["SurveyViewReport"]
+            @L[IsReportAvailable ? "SurveyViewReport" : "SurveyCompleteAllTraits"]
         </button>
     </div>
 </main>

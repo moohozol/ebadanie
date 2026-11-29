@@ -105,6 +105,7 @@
   <data name="SurveyNeedsConfirmation" xml:space="preserve"><value>Wymaga potwierdzenia</value></data>
   <data name="SurveyConfirmedNote" xml:space="preserve"><value>Zmiana kolejności wymaga ponownego potwierdzenia.</value></data>
   <data name="SurveyConfirmButton" xml:space="preserve"><value>Potwierdź kolejność</value></data>
+  <data name="SurveyCompleteAllTraits" xml:space="preserve"><value>Uzupełnij wszystkie cechy</value></data>
   <data name="SurveyViewReport" xml:space="preserve"><value>Poznaj raport</value></data>
   <data name="SurveyReportTitle" xml:space="preserve"><value>Raport ankiety</value></data>
   <data name="SurveyReportIncompleteTitle" xml:space="preserve"><value>Raport będzie dostępny po potwierdzeniu wszystkich zestawów</value></data>
