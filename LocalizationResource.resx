@@ -89,4 +89,30 @@
   <data name="Resume" xml:space="preserve"><value>Resume</value></data>
   <data name="FailedToResumeSession" xml:space="preserve"><value>Failed to resume the session.</value></data>
   <data name="PleaseReloadPage" xml:space="preserve"><value>Please reload the page.</value></data>
+  <data name="SurveyNav" xml:space="preserve"><value>Survey</value></data>
+  <data name="SurveyTitle" xml:space="preserve"><value>Personality color survey</value></data>
+  <data name="SurveyIntro" xml:space="preserve"><value>In each row, order the four traits from the best fit to the least like you.</value></data>
+  <data name="SurveyPrivacyNotice" xml:space="preserve"><value>This survey is anonymous. Your answers stay in this session and are not saved.</value></data>
+  <data name="SurveyRule" xml:space="preserve"><value>Your top-ranked trait earns 4 points and the fourth-ranked trait earns 1 point.</value></data>
+  <data name="SurveyProgress" xml:space="preserve"><value>Rows confirmed: {0} of {1}</value></data>
+  <data name="SurveyProgressLabel" xml:space="preserve"><value>Survey progress</value></data>
+  <data name="SurveyRowLabel" xml:space="preserve"><value>Row {0}</value></data>
+  <data name="SurveyOrderInstruction" xml:space="preserve"><value>Use the arrows to order traits from the best fit to the least like you.</value></data>
+  <data name="SurveyRankLabel" xml:space="preserve"><value>Position {0}</value></data>
+  <data name="SurveyMoveUp" xml:space="preserve"><value>Move “{0}” up</value></data>
+  <data name="SurveyMoveDown" xml:space="preserve"><value>Move “{0}” down</value></data>
+  <data name="SurveyConfirmed" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="SurveyNeedsConfirmation" xml:space="preserve"><value>Needs confirmation</value></data>
+  <data name="SurveyConfirmedNote" xml:space="preserve"><value>Changing the order requires confirmation again.</value></data>
+  <data name="SurveyConfirmButton" xml:space="preserve"><value>Confirm order</value></data>
+  <data name="SurveyResultsTitle" xml:space="preserve"><value>Your result</value></data>
+  <data name="SurveyDominantColor" xml:space="preserve"><value>Highest score: {0}</value></data>
+  <data name="SurveyNoDominantColor" xml:space="preserve"><value>Your top score is tied — there is no single dominant color.</value></data>
+  <data name="SurveyPoints" xml:space="preserve"><value>points</value></data>
+  <data name="SurveyPercentage" xml:space="preserve"><value>score</value></data>
+  <data name="SurveyRestart" xml:space="preserve"><value>Start over</value></data>
+  <data name="ColorRed" xml:space="preserve"><value>Red</value></data>
+  <data name="ColorBlue" xml:space="preserve"><value>Blue</value></data>
+  <data name="ColorYellow" xml:space="preserve"><value>Yellow</value></data>
+  <data name="ColorGreen" xml:space="preserve"><value>Green</value></data>
 </root>

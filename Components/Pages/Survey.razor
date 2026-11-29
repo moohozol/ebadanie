@@ -1,0 +1,196 @@
+@page "/survey"
+@attribute [AllowAnonymous]
+@using System.Globalization
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.Extensions.Localization
+@using MindColors.Features.Survey
+@inject SurveyDefinitionProvider DefinitionProvider
+@inject IStringLocalizer<LocalizationResource> L
+
+<PageTitle>@L["SurveyTitle"]</PageTitle>
+
+<main class="survey-page">
+    <header class="survey-header">
+        <h1>@L["SurveyTitle"]</h1>
+        <p class="survey-intro">@L["SurveyIntro"]</p>
+        <p class="survey-privacy">
+            <RadzenIcon Icon="lock_outline" aria-hidden="true" />
+            <span>@L["SurveyPrivacyNotice"]</span>
+        </p>
+        <p class="survey-rule">@L["SurveyRule"]</p>
+    </header>
+
+    <section class="survey-progress" aria-live="polite">
+        <span>@L["SurveyProgress", _confirmedCount, _rows.Count]</span>
+        <progress value="@_confirmedCount" max="@_rows.Count" aria-label="@L["SurveyProgressLabel"]"></progress>
+    </section>
+
+    @if (_result is not null)
+    {
+        <section class="survey-results" aria-labelledby="survey-results-title" aria-live="polite">
+            <div class="survey-results-heading">
+                <h2 id="survey-results-title">@L["SurveyResultsTitle"]</h2>
+                <button type="button" class="survey-secondary-button" @onclick="RestartSurvey">@L["SurveyRestart"]</button>
+            </div>
+            <p class="survey-dominant">
+                @if (_result.DominantColor is SurveyColor dominantColor)
+                {
+                    @L["SurveyDominantColor", GetColorName(dominantColor)]
+                }
+                else
+                {
+                    @L["SurveyNoDominantColor"]
+                }
+            </p>
+            <div class="survey-scores">
+                @foreach (var score in _result.Scores)
+                {
+                    <article class="survey-score @GetColorClass(score.Color)">
+                        <h3>@GetColorName(score.Color)</h3>
+                        <p><strong>@score.Points</strong> <span>@L["SurveyPoints"]</span></p>
+                        <p><strong>@score.Percentage.ToString("0.#", CultureInfo.CurrentCulture)%</strong> <span>@L["SurveyPercentage"]</span></p>
+                    </article>
+                }
+            </div>
+        </section>
+    }
+
+    <div class="survey-rows">
+        @for (var rowIndex = 0; rowIndex < _rows.Count; rowIndex++)
+        {
+            var entry = _rows[rowIndex];
+            <section class="survey-question" aria-labelledby="@($"survey-row-{entry.Definition.Id}")">
+                <div class="survey-question-heading">
+                    <h2 id="@($"survey-row-{entry.Definition.Id}")">@L["SurveyRowLabel", rowIndex + 1]</h2>
+                    <span class="survey-confirmation @(entry.IsConfirmed ? "is-confirmed" : "is-pending")">
+                        @L[entry.IsConfirmed ? "SurveyConfirmed" : "SurveyNeedsConfirmation"]
+                    </span>
+                </div>
+                <p class="survey-order-hint">@L["SurveyOrderInstruction"]</p>
+                <ol class="survey-ranking">
+                    @for (var traitIndex = 0; traitIndex < entry.Traits.Count; traitIndex++)
+                    {
+                        var currentIndex = traitIndex;
+                        var trait = entry.Traits[currentIndex];
+                        <li class="survey-trait @GetColorClass(trait.Color)">
+                            <span class="survey-rank" aria-label="@L["SurveyRankLabel", currentIndex + 1]">@(currentIndex + 1)</span>
+                            <span class="survey-trait-text">@trait.Text</span>
+                            <div class="survey-move-controls">
+                                <button type="button"
+                                        class="survey-move-button"
+                                        aria-label="@L["SurveyMoveUp", trait.Text]"
+                                        disabled="@(currentIndex == 0)"
+                                        @onclick="() => MoveTrait(entry, currentIndex, -1)">
+                                    <RadzenIcon Icon="keyboard_arrow_up" aria-hidden="true" />
+                                </button>
+                                <button type="button"
+                                        class="survey-move-button"
+                                        aria-label="@L["SurveyMoveDown", trait.Text]"
+                                        disabled="@(currentIndex == entry.Traits.Count - 1)"
+                                        @onclick="() => MoveTrait(entry, currentIndex, 1)">
+                                    <RadzenIcon Icon="keyboard_arrow_down" aria-hidden="true" />
+                                </button>
+                            </div>
+                        </li>
+                    }
+                </ol>
+                <div class="survey-question-footer">
+                    @if (entry.IsConfirmed)
+                    {
+                        <span class="survey-confirmed-note">@L["SurveyConfirmedNote"]</span>
+                    }
+                    <button type="button"
+                            class="survey-confirm-button"
+                            disabled="@entry.IsConfirmed"
+                            @onclick="() => ConfirmRow(entry)">
+                        @L["SurveyConfirmButton"]
+                    </button>
+                </div>
+            </section>
+        }
+    </div>
+</main>
+
+@code {
+    private readonly List<SurveyRowState> _rows = [];
+    private SurveyDefinition _definition = null!;
+    private SurveySession _session = null!;
+    private SurveyResult _result = null!;
+    private int _confirmedCount;
+
+    protected override void OnInitialized()
+    {
+        _definition = DefinitionProvider.Load(CultureInfo.CurrentUICulture.Name);
+        _session = new SurveySession(_definition);
+        _rows.AddRange(_definition.Rows.Select(row => new SurveyRowState(row)));
+    }
+
+    private void MoveTrait(SurveyRowState entry, int traitIndex, int offset)
+    {
+        var targetIndex = traitIndex + offset;
+        if (targetIndex < 0 || targetIndex >= entry.Traits.Count)
+        {
+            return;
+        }
+
+        (entry.Traits[traitIndex], entry.Traits[targetIndex]) =
+            (entry.Traits[targetIndex], entry.Traits[traitIndex]);
+
+        _session.SetRanking(entry.Definition.Id, entry.Traits.Select(trait => trait.Id).ToArray());
+        entry.IsConfirmed = _session.GetAnswer(entry.Definition.Id).IsConfirmed;
+        UpdateResult();
+    }
+
+    private void ConfirmRow(SurveyRowState entry)
+    {
+        _session.SetRanking(entry.Definition.Id, entry.Traits.Select(trait => trait.Id).ToArray());
+        _session.ConfirmRow(entry.Definition.Id);
+        entry.IsConfirmed = true;
+        UpdateResult();
+    }
+
+    private void UpdateResult()
+    {
+        _confirmedCount = _rows.Count(row => row.IsConfirmed);
+        _result = _confirmedCount == _rows.Count
+            ? _session.CalculateResult()
+            : null;
+    }
+
+    private void RestartSurvey()
+    {
+        _session = new SurveySession(_definition);
+
+        foreach (var row in _rows)
+        {
+            row.Traits = row.Definition.Traits.ToList();
+            row.IsConfirmed = false;
+        }
+
+        _result = null;
+        _confirmedCount = 0;
+    }
+
+    private string GetColorName(SurveyColor color)
+    {
+        return L[$"Color{color}"];
+    }
+
+    private static string GetColorClass(SurveyColor color)
+    {
+        return $"color-{color.ToString().ToLowerInvariant()}";
+    }
+
+    private sealed class SurveyRowState
+    {
+        public SurveyRowState(SurveyRow definition)
+        {
+            Definition = definition;
+            Traits = definition.Traits.ToList();
+        }
+
+        public SurveyRow Definition { get; }
+        public List<SurveyTrait> Traits { get; set; }
+        public bool IsConfirmed { get; set; }
+    }
+}

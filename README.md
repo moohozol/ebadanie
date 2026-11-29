@@ -11,7 +11,7 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 - Walidacja danych użytkownika i roli przez FluentValidation.
 - Logowanie Serilog do konsoli oraz ujednolicony format błędów API `Result<T>`.
 - Eksport arkuszy Excel przez Open XML SDK. MiniExcel i QuestPDF są dodane jako zależności, ale ich funkcje eksportu nie są jeszcze podłączone do aplikacji.
-- Logika biznesowa anonimowej ankiety kolorów osobowości: ranking cech w 15 wierszach, jawne potwierdzanie odpowiedzi oraz obliczanie i sortowanie wyniku. Interfejs ankiety i wykres nie są jeszcze zaimplementowane; odpowiedzi nie są zapisywane.
+- Anonimowa ankieta kolorów osobowości dostępna bez logowania: ranking cech w 15 wierszach, jawne potwierdzanie odpowiedzi, obliczanie i sortowanie wyniku. Odpowiedzi pozostają w pamięci sesji i nie są zapisywane; wykres nie jest jeszcze zaimplementowany.
 
 ## Start nowego projektu z tego szablonu
 

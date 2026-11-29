@@ -23,6 +23,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="tests\**\*.cs" />
+    <Content Remove="tests\**\*" />
+    <None Remove="tests\**\*" />
     <Content Update="application.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Update="Features\Survey\Data\**\*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
