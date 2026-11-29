@@ -90,19 +90,22 @@
 .survey-confirmation {
     flex: 0 0 auto;
     padding: 0.25rem 0.5rem;
+    border: 1px solid var(--rz-border-color, #d0d7de);
     border-radius: 999px;
     font-size: 0.75rem;
     font-weight: 700;
 }
 
 .survey-confirmation.is-confirmed {
-    color: #116329;
-    background: #dafbe1;
+    border-color: var(--rz-primary, #0969da);
+    color: var(--rz-text-color, #1f2328);
+    background: var(--rz-base-100, #f6f8fa);
 }
 
 .survey-confirmation.is-pending {
-    color: #633c01;
-    background: #fff8c5;
+    border-style: dashed;
+    color: var(--rz-text-secondary-color, #59636e);
+    background: var(--rz-base-background-color, #fff);
 }
 
 .survey-order-hint {
