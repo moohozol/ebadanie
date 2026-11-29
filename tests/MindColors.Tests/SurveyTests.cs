@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
 using MindColors.Features.Survey;
 using Xunit;
 
@@ -200,6 +201,15 @@ public sealed class SurveyTests
     {
         Assert.Throws<NotSupportedException>(() =>
             SurveyDataLoader.GetDataFilePath("SurveyData", "fr-FR"));
+    }
+
+    [Fact]
+    public void HomeAndColorSurveyAreAnonymousWhileIdentityManagementRemainsProtected()
+    {
+        Assert.NotNull(typeof(MindColors.Components.Pages.Index).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
+        Assert.NotNull(typeof(MindColors.Components.Pages.Survey).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
+        Assert.NotNull(typeof(MindColors.Components.Pages.ApplicationUsers).GetCustomAttributes(typeof(AuthorizeAttribute), true).SingleOrDefault());
+        Assert.NotNull(typeof(MindColors.Components.Pages.ApplicationRoles).GetCustomAttributes(typeof(AuthorizeAttribute), true).SingleOrDefault());
     }
 
     private static SurveyDefinition Load(string language)

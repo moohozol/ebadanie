@@ -29,6 +29,7 @@ Kod backendu jest organizowany według **Vertical Slice Architecture**: każdy o
 - Logika ankiety znajduje się w `Features/Survey`; edytowalne dane polskie i robocze tłumaczenia angielskie są w plikach `Features/Survey/Data/survey.pl.json` i `survey.en.json`.
 - Pozostałe obszary to `Account`, `Culture`, `Exports`, `Reports` i `Uploads`.
 - Nowe funkcjonalności biznesowe dodawaj jako osobne podfoldery w `Features/` zamiast rozbudowywać generyczne warstwy serwisów/repozytoriów.
+- Dostęp do stron jest określany per komponent: strona główna i ankieta kolorów są anonimowe, a strony zarządzania użytkownikami i rolami zachowują `[Authorize]`. `Components/Routes.razor` egzekwuje te metadane przez `AuthorizeRouteView`.
 - Modele, konteksty EF Core, lokalizacja i infrastruktura pozostają współdzielonymi elementami aplikacji. Trasy HTTP/OData i kontrakty API pozostają bez zmian.
 
 ## Wymagania

@@ -1,7 +1,7 @@
 @inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
 @page "/"
 
-@attribute [Authorize]
+@attribute [AllowAnonymous]
 <PageTitle>@L["Home"]</PageTitle>
 <RadzenRow Gap="5" RowGap="5">
     <RadzenColumn Size="12">
