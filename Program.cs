@@ -45,6 +45,7 @@ builder.Services.AddLocalization();
 builder.Services.Configure<MindColors.Features.Survey.SurveySettings>(
     builder.Configuration.GetSection("Survey"));
 builder.Services.AddScoped<MindColors.Features.Survey.SurveyDefinitionProvider>();
+builder.Services.AddScoped<MindColors.Features.Survey.SurveyFlowState>();
 builder.Services.AddScoped<MindColors.MindColorsService>();
 builder.Services.AddDbContext<MindColors.Data.MindColorsContext>(options =>
 {

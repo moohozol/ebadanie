@@ -1,0 +1,89 @@
+@page "/survey/report"
+@attribute [AllowAnonymous]
+@using System.Globalization
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.Extensions.Localization
+@using MindColors.Features.Survey
+@inject SurveyFlowState FlowState
+@inject NavigationManager Navigation
+@inject IStringLocalizer<LocalizationResource> L
+
+<PageTitle>@L["SurveyReportTitle"]</PageTitle>
+
+<main class="survey-report-page">
+    @if (_result is null)
+    {
+        <section class="survey-report-incomplete" aria-labelledby="survey-report-incomplete-title">
+            <h1 id="survey-report-incomplete-title">@L["SurveyReportIncompleteTitle"]</h1>
+            <p>@L["SurveyReportIncompleteMessage"]</p>
+            <button type="button" class="survey-report-button" @onclick="ReturnToSurvey">
+                @L["SurveyReturnToSurvey"]
+            </button>
+        </section>
+    }
+    else
+    {
+        <header class="survey-report-header">
+            <h1>@L["SurveyReportTitle"]</h1>
+            <button type="button" class="survey-secondary-button" @onclick="RestartSurvey">
+                @L["SurveyRestart"]
+            </button>
+        </header>
+
+        <section class="survey-results" aria-labelledby="survey-results-title" aria-live="polite">
+            <div class="survey-results-heading">
+                <h2 id="survey-results-title">@L["SurveyResultsTitle"]</h2>
+            </div>
+            <p class="survey-dominant">
+                @if (_result.DominantColor is SurveyColor dominantColor)
+                {
+                    @L["SurveyDominantColor", GetColorName(dominantColor)]
+                }
+                else
+                {
+                    @L["SurveyNoDominantColor"]
+                }
+            </p>
+            <div class="survey-scores">
+                @foreach (var score in _result.Scores)
+                {
+                    <article class="survey-score @GetColorClass(score.Color)">
+                        <h3>@GetColorName(score.Color)</h3>
+                        <p><strong>@score.Points</strong> <span>@L["SurveyPoints"]</span></p>
+                        <p><strong>@score.Percentage.ToString("0.#", CultureInfo.CurrentCulture)%</strong> <span>@L["SurveyPercentage"]</span></p>
+                    </article>
+                }
+            </div>
+        </section>
+    }
+</main>
+
+@code {
+    private SurveyResult _result = null!;
+
+    protected override void OnInitialized()
+    {
+        _result = FlowState.Result;
+    }
+
+    private void ReturnToSurvey()
+    {
+        Navigation.NavigateTo("/survey");
+    }
+
+    private void RestartSurvey()
+    {
+        FlowState.Restart();
+        Navigation.NavigateTo("/survey");
+    }
+
+    private string GetColorName(SurveyColor color)
+    {
+        return L[$"Color{color}"];
+    }
+
+    private static string GetColorClass(SurveyColor color)
+    {
+        return $"color-{color.ToString().ToLowerInvariant()}";
+    }
+}

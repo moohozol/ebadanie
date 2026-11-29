@@ -6,6 +6,8 @@
 @using Radzen.Blazor
 @using MindColors.Features.Survey
 @inject SurveyDefinitionProvider DefinitionProvider
+@inject SurveyFlowState FlowState
+@inject NavigationManager Navigation
 @inject IStringLocalizer<LocalizationResource> L
 
 <PageTitle>@L["SurveyTitle"]</PageTitle>
@@ -21,40 +23,19 @@
         <p class="survey-rule">@L["SurveyRule"]</p>
     </header>
 
+    <div class="survey-report-actions">
+        <button type="button"
+                class="survey-confirm-button"
+                disabled="@(!IsReportAvailable)"
+                @onclick="GoToReport">
+            @L["SurveyViewReport"]
+        </button>
+    </div>
+
     <section class="survey-progress" aria-live="polite">
         <span>@L["SurveyProgress", _confirmedCount, _rows.Count]</span>
         <progress value="@_confirmedCount" max="@_rows.Count" aria-label="@L["SurveyProgressLabel"]"></progress>
     </section>
-
-    @if (_result is not null)
-    {
-        <section class="survey-results" aria-labelledby="survey-results-title" aria-live="polite">
-            <div class="survey-results-heading">
-                <h2 id="survey-results-title">@L["SurveyResultsTitle"]</h2>
-                <button type="button" class="survey-secondary-button" @onclick="RestartSurvey">@L["SurveyRestart"]</button>
-            </div>
-            <p class="survey-dominant">
-                @if (_result.DominantColor is SurveyColor dominantColor)
-                {
-                    @L["SurveyDominantColor", GetColorName(dominantColor)]
-                }
-                else
-                {
-                    @L["SurveyNoDominantColor"]
-                }
-            </p>
-            <div class="survey-scores">
-                @foreach (var score in _result.Scores)
-                {
-                    <article class="survey-score @GetColorClass(score.Color)">
-                        <h3>@GetColorName(score.Color)</h3>
-                        <p><strong>@score.Points</strong> <span>@L["SurveyPoints"]</span></p>
-                        <p><strong>@score.Percentage.ToString("0.#", CultureInfo.CurrentCulture)%</strong> <span>@L["SurveyPercentage"]</span></p>
-                    </article>
-                }
-            </div>
-        </section>
-    }
 
     <div class="survey-rows">
         @for (var rowIndex = 0; rowIndex < _rows.Count; rowIndex++)
@@ -84,6 +65,9 @@
                                 var currentIndex = entry.Traits.IndexOf(trait);
                             }
                             <div class="survey-trait" role="listitem">
+                                <span class="survey-trait-icon" aria-hidden="true">
+                                    <RadzenIcon Icon="format_list_bulleted" />
+                                </span>
                                 <span class="survey-trait-text">@trait.Text</span>
                                 <div class="survey-move-controls">
                                     <button type="button"
@@ -120,20 +104,30 @@
             </section>
         }
     </div>
+
+    <div class="survey-report-actions">
+        <button type="button"
+                class="survey-confirm-button"
+                disabled="@(!IsReportAvailable)"
+                @onclick="GoToReport">
+            @L["SurveyViewReport"]
+        </button>
+    </div>
 </main>
 
 @code {
     private readonly List<SurveyRowState> _rows = [];
-    private SurveyDefinition _definition = null!;
     private SurveySession _session = null!;
-    private SurveyResult _result = null!;
     private int _confirmedCount;
+    private bool IsReportAvailable => FlowState.Result is not null;
 
     protected override void OnInitialized()
     {
-        _definition = DefinitionProvider.Load(CultureInfo.CurrentUICulture.Name);
-        _session = new SurveySession(_definition);
-        _rows.AddRange(_definition.Rows.Select(row => new SurveyRowState(row)));
+        var cultureName = CultureInfo.CurrentUICulture.Name;
+        FlowState.StartOrResume(cultureName, DefinitionProvider.Load(cultureName));
+        _session = FlowState.Session;
+        _rows.AddRange(FlowState.Definition.Rows.Select(row => new SurveyRowState(row, _session.GetAnswer(row.Id))));
+        UpdateResult();
     }
 
     private static bool SelectTraitForZone(SurveyTrait trait, RadzenDropZone<SurveyTrait> zone) => true;
@@ -187,41 +181,26 @@
     private void UpdateResult()
     {
         _confirmedCount = _rows.Count(row => row.IsConfirmed);
-        _result = _confirmedCount == _rows.Count
-            ? _session.CalculateResult()
-            : null;
     }
 
-    private void RestartSurvey()
+    private void GoToReport()
     {
-        _session = new SurveySession(_definition);
-
-        foreach (var row in _rows)
+        if (IsReportAvailable)
         {
-            row.Traits = row.Definition.Traits.ToList();
-            row.IsConfirmed = false;
+            Navigation.NavigateTo("/survey/report");
         }
-
-        _result = null;
-        _confirmedCount = 0;
-    }
-
-    private string GetColorName(SurveyColor color)
-    {
-        return L[$"Color{color}"];
-    }
-
-    private static string GetColorClass(SurveyColor color)
-    {
-        return $"color-{color.ToString().ToLowerInvariant()}";
     }
 
     private sealed class SurveyRowState
     {
-        public SurveyRowState(SurveyRow definition)
+        public SurveyRowState(SurveyRow definition, SurveyRowAnswer answer)
         {
             Definition = definition;
-            Traits = definition.Traits.ToList();
+            var traitsById = definition.Traits.ToDictionary(trait => trait.Id, StringComparer.Ordinal);
+            Traits = answer.RankedTraitIds.Count == 0
+                ? definition.Traits.ToList()
+                : answer.RankedTraitIds.Select(id => traitsById[id]).ToList();
+            IsConfirmed = answer.IsConfirmed;
         }
 
         public SurveyRow Definition { get; }

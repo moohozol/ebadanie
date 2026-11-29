@@ -1,0 +1,144 @@
+.survey-report-page {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 0 2rem;
+}
+
+.survey-report-header,
+.survey-results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.survey-report-header {
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.survey-report-header h1,
+.survey-results h2 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.survey-report-incomplete,
+.survey-results {
+    padding: 1rem;
+    border: 1px solid var(--rz-border-color, #d0d7de);
+    border-radius: 0.75rem;
+    background: var(--rz-panel-background-color, var(--rz-body-background-color, #fff));
+    box-shadow: 0 1px 2px rgb(27 31 36 / 6%);
+}
+
+.survey-report-incomplete h1 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.survey-report-incomplete p {
+    line-height: 1.5;
+}
+
+.survey-report-button,
+.survey-secondary-button {
+    min-height: 2.75rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--rz-border-color, #d0d7de);
+    border-radius: 0.45rem;
+    color: var(--rz-text-color, #1f2328);
+    background: var(--rz-base-background-color, #fff);
+    cursor: pointer;
+}
+
+.survey-report-button {
+    border-color: var(--rz-primary, #0969da);
+    color: #fff;
+    background: var(--rz-primary, #0969da);
+    font-weight: 700;
+}
+
+.survey-report-button:hover {
+    filter: brightness(0.92);
+}
+
+.survey-secondary-button:hover {
+    background: var(--rz-base-100, #f6f8fa);
+}
+
+.survey-report-button:focus-visible,
+.survey-secondary-button:focus-visible {
+    outline: 3px solid var(--rz-primary, #0969da);
+    outline-offset: 2px;
+}
+
+.survey-results {
+    margin: 1.25rem 0;
+}
+
+.survey-results-heading {
+    flex-wrap: wrap;
+}
+
+.survey-dominant {
+    margin: 0.75rem 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.survey-scores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 0.65rem;
+}
+
+.survey-score {
+    padding: 0.75rem;
+    border: 1px solid var(--rz-border-color, #d0d7de);
+    border-top: 4px solid var(--trait-color);
+    border-radius: 0.5rem;
+}
+
+.survey-score h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+}
+
+.survey-score p {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0.2rem 0;
+}
+
+.color-red {
+    --trait-color: #cf222e;
+}
+
+.color-blue {
+    --trait-color: #0969da;
+}
+
+.color-yellow {
+    --trait-color: #9a6700;
+}
+
+.color-green {
+    --trait-color: #1a7f37;
+}
+
+@media (min-width: 640px) {
+    .survey-report-incomplete,
+    .survey-results {
+        padding: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .survey-results,
+    .survey-score {
+        transition: border-color 120ms ease, box-shadow 120ms ease;
+    }
+}

@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.Resources;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using MindColors.Features.Survey;
@@ -221,6 +223,67 @@ public sealed class SurveyTests
     }
 
     [Fact]
+    public void ReportIsUnavailableUntilEveryRowIsConfirmedAndStateSurvivesNavigation()
+    {
+        var definition = Load("pl");
+        var state = new SurveyFlowState();
+
+        Assert.Null(state.Result);
+        state.StartOrResume("pl", definition);
+        var session = state.Session;
+
+        for (var index = 0; index < definition.Rows.Count; index++)
+        {
+            var row = definition.Rows[index];
+            session.SetRanking(row.Id, row.Traits.Select(trait => trait.Id).ToArray());
+            if (index < definition.Rows.Count - 1)
+            {
+                session.ConfirmRow(row.Id);
+            }
+        }
+
+        Assert.Null(state.Result);
+        session.ConfirmRow(definition.Rows[^1].Id);
+        Assert.NotNull(state.Result);
+
+        state.StartOrResume("pl", Load("pl"));
+
+        Assert.Same(session, state.Session);
+        Assert.NotNull(state.Result);
+
+        state.Restart();
+
+        Assert.Null(state.Result);
+    }
+
+    [Fact]
+    public void StartingTheSurveyInAnotherCultureStartsAnUnconfirmedSession()
+    {
+        var state = new SurveyFlowState();
+        var polish = Load("pl");
+
+        state.StartOrResume("pl", polish);
+        var firstPolishRow = polish.Rows[0];
+        state.Session.SetRanking(firstPolishRow.Id, firstPolishRow.Traits.Select(trait => trait.Id).ToArray());
+        state.Session.ConfirmRow(firstPolishRow.Id);
+
+        state.StartOrResume("en", Load("en"));
+
+        Assert.All(state.Definition.Rows, row => Assert.False(state.Session.GetAnswer(row.Id).IsConfirmed));
+    }
+
+    [Fact]
+    public void ReportLabelsAreLocalizedInPolishAndEnglish()
+    {
+        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+
+        Assert.Equal("Zestaw cech {0}", resources.GetString("SurveyRowLabel", CultureInfo.GetCultureInfo("pl")));
+        Assert.Equal("Trait set {0}", resources.GetString("SurveyRowLabel", CultureInfo.GetCultureInfo("en")));
+        Assert.Equal("Poznaj raport", resources.GetString("SurveyViewReport", CultureInfo.GetCultureInfo("pl")));
+        Assert.Equal("Explore report", resources.GetString("SurveyViewReport", CultureInfo.GetCultureInfo("en")));
+    }
+
+    [Fact]
     public void UnknownCulturesAreNotSilentlyMappedToAnotherTranslation()
     {
         Assert.Throws<NotSupportedException>(() =>
@@ -232,6 +295,7 @@ public sealed class SurveyTests
     {
         Assert.NotNull(typeof(MindColors.Components.Pages.Index).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
         Assert.NotNull(typeof(MindColors.Components.Pages.Survey).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
+        Assert.NotNull(typeof(MindColors.Components.Pages.SurveyReport).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
         Assert.NotNull(typeof(MindColors.Components.Pages.ApplicationUsers).GetCustomAttributes(typeof(AuthorizeAttribute), true).SingleOrDefault());
         Assert.NotNull(typeof(MindColors.Components.Pages.ApplicationRoles).GetCustomAttributes(typeof(AuthorizeAttribute), true).SingleOrDefault());
     }
