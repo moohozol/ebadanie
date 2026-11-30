@@ -37,8 +37,18 @@
 
 @media (min-width: 900px) {
     .survey-hero {
-        grid-template-columns: minmax(14rem, 3fr) minmax(0, 7fr);
+        grid-template-columns: minmax(0, 7fr) minmax(14rem, 3fr);
         gap: 0;
+    }
+
+    .survey-hero-content {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .survey-hero-illustration {
+        grid-column: 1;
+        grid-row: 1;
     }
 }
 
