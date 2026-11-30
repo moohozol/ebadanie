@@ -11,8 +11,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Logging;
 using Microsoft.JSInterop;
-using MindColors.Components.Pages;
-using MindColors.Features.Survey;
+using MindColors.Features.MindColors;
 using Xunit;
 
 namespace MindColors.Tests;
@@ -37,7 +36,7 @@ public sealed class SurveyIntroductionPageTests
                 (await renderer.RenderComponentAsync<SurveyIntroduction>()).ToHtmlString()));
 
             Assert.Contains(resources.GetString("ColorIntroductionLead", culture)!, html);
-            Assert.Contains("href=\"survey\"", html);
+            Assert.Contains("href=\"mindcolors\"", html);
             foreach (var color in Enum.GetValues<SurveyColor>())
             {
                 var name = color.ToString().ToLowerInvariant();
@@ -109,7 +108,7 @@ public sealed class SurveyIntroductionPageTests
             var href = $"href=\"{url}\"";
             Assert.Contains(attribution, html);
             Assert.Matches($@"{Regex.Escape(authorYear)} <cite\b[^>]*>{Regex.Escape(title)}</cite>{Regex.Escape(publication)} <a {Regex.Escape(href)}[^>]*>{Regex.Escape(url)}</a>", html);
-            Assert.True(html.IndexOf("href=\"survey\"", StringComparison.Ordinal) < html.IndexOf(href, StringComparison.Ordinal));
+            Assert.True(html.IndexOf("href=\"mindcolors\"", StringComparison.Ordinal) < html.IndexOf(href, StringComparison.Ordinal));
         }
         finally
         {
@@ -141,7 +140,7 @@ public sealed class SurveyIntroductionPageTests
             var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
                 (await renderer.RenderComponentAsync<Survey>()).ToHtmlString()));
 
-            Assert.Contains("class=\"survey-confirm-button survey-introduction-link\" href=\"survey/introduction\"", html);
+            Assert.Contains("class=\"survey-confirm-button survey-introduction-link\" href=\"mindcolors/introduction\"", html);
             Assert.Contains(linkText, html);
         }
         finally

@@ -1,8 +1,8 @@
 @page "/survey/introduction"
+@page "/mindcolors/introduction"
 @attribute [AllowAnonymous]
 @using Microsoft.AspNetCore.Authorization
 @using Microsoft.Extensions.Localization
-@using MindColors.Features.Survey
 @inject IStringLocalizer<LocalizationResource> L
 
 <PageTitle>@L["ColorIntroductionTitle"]</PageTitle>
@@ -27,7 +27,7 @@
         </article>
     }
 
-    <a class="color-introduction-link" href="survey">@L["ColorIntroductionQuestionnaireLink"] <span aria-hidden="true">→</span></a>
+    <a class="color-introduction-link" href="mindcolors">@L["ColorIntroductionQuestionnaireLink"] <span aria-hidden="true">→</span></a>
     <div class="color-introduction-source">
         <p>@L["ColorIntroductionBookInspiration"]</p>
         <p class="color-introduction-citation">@L["ColorIntroductionBookAuthorYear"] <cite>@L["ColorIntroductionBookTitle"]</cite>@L["ColorIntroductionBookPublication"] <a href="@L["ColorIntroductionBookUrl"]">@L["ColorIntroductionBookUrl"]</a></p>

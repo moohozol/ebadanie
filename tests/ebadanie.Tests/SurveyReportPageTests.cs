@@ -6,8 +6,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Logging;
-using MindColors.Components.Pages;
-using MindColors.Features.Survey;
+using MindColors.Features.MindColors;
 using Xunit;
 
 namespace MindColors.Tests;
@@ -63,7 +62,7 @@ public sealed class SurveyReportPageTests
             Assert.Matches($"(?s)class=\"survey-score color-yellow\"(?:(?!</article>).)*?<p[^>]*>\\s*{medium}\\s*</p>", html);
             Assert.Matches($"(?s)class=\"survey-score color-green\"(?:(?!</article>).)*?<p[^>]*>\\s*{low}\\s*</p>", html);
             var descriptions = SurveyRecommendations.LoadDescriptions(
-                Path.Combine(AppContext.BaseDirectory, "Features", "Survey", "Data"), definition);
+                Path.Combine(AppContext.BaseDirectory, "Features", "MindColors", "Data"), definition);
             Assert.Contains(definition.Rows[0].Traits.Single(trait => trait.Color == SurveyColor.Red).Text, html);
             Assert.Contains(descriptions["competing"]["4"], html);
             Assert.DoesNotContain(descriptions["competing"]["3"], html);

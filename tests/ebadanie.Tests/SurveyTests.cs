@@ -4,7 +4,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
-using MindColors.Features.Survey;
+using MindColors.Features.MindColors;
 using Xunit;
 
 namespace MindColors.Tests;
@@ -433,8 +433,8 @@ public sealed class SurveyTests
     public void HomeAndColorSurveyAreAnonymousWhileIdentityManagementRemainsProtected()
     {
         Assert.NotNull(typeof(MindColors.Components.Pages.Index).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
-        Assert.NotNull(typeof(MindColors.Components.Pages.Survey).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
-        Assert.NotNull(typeof(MindColors.Components.Pages.SurveyReport).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
+        Assert.NotNull(typeof(MindColors.Features.MindColors.Survey).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
+        Assert.NotNull(typeof(MindColors.Features.MindColors.SurveyReport).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
         Assert.NotNull(typeof(MindColors.Components.Pages.ApplicationUsers).GetCustomAttributes(typeof(AuthorizeAttribute), true).SingleOrDefault());
         Assert.NotNull(typeof(MindColors.Components.Pages.ApplicationRoles).GetCustomAttributes(typeof(AuthorizeAttribute), true).SingleOrDefault());
     }

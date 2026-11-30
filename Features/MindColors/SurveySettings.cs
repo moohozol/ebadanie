@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Options;
 
-namespace MindColors.Features.Survey;
+namespace MindColors.Features.MindColors;
 
 public sealed class SurveySettings
 {
@@ -14,7 +14,7 @@ public sealed class SurveyDefinitionProvider(
     public SurveyDefinition Load(string cultureName)
     {
         var filePath = SurveyDataLoader.GetDataFilePath(
-            Path.Combine(environment.ContentRootPath, "Features", "Survey", "Data"),
+            Path.Combine(environment.ContentRootPath, "Features", "MindColors", "Data"),
             cultureName);
 
         var definition = SurveyDataLoader.Load(filePath);

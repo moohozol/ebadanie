@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace MindColors.Features.Survey;
+namespace MindColors.Features.MindColors;
 
 public static class SurveyAlphabetizer
 {

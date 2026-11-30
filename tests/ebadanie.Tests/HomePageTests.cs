@@ -32,7 +32,7 @@ public sealed class HomePageTests
             Assert.Contains(lead, html);
             Assert.Contains(surveyTitle, html);
             Assert.Contains(linkText, html);
-            Assert.Contains("href=\"survey\"", html);
+            Assert.Contains("href=\"mindcolors\"", html);
             Assert.Matches("class=\"home-hero-image\" src=\"images/conversation-hero.png\" alt(?:=\"\")? aria-hidden=\"true\"", html);
             Assert.Matches("class=\"home-card-image\" src=\"images/personality-hero.png\" alt(?:=\"\")? aria-hidden=\"true\"", html);
         }

@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Hosting;
 
-namespace MindColors.Features.Survey;
+namespace MindColors.Features.MindColors;
 
 public static class SurveyDevelopmentActions
 {

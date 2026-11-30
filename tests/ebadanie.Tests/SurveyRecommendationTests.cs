@@ -1,4 +1,4 @@
-using MindColors.Features.Survey;
+using MindColors.Features.MindColors;
 using System.Text.RegularExpressions;
 using Xunit;
 
@@ -101,7 +101,7 @@ public sealed class SurveyRecommendationTests
         Assert.Throws<InvalidOperationException>(() => SurveyRecommendations.Create(flow, descriptions));
     }
 
-    private static string DataDirectory => Path.Combine(AppContext.BaseDirectory, "Features", "Survey", "Data");
+    private static string DataDirectory => Path.Combine(AppContext.BaseDirectory, "Features", "MindColors", "Data");
     private static SurveyDefinition Load(string language) =>
         SurveyDataLoader.Load(Path.Combine(AppContext.BaseDirectory, "SurveyData", $"survey.{language}.json"));
 }

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+<Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
     <NoWarn>CS0168,CS1998,BL9993,CS0649,CS0436,0436</NoWarn>
     <NuGetAuditMode>direct</NuGetAuditMode>
@@ -28,6 +28,6 @@
     <Content Remove="tests\**\*" />
     <None Remove="tests\**\*" />
     <Content Update="application.json" CopyToOutputDirectory="PreserveNewest" />
-    <Content Update="Features\Survey\Data\**\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Update="Features\MindColors\Data\**\*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

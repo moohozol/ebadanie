@@ -42,10 +42,10 @@ builder.Services.AddRadzenCookieThemeService(options =>
 });
 builder.Services.AddHttpClient();
 builder.Services.AddLocalization();
-builder.Services.Configure<MindColors.Features.Survey.SurveySettings>(
+builder.Services.Configure<MindColors.Features.MindColors.SurveySettings>(
     builder.Configuration.GetSection("Survey"));
-builder.Services.AddScoped<MindColors.Features.Survey.SurveyDefinitionProvider>();
-builder.Services.AddScoped<MindColors.Features.Survey.SurveyFlowState>();
+builder.Services.AddScoped<MindColors.Features.MindColors.SurveyDefinitionProvider>();
+builder.Services.AddScoped<MindColors.Features.MindColors.SurveyFlowState>();
 builder.Services.AddScoped<MindColors.MindColorsService>();
 builder.Services.AddDbContext<MindColors.Data.MindColorsContext>(options =>
 {

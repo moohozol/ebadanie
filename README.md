@@ -26,8 +26,9 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 Kod backendu jest organizowany według **Vertical Slice Architecture**: każdy obszar funkcjonalny trzyma swoje endpointy, logikę oraz powiązaną walidację razem w katalogu `Features/`.
 
 - Przykładowo `Features/Identity/Users` zawiera endpointy i walidator użytkownika, a `Features/Identity/Roles` endpointy i walidator ról.
-- Logika kwestionariusza znajduje się w `Features/Survey`; edytowalne dane polskie i robocze tłumaczenia są w plikach `Features/Survey/Data/survey.pl.json`, `survey.en.json` i `survey.uk.json`.
-- Opisy cech dla ocen 4 i 3 znajdują się w `Features/Survey/Data/descriptions.pl.json`, `descriptions.en.json` i `descriptions.uk.json`. Polskie opisy pochodzą z arkusza „Opis”; tłumaczenia angielskie i ukraińskie są robocze.
+- Logika kwestionariusza znajduje się w `Features/MindColors`; edytowalne dane polskie i robocze tłumaczenia są w plikach `Features/MindColors/Data/survey.pl.json`, `survey.en.json` i `survey.uk.json`.
+- Komponenty kwestionariusza i ich style znajdują się w tym samym katalogu. Główne adresy to `/mindcolors`, `/mindcolors/introduction` i `/mindcolors/report`; dotychczasowe adresy `/survey`, `/survey/introduction` i `/survey/report` pozostają dostępne.
+- Opisy cech dla ocen 4 i 3 znajdują się w `Features/MindColors/Data/descriptions.pl.json`, `descriptions.en.json` i `descriptions.uk.json`. Polskie opisy pochodzą z arkusza „Opis”; tłumaczenia angielskie i ukraińskie są robocze.
 - Pozostałe obszary to `Account`, `Culture`, `Exports`, `Reports` i `Uploads`.
 - Nowe funkcjonalności biznesowe dodawaj jako osobne podfoldery w `Features/` zamiast rozbudowywać generyczne warstwy serwisów/repozytoriów.
 - Dostęp do stron jest określany per komponent: strona główna i kwestionariusz kolorów są anonimowe, a strony zarządzania użytkownikami i rolami zachowują `[Authorize]`. `Components/Routes.razor` egzekwuje te metadane przez `AuthorizeRouteView`.

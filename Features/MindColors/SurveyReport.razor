@@ -1,10 +1,10 @@
 @page "/survey/report"
+@page "/mindcolors/report"
 @attribute [AllowAnonymous]
 @using System.Globalization
 @using Microsoft.AspNetCore.Authorization
 @using Microsoft.AspNetCore.Hosting
 @using Microsoft.Extensions.Localization
-@using MindColors.Features.Survey
 @inject SurveyFlowState FlowState
 @inject NavigationManager Navigation
 @inject IStringLocalizer<LocalizationResource> L
@@ -113,7 +113,7 @@
         _result = FlowState.Result;
         if (_result is not null)
         {
-            var directory = Path.Combine(HostEnvironment.ContentRootPath, "Features", "Survey", "Data");
+            var directory = Path.Combine(HostEnvironment.ContentRootPath, "Features", "MindColors", "Data");
             var descriptions = SurveyRecommendations.LoadDescriptions(directory, FlowState.Definition);
             _recommendations = SurveyRecommendations.Create(FlowState, descriptions);
         }
@@ -121,13 +121,13 @@
 
     private void ReturnToSurvey()
     {
-        Navigation.NavigateTo("/survey");
+        Navigation.NavigateTo("/mindcolors");
     }
 
     private void RestartSurvey()
     {
         FlowState.Restart();
-        Navigation.NavigateTo("/survey");
+        Navigation.NavigateTo("/mindcolors");
     }
 
     private string GetColorName(SurveyColor color)

@@ -114,6 +114,23 @@ public sealed class NotFoundPageTests
             Assert.Equal(HttpStatusCode.OK, home.StatusCode);
             using var page = await client.GetAsync("/not-found", timeout.Token);
             Assert.Equal(HttpStatusCode.OK, page.StatusCode);
+
+            foreach (var language in new[] { "pl", "en", "uk" })
+            {
+                foreach (var path in new[] { "/mindcolors", "/survey", "/mindcolors/introduction", "/survey/introduction", "/mindcolors/report", "/survey/report" })
+                {
+                    using var routeRequest = new HttpRequestMessage(HttpMethod.Get, path);
+                    routeRequest.Headers.AcceptLanguage.ParseAdd(language);
+                    using var routeResponse = await client.SendAsync(routeRequest, timeout.Token);
+                    var routeHtml = WebUtility.HtmlDecode(await routeResponse.Content.ReadAsStringAsync(timeout.Token));
+                    Assert.Equal(HttpStatusCode.OK, routeResponse.StatusCode);
+                    Assert.Contains(path.EndsWith("/introduction") ? "color-introduction" :
+                        path.EndsWith("/report") ? "survey-report-incomplete" : "survey-page", routeHtml);
+                }
+            }
+
+            using var admin = await client.GetAsync("/application-users", timeout.Token);
+            Assert.Equal(HttpStatusCode.Redirect, admin.StatusCode);
         }
         finally
         {
