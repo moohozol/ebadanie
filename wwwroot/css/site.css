@@ -279,18 +279,84 @@ a:focus {
 
 .rz-sidebar {
     border-right: 1px solid var(--app-glass-border, var(--rz-border-color));
+    border-radius: 0;
     box-shadow: 8px 0 28px rgb(15 23 42 / 4%);
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.75rem;
+    padding: 0.9rem 0.8rem;
+    border: 1px solid var(--app-glass-border, var(--rz-border-color));
+    border-radius: var(--app-radius-card);
+    background: linear-gradient(135deg, var(--app-brand-subtle), var(--app-neutral-background-1));
+    box-shadow: 0 6px 18px rgb(15 23 42 / 5%);
+}
+
+.sidebar-brand-icon {
+    flex: 0 0 2.9rem;
+    width: 2.9rem;
+    height: 2.9rem;
+    filter: drop-shadow(0 3px 6px rgb(0 70 140 / 18%));
+}
+
+.sidebar-brand-copy {
+    display: grid;
+    min-width: 0;
+    gap: 0.15rem;
+}
+
+.sidebar-brand-name {
+    color: var(--app-neutral-foreground-1);
+    font-size: 1.05rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.sidebar-brand-description {
+    color: var(--app-neutral-foreground-2);
+    font-size: 0.72rem;
+    line-height: 1.35;
 }
 
 .rz-panel-menu {
     background: transparent;
+    padding: 0.4rem 0.35rem;
 }
 
 .rz-panel-menu .rz-navigation-item-link {
     margin: 0.15rem 0.65rem;
+    min-height: 2.85rem;
+    padding: 0.65rem 0.8rem;
     border-radius: var(--app-radius-medium);
-    color: var(--app-neutral-foreground-2);
+    color: var(--app-neutral-foreground-1);
+    font-size: 0.95rem;
+    font-weight: 600;
     transition: color 120ms ease, background-color 120ms ease;
+}
+
+.rz-panel-menu .rz-navigation-item-icon {
+    width: 1.35rem;
+    margin-right: 0.7rem;
+    font-size: 1.2rem;
+}
+
+.rz-panel-menu .rz-navigation-item-link-active {
+    font-weight: 600;
+}
+
+.sidebar-footer {
+    margin: 0.75rem;
+    padding: 0.75rem 0.5rem;
+    border-top: 1px solid var(--app-glass-border, var(--rz-border-color));
+    color: var(--app-neutral-foreground-2);
+}
+
+.sidebar-footer .rz-text {
+    font-size: 0.72rem;
 }
 
 .rz-button:not(.rz-primary):not(.rz-danger):not(.rz-success):not(.rz-warning):not(.rz-info) {
@@ -416,6 +482,17 @@ textarea:focus-visible {
     .rz-button,
     .rz-panel-menu .rz-navigation-item-link {
         transition: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .sidebar-brand {
+        margin: 0.55rem;
+        padding: 0.75rem;
+    }
+
+    .rz-panel-menu .rz-navigation-item-link {
+        margin-inline: 0.4rem;
     }
 }
 

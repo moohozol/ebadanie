@@ -5,6 +5,7 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Home" xml:space="preserve"><value>Strona główna</value></data>
+  <data name="SidebarDescription" xml:space="preserve"><value>Ankiety dla specjalistów</value></data>
   <data name="WelcomeToYourNewApp" xml:space="preserve"><value>Witamy w nowej aplikacji</value></data>
   <data name="YourSuccessIsOurBiggestPriority" xml:space="preserve"><value>Twój sukces jest dla nas najważniejszy</value></data>
   <data name="AppDescription" xml:space="preserve"><value>Radzen Blazor Studio pozwala tworzyć aplikacje za pomocą jednego kliknięcia.</value></data>

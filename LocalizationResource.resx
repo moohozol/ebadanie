@@ -5,6 +5,7 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Home" xml:space="preserve"><value>Home</value></data>
+  <data name="SidebarDescription" xml:space="preserve"><value>Questionnaires for professionals</value></data>
   <data name="WelcomeToYourNewApp" xml:space="preserve"><value>Welcome to your new app</value></data>
   <data name="YourSuccessIsOurBiggestPriority" xml:space="preserve"><value>Your Success Is Our Biggest Priority</value></data>
   <data name="AppDescription" xml:space="preserve"><value>With Radzen Blazor Studio, application development is just one-click away.</value></data>
