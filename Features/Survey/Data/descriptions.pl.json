@@ -1,0 +1,242 @@
+{
+  "leader": {
+    "4": "Masz naturalne predyspozycje przywódcze.",
+    "3": "Wykazujesz predyspozycje przywódcze."
+  },
+  "dominant": {
+    "4": "Dominujesz w zespole.",
+    "3": "Przeważnie dominujesz w zespole."
+  },
+  "in-control": {
+    "4": "Panujesz nad sytuacją.",
+    "3": "Dążysz do tego, żeby panować nad sytuacją."
+  },
+  "controlling": {
+    "4": "Kontrolujesz przebieg zdarzeń.",
+    "3": "Z reguły kontrolujesz przebieg zdarzeń."
+  },
+  "independent": {
+    "4": "Zachowujesz się niezależnie.",
+    "3": "Z zasady zachowujesz się niezależnie."
+  },
+  "competing": {
+    "4": "Lubisz konkurować.",
+    "3": "Zwykle konkurujesz z innymi."
+  },
+  "likes-winning": {
+    "4": "Dążysz do wygranej.",
+    "3": "Dążysz do wygranej."
+  },
+  "challenge-seeking": {
+    "4": "Nowe wyzwania traktujesz jako motywujące i inspirujące.",
+    "3": "Chętnie podejmujesz nowe wyzwania."
+  },
+  "ambitious": {
+    "4": "Stawiasz sobie ambitne cele.",
+    "3": "Stawiasz sobie ambitne cele."
+  },
+  "results-oriented": {
+    "4": "Zawsze osiągasz założone wyniki.",
+    "3": "Osiągasz założone wyniki."
+  },
+  "risk-taking": {
+    "4": "Chętnie podejmujesz ryzyko.",
+    "3": "Dobrze odnajdujesz się w sytuacjach związanych z podejmowaniem ryzyka."
+  },
+  "decisive": {
+    "4": "Szybko podejmujesz decyzje.",
+    "3": "Z reguły szybko podejmujesz decyzje."
+  },
+  "effective": {
+    "4": "Działasz skutecznie.",
+    "3": "W głównej mierze działasz skutecznie."
+  },
+  "problem-solver": {
+    "4": "Rozwiązujesz problemy napotkane na swojej drodze.",
+    "3": "Zazwyczaj rozwiązujesz problemy, które spotykasz na swojej drodze."
+  },
+  "assertive": {
+    "4": "Uchodzisz za osobę stanowczą.",
+    "3": "Uchodzisz za osobę stanowczą."
+  },
+  "organized": {
+    "4": "Dobrze organizujesz swoją pracę.",
+    "3": "Na ogół dobrze organizujesz swoją pracę."
+  },
+  "works-alone": {
+    "4": "Preferujesz pracę indywidualną.",
+    "3": "Zazwyczaj wybierasz pracę indywidualną."
+  },
+  "follows-rules": {
+    "4": "Zawsze przestrzegasz obowiązujących zasad i procedur.",
+    "3": "Przestrzegasz obowiązujących zasad i procedur."
+  },
+  "cautious": {
+    "4": "Zachowujesz się ostrożnie.",
+    "3": "Zazwyczaj zachowujesz się ostrożnie."
+  },
+  "accurate": {
+    "4": "Dokładnie wypełniasz powierzone obowiązki.",
+    "3": "Z reguły dokładnie wypełniasz powierzone obowiązki."
+  },
+  "systematic": {
+    "4": "Działasz systematycznie.",
+    "3": "Działasz systematycznie."
+  },
+  "consistent": {
+    "4": "Konsekwentnie realizujesz swoje postanowienia.",
+    "3": "Konsekwentnie realizujesz swoje postanowienia."
+  },
+  "perfectionist": {
+    "4": "Masz wobec siebie bardzo wysokie wymagania.",
+    "3": "Masz wobec siebie wysokie wymagania."
+  },
+  "logical": {
+    "4": "Przy podejmowaniu decyzji kierujesz się żelazną logiką.",
+    "3": "Przy podejmowaniu decyzji kierujesz się logiką."
+  },
+  "analytical": {
+    "4": "Szczegółowo analizujesz uwarunkowania i sytuacje.",
+    "3": "Analizujesz uwarunkowania i sytuacje."
+  },
+  "objective": {
+    "4": "Oceniasz przesłanki, korzystając z różnych punktów widzenia. Dążysz do obiektywizmu.",
+    "3": "Przeważnie oceniasz przesłanki, korzystając z różnych punktów widzenia. Dążysz do obiektywizmu."
+  },
+  "specific": {
+    "4": "Koncentrujesz się na faktach.",
+    "3": "Koncentrujesz się na faktach."
+  },
+  "critical": {
+    "4": "Myślisz krytycznie.",
+    "3": "Z reguły myślisz krytycznie."
+  },
+  "pessimistic": {
+    "4": "Masz skłonność do tworzenia negatywnych scenariuszy.",
+    "3": "Miewasz pesymistyczne podejście do życia."
+  },
+  "truthful": {
+    "4": "Cenisz sobie prawdomówność.",
+    "3": "Cenisz sobie prawdomówność."
+  },
+  "talkative": {
+    "4": "Chętnie rozmawiasz z ludźmi.",
+    "3": "Z reguły chętnie się wypowiadasz."
+  },
+  "charming": {
+    "4": "Potrafisz oczarować rozmówcę.",
+    "3": "Potrafisz oczarować rozmówcę."
+  },
+  "likeable": {
+    "4": "Cieszysz się sympatią otoczenia.",
+    "3": "Cieszysz się sympatią otoczenia."
+  },
+  "persuasive": {
+    "4": "Skutecznie przekonujesz do swoich racji.",
+    "3": "Masz siłę przekonywania."
+  },
+  "inspiring": {
+    "4": "Zawsze inspirujesz innych do działania.",
+    "3": "Inspirujesz innych do działania."
+  },
+  "open": {
+    "4": "Masz w sobie otwartość na nowe znajomości i pomysły.",
+    "3": "Masz w sobie otwartość na nowe znajomości i pomysły."
+  },
+  "sociable": {
+    "4": "Lubisz być w centrum uwagi i towarzystwa.",
+    "3": "Cenisz sobie towarzystwo."
+  },
+  "spontaneous": {
+    "4": "W kontaktach z innymi zachowujesz się spontanicznie.",
+    "3": "Na ogół zachowujesz się spontanicznie."
+  },
+  "optimist": {
+    "4": "Pozytywnie podchodzisz do życia.",
+    "3": "Zwykle pozytywnie podchodzisz do życia."
+  },
+  "enthusiastic": {
+    "4": "Swoim entuzjazmem wyzwalasz energię w innych ludziach.",
+    "3": "Zarażasz entuzjazmem."
+  },
+  "intuitive": {
+    "4": "Kierujesz się intuicją.",
+    "3": "Przeważnie opierasz swoje wybory na intuicji."
+  },
+  "imaginative": {
+    "4": "Myślisz kreatywnie.",
+    "3": "Myślisz kreatywnie."
+  },
+  "gets-bored-quickly": {
+    "4": "Szybko nudzisz się rutynowymi zadaniami. Potrzebujesz różnorodności.",
+    "3": "Zazwyczaj nudzisz się rutynowymi zadaniami. Męczy Cię monotonia."
+  },
+  "chaotic": {
+    "4": "Wprowadzasz chaos w swoim otoczeniu.",
+    "3": "Możesz wprowadzać chaos w swoim otoczeniu."
+  },
+  "humorous": {
+    "4": "Masz poczucie humoru.",
+    "3": "Masz poczucie humoru."
+  },
+  "cooperative": {
+    "4": "Chętnie współpracujesz w zespole.",
+    "3": "Z reguły wybierasz pracę zespołową."
+  },
+  "dutiful": {
+    "4": "Sumiennie wykonujesz swoje obowiązki.",
+    "3": "Wywiązujesz się ze swoich obowiązków."
+  },
+  "close-friends": {
+    "4": "Budujesz głębokie relacje. Masz bliskich przyjaciół.",
+    "3": "Nawiązujesz bliskie przyjaźnie."
+  },
+  "kind": {
+    "4": "Podchodzisz do innych z życzliwością.",
+    "3": "Zwykle traktujesz innych życzliwie."
+  },
+  "sensitive-to-others": {
+    "4": "Przejawiasz wrażliwość na uczucia i potrzeby innych.",
+    "3": "Zwykle okazujesz wrażliwość na uczucia i potrzeby innych."
+  },
+  "supportive": {
+    "4": "Chętnie wspierasz i przychodzisz z pomocą.",
+    "3": "Chętnie udzielasz pomocy."
+  },
+  "good-listener": {
+    "4": "Jesteś dobrym słuchaczem. Potrafisz skupić się na swoim rozmówcy i z uwagą słuchać tego, co ma do przekazania.",
+    "3": "Jesteś dobrym słuchaczem. Potrafisz skupić się na swoim rozmówcy i z uwagą słuchać tego, co ma do przekazania."
+  },
+  "tactful": {
+    "4": "Zachowujesz się taktownie.",
+    "3": "Zwykle zachowujesz się taktownie."
+  },
+  "calm": {
+    "4": "Panujesz nad emocjami.",
+    "3": "Starasz się panować nad emocjami."
+  },
+  "understanding": {
+    "4": "Podchodzisz do ludzi z wyrozumiałością.",
+    "3": "Na ogół podchodzisz do ludzi z wyrozumiałością."
+  },
+  "avoids-conflict": {
+    "4": "Unikasz konfliktów.",
+    "3": "Przeważnie unikasz konfliktów."
+  },
+  "accommodating": {
+    "4": "W przypadku pojawienia się konfrontacji szukasz ugody.",
+    "3": "W przypadku pojawienia się konfrontacji na ogół szukasz ugody."
+  },
+  "compliant": {
+    "4": "W trudnych sytuacjach możesz mieć skłonność do ulegania i rezygnowania ze swoich potrzeb.",
+    "3": "W trudnych sytuacjach możesz mieć skłonność do ulegania i rezygnowania ze swoich potrzeb."
+  },
+  "avoids-change": {
+    "4": "Nie lubisz zmian.",
+    "3": "Nie lubisz zmian."
+  },
+  "values-security": {
+    "4": "Cenisz sobie bezpieczeństwo.",
+    "3": "Cenisz sobie bezpieczeństwo."
+  }
+}

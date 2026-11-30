@@ -2,7 +2,9 @@ using System.Globalization;
 using System.Net;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Logging;
 using MindColors.Components.Pages;
 using MindColors.Features.Survey;
@@ -35,6 +37,7 @@ public sealed class SurveyReportPageTests
                 .AddLogging()
                 .AddLocalization()
                 .AddSingleton(flow)
+                .AddSingleton<IWebHostEnvironment>(new TestEnvironment())
                 .AddSingleton<NavigationManager, TestNavigationManager>()
                 .BuildServiceProvider();
             await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
@@ -55,6 +58,11 @@ public sealed class SurveyReportPageTests
             Assert.Matches($"(?s)class=\"survey-score color-blue\"(?:(?!</article>).)*?<strong[^>]*>{high}</strong>", html);
             Assert.Matches($"(?s)class=\"survey-score color-yellow\"(?:(?!</article>).)*?<p[^>]*>\\s*{medium}\\s*</p>", html);
             Assert.Matches($"(?s)class=\"survey-score color-green\"(?:(?!</article>).)*?<p[^>]*>\\s*{low}\\s*</p>", html);
+            var descriptions = SurveyRecommendations.LoadDescriptions(
+                Path.Combine(AppContext.BaseDirectory, "Features", "Survey", "Data"), definition);
+            Assert.Contains(definition.Rows[0].Traits.Single(trait => trait.Color == SurveyColor.Red).Text, html);
+            Assert.Contains(descriptions["competing"]["4"], html);
+            Assert.DoesNotContain(descriptions["competing"]["3"], html);
         }
         finally
         {
@@ -88,6 +96,7 @@ public sealed class SurveyReportPageTests
             .AddLogging()
             .AddLocalization()
             .AddSingleton(flow)
+            .AddSingleton<IWebHostEnvironment>(new TestEnvironment())
             .AddSingleton<NavigationManager, TestNavigationManager>()
             .BuildServiceProvider();
         await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
@@ -110,5 +119,15 @@ public sealed class SurveyReportPageTests
     private sealed class TestNavigationManager : NavigationManager
     {
         public TestNavigationManager() => Initialize("http://localhost/", "http://localhost/survey/report");
+    }
+
+    private sealed class TestEnvironment : IWebHostEnvironment
+    {
+        public string ApplicationName { get; set; } = "MindColors";
+        public IFileProvider WebRootFileProvider { get; set; } = new NullFileProvider();
+        public string WebRootPath { get; set; } = "";
+        public string EnvironmentName { get; set; } = "Development";
+        public string ContentRootPath { get; set; } = AppContext.BaseDirectory;
+        public IFileProvider ContentRootFileProvider { get; set; } = new NullFileProvider();
     }
 }

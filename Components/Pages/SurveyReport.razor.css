@@ -115,6 +115,34 @@
     font-weight: 700;
 }
 
+.survey-recommendations {
+    margin: 2rem 0;
+}
+
+.survey-recommendations h2 {
+    margin: 0 0 1rem;
+    font-size: 1.4rem;
+}
+
+.survey-recommendation {
+    margin: 1rem 0;
+    padding: 1.25rem;
+    border-radius: var(--app-radius-card, 16px);
+    background: var(--app-surface-background, var(--app-glass-solid, #fff));
+    box-shadow: var(--app-glass-shadow);
+}
+
+.survey-recommendation h3,
+.survey-recommendation h4 {
+    margin: 0 0 0.75rem;
+}
+
+.survey-recommendation p,
+.survey-recommendation ul {
+    margin: 0.5rem 0;
+    line-height: 1.55;
+}
+
 .survey-scores {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));

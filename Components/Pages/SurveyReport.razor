@@ -2,11 +2,13 @@
 @attribute [AllowAnonymous]
 @using System.Globalization
 @using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Hosting
 @using Microsoft.Extensions.Localization
 @using MindColors.Features.Survey
 @inject SurveyFlowState FlowState
 @inject NavigationManager Navigation
 @inject IStringLocalizer<LocalizationResource> L
+@inject IWebHostEnvironment HostEnvironment
 
 <PageTitle>@L["SurveyReportTitle"]</PageTitle>
 
@@ -20,6 +22,7 @@
                 @L["SurveyReturnToSurvey"]
             </button>
         </section>
+
     }
     else
     {
@@ -72,15 +75,43 @@
                 }
             </div>
         </section>
+        <section class="survey-recommendations" aria-labelledby="survey-recommendations-title">
+            <h2 id="survey-recommendations-title">@L["SurveyRecommendationsTitle"]</h2>
+            @foreach (var recommendation in _recommendations)
+            {
+                <article class="survey-recommendation">
+                    <h3>@GetColorName(recommendation.Color)</h3>
+                    <p>@L["SurveyRecommendationTraits", recommendation.Weight]</p>
+                    <ul>
+                        @foreach (var trait in recommendation.Traits)
+                        {
+                            <li>@trait.Text</li>
+                        }
+                    </ul>
+                    <h4>@L["SurveyRecommendationDescriptions"]</h4>
+                    @foreach (var trait in recommendation.Traits)
+                    {
+                        <p>@trait.Description</p>
+                    }
+                </article>
+            }
+        </section>
     }
 </main>
 
 @code {
     private SurveyResult _result = null!;
+    private IReadOnlyList<SurveyRecommendation> _recommendations = [];
 
     protected override void OnInitialized()
     {
         _result = FlowState.Result;
+        if (_result is not null)
+        {
+            var directory = Path.Combine(HostEnvironment.ContentRootPath, "Features", "Survey", "Data");
+            var descriptions = SurveyRecommendations.LoadDescriptions(directory, FlowState.Definition);
+            _recommendations = SurveyRecommendations.Create(FlowState, descriptions);
+        }
     }
 
     private void ReturnToSurvey()

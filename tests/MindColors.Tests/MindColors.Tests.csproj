@@ -17,6 +17,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\MindColors.csproj" />
     <None Include="..\..\Features\Survey\Data\survey.*.json" Link="SurveyData\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\Features\Survey\Data\descriptions.*.json" Link="Features\Survey\Data\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\application.json" Link="application.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

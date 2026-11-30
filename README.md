@@ -27,6 +27,7 @@ Kod backendu jest organizowany według **Vertical Slice Architecture**: każdy o
 
 - Przykładowo `Features/Identity/Users` zawiera endpointy i walidator użytkownika, a `Features/Identity/Roles` endpointy i walidator ról.
 - Logika ankiety znajduje się w `Features/Survey`; edytowalne dane polskie i robocze tłumaczenia są w plikach `Features/Survey/Data/survey.pl.json`, `survey.en.json` i `survey.uk.json`.
+- Opisy cech dla ocen 4 i 3 znajdują się w `Features/Survey/Data/descriptions.pl.json`, `descriptions.en.json` i `descriptions.uk.json`. Polskie opisy pochodzą z arkusza „Opis”; tłumaczenia angielskie i ukraińskie są robocze.
 - Pozostałe obszary to `Account`, `Culture`, `Exports`, `Reports` i `Uploads`.
 - Nowe funkcjonalności biznesowe dodawaj jako osobne podfoldery w `Features/` zamiast rozbudowywać generyczne warstwy serwisów/repozytoriów.
 - Dostęp do stron jest określany per komponent: strona główna i ankieta kolorów są anonimowe, a strony zarządzania użytkownikami i rolami zachowują `[Authorize]`. `Components/Routes.razor` egzekwuje te metadane przez `AuthorizeRouteView`.

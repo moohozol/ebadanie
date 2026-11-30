@@ -133,6 +133,9 @@
   <data name="SurveyNoDominantColor" xml:space="preserve"><value>Your top score is tied — there is no single dominant color.</value></data>
   <data name="SurveyPoints" xml:space="preserve"><value>points</value></data>
   <data name="SurveyPercentage" xml:space="preserve"><value>score</value></data>
+  <data name="SurveyRecommendationsTitle" xml:space="preserve"><value>Descriptions of your traits</value></data>
+  <data name="SurveyRecommendationTraits" xml:space="preserve"><value>Traits ranked {0} points:</value></data>
+  <data name="SurveyRecommendationDescriptions" xml:space="preserve"><value>Descriptions</value></data>
   <data name="SurveyScoreLevel" xml:space="preserve"><value>Level: {0}</value></data>
   <data name="SurveyScoreLevelLow" xml:space="preserve"><value>Low</value></data>
   <data name="SurveyScoreLevelMedium" xml:space="preserve"><value>Medium</value></data>
