@@ -93,6 +93,12 @@
     color: inherit;
 }
 
+.color-introduction-citation {
+    padding-left: 1.5rem;
+    text-indent: -1.5rem;
+    overflow-wrap: anywhere;
+}
+
 @container (min-width: 34rem) {
     .color-portrait-content {
         grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);

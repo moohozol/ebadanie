@@ -88,13 +88,13 @@ public sealed class SurveyIntroductionPageTests
     }
 
     [Theory]
-    [InlineData("pl", "Inspiracją do powstania narzędzia jest książka Thomasa Eriksona", "Otoczeni przez idiotów", "4LWa0AEACAAJ")]
-    [InlineData("pl-PL", "Inspiracją do powstania narzędzia jest książka Thomasa Eriksona", "Otoczeni przez idiotów", "4LWa0AEACAAJ")]
-    [InlineData("en", "This tool was inspired by Thomas Erikson's book", "Surrounded by Idiots", "qs__uwEACAAJ")]
-    [InlineData("en-GB", "This tool was inspired by Thomas Erikson's book", "Surrounded by Idiots", "qs__uwEACAAJ")]
-    [InlineData("uk", "Натхненням для створення інструмента стала книга Томаса Еріксона", "В оточенні ідіотів, або як зрозуміти тих, кого неможливо зрозуміти", "JwDfDwAAQBAJ")]
-    [InlineData("uk-UA", "Натхненням для створення інструмента стала книга Томаса Еріксона", "В оточенні ідіотів, або як зрозуміти тих, кого неможливо зрозуміти", "JwDfDwAAQBAJ")]
-    public async Task IntroductionEndsWithLocalizedBookReference(string language, string attribution, string title, string editionId)
+    [InlineData("pl", "Inspiracją do powstania narzędzia jest książka Thomasa Eriksona:", "Erikson, T. (2024).", "Otoczeni przez idiotów", " (M. Maruszkin, Trans.). Wielka Litera.", "4LWa0AEACAAJ")]
+    [InlineData("pl-PL", "Inspiracją do powstania narzędzia jest książka Thomasa Eriksona:", "Erikson, T. (2024).", "Otoczeni przez idiotów", " (M. Maruszkin, Trans.). Wielka Litera.", "4LWa0AEACAAJ")]
+    [InlineData("en", "This tool was inspired by Thomas Erikson's book:", "Erikson, T. (2019).", "Surrounded by idiots: The four types of human behaviour (or, how to understand those who cannot be understood)", ". Vermilion.", "qs__uwEACAAJ")]
+    [InlineData("en-GB", "This tool was inspired by Thomas Erikson's book:", "Erikson, T. (2019).", "Surrounded by idiots: The four types of human behaviour (or, how to understand those who cannot be understood)", ". Vermilion.", "qs__uwEACAAJ")]
+    [InlineData("uk", "Натхненням для створення інструмента стала книга Томаса Еріксона:", "Еріксон, Т. (2020).", "В оточенні ідіотів, або як зрозуміти тих, кого неможливо зрозуміти", ". Glagoslav Publications.", "JwDfDwAAQBAJ")]
+    [InlineData("uk-UA", "Натхненням для створення інструмента стала книга Томаса Еріксона:", "Еріксон, Т. (2020).", "В оточенні ідіотів, або як зрозуміти тих, кого неможливо зрозуміти", ". Glagoslav Publications.", "JwDfDwAAQBAJ")]
+    public async Task IntroductionEndsWithLocalizedBookReference(string language, string attribution, string authorYear, string title, string publication, string editionId)
     {
         var previousCulture = CultureInfo.CurrentUICulture;
         try
@@ -105,9 +105,10 @@ public sealed class SurveyIntroductionPageTests
             var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
                 (await renderer.RenderComponentAsync<SurveyIntroduction>()).ToHtmlString()));
 
-            var href = $"href=\"https://books.google.com/books?id={editionId}\"";
+            var url = $"https://books.google.com/books?id={editionId}";
+            var href = $"href=\"{url}\"";
             Assert.Contains(attribution, html);
-            Assert.Matches($@"<cite\b[^>]*><a {Regex.Escape(href)}[^>]*>{Regex.Escape(title)}</a></cite>", html);
+            Assert.Matches($@"{Regex.Escape(authorYear)} <cite\b[^>]*>{Regex.Escape(title)}</cite>{Regex.Escape(publication)} <a {Regex.Escape(href)}[^>]*>{Regex.Escape(url)}</a>", html);
             Assert.True(html.IndexOf("href=\"survey\"", StringComparison.Ordinal) < html.IndexOf(href, StringComparison.Ordinal));
         }
         finally
