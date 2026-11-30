@@ -51,12 +51,23 @@
             <div class="survey-scores">
                 @foreach (var score in _result.Scores)
                 {
+                    var level = SurveyScoring.GetLevel(score.Percentage);
+                    var levelText = L["SurveyScoreLevel", L[$"SurveyScoreLevel{level}"].Value];
                     <article class="survey-score @GetColorClass(score.Color)">
                         <div class="@(_result.DominantColor == score.Color ? "survey-score-art survey-score-art-dominant" : "survey-score-art")" aria-hidden="true"></div>
                         <h3>@GetColorName(score.Color)</h3>
                         <p><strong>@score.Points</strong> <span>@L["SurveyPoints"]</span></p>
                         <p><strong>@score.Percentage.ToString("0.#", CultureInfo.CurrentCulture)%</strong> <span>@L["SurveyPercentage"]</span></p>
-                        <p>@L["SurveyScoreLevel", L[$"SurveyScoreLevel{SurveyScoring.GetLevel(score.Percentage)}"].Value]</p>
+                        <p>
+                            @if (level == SurveyScoreLevel.High)
+                            {
+                                <strong>@levelText</strong>
+                            }
+                            else
+                            {
+                                @levelText
+                            }
+                        </p>
                     </article>
                 }
             </div>

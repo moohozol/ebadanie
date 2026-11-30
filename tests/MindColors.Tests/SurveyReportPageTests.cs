@@ -51,10 +51,10 @@ public sealed class SurveyReportPageTests
             {
                 Assert.Matches($"class=\"survey-score color-{color}\"[^>]*>\\s*<div class=\"survey-score-art(?: survey-score-art-dominant)?\" aria-hidden=\"true\"[^>]*></div>\\s*<h3", html);
             }
-            Assert.Matches($"(?s)class=\"survey-score color-red\"(?:(?!</article>).)*?{high}", html);
-            Assert.Matches($"(?s)class=\"survey-score color-blue\"(?:(?!</article>).)*?{high}", html);
-            Assert.Matches($"(?s)class=\"survey-score color-yellow\"(?:(?!</article>).)*?{medium}", html);
-            Assert.Matches($"(?s)class=\"survey-score color-green\"(?:(?!</article>).)*?{low}", html);
+            Assert.Matches($"(?s)class=\"survey-score color-red\"(?:(?!</article>).)*?<strong[^>]*>{high}</strong>", html);
+            Assert.Matches($"(?s)class=\"survey-score color-blue\"(?:(?!</article>).)*?<strong[^>]*>{high}</strong>", html);
+            Assert.Matches($"(?s)class=\"survey-score color-yellow\"(?:(?!</article>).)*?<p[^>]*>\\s*{medium}\\s*</p>", html);
+            Assert.Matches($"(?s)class=\"survey-score color-green\"(?:(?!</article>).)*?<p[^>]*>\\s*{low}\\s*</p>", html);
         }
         finally
         {
