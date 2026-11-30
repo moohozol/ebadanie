@@ -141,7 +141,7 @@ public sealed class SurveyIntroductionPageTests
             var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
                 (await renderer.RenderComponentAsync<Survey>()).ToHtmlString()));
 
-            Assert.Contains("class=\"survey-introduction-link\" href=\"survey/introduction\"", html);
+            Assert.Contains("class=\"survey-confirm-button survey-introduction-link\" href=\"survey/introduction\"", html);
             Assert.Contains(linkText, html);
         }
         finally
