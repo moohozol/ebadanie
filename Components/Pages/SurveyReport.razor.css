@@ -122,12 +122,30 @@
 }
 
 .survey-score {
-    padding: 0.75rem;
-    border: 1px solid var(--rz-border-color, #d0d7de);
-    border-top: 4px solid var(--trait-color);
-    border-radius: var(--app-radius-large, 12px);
-    background: var(--app-neutral-background-1, var(--rz-base-background-color, #fff));
-    box-shadow: 0 4px 14px rgb(15 23 42 / 4%);
+    position: relative;
+    isolation: isolate;
+    padding: 1rem 0.85rem;
+}
+
+.survey-score::before,
+.survey-score::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.survey-score::before {
+    inset: 0;
+    border-radius: var(--blob-shape);
+    background: radial-gradient(ellipse at 42% 42%, rgb(var(--blob-color) / 22%), rgb(var(--blob-color) / 8%) 70%, transparent);
+}
+
+.survey-score::after {
+    inset: 14% 5% 7% 15%;
+    border-radius: 65% 35% 54% 46% / 39% 63% 37% 61%;
+    background: radial-gradient(ellipse at 60% 60%, rgb(var(--blob-color) / 14%), transparent 75%);
+    transform: rotate(-9deg);
 }
 
 .survey-score h3 {
@@ -143,19 +161,23 @@
 }
 
 .color-red {
-    --trait-color: #cf222e;
+    --blob-color: 232 107 116;
+    --blob-shape: 64% 36% 58% 42% / 42% 61% 39% 58%;
 }
 
 .color-blue {
-    --trait-color: #0969da;
+    --blob-color: 93 150 232;
+    --blob-shape: 40% 60% 34% 66% / 58% 43% 57% 42%;
 }
 
 .color-yellow {
-    --trait-color: #9a6700;
+    --blob-color: 232 180 72;
+    --blob-shape: 57% 43% 68% 32% / 62% 38% 62% 38%;
 }
 
 .color-green {
-    --trait-color: #1a7f37;
+    --blob-color: 103 181 142;
+    --blob-shape: 36% 64% 46% 54% / 48% 62% 38% 52%;
 }
 
 @media (min-width: 640px) {
@@ -184,8 +206,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .survey-results,
-    .survey-score {
+    .survey-results {
         transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
     }
 }

@@ -125,7 +125,7 @@
   <data name="SurveyViewReport" xml:space="preserve"><value>Переглянути звіт</value></data>
   <data name="SurveyConfirmAllRowsDevelopment" xml:space="preserve"><value>Підтвердити всі набори (лише для розробки)</value></data>
   <data name="SurveyReportTitle" xml:space="preserve"><value>Звіт опитування</value></data>
-  <data name="SurveyReportHeroTitle" xml:space="preserve"><value>Звіт за опитувальником «Кольори особистості»</value></data>
+  <data name="SurveyReportHeroTitle" xml:space="preserve"><value>Звіт за опитувальником Кольори особистості</value></data>
   <data name="SurveyReportHeroLead" xml:space="preserve"><value>Ознайомтеся зі своїм результатом і погляньте на себе та інших людей з різних перспектив.</value></data>
   <data name="SurveyReportIncompleteTitle" xml:space="preserve"><value>Звіт буде доступний після підтвердження всіх наборів</value></data>
   <data name="SurveyReportIncompleteMessage" xml:space="preserve"><value>Поверніться до опитування та підтвердьте порядок рис у кожному наборі.</value></data>

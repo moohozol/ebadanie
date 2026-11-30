@@ -13,9 +13,9 @@ namespace MindColors.Tests;
 public sealed class SurveyReportPageTests
 {
     [Theory]
-    [InlineData("pl", "Raport z badania kwestionariuszem „Kolory osobowości”", "Poznaj swój wynik i spójrz na siebie oraz innych ludzi z różnych perspektyw.")]
+    [InlineData("pl", "Raport z badania kwestionariuszem Kolory osobowości", "Poznaj swój wynik i spójrz na siebie oraz innych ludzi z różnych perspektyw.")]
     [InlineData("en", "Personality colors questionnaire report", "Explore your results and look at yourself and others from different perspectives.")]
-    [InlineData("uk", "Звіт за опитувальником «Кольори особистості»", "Ознайомтеся зі своїм результатом і погляньте на себе та інших людей з різних перспектив.")]
+    [InlineData("uk", "Звіт за опитувальником Кольори особистості", "Ознайомтеся зі своїм результатом і погляньте на себе та інших людей з різних перспектив.")]
     public async Task CompletedReportRendersLocalizedHeroAndResults(string language, string title, string lead)
     {
         var previousCulture = CultureInfo.CurrentUICulture;
@@ -47,6 +47,10 @@ public sealed class SurveyReportPageTests
             Assert.Matches("class=\"survey-report-image\" src=\"images/report-hero.svg\" alt(?:=\"\")? aria-hidden=\"true\"", html);
             Assert.Contains("class=\"survey-results\"", html);
             Assert.Equal(4, html.Split("class=\"survey-score color-", StringSplitOptions.None).Length - 1);
+            foreach (var color in new[] { "red", "blue", "yellow", "green" })
+            {
+                Assert.Contains($"class=\"survey-score color-{color}\"", html);
+            }
         }
         finally
         {
