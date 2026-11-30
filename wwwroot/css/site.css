@@ -370,6 +370,22 @@ a:focus {
     display: none;
 }
 
+.rz-sidebar .rz-panel-menu .rz-navigation-menu .rz-navigation-item-wrapper,
+.rz-sidebar .rz-panel-menu .rz-navigation-menu .rz-navigation-item-wrapper:hover,
+.rz-sidebar .rz-panel-menu .rz-navigation-menu .rz-navigation-item-wrapper-active {
+    background-color: transparent;
+}
+
+.rz-sidebar .rz-panel-menu .rz-navigation-menu .rz-navigation-item-link {
+    padding-left: 1.5rem;
+}
+
+.rz-sidebar .rz-panel-menu .rz-navigation-menu .rz-navigation-item-icon {
+    width: 1.35rem;
+    margin: 0 0.7rem 0 0;
+    font-size: 1.2rem;
+}
+
 .sidebar-footer {
     margin: 0.75rem;
     padding: 0.75rem 0.5rem;

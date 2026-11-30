@@ -1,0 +1,31 @@
+@page "/survey/introduction"
+@attribute [AllowAnonymous]
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.Extensions.Localization
+@using MindColors.Features.Survey
+@inject IStringLocalizer<LocalizationResource> L
+
+<PageTitle>@L["ColorIntroductionTitle"]</PageTitle>
+
+<main class="color-introduction">
+    <header class="color-introduction-header">
+        <h1>@L["ColorIntroductionTitle"]</h1>
+        <p>@L["ColorIntroductionLead"]</p>
+    </header>
+
+    @foreach (var color in Enum.GetValues<SurveyColor>())
+    {
+        var colorName = color.ToString().ToLowerInvariant();
+        <article class="color-portrait color-@colorName" aria-labelledby="@($"portrait-{colorName}")">
+            <div class="color-portrait-content">
+                <img src="@($"images/survey-profile-{colorName}.svg")" alt="" aria-hidden="true" loading="lazy" />
+                <div>
+                    <h2 id="@($"portrait-{colorName}")">@L[$"Color{color}"]</h2>
+                    <p>@L[$"ColorIntroduction{color}Story"]</p>
+                </div>
+            </div>
+        </article>
+    }
+
+    <a class="color-introduction-link" href="survey">@L["ColorIntroductionQuestionnaireLink"] <span aria-hidden="true">→</span></a>
+</main>

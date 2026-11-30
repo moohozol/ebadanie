@@ -1,0 +1,92 @@
+.color-introduction {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding-bottom: 3rem;
+}
+
+.color-introduction-header {
+    padding: 1rem 0 0.5rem;
+}
+
+.color-introduction-header h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    line-height: 1.15;
+}
+
+.color-introduction-header p {
+    max-width: 68ch;
+    margin: 0;
+    font-size: clamp(1.1rem, 2vw, 1.25rem);
+    line-height: 1.55;
+}
+
+.color-portrait {
+    container-type: inline-size;
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    border: 1px solid var(--app-glass-border, var(--rz-border-color, #d0d7de));
+    border-radius: var(--app-radius-card, 16px);
+    background: var(--app-surface-background, var(--app-glass-solid, #fff));
+    box-shadow: var(--app-glass-shadow);
+}
+
+.color-portrait-content {
+    display: grid;
+    align-items: center;
+    gap: 1rem;
+}
+
+.color-portrait img {
+    display: block;
+    width: min(100%, 15rem);
+    height: auto;
+    margin: 0 auto;
+}
+
+.color-portrait h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.4rem;
+    color: color-mix(in srgb, rgb(var(--portrait-color)) 48%, var(--rz-text-color, #1f2328));
+}
+
+.color-portrait p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+.color-red { --portrait-color: 232 107 116; }
+.color-blue { --portrait-color: 93 150 232; }
+.color-yellow { --portrait-color: 232 180 72; }
+.color-green { --portrait-color: 103 181 142; }
+
+.color-introduction-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--app-radius-medium, 8px);
+    color: var(--app-brand-on-background, #fff);
+    background: var(--app-brand-background, #0078d4);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.color-introduction-link:hover {
+    color: var(--app-brand-on-background, #fff);
+    background: var(--app-brand-hover, #106ebe);
+}
+
+.color-introduction-link:focus-visible {
+    outline: 3px solid var(--app-focus-ring, #0078d4);
+    outline-offset: 3px;
+}
+
+@container (min-width: 34rem) {
+    .color-portrait-content {
+        grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+}
