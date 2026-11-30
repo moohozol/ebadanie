@@ -37,24 +37,6 @@
         </p>
     </header>
 
-    <div class="survey-report-actions">
-        <button type="button"
-                class="survey-confirm-button"
-                disabled="@(!IsReportAvailable)"
-                @onclick="GoToReport">
-            @L[IsReportAvailable ? "SurveyViewReport" : "SurveyCompleteAllTraits"]
-        </button>
-        @if (SurveyDevelopmentActions.IsAvailable(HostEnvironment))
-        {
-            <button type="button"
-                    class="survey-dev-button"
-                    disabled="@IsReportAvailable"
-                    @onclick="ConfirmAllRowsForDevelopment">
-                @L["SurveyConfirmAllRowsDevelopment"]
-            </button>
-        }
-    </div>
-
     <section class="survey-progress" aria-live="polite">
         <span>@L["SurveyProgress", _confirmedCount, _rows.Count]</span>
         <progress value="@_confirmedCount" max="@_rows.Count" aria-label="@L["SurveyProgressLabel"]"></progress>
