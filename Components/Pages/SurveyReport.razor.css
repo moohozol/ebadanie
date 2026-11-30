@@ -127,7 +127,7 @@
 .survey-recommendation {
     margin: 1rem 0;
     padding: 1.25rem;
-    --recommendation-accent: color-mix(in srgb, rgb(var(--blob-color)) 65%, var(--rz-text-color, #1f2328));
+    --recommendation-accent: color-mix(in srgb, rgb(var(--blob-color)) 48%, var(--rz-text-color, #1f2328));
     border: 1px solid var(--recommendation-accent);
     border-radius: var(--app-radius-card, 16px);
     background: var(--app-surface-background, var(--app-glass-solid, #fff));
@@ -143,6 +143,7 @@
     display: flex;
     align-items: center;
     gap: 0.6rem;
+    color: var(--recommendation-accent);
 }
 
 .survey-score-art.survey-recommendation-mark {
