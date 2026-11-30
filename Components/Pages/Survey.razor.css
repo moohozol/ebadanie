@@ -9,10 +9,24 @@
     margin-bottom: 1.5rem;
 }
 
-.survey-header h1 {
-    margin: 0 0 0.75rem;
+.survey-title {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 3vw, 1.5rem);
+    margin-bottom: 0.75rem;
+}
+
+.survey-title h1 {
+    min-width: 0;
+    margin: 0;
     font-size: clamp(1.75rem, 5vw, 2.5rem);
     line-height: 1.15;
+}
+
+.survey-title-illustration {
+    flex: 0 0 auto;
+    width: clamp(4.5rem, 16vw, 7rem);
+    height: auto;
 }
 
 .survey-intro {
