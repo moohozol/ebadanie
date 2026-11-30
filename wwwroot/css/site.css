@@ -323,6 +323,7 @@ a:focus {
 }
 
 .rz-panel-menu {
+    --rz-panel-menu-item-border: 1px solid var(--app-glass-border);
     background: transparent;
     padding: 0.4rem 0.35rem;
 }
@@ -346,6 +347,14 @@ a:focus {
 
 .rz-panel-menu .rz-navigation-item-link-active {
     font-weight: 600;
+}
+
+.rz-panel-menu .rz-navigation-item-wrapper-active {
+    background-color: transparent;
+}
+
+.rz-panel-menu .rz-navigation-item-wrapper-active::before {
+    display: none;
 }
 
 .sidebar-footer {
@@ -398,7 +407,12 @@ a:focus {
 .rz-panel-menu .rz-navigation-item-link-active {
     color: var(--app-brand-foreground);
     background-color: var(--app-brand-subtle);
-    box-shadow: inset 3px 0 var(--app-brand-background);
+    box-shadow: inset 3px 0 var(--app-brand-background), 0 2px 8px rgb(15 23 42 / 6%);
+}
+
+.rz-panel-menu .rz-navigation-item-link:focus-visible {
+    outline: 2px solid var(--app-focus-ring);
+    outline-offset: 2px;
 }
 
 .rz-button,
