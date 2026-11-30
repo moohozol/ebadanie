@@ -125,7 +125,7 @@
 }
 
 .survey-recommendation {
-    margin: 1rem 0;
+    margin: 1.5rem 0;
     padding: 1.25rem;
     --recommendation-accent: color-mix(in srgb, rgb(var(--blob-color)) 48%, var(--rz-text-color, #1f2328));
     border: 1px solid var(--recommendation-accent);
@@ -158,6 +158,10 @@
 .survey-recommendation ul {
     margin: 0.5rem 0;
     line-height: 1.55;
+}
+
+.survey-recommendation p + p {
+    margin-top: 1.25rem;
 }
 
 .survey-recommendation li::marker {
