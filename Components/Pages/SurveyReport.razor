@@ -52,7 +52,7 @@
                 @foreach (var score in _result.Scores)
                 {
                     <article class="survey-score @GetColorClass(score.Color)">
-                        <div class="survey-score-art" aria-hidden="true"></div>
+                        <div class="@(_result.DominantColor == score.Color ? "survey-score-art survey-score-art-dominant" : "survey-score-art")" aria-hidden="true"></div>
                         <h3>@GetColorName(score.Color)</h3>
                         <p><strong>@score.Points</strong> <span>@L["SurveyPoints"]</span></p>
                         <p><strong>@score.Percentage.ToString("0.#", CultureInfo.CurrentCulture)%</strong> <span>@L["SurveyPercentage"]</span></p>

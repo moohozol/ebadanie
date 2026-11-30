@@ -49,12 +49,57 @@ public sealed class SurveyReportPageTests
             Assert.Equal(4, html.Split("class=\"survey-score color-", StringSplitOptions.None).Length - 1);
             foreach (var color in new[] { "red", "blue", "yellow", "green" })
             {
-                Assert.Matches($"class=\"survey-score color-{color}\"[^>]*>\\s*<div class=\"survey-score-art\" aria-hidden=\"true\"[^>]*></div>\\s*<h3", html);
+                Assert.Matches($"class=\"survey-score color-{color}\"[^>]*>\\s*<div class=\"survey-score-art(?: survey-score-art-dominant)?\" aria-hidden=\"true\"[^>]*></div>\\s*<h3", html);
             }
         }
         finally
         {
             CultureInfo.CurrentUICulture = previousCulture;
+        }
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task OnlyAnUnambiguousLeaderHasAnEnlargedShape(bool tie)
+    {
+        var definition = SurveyDataLoader.Load(Path.Combine(AppContext.BaseDirectory, "SurveyData", "survey.pl.json"));
+        var flow = new SurveyFlowState();
+        flow.StartOrResume("pl", definition);
+        for (var index = 0; index < definition.Rows.Count; index++)
+        {
+            var row = definition.Rows[index];
+            var colors = !tie ? [SurveyColor.Red, SurveyColor.Blue, SurveyColor.Yellow, SurveyColor.Green]
+                : index < 12
+                    ? Enumerable.Range(0, 4).Select(offset => (SurveyColor)(((4 - index % 4) + offset) % 4)).ToArray()
+                    : index == 12 ? [SurveyColor.Red, SurveyColor.Blue, SurveyColor.Yellow, SurveyColor.Green]
+                    : index == 13 ? [SurveyColor.Yellow, SurveyColor.Red, SurveyColor.Blue, SurveyColor.Green]
+                    : new[] { SurveyColor.Blue, SurveyColor.Green, SurveyColor.Red, SurveyColor.Yellow };
+            var traits = row.Traits.ToDictionary(trait => trait.Color);
+            flow.Session.SetRanking(row.Id, colors.Select(color => traits[color].Id).ToArray());
+            flow.Session.ConfirmRow(row.Id);
+        }
+
+        await using var services = new ServiceCollection()
+            .AddLogging()
+            .AddLocalization()
+            .AddSingleton(flow)
+            .AddSingleton<NavigationManager, TestNavigationManager>()
+            .BuildServiceProvider();
+        await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+        var html = await renderer.Dispatcher.InvokeAsync(async () =>
+            (await renderer.RenderComponentAsync<SurveyReport>()).ToHtmlString());
+
+        if (tie)
+        {
+            Assert.Null(flow.Result!.DominantColor);
+            Assert.DoesNotContain("survey-score-art-dominant", html);
+        }
+        else
+        {
+            Assert.Equal(SurveyColor.Red, flow.Result!.DominantColor);
+            Assert.Equal(1, html.Split("survey-score-art-dominant", StringSplitOptions.None).Length - 1);
+            Assert.Matches("class=\"survey-score color-red\"[^>]*>\\s*<div class=\"survey-score-art survey-score-art-dominant\"", html);
         }
     }
 
