@@ -1,5 +1,7 @@
+using System.Collections;
 using System.Globalization;
 using System.Net;
+using System.Resources;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -11,9 +13,9 @@ namespace MindColors.Tests;
 public sealed class HomePageTests
 {
     [Theory]
-    [InlineData("pl", "Narzędzia wspomagające pracę psychologa i terapeuty.", "Kolory osobowości", "Przejdź do ankiety")]
-    [InlineData("en", "Tools that support the work of psychologists and therapists.", "Personality colors", "Go to questionnaire")]
-    [InlineData("uk", "Інструменти на підтримку роботи психолога та терапевта.", "Кольори особистості", "Перейти до опитування")]
+    [InlineData("pl", "Narzędzia wspomagające pracę psychologa i terapeuty.", "Kolory osobowości", "Przejdź do kwestionariusza")]
+    [InlineData("en", "Tools that support the work of psychologists and therapists.", "Personality colors", "Go to the questionnaire")]
+    [InlineData("uk", "Інструменти на підтримку роботи психолога та терапевта.", "Кольори особистості", "Перейти до опитувальника")]
     public async Task HomeRendersLocalizedSurveyLink(string language, string lead, string surveyTitle, string linkText)
     {
         var previousCulture = CultureInfo.CurrentUICulture;
@@ -38,5 +40,22 @@ public sealed class HomePageTests
         {
             CultureInfo.CurrentUICulture = previousCulture;
         }
+    }
+
+    [Fact]
+    public void PolishUserFacingResourcesUseQuestionnaireTerminology()
+    {
+        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var polish = resources.GetResourceSet(CultureInfo.GetCultureInfo("pl"), true, false);
+        Assert.NotNull(polish);
+        foreach (DictionaryEntry entry in polish)
+        {
+            if (entry.Value is string text)
+            {
+                Assert.DoesNotContain("ankiet", text, StringComparison.OrdinalIgnoreCase);
+            }
+        }
+        Assert.Equal("Kwestionariusze dla specjalistów", resources.GetString("SidebarDescription", CultureInfo.GetCultureInfo("pl")));
+        Assert.Equal("Wróć do kwestionariusza", resources.GetString("SurveyReturnToSurvey", CultureInfo.GetCultureInfo("pl")));
     }
 }

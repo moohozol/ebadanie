@@ -10,7 +10,7 @@
   <data name="HomeHeroStory" xml:space="preserve"><value>Кожна людина дивиться на світ з власної перспективи. Опитувальники та дослідження можуть допомогти помітити різноманітність поглядів, краще зрозуміти себе та інших і розпочати змістовну розмову.</value></data>
   <data name="HomeQuestionnairesTitle" xml:space="preserve"><value>Опитувальники</value></data>
   <data name="HomeSurveyDescription" xml:space="preserve"><value>Дослідіть різні риси особистості та дізнайтеся, які з них найближчі вам.</value></data>
-  <data name="HomeSurveyLink" xml:space="preserve"><value>Перейти до опитування</value></data>
+  <data name="HomeSurveyLink" xml:space="preserve"><value>Перейти до опитувальника</value></data>
   <data name="SidebarDescription" xml:space="preserve"><value>Опитувальники для фахівців</value></data>
   <data name="WelcomeToYourNewApp" xml:space="preserve"><value>Вітаємо в новому застосунку</value></data>
   <data name="YourSuccessIsOurBiggestPriority" xml:space="preserve"><value>Ваш успіх — наш головний пріоритет</value></data>
@@ -98,7 +98,7 @@
   <data name="Resume" xml:space="preserve"><value>Відновити</value></data>
   <data name="FailedToResumeSession" xml:space="preserve"><value>Не вдалося відновити сеанс.</value></data>
   <data name="PleaseReloadPage" xml:space="preserve"><value>Оновіть сторінку.</value></data>
-  <data name="SurveyNav" xml:space="preserve"><value>Опитування</value></data>
+  <data name="SurveyNav" xml:space="preserve"><value>Опитувальник</value></data>
   <data name="SurveyTitle" xml:space="preserve"><value>Кольори особистості</value></data>
   <data name="SurveyLead" xml:space="preserve"><value>Погляньте на себе та інших людей з різних перспектив.</value></data>
   <data name="SurveyStory1" xml:space="preserve"><value>Кожен із нас привносить у світ власний спосіб мислення, відчуття та дії.</value></data>
@@ -108,10 +108,10 @@
   <data name="SurveyStory5" xml:space="preserve"><value>Незалежно від особистості, досвіду та поглядів на світ усі люди рівні й заслуговують на повагу.</value></data>
   <data name="SurveyStory6" xml:space="preserve"><value>Зацікавленість собою та іншими допомагає помітити як наші відмінності, так і те, що нас об'єднує.</value></data>
   <data name="SurveyIntro" xml:space="preserve"><value>У кожному наборі розташуйте чотири риси від найбільш до найменш відповідної вам. Ви можете перетягувати блоки з рисами або змінювати їхній порядок за допомогою стрілок. Підтвердьте порядок у кожному наборі.</value></data>
-  <data name="SurveyPrivacyNotice" xml:space="preserve"><value>Опитування анонімне. Відповіді залишаються лише в цьому сеансі й не зберігаються.</value></data>
+  <data name="SurveyPrivacyNotice" xml:space="preserve"><value>Опитувальник анонімний. Відповіді залишаються лише в цьому сеансі й не зберігаються.</value></data>
   <data name="SurveyRule" xml:space="preserve"><value>Перше місце отримує 4 бали, а четверте — 1 бал.</value></data>
   <data name="SurveyProgress" xml:space="preserve"><value>Підтверджено наборів: {0} з {1}</value></data>
-  <data name="SurveyProgressLabel" xml:space="preserve"><value>Поступ опитування</value></data>
+  <data name="SurveyProgressLabel" xml:space="preserve"><value>Поступ опитувальника</value></data>
   <data name="SurveyRowLabel" xml:space="preserve"><value>Набір рис {0}</value></data>
   <data name="SurveyOrderInstruction" xml:space="preserve"><value>Перетягніть риси або скористайтеся стрілками, щоб розташувати їх від найбільш до найменш відповідної вам.</value></data>
   <data name="SurveyRankLabel" xml:space="preserve"><value>Місце {0}</value></data>
@@ -124,12 +124,12 @@
   <data name="SurveyCompleteAllTraits" xml:space="preserve"><value>Заповніть усі риси</value></data>
   <data name="SurveyViewReport" xml:space="preserve"><value>Переглянути звіт</value></data>
   <data name="SurveyConfirmAllRowsDevelopment" xml:space="preserve"><value>Підтвердити всі набори (лише для розробки)</value></data>
-  <data name="SurveyReportTitle" xml:space="preserve"><value>Звіт опитування</value></data>
+  <data name="SurveyReportTitle" xml:space="preserve"><value>Звіт опитувальника</value></data>
   <data name="SurveyReportHeroTitle" xml:space="preserve"><value>Звіт за опитувальником Кольори особистості</value></data>
   <data name="SurveyReportHeroLead" xml:space="preserve"><value>Ознайомтеся зі своїм результатом і погляньте на себе та інших людей з різних перспектив.</value></data>
   <data name="SurveyReportIncompleteTitle" xml:space="preserve"><value>Звіт буде доступний після підтвердження всіх наборів</value></data>
-  <data name="SurveyReportIncompleteMessage" xml:space="preserve"><value>Поверніться до опитування та підтвердьте порядок рис у кожному наборі.</value></data>
-  <data name="SurveyReturnToSurvey" xml:space="preserve"><value>Повернутися до опитування</value></data>
+  <data name="SurveyReportIncompleteMessage" xml:space="preserve"><value>Поверніться до опитувальника та підтвердьте порядок рис у кожному наборі.</value></data>
+  <data name="SurveyReturnToSurvey" xml:space="preserve"><value>Повернутися до опитувальника</value></data>
   <data name="SurveyResultsTitle" xml:space="preserve"><value>Ваш результат</value></data>
   <data name="SurveyDominantColor" xml:space="preserve"><value>Найвищий результат: {0}</value></data>
   <data name="SurveyNoDominantColor" xml:space="preserve"><value>Найвищий результат однаковий для кількох кольорів — єдиного домінантного кольору немає.</value></data>

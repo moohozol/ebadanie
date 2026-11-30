@@ -10,7 +10,7 @@
   <data name="HomeHeroStory" xml:space="preserve"><value>Each person sees the world from their own perspective. Questionnaires and assessments can help us appreciate these different viewpoints, understand ourselves and others better, and start a meaningful conversation.</value></data>
   <data name="HomeQuestionnairesTitle" xml:space="preserve"><value>Questionnaires</value></data>
   <data name="HomeSurveyDescription" xml:space="preserve"><value>Explore different personality traits and discover which feel closest to you.</value></data>
-  <data name="HomeSurveyLink" xml:space="preserve"><value>Go to questionnaire</value></data>
+  <data name="HomeSurveyLink" xml:space="preserve"><value>Go to the questionnaire</value></data>
   <data name="SidebarDescription" xml:space="preserve"><value>Questionnaires for professionals</value></data>
   <data name="WelcomeToYourNewApp" xml:space="preserve"><value>Welcome to your new app</value></data>
   <data name="YourSuccessIsOurBiggestPriority" xml:space="preserve"><value>Your Success Is Our Biggest Priority</value></data>
@@ -96,7 +96,7 @@
   <data name="Resume" xml:space="preserve"><value>Resume</value></data>
   <data name="FailedToResumeSession" xml:space="preserve"><value>Failed to resume the session.</value></data>
   <data name="PleaseReloadPage" xml:space="preserve"><value>Please reload the page.</value></data>
-  <data name="SurveyNav" xml:space="preserve"><value>Survey</value></data>
+  <data name="SurveyNav" xml:space="preserve"><value>Questionnaire</value></data>
   <data name="SurveyTitle" xml:space="preserve"><value>Personality colors</value></data>
   <data name="SurveyLead" xml:space="preserve"><value>Look at yourself and others from different perspectives.</value></data>
   <data name="SurveyStory1" xml:space="preserve"><value>Each of us brings a particular way of thinking, feeling, and acting to the world.</value></data>
@@ -106,10 +106,10 @@
   <data name="SurveyStory5" xml:space="preserve"><value>Whatever our personalities, experiences, or ways of seeing the world, all people are equal and deserve respect.</value></data>
   <data name="SurveyStory6" xml:space="preserve"><value>Curiosity about ourselves and others helps us notice both what makes us different and what connects us.</value></data>
   <data name="SurveyIntro" xml:space="preserve"><value>In each set, order the four traits from most to least like you. You can drag the trait blocks or use the arrows to change their order. Confirm the order in each set.</value></data>
-  <data name="SurveyPrivacyNotice" xml:space="preserve"><value>This survey is anonymous. Your answers stay in this session and are not saved.</value></data>
+  <data name="SurveyPrivacyNotice" xml:space="preserve"><value>This questionnaire is anonymous. Your answers stay in this session and are not saved.</value></data>
   <data name="SurveyRule" xml:space="preserve"><value>Your top-ranked trait earns 4 points and the fourth-ranked trait earns 1 point.</value></data>
   <data name="SurveyProgress" xml:space="preserve"><value>Trait sets confirmed: {0} of {1}</value></data>
-  <data name="SurveyProgressLabel" xml:space="preserve"><value>Survey progress</value></data>
+  <data name="SurveyProgressLabel" xml:space="preserve"><value>Questionnaire progress</value></data>
   <data name="SurveyRowLabel" xml:space="preserve"><value>Trait set {0}</value></data>
   <data name="SurveyOrderInstruction" xml:space="preserve"><value>Drag traits or use the arrows to order them from the best fit to the least like you.</value></data>
   <data name="SurveyRankLabel" xml:space="preserve"><value>Position {0}</value></data>
@@ -122,12 +122,12 @@
   <data name="SurveyCompleteAllTraits" xml:space="preserve"><value>Complete all traits</value></data>
   <data name="SurveyViewReport" xml:space="preserve"><value>Explore report</value></data>
   <data name="SurveyConfirmAllRowsDevelopment" xml:space="preserve"><value>Confirm all sets (development only)</value></data>
-  <data name="SurveyReportTitle" xml:space="preserve"><value>Survey report</value></data>
+  <data name="SurveyReportTitle" xml:space="preserve"><value>Questionnaire report</value></data>
   <data name="SurveyReportHeroTitle" xml:space="preserve"><value>Personality colors questionnaire report</value></data>
   <data name="SurveyReportHeroLead" xml:space="preserve"><value>Explore your results and look at yourself and others from different perspectives.</value></data>
   <data name="SurveyReportIncompleteTitle" xml:space="preserve"><value>Your report will be available after you confirm every trait set</value></data>
-  <data name="SurveyReportIncompleteMessage" xml:space="preserve"><value>Return to the survey and confirm the trait order in every set.</value></data>
-  <data name="SurveyReturnToSurvey" xml:space="preserve"><value>Return to survey</value></data>
+  <data name="SurveyReportIncompleteMessage" xml:space="preserve"><value>Return to the questionnaire and confirm the trait order in every set.</value></data>
+  <data name="SurveyReturnToSurvey" xml:space="preserve"><value>Return to questionnaire</value></data>
   <data name="SurveyResultsTitle" xml:space="preserve"><value>Your result</value></data>
   <data name="SurveyDominantColor" xml:space="preserve"><value>Highest score: {0}</value></data>
   <data name="SurveyNoDominantColor" xml:space="preserve"><value>Your top score is tied — there is no single dominant color.</value></data>

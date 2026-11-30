@@ -10,8 +10,8 @@
   <data name="HomeHeroStory" xml:space="preserve"><value>Każdy człowiek patrzy na świat z własnej perspektywy. Kwestionariusze i badania mogą pomóc dostrzec różnorodność tych spojrzeń, lepiej zrozumieć siebie i innych oraz rozpocząć wartościową rozmowę.</value></data>
   <data name="HomeQuestionnairesTitle" xml:space="preserve"><value>Kwestionariusze</value></data>
   <data name="HomeSurveyDescription" xml:space="preserve"><value>Przyjrzyj się różnym cechom osobowości i odkryj, które są Ci najbliższe.</value></data>
-  <data name="HomeSurveyLink" xml:space="preserve"><value>Przejdź do ankiety</value></data>
-  <data name="SidebarDescription" xml:space="preserve"><value>Ankiety dla specjalistów</value></data>
+  <data name="HomeSurveyLink" xml:space="preserve"><value>Przejdź do kwestionariusza</value></data>
+  <data name="SidebarDescription" xml:space="preserve"><value>Kwestionariusze dla specjalistów</value></data>
   <data name="WelcomeToYourNewApp" xml:space="preserve"><value>Witamy w nowej aplikacji</value></data>
   <data name="YourSuccessIsOurBiggestPriority" xml:space="preserve"><value>Twój sukces jest dla nas najważniejszy</value></data>
   <data name="AppDescription" xml:space="preserve"><value>Radzen Blazor Studio pozwala tworzyć aplikacje za pomocą jednego kliknięcia.</value></data>
@@ -96,7 +96,7 @@
   <data name="Resume" xml:space="preserve"><value>Wznów</value></data>
   <data name="FailedToResumeSession" xml:space="preserve"><value>Nie udało się wznowić sesji.</value></data>
   <data name="PleaseReloadPage" xml:space="preserve"><value>Odśwież stronę.</value></data>
-  <data name="SurveyNav" xml:space="preserve"><value>Ankieta</value></data>
+  <data name="SurveyNav" xml:space="preserve"><value>Kwestionariusz</value></data>
   <data name="SurveyTitle" xml:space="preserve"><value>Kolory osobowości</value></data>
   <data name="SurveyLead" xml:space="preserve"><value>Spójrz na siebie i innych ludzi z różnych perspektyw.</value></data>
   <data name="SurveyStory1" xml:space="preserve"><value>Każdy z nas wnosi do świata własny sposób myślenia, odczuwania i działania.</value></data>
@@ -106,10 +106,10 @@
   <data name="SurveyStory5" xml:space="preserve"><value>Niezależnie od osobowości, doświadczeń i sposobu patrzenia na świat wszyscy ludzie są równi i zasługują na szacunek.</value></data>
   <data name="SurveyStory6" xml:space="preserve"><value>Ciekawość wobec siebie i innych pomaga dostrzec to, co nas różni, oraz to, co nas łączy.</value></data>
   <data name="SurveyIntro" xml:space="preserve"><value>W każdym zestawie ułóż cztery cechy od najbardziej do najmniej pasującej do Ciebie. Możesz przeciągać bloki z cechami lub zmieniać ich kolejność za pomocą strzałek. Potwierdź kolejność w każdym zestawie.</value></data>
-  <data name="SurveyPrivacyNotice" xml:space="preserve"><value>Ankieta jest anonimowa. Odpowiedzi pozostają tylko w tej sesji i nie są zapisywane.</value></data>
+  <data name="SurveyPrivacyNotice" xml:space="preserve"><value>Kwestionariusz jest anonimowy. Odpowiedzi pozostają tylko w tej sesji i nie są zapisywane.</value></data>
   <data name="SurveyRule" xml:space="preserve"><value>Pierwsze miejsce otrzymuje 4 punkty, a czwarte 1 punkt.</value></data>
   <data name="SurveyProgress" xml:space="preserve"><value>Potwierdzone zestawy: {0} z {1}</value></data>
-  <data name="SurveyProgressLabel" xml:space="preserve"><value>Postęp ankiety</value></data>
+  <data name="SurveyProgressLabel" xml:space="preserve"><value>Postęp kwestionariusza</value></data>
   <data name="SurveyRowLabel" xml:space="preserve"><value>Zestaw cech {0}</value></data>
   <data name="SurveyOrderInstruction" xml:space="preserve"><value>Przeciągnij cechy lub użyj strzałek, aby ułożyć je od najbardziej do najmniej pasującej.</value></data>
   <data name="SurveyRankLabel" xml:space="preserve"><value>Miejsce {0}</value></data>
@@ -122,12 +122,12 @@
   <data name="SurveyCompleteAllTraits" xml:space="preserve"><value>Uzupełnij wszystkie cechy</value></data>
   <data name="SurveyViewReport" xml:space="preserve"><value>Poznaj raport</value></data>
   <data name="SurveyConfirmAllRowsDevelopment" xml:space="preserve"><value>Potwierdź wszystkie zestawy (tylko wersja deweloperska)</value></data>
-  <data name="SurveyReportTitle" xml:space="preserve"><value>Raport ankiety</value></data>
+  <data name="SurveyReportTitle" xml:space="preserve"><value>Raport kwestionariusza</value></data>
   <data name="SurveyReportHeroTitle" xml:space="preserve"><value>Raport z badania kwestionariuszem Kolory osobowości</value></data>
   <data name="SurveyReportHeroLead" xml:space="preserve"><value>Poznaj swój wynik i spójrz na siebie oraz innych ludzi z różnych perspektyw.</value></data>
   <data name="SurveyReportIncompleteTitle" xml:space="preserve"><value>Raport będzie dostępny po potwierdzeniu wszystkich zestawów</value></data>
-  <data name="SurveyReportIncompleteMessage" xml:space="preserve"><value>Wróć do ankiety i potwierdź kolejność cech w każdym zestawie.</value></data>
-  <data name="SurveyReturnToSurvey" xml:space="preserve"><value>Wróć do ankiety</value></data>
+  <data name="SurveyReportIncompleteMessage" xml:space="preserve"><value>Wróć do kwestionariusza i potwierdź kolejność cech w każdym zestawie.</value></data>
+  <data name="SurveyReturnToSurvey" xml:space="preserve"><value>Wróć do kwestionariusza</value></data>
   <data name="SurveyResultsTitle" xml:space="preserve"><value>Twój wynik</value></data>
   <data name="SurveyDominantColor" xml:space="preserve"><value>Najwyższy wynik: {0}</value></data>
   <data name="SurveyNoDominantColor" xml:space="preserve"><value>Masz remis na najwyższym wyniku — nie ma jednego dominującego koloru.</value></data>
