@@ -443,6 +443,42 @@ a:focus {
     outline-offset: 2px;
 }
 
+.rz-dropdown-items-wrapper[style*="--culture-picker-popup"] {
+    --culture-picker-hover-color: #5940b5;
+}
+
+:root:has(#radzen-theme-link[href*="-dark"]) .rz-dropdown-items-wrapper[style*="--culture-picker-popup"] {
+    --culture-picker-hover-color: #c7b9ff;
+}
+
+.rz-dropdown-items-wrapper[style*="--culture-picker-popup"] .rz-dropdown-items .rz-dropdown-item {
+    margin: 0.15rem 0.4rem;
+    border-radius: var(--app-radius-medium);
+}
+
+.rz-dropdown-items-wrapper[style*="--culture-picker-popup"] .rz-dropdown-items .rz-dropdown-item:hover {
+    color: var(--culture-picker-hover-color);
+    background-color: transparent;
+    border-radius: var(--app-radius-medium);
+}
+
+.rz-dropdown-items-wrapper[style*="--culture-picker-popup"] .rz-dropdown-items .rz-dropdown-item.rz-state-highlight {
+    color: var(--app-brand-foreground);
+    background-color: var(--app-brand-subtle);
+    box-shadow: inset 3px 0 var(--app-brand-background);
+    border-radius: var(--app-radius-medium);
+}
+
+.rz-dropdown-items-wrapper[style*="--culture-picker-popup"] .rz-dropdown-items .rz-dropdown-item.rz-state-highlight:hover {
+    color: var(--culture-picker-hover-color);
+    box-shadow: inset 3px 0 var(--culture-picker-hover-color);
+}
+
+.rz-dropdown-items-wrapper[style*="--culture-picker-popup"] .rz-dropdown-items .rz-dropdown-item:focus-visible {
+    outline: 2px solid var(--app-focus-ring);
+    outline-offset: -2px;
+}
+
 .rz-button,
 .rz-inputtext,
 .rz-dropdown,

@@ -1,2 +1,2 @@
 <RadzenDropDown @bind-Value="@culture" TValue="string" Data="@(new [] { new { Text = "Polski", Value = "pl" }, new { Text = "English", Value = "en" }, new { Text = "Українська", Value = "uk" } })"
-    TextProperty="Text" ValueProperty="Value" Change="@ChangeCulture" />
+    TextProperty="Text" ValueProperty="Value" Change="@ChangeCulture" PopupStyle="max-height:200px;overflow-x:hidden;--culture-picker-popup:1" />
