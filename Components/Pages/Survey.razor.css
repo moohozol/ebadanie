@@ -9,30 +9,37 @@
     margin-bottom: 1.5rem;
 }
 
-.survey-title {
-    display: flex;
+.survey-hero {
+    display: grid;
     align-items: center;
-    gap: clamp(0.75rem, 3vw, 1.5rem);
-    margin-bottom: 0.75rem;
+    gap: 0.5rem;
 }
 
-.survey-title h1 {
+.survey-hero h1 {
     min-width: 0;
-    margin: 0;
+    margin: 0 0 0.75rem;
     font-size: clamp(1.75rem, 5vw, 2.5rem);
     line-height: 1.15;
 }
 
-.survey-title-illustration {
-    flex: 0 0 auto;
-    width: clamp(4.5rem, 16vw, 7rem);
+.survey-hero-illustration {
+    display: block;
+    width: min(100%, 28rem);
     height: auto;
+    margin: 0 auto;
 }
 
 .survey-intro {
     max-width: 68ch;
     font-size: 1.05rem;
     line-height: 1.55;
+}
+
+@media (min-width: 640px) {
+    .survey-hero {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1.5rem;
+    }
 }
 
 .survey-privacy,
