@@ -24,10 +24,14 @@
     else
     {
         <header class="survey-report-header">
-            <h1>@L["SurveyReportTitle"]</h1>
-            <button type="button" class="survey-secondary-button" @onclick="RestartSurvey">
-                @L["SurveyRestart"]
-            </button>
+            <div class="survey-report-intro">
+                <h1>@L["SurveyReportHeroTitle"]</h1>
+                <p>@L["SurveyReportHeroLead"]</p>
+                <button type="button" class="survey-secondary-button" @onclick="RestartSurvey">
+                    @L["SurveyRestart"]
+                </button>
+            </div>
+            <img class="survey-report-image" src="images/report-hero.svg" alt="" aria-hidden="true" />
         </header>
 
         <section class="survey-results" aria-labelledby="survey-results-title" aria-live="polite">

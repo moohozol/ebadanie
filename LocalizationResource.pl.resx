@@ -123,6 +123,8 @@
   <data name="SurveyViewReport" xml:space="preserve"><value>Poznaj raport</value></data>
   <data name="SurveyConfirmAllRowsDevelopment" xml:space="preserve"><value>Potwierdź wszystkie zestawy (tylko wersja deweloperska)</value></data>
   <data name="SurveyReportTitle" xml:space="preserve"><value>Raport ankiety</value></data>
+  <data name="SurveyReportHeroTitle" xml:space="preserve"><value>Raport z badania kwestionariuszem „Kolory osobowości”</value></data>
+  <data name="SurveyReportHeroLead" xml:space="preserve"><value>Poznaj swój wynik i spójrz na siebie oraz innych ludzi z różnych perspektyw.</value></data>
   <data name="SurveyReportIncompleteTitle" xml:space="preserve"><value>Raport będzie dostępny po potwierdzeniu wszystkich zestawów</value></data>
   <data name="SurveyReportIncompleteMessage" xml:space="preserve"><value>Wróć do ankiety i potwierdź kolejność cech w każdym zestawie.</value></data>
   <data name="SurveyReturnToSurvey" xml:space="preserve"><value>Wróć do ankiety</value></data>

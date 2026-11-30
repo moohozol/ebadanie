@@ -123,6 +123,8 @@
   <data name="SurveyViewReport" xml:space="preserve"><value>Explore report</value></data>
   <data name="SurveyConfirmAllRowsDevelopment" xml:space="preserve"><value>Confirm all sets (development only)</value></data>
   <data name="SurveyReportTitle" xml:space="preserve"><value>Survey report</value></data>
+  <data name="SurveyReportHeroTitle" xml:space="preserve"><value>Personality colors questionnaire report</value></data>
+  <data name="SurveyReportHeroLead" xml:space="preserve"><value>Explore your results and look at yourself and others from different perspectives.</value></data>
   <data name="SurveyReportIncompleteTitle" xml:space="preserve"><value>Your report will be available after you confirm every trait set</value></data>
   <data name="SurveyReportIncompleteMessage" xml:space="preserve"><value>Return to the survey and confirm the trait order in every set.</value></data>
   <data name="SurveyReturnToSurvey" xml:space="preserve"><value>Return to survey</value></data>
