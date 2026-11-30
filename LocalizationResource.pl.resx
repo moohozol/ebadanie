@@ -91,7 +91,7 @@
   <data name="FailedToResumeSession" xml:space="preserve"><value>Nie udało się wznowić sesji.</value></data>
   <data name="PleaseReloadPage" xml:space="preserve"><value>Odśwież stronę.</value></data>
   <data name="SurveyNav" xml:space="preserve"><value>Ankieta</value></data>
-  <data name="SurveyTitle" xml:space="preserve"><value>Ankieta kolorów osobowości</value></data>
+  <data name="SurveyTitle" xml:space="preserve"><value>Kolory osobowości</value></data>
   <data name="SurveyIntro" xml:space="preserve"><value>W każdym zestawie cech ułóż cztery cechy od najlepiej do najmniej pasującej do Ciebie.</value></data>
   <data name="SurveyPrivacyNotice" xml:space="preserve"><value>Ankieta jest anonimowa. Odpowiedzi pozostają tylko w tej sesji i nie są zapisywane.</value></data>
   <data name="SurveyRule" xml:space="preserve"><value>Pierwsze miejsce otrzymuje 4 punkty, a czwarte 1 punkt.</value></data>

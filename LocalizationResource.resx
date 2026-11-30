@@ -91,7 +91,7 @@
   <data name="FailedToResumeSession" xml:space="preserve"><value>Failed to resume the session.</value></data>
   <data name="PleaseReloadPage" xml:space="preserve"><value>Please reload the page.</value></data>
   <data name="SurveyNav" xml:space="preserve"><value>Survey</value></data>
-  <data name="SurveyTitle" xml:space="preserve"><value>Personality color survey</value></data>
+  <data name="SurveyTitle" xml:space="preserve"><value>Personality colors</value></data>
   <data name="SurveyIntro" xml:space="preserve"><value>In each trait set, order the four traits from the best fit to the least like you.</value></data>
   <data name="SurveyPrivacyNotice" xml:space="preserve"><value>This survey is anonymous. Your answers stay in this session and are not saved.</value></data>
   <data name="SurveyRule" xml:space="preserve"><value>Your top-ranked trait earns 4 points and the fourth-ranked trait earns 1 point.</value></data>
