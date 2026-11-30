@@ -56,7 +56,7 @@ public sealed class SurveyReportPageTests
             Assert.Equal(4, html.Split("class=\"survey-score color-", StringSplitOptions.None).Length - 1);
             foreach (var color in new[] { "red", "blue", "yellow", "green" })
             {
-                Assert.Matches($"class=\"survey-score color-{color}\"[^>]*>\\s*<div class=\"survey-score-art(?: survey-score-art-dominant)?\" aria-hidden=\"true\"[^>]*></div>\\s*<h3", html);
+                Assert.Matches($"class=\"survey-score color-{color}\"[^>]*>\\s*<img class=\"survey-score-illustration(?: survey-score-illustration-dominant)?\" src=\"images/survey-profile-{color}\\.svg\" alt(?:=\"\")? aria-hidden=\"true\"[^>]*>\\s*<h3", html);
             }
             Assert.Matches($"(?s)class=\"survey-score color-red\"(?:(?!</article>).)*?<strong[^>]*>{high}</strong>", html);
             Assert.Matches($"(?s)class=\"survey-score color-blue\"(?:(?!</article>).)*?<strong[^>]*>{high}</strong>", html);
@@ -186,13 +186,13 @@ public sealed class SurveyReportPageTests
         if (tie)
         {
             Assert.Null(flow.Result!.DominantColor);
-            Assert.DoesNotContain("survey-score-art-dominant", html);
+            Assert.DoesNotContain("survey-score-illustration-dominant", html);
         }
         else
         {
             Assert.Equal(SurveyColor.Red, flow.Result!.DominantColor);
-            Assert.Equal(1, html.Split("survey-score-art-dominant", StringSplitOptions.None).Length - 1);
-            Assert.Matches("class=\"survey-score color-red\"[^>]*>\\s*<div class=\"survey-score-art survey-score-art-dominant\"", html);
+            Assert.Equal(1, html.Split("survey-score-illustration-dominant", StringSplitOptions.None).Length - 1);
+            Assert.Matches("class=\"survey-score color-red\"[^>]*>\\s*<img class=\"survey-score-illustration survey-score-illustration-dominant\"", html);
         }
     }
 

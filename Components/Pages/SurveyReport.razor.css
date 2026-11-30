@@ -205,7 +205,14 @@
     margin: 1.5rem auto 2.25rem;
 }
 
-.survey-score-art-dominant {
+.survey-score-illustration {
+    display: block;
+    width: min(100%, 7.5rem);
+    height: auto;
+    margin: 1.5rem auto 2.25rem;
+}
+
+.survey-score-illustration-dominant {
     transform: scale(1.5);
 }
 

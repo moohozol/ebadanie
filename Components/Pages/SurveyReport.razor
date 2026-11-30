@@ -57,7 +57,7 @@
                     var level = SurveyScoring.GetLevel(score.Percentage);
                     var levelText = L["SurveyScoreLevel", L[$"SurveyScoreLevel{level}"].Value];
                     <article class="survey-score @GetColorClass(score.Color)">
-                        <div class="@(_result.DominantColor == score.Color ? "survey-score-art survey-score-art-dominant" : "survey-score-art")" aria-hidden="true"></div>
+                        <img class="@(_result.DominantColor == score.Color ? "survey-score-illustration survey-score-illustration-dominant" : "survey-score-illustration")" src="@GetProfileIllustration(score.Color)" alt="" aria-hidden="true" />
                         <h3>@GetColorName(score.Color)</h3>
                         <p><strong>@score.Points</strong> <span>@L["SurveyPoints"]</span></p>
                         <p><strong>@score.Percentage.ToString("0.#", CultureInfo.CurrentCulture)%</strong> <span>@L["SurveyPercentage"]</span></p>
@@ -82,7 +82,7 @@
                 <article class="survey-recommendation @GetColorClass(recommendation.Color)">
                     <h3><span class="survey-score-art survey-recommendation-mark @GetColorClass(recommendation.Color)" aria-hidden="true"></span>@GetColorName(recommendation.Color)</h3>
                     <div class="survey-recommendation-traits">
-                        <img class="survey-recommendation-illustration" src="@($"images/survey-profile-{recommendation.Color.ToString().ToLowerInvariant()}.svg")" alt="" aria-hidden="true" />
+                        <img class="survey-recommendation-illustration" src="@GetProfileIllustration(recommendation.Color)" alt="" aria-hidden="true" />
                         <div>
                             <h4>@(recommendation.Weight == 4 ? L["SurveyRecommendationDominantTraits"] : L["SurveyRecommendationTraits", recommendation.Weight])</h4>
                             <ul>
@@ -138,5 +138,10 @@
     private static string GetColorClass(SurveyColor color)
     {
         return $"color-{color.ToString().ToLowerInvariant()}";
+    }
+
+    private static string GetProfileIllustration(SurveyColor color)
+    {
+        return $"images/survey-profile-{color.ToString().ToLowerInvariant()}.svg";
     }
 }
