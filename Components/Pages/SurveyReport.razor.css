@@ -28,9 +28,9 @@
 .survey-results {
     padding: 1rem;
     border: 1px solid var(--rz-border-color, #d0d7de);
-    border-radius: 0.75rem;
+    border-radius: var(--app-radius-card, 16px);
     background: var(--app-surface-background, var(--app-glass-solid, var(--rz-panel-background-color, var(--rz-body-background-color, #fff))));
-    box-shadow: var(--app-glass-shadow, 0 1px 2px rgb(27 31 36 / 6%));
+    box-shadow: 0 10px 28px rgb(15 23 42 / 6%), var(--app-glass-shadow, 0 1px 2px rgb(27 31 36 / 6%));
 }
 
 .survey-report-incomplete h1 {
@@ -47,10 +47,11 @@
     min-height: 2.75rem;
     padding: 0.45rem 0.9rem;
     border: 1px solid var(--rz-border-color, #d0d7de);
-    border-radius: 0.45rem;
+    border-radius: var(--app-radius-medium, 8px);
     color: var(--rz-text-color, #1f2328);
     background: var(--app-neutral-background-1, var(--rz-base-background-color, #fff));
     cursor: pointer;
+    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
 }
 
 .survey-report-button {
@@ -58,10 +59,13 @@
     color: var(--app-brand-on-background, #fff);
     background: var(--app-brand-background, var(--rz-primary, #0969da));
     font-weight: 700;
+    box-shadow: 0 4px 14px rgb(0 120 212 / 16%);
 }
 
 .survey-report-button:hover {
     background: var(--app-brand-hover, var(--rz-primary-dark, #005a9e));
+    box-shadow: 0 6px 18px rgb(0 120 212 / 23%);
+    transform: translateY(-1px);
 }
 
 .survey-secondary-button:hover {
@@ -98,7 +102,9 @@
     padding: 0.75rem;
     border: 1px solid var(--rz-border-color, #d0d7de);
     border-top: 4px solid var(--trait-color);
-    border-radius: 0.5rem;
+    border-radius: var(--app-radius-large, 12px);
+    background: var(--app-neutral-background-1, var(--rz-base-background-color, #fff));
+    box-shadow: 0 4px 14px rgb(15 23 42 / 4%);
 }
 
 .survey-score h3 {
@@ -140,5 +146,13 @@
     .survey-results,
     .survey-score {
         transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .survey-report-button,
+    .survey-secondary-button {
+        transition: none;
+        transform: none;
     }
 }

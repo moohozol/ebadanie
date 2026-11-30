@@ -24,6 +24,7 @@
     --app-radius-small: 4px;
     --app-radius-medium: 8px;
     --app-radius-large: 12px;
+    --app-radius-card: 16px;
 }
 
 body {
@@ -32,7 +33,9 @@ body {
     line-height: var(--rz-body-line-height);
     color: var(--app-neutral-foreground-1, var(--rz-text-color));
     background-color: var(--app-neutral-background-2, var(--rz-body-background-color));
-    background-image: radial-gradient(ellipse at 12% 0, var(--app-brand-subtle, transparent) 0, transparent 58%);
+    background-image:
+        radial-gradient(ellipse at 88% 2%, var(--app-decoration-glow, transparent) 0, transparent 38%),
+        radial-gradient(ellipse at 12% 0, var(--app-brand-subtle, transparent) 0, transparent 58%);
     background-attachment: fixed;
     --app-brand-background: #0078d4;
     --app-brand-hover: #106ebe;
@@ -41,6 +44,7 @@ body {
     --app-brand-foreground: #106ebe;
     --app-brand-foreground-hover: #005a9e;
     --app-brand-subtle: #eff6fc;
+    --app-decoration-glow: rgba(215, 208, 255, 0.42);
     --app-focus-ring: #0078d4;
     --app-neutral-background-1: #ffffff;
     --app-neutral-background-2: #fafafa;
@@ -132,6 +136,7 @@ body {
     --app-brand-foreground: #2899f5;
     --app-brand-foreground-hover: #3aa0f3;
     --app-brand-subtle: #002848;
+    --app-decoration-glow: rgba(81, 61, 133, 0.22);
     --app-focus-ring: #6cb8f6;
     --app-neutral-background-1: #292929;
     --app-neutral-background-2: #1f1f1f;
@@ -237,7 +242,7 @@ h6,
 
 .rz-body {
     --rz-body-padding: 0;
-    background-color: var(--app-neutral-background-2, var(--rz-body-background-color));
+    background-color: transparent;
 }
 
 a {
@@ -250,7 +255,7 @@ a:focus {
 }
 
 .rz-layout {
-    background-color: var(--app-neutral-background-2, var(--rz-body-background-color));
+    background-color: transparent;
 }
 
 .rz-header,
@@ -263,15 +268,29 @@ a:focus {
 .app-glass-surface {
     background-color: var(--app-surface-background, var(--app-glass-solid, var(--rz-panel-background-color)));
     border-color: var(--app-glass-border, var(--rz-border-color));
+    border-radius: var(--app-radius-card);
     box-shadow: var(--app-glass-shadow);
 }
 
 .rz-header {
     border-bottom: 1px solid var(--app-glass-border, var(--rz-border-color));
+    box-shadow: 0 4px 20px rgb(15 23 42 / 5%);
 }
 
 .rz-sidebar {
     border-right: 1px solid var(--app-glass-border, var(--rz-border-color));
+    box-shadow: 8px 0 28px rgb(15 23 42 / 4%);
+}
+
+.rz-panel-menu {
+    background: transparent;
+}
+
+.rz-panel-menu .rz-navigation-item-link {
+    margin: 0.15rem 0.65rem;
+    border-radius: var(--app-radius-medium);
+    color: var(--app-neutral-foreground-2);
+    transition: color 120ms ease, background-color 120ms ease;
 }
 
 .rz-button:not(.rz-primary):not(.rz-danger):not(.rz-success):not(.rz-warning):not(.rz-info) {
@@ -288,11 +307,14 @@ a:focus {
     border-color: var(--app-brand-background);
     color: var(--app-brand-on-background);
     background-color: var(--app-brand-background);
+    box-shadow: 0 4px 14px rgb(0 120 212 / 18%);
 }
 
 .rz-button.rz-primary:not(.rz-state-disabled):not(:disabled):hover {
     border-color: var(--app-brand-hover);
     background-color: var(--app-brand-hover);
+    box-shadow: 0 6px 18px rgb(0 120 212 / 24%);
+    transform: translateY(-1px);
 }
 
 .rz-button.rz-primary:not(.rz-state-disabled):not(:disabled):active {
@@ -301,13 +323,33 @@ a:focus {
 }
 
 .rz-panel-menu .rz-navigation-item:hover,
-.rz-panel-menu .rz-navigation-item:focus-visible {
-    background-color: var(--app-neutral-background-3);
-}
-
-.rz-panel-menu .rz-navigation-item.rz-state-active {
+.rz-panel-menu .rz-navigation-item-link:hover,
+.rz-panel-menu .rz-navigation-item-link:focus-visible {
     color: var(--app-brand-foreground);
     background-color: var(--app-brand-subtle);
+}
+
+.rz-panel-menu .rz-navigation-item-link-active {
+    color: var(--app-brand-foreground);
+    background-color: var(--app-brand-subtle);
+    box-shadow: inset 3px 0 var(--app-brand-background);
+}
+
+.rz-button,
+.rz-inputtext,
+.rz-dropdown,
+.rz-autocomplete,
+.rz-numeric,
+.rz-datepicker,
+.rz-multiselect,
+.rz-password,
+.rz-textarea,
+.rz-lookup {
+    border-radius: var(--app-radius-medium);
+}
+
+.rz-button {
+    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
 }
 
 .rz-button:focus-visible,
@@ -320,6 +362,29 @@ select:focus-visible,
 textarea:focus-visible {
     outline: 3px solid var(--app-focus-ring);
     outline-offset: 2px;
+}
+
+.rz-inputtext:focus,
+.rz-dropdown:focus,
+.rz-autocomplete:focus,
+.rz-numeric:focus,
+.rz-datepicker:focus,
+.rz-multiselect:focus,
+.rz-password:focus,
+.rz-textarea:focus,
+.rz-lookup:focus {
+    border-color: var(--app-brand-background);
+    box-shadow: 0 0 0 3px var(--app-brand-subtle);
+}
+
+.login-layout {
+    min-height: 100vh;
+    background-color: var(--app-neutral-background-2);
+    background-image:
+        linear-gradient(125deg, rgb(0 120 212 / 18%), rgb(132 112 255 / 18%)),
+        url("../images/login.jpg");
+    background-position: center;
+    background-size: cover;
 }
 
 @supports (backdrop-filter: blur(1px)) {
@@ -344,6 +409,13 @@ textarea:focus-visible {
     .app-glass-surface {
         -webkit-backdrop-filter: blur(16px) saturate(140%);
         backdrop-filter: blur(16px) saturate(140%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rz-button,
+    .rz-panel-menu .rz-navigation-item-link {
+        transition: none;
     }
 }
 
