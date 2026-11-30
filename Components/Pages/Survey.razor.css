@@ -32,9 +32,13 @@
 .survey-intro,
 .survey-story,
 .survey-instruction {
-    max-width: 68ch;
     font-size: 1.05rem;
     line-height: 1.55;
+}
+
+.survey-intro,
+.survey-instruction {
+    max-width: 68ch;
 }
 
 @media (min-width: 900px) {
