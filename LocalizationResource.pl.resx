@@ -92,7 +92,9 @@
   <data name="PleaseReloadPage" xml:space="preserve"><value>Odśwież stronę.</value></data>
   <data name="SurveyNav" xml:space="preserve"><value>Ankieta</value></data>
   <data name="SurveyTitle" xml:space="preserve"><value>Kolory osobowości</value></data>
-  <data name="SurveyIntro" xml:space="preserve"><value>W każdym zestawie cech ułóż cztery cechy od najlepiej do najmniej pasującej do Ciebie.</value></data>
+  <data name="SurveyLead" xml:space="preserve"><value>Spójrz na siebie i innych ludzi z różnych perspektyw.</value></data>
+  <data name="SurveyStory" xml:space="preserve"><value>Każdy z nas wnosi do świata własny sposób myślenia, odczuwania i działania. W tej samej sytuacji jedna osoba szuka nowych możliwości, inna uważnie słucha, a jeszcze inna porządkuje szczegóły lub podejmuje decyzję. Te różnice nie zamykają nas w sztywnych kategoriach: zmieniamy się, uczymy i reagujemy zależnie od okoliczności. Kolory mogą być punktem wyjścia do rozmowy o tym, co jest nam bliskie, a nie etykietą ani miarą wartości. Niezależnie od osobowości, doświadczeń i sposobu patrzenia na świat wszyscy ludzie są równi i zasługują na szacunek. Ciekawość wobec siebie i innych pomaga dostrzec to, co nas różni, oraz to, co nas łączy.</value></data>
+  <data name="SurveyIntro" xml:space="preserve"><value>W każdym zestawie ułóż cztery cechy od najbardziej do najmniej pasującej do Ciebie. Możesz przeciągać bloki z cechami lub zmieniać ich kolejność za pomocą strzałek. Potwierdź kolejność w każdym zestawie.</value></data>
   <data name="SurveyPrivacyNotice" xml:space="preserve"><value>Ankieta jest anonimowa. Odpowiedzi pozostają tylko w tej sesji i nie są zapisywane.</value></data>
   <data name="SurveyRule" xml:space="preserve"><value>Pierwsze miejsce otrzymuje 4 punkty, a czwarte 1 punkt.</value></data>
   <data name="SurveyProgress" xml:space="preserve"><value>Potwierdzone zestawy: {0} z {1}</value></data>
