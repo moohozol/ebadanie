@@ -124,11 +124,15 @@
     font-size: 1.4rem;
 }
 
+.survey-recommendation,
+.survey-score {
+    --profile-accent: color-mix(in srgb, rgb(var(--blob-color)) 48%, var(--rz-text-color, #1f2328));
+}
+
 .survey-recommendation {
     margin: 1.5rem 0;
     padding: 1.25rem;
-    --recommendation-accent: color-mix(in srgb, rgb(var(--blob-color)) 48%, var(--rz-text-color, #1f2328));
-    border: 1px solid var(--recommendation-accent);
+    border: 1px solid var(--profile-accent);
     border-radius: var(--app-radius-card, 16px);
     background: var(--app-surface-background, var(--app-glass-solid, #fff));
     box-shadow: var(--app-glass-shadow);
@@ -143,7 +147,7 @@
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    color: var(--recommendation-accent);
+    color: var(--profile-accent);
 }
 
 .survey-score-art.survey-recommendation-mark {
@@ -165,7 +169,7 @@
 }
 
 .survey-recommendation li::marker {
-    color: var(--recommendation-accent);
+    color: var(--profile-accent);
 }
 
 .survey-scores {
@@ -216,6 +220,7 @@
 .survey-score h3 {
     margin: 0 0 0.5rem;
     font-size: 1rem;
+    color: var(--profile-accent);
 }
 
 .survey-score p {
