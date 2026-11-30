@@ -4,6 +4,18 @@ public static class SurveyScoring
 {
     private static readonly int[] Weights = [4, 3, 2, 1];
 
+    public static SurveyScoreLevel GetLevel(double percentage)
+    {
+        if (!double.IsFinite(percentage) || percentage < 0 || percentage > 100)
+        {
+            throw new ArgumentOutOfRangeException(nameof(percentage));
+        }
+
+        return percentage < 34 ? SurveyScoreLevel.Low
+            : percentage <= 66 ? SurveyScoreLevel.Medium
+            : SurveyScoreLevel.High;
+    }
+
     public static SurveyResult Calculate(SurveyDefinition definition, IEnumerable<SurveyRowAnswer> answers)
     {
         SurveyDefinitionValidator.Validate(definition);

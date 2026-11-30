@@ -8,6 +8,13 @@ public enum SurveyColor
     Green
 }
 
+public enum SurveyScoreLevel
+{
+    Low,
+    Medium,
+    High
+}
+
 public sealed record SurveyTrait(string Id, SurveyColor Color, string Text);
 
 public sealed record SurveyRow(string Id, IReadOnlyList<SurveyTrait> Traits);

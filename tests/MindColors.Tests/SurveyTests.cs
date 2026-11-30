@@ -186,6 +186,53 @@ public sealed class SurveyTests
         Assert.Throws<ArgumentException>(() => session.SetRanking(row.Id, [row.Traits[0].Id]));
     }
 
+    [Theory]
+    [InlineData(20, SurveyScoreLevel.Low)]
+    [InlineData(21, SurveyScoreLevel.Medium)]
+    [InlineData(39, SurveyScoreLevel.Medium)]
+    [InlineData(40, SurveyScoreLevel.High)]
+    public void ScoreLevelUsesUnroundedCalculatedPercentage(int points, SurveyScoreLevel expected)
+    {
+        var definition = Load("pl");
+        var session = new SurveySession(definition);
+        var extra = points - 15;
+        foreach (var row in definition.Rows)
+        {
+            var red = row.Traits.Single(trait => trait.Color == SurveyColor.Red);
+            var others = row.Traits.Where(trait => trait.Color != SurveyColor.Red).ToList();
+            var increase = Math.Min(extra, 2);
+            others.Insert(3 - increase, red);
+            extra -= increase;
+            session.SetRanking(row.Id, others.Select(trait => trait.Id).ToArray());
+            session.ConfirmRow(row.Id);
+        }
+
+        var score = session.CalculateResult().Scores.Single(score => score.Color == SurveyColor.Red);
+        Assert.Equal(points, score.Points);
+        Assert.Equal(points / 60d * 100, score.Percentage);
+        Assert.Equal(expected, SurveyScoring.GetLevel(score.Percentage));
+    }
+
+    [Theory]
+    [InlineData(33.999, SurveyScoreLevel.Low)]
+    [InlineData(34, SurveyScoreLevel.Medium)]
+    [InlineData(66, SurveyScoreLevel.Medium)]
+    [InlineData(66.001, SurveyScoreLevel.High)]
+    public void ScoreLevelUsesInclusiveMiddleBounds(double percentage, SurveyScoreLevel expected)
+    {
+        Assert.Equal(expected, SurveyScoring.GetLevel(percentage));
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(101)]
+    [InlineData(double.NaN)]
+    [InlineData(double.PositiveInfinity)]
+    public void ScoreLevelRejectsInvalidPercentages(double percentage)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => SurveyScoring.GetLevel(percentage));
+    }
+
     [Fact]
     public void ScoringUsesFourToOneWeightsAndProducesExpectedBoundsAndPercentages()
     {

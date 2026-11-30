@@ -133,6 +133,10 @@
   <data name="SurveyNoDominantColor" xml:space="preserve"><value>Masz remis na najwyższym wyniku — nie ma jednego dominującego koloru.</value></data>
   <data name="SurveyPoints" xml:space="preserve"><value>punktów</value></data>
   <data name="SurveyPercentage" xml:space="preserve"><value>wynik</value></data>
+  <data name="SurveyScoreLevel" xml:space="preserve"><value>Poziom: {0}</value></data>
+  <data name="SurveyScoreLevelLow" xml:space="preserve"><value>Niski</value></data>
+  <data name="SurveyScoreLevelMedium" xml:space="preserve"><value>Średni</value></data>
+  <data name="SurveyScoreLevelHigh" xml:space="preserve"><value>Wysoki</value></data>
   <data name="SurveyRestart" xml:space="preserve"><value>Rozpocznij od nowa</value></data>
   <data name="ColorRed" xml:space="preserve"><value>Czerwony</value></data>
   <data name="ColorBlue" xml:space="preserve"><value>Niebieski</value></data>

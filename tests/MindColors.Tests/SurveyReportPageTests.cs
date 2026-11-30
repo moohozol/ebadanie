@@ -13,10 +13,10 @@ namespace MindColors.Tests;
 public sealed class SurveyReportPageTests
 {
     [Theory]
-    [InlineData("pl", "Raport z badania kwestionariuszem Kolory osobowości", "Poznaj swój wynik i spójrz na siebie oraz innych ludzi z różnych perspektyw.")]
-    [InlineData("en", "Personality colors questionnaire report", "Explore your results and look at yourself and others from different perspectives.")]
-    [InlineData("uk", "Звіт за опитувальником Кольори особистості", "Ознайомтеся зі своїм результатом і погляньте на себе та інших людей з різних перспектив.")]
-    public async Task CompletedReportRendersLocalizedHeroAndResults(string language, string title, string lead)
+    [InlineData("pl", "Raport z badania kwestionariuszem Kolory osobowości", "Poznaj swój wynik i spójrz na siebie oraz innych ludzi z różnych perspektyw.", "Poziom: Niski", "Poziom: Średni", "Poziom: Wysoki")]
+    [InlineData("en", "Personality colors questionnaire report", "Explore your results and look at yourself and others from different perspectives.", "Level: Low", "Level: Medium", "Level: High")]
+    [InlineData("uk", "Звіт за опитувальником Кольори особистості", "Ознайомтеся зі своїм результатом і погляньте на себе та інших людей з різних перспектив.", "Рівень: Низький", "Рівень: Середній", "Рівень: Високий")]
+    public async Task CompletedReportRendersLocalizedHeroAndResults(string language, string title, string lead, string low, string medium, string high)
     {
         var previousCulture = CultureInfo.CurrentUICulture;
         try
@@ -27,7 +27,7 @@ public sealed class SurveyReportPageTests
             flow.StartOrResume(language, definition);
             foreach (var row in definition.Rows)
             {
-                flow.Session.SetRanking(row.Id, row.Traits.Select(trait => trait.Id).ToArray());
+                flow.Session.SetRanking(row.Id, row.Traits.OrderBy(trait => trait.Color).Select(trait => trait.Id).ToArray());
                 flow.Session.ConfirmRow(row.Id);
             }
 
@@ -51,6 +51,10 @@ public sealed class SurveyReportPageTests
             {
                 Assert.Matches($"class=\"survey-score color-{color}\"[^>]*>\\s*<div class=\"survey-score-art(?: survey-score-art-dominant)?\" aria-hidden=\"true\"[^>]*></div>\\s*<h3", html);
             }
+            Assert.Matches($"(?s)class=\"survey-score color-red\"(?:(?!</article>).)*?{high}", html);
+            Assert.Matches($"(?s)class=\"survey-score color-blue\"(?:(?!</article>).)*?{high}", html);
+            Assert.Matches($"(?s)class=\"survey-score color-yellow\"(?:(?!</article>).)*?{medium}", html);
+            Assert.Matches($"(?s)class=\"survey-score color-green\"(?:(?!</article>).)*?{low}", html);
         }
         finally
         {

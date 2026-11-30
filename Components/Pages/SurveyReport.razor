@@ -56,6 +56,7 @@
                         <h3>@GetColorName(score.Color)</h3>
                         <p><strong>@score.Points</strong> <span>@L["SurveyPoints"]</span></p>
                         <p><strong>@score.Percentage.ToString("0.#", CultureInfo.CurrentCulture)%</strong> <span>@L["SurveyPercentage"]</span></p>
+                        <p>@L["SurveyScoreLevel", L[$"SurveyScoreLevel{SurveyScoring.GetLevel(score.Percentage)}"].Value]</p>
                     </article>
                 }
             </div>
