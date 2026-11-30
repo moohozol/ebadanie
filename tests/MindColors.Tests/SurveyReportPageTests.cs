@@ -49,7 +49,7 @@ public sealed class SurveyReportPageTests
             Assert.Equal(4, html.Split("class=\"survey-score color-", StringSplitOptions.None).Length - 1);
             foreach (var color in new[] { "red", "blue", "yellow", "green" })
             {
-                Assert.Contains($"class=\"survey-score color-{color}\"", html);
+                Assert.Matches($"class=\"survey-score color-{color}\"[^>]*>\\s*<div class=\"survey-score-art\" aria-hidden=\"true\"[^>]*></div>\\s*<h3", html);
             }
         }
         finally
