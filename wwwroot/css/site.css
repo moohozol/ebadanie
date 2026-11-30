@@ -328,6 +328,15 @@ a:focus {
     padding: 0.4rem 0.35rem;
 }
 
+.rz-sidebar .rz-panel-menu {
+    --sidebar-nav-hover-color: #5940b5;
+}
+
+:root:has(#radzen-theme-link[href*="-dark"]) .rz-sidebar .rz-panel-menu {
+    --rz-panel-menu-item-border: none;
+    --sidebar-nav-hover-color: #c7b9ff;
+}
+
 .rz-panel-menu .rz-navigation-item-link {
     margin: 0.15rem 0.65rem;
     min-height: 2.85rem;
@@ -343,6 +352,10 @@ a:focus {
     width: 1.35rem;
     margin-right: 0.7rem;
     font-size: 1.2rem;
+}
+
+.rz-sidebar .rz-panel-menu .rz-navigation-item-link .rz-navigation-item-icon {
+    color: inherit;
 }
 
 .rz-panel-menu .rz-navigation-item-link-active {
@@ -404,10 +417,25 @@ a:focus {
     background-color: var(--app-brand-subtle);
 }
 
+.rz-sidebar .rz-panel-menu .rz-navigation-item:hover,
+.rz-sidebar .rz-panel-menu .rz-navigation-item-wrapper:hover {
+    background-color: transparent;
+}
+
+.rz-sidebar .rz-panel-menu .rz-navigation-item-link:hover {
+    color: var(--sidebar-nav-hover-color);
+    background-color: transparent;
+}
+
 .rz-panel-menu .rz-navigation-item-link-active {
     color: var(--app-brand-foreground);
     background-color: var(--app-brand-subtle);
     box-shadow: inset 3px 0 var(--app-brand-background), 0 2px 8px rgb(15 23 42 / 6%);
+}
+
+.rz-sidebar .rz-panel-menu .rz-navigation-item-link-active:hover {
+    background-color: var(--app-brand-subtle);
+    box-shadow: inset 3px 0 var(--sidebar-nav-hover-color), 0 2px 8px rgb(15 23 42 / 6%);
 }
 
 .rz-panel-menu .rz-navigation-item-link:focus-visible {
