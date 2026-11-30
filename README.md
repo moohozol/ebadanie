@@ -7,7 +7,7 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 - Logowanie, rejestracja, potwierdzanie adresu e-mail, weryfikacja kodem, reset hasła i profil użytkownika.
 - Zarządzanie użytkownikami i rolami z użyciem ASP.NET Core Identity oraz SQLite.
 - Endpointy OData dla użytkowników i ról; migracje bazy danych są uruchamiane przy starcie aplikacji.
-- Interfejs po polsku (domyślnie) i angielsku, z przełącznikiem języka także na ekranie logowania.
+- Interfejs po polsku (domyślnie), angielsku i ukraińsku, z przełącznikiem języka także na ekranie logowania. Tłumaczenia angielskie i ukraińskie są robocze.
 - Walidacja danych użytkownika i roli przez FluentValidation.
 - Logowanie Serilog do konsoli oraz ujednolicony format błędów API `Result<T>`.
 - Eksport arkuszy Excel przez Open XML SDK. MiniExcel i QuestPDF są dodane jako zależności, ale ich funkcje eksportu nie są jeszcze podłączone do aplikacji.
@@ -26,7 +26,7 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 Kod backendu jest organizowany według **Vertical Slice Architecture**: każdy obszar funkcjonalny trzyma swoje endpointy, logikę oraz powiązaną walidację razem w katalogu `Features/`.
 
 - Przykładowo `Features/Identity/Users` zawiera endpointy i walidator użytkownika, a `Features/Identity/Roles` endpointy i walidator ról.
-- Logika ankiety znajduje się w `Features/Survey`; edytowalne dane polskie i robocze tłumaczenia angielskie są w plikach `Features/Survey/Data/survey.pl.json` i `survey.en.json`.
+- Logika ankiety znajduje się w `Features/Survey`; edytowalne dane polskie i robocze tłumaczenia są w plikach `Features/Survey/Data/survey.pl.json`, `survey.en.json` i `survey.uk.json`.
 - Pozostałe obszary to `Account`, `Culture`, `Exports`, `Reports` i `Uploads`.
 - Nowe funkcjonalności biznesowe dodawaj jako osobne podfoldery w `Features/` zamiast rozbudowywać generyczne warstwy serwisów/repozytoriów.
 - Dostęp do stron jest określany per komponent: strona główna i ankieta kolorów są anonimowe, a strony zarządzania użytkownikami i rolami zachowują `[Authorize]`. `Components/Routes.razor` egzekwuje te metadane przez `AuthorizeRouteView`.
@@ -59,7 +59,7 @@ Ustawienia aplikacji znajdują się w `appsettings.json`, `appsettings.Developme
 | `QuestPDF:License` | Typ licencji ustawiany przy starcie aplikacji; obecnie `Community`. |
 | `Survey:ShuffleOrder` w `application.json` | Opcjonalne losowanie kolejności 15 wierszy oraz cech w wierszu; domyślnie wyłączone. Losowanie nie zmienia składu wierszy, przypisania kolorów ani wyniku. |
 
-Nowe klucze tłumaczeń dodawaj do `LocalizationResource.resx` (angielski) i `LocalizationResource.pl.resx` (polski). Teksty wbudowanych kontrolek Radzen znajdują się w `ApplicationRadzenLocalizer.cs`.
+Nowe klucze tłumaczeń dodawaj do `LocalizationResource.resx` (angielski), `LocalizationResource.pl.resx` (polski) i `LocalizationResource.uk.resx` (ukraiński). Teksty wbudowanych kontrolek Radzen znajdują się w `ApplicationRadzenLocalizer.cs`.
 
 ## Obsługa błędów
 

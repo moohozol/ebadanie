@@ -32,7 +32,7 @@ public static class SurveyDataLoader
     public static string GetDataFilePath(string dataDirectory, string cultureName)
     {
         var language = CultureInfo.GetCultureInfo(cultureName).TwoLetterISOLanguageName;
-        if (language is not ("pl" or "en"))
+        if (language is not ("pl" or "en" or "uk"))
         {
             throw new NotSupportedException($"Survey translations are not available for '{language}'.");
         }

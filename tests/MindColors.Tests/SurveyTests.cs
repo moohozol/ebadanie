@@ -47,25 +47,28 @@ public sealed class SurveyTests
     }
 
     [Fact]
-    public void EnglishTranslationUsesTheSameStableTraitIdsAndColors()
+    public void TranslationsUseTheSameStableTraitIdsAndColors()
     {
         var polish = Load("pl");
-        var english = Load("en");
-
-        Assert.Equal(polish.Rows.Select(row => row.Id), english.Rows.Select(row => row.Id));
-        for (var rowIndex = 0; rowIndex < polish.Rows.Count; rowIndex++)
+        foreach (var language in new[] { "en", "uk" })
         {
-            Assert.Equal(
-                polish.Rows[rowIndex].Traits.Select(trait => (trait.Id, trait.Color)),
-                english.Rows[rowIndex].Traits.Select(trait => (trait.Id, trait.Color)));
-            Assert.All(english.Rows[rowIndex].Traits, trait => Assert.False(string.IsNullOrWhiteSpace(trait.Text)));
+            var translation = Load(language);
+            Assert.Equal(language, translation.Language);
+            Assert.Equal(polish.Rows.Select(row => row.Id), translation.Rows.Select(row => row.Id));
+            for (var rowIndex = 0; rowIndex < polish.Rows.Count; rowIndex++)
+            {
+                Assert.Equal(
+                    polish.Rows[rowIndex].Traits.Select(trait => (trait.Id, trait.Color)),
+                    translation.Rows[rowIndex].Traits.Select(trait => (trait.Id, trait.Color)));
+                Assert.All(translation.Rows[rowIndex].Traits, trait => Assert.False(string.IsNullOrWhiteSpace(trait.Text)));
+            }
         }
     }
 
     [Fact]
     public void AlphabetizerUsesEachTranslationAndPreservesTraitAssignments()
     {
-        foreach (var language in new[] { "pl", "en" })
+        foreach (var language in new[] { "pl", "en", "uk" })
         {
             var definition = Load(language);
             var originalTraitIds = definition.Rows.Select(row => row.Traits.Select(trait => trait.Id).ToArray()).ToArray();
@@ -94,7 +97,7 @@ public sealed class SurveyTests
     }
 
     [Fact]
-    public void PolishAndEnglishTraitLabelsDoNotExposeColorNames()
+    public void TraitLabelsDoNotExposeColorNames()
     {
         var colorNames = new[]
         {
@@ -102,10 +105,12 @@ public sealed class SurveyTests
             "niebieski", "niebieska", "niebieskie",
             "żółty", "żółta", "żółte",
             "zielony", "zielona", "zielone",
-            "red", "blue", "yellow", "green"
+            "red", "blue", "yellow", "green",
+            "червоний", "червона", "червоне", "синій", "синя", "синє",
+            "жовтий", "жовта", "жовте", "зелений", "зелена", "зелене"
         };
 
-        foreach (var language in new[] { "pl", "en" })
+        foreach (var language in new[] { "pl", "en", "uk" })
         {
             foreach (var trait in Load(language).Rows.SelectMany(row => row.Traits))
             {
@@ -365,6 +370,16 @@ public sealed class SurveyTests
     {
         Assert.Throws<NotSupportedException>(() =>
             SurveyDataLoader.GetDataFilePath("SurveyData", "fr-FR"));
+    }
+
+    [Fact]
+    public void UkrainianRegionalCultureUsesUkrainianSurveyData()
+    {
+        var path = SurveyDataLoader.GetDataFilePath(Path.Combine(AppContext.BaseDirectory, "SurveyData"), "uk-UA");
+        var definition = SurveyDataLoader.Load(path);
+
+        Assert.Equal("uk", definition.Language);
+        Assert.Equal(15, definition.Rows.Count);
     }
 
     [Fact]

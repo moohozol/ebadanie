@@ -92,9 +92,102 @@ public sealed class ApplicationRadzenLocalizer : ILocalizer
         ["RequiredValidator_Text"] = "Pole jest wymagane"
     };
 
+    private static readonly IReadOnlyDictionary<string, string> UkrainianTranslations = new Dictionary<string, string>
+    {
+        ["CompareValidator_Text"] = "Значення мають збігатися",
+        ["DataGrid_AndOperatorText"] = "І",
+        ["DataGrid_ApplyFilterText"] = "Застосувати",
+        ["DataGrid_AllColumnsText"] = "Усі",
+        ["DataGrid_ClearFilterText"] = "Очистити",
+        ["DataGrid_ColumnsText"] = "Стовпці",
+        ["DataGrid_ColumnsShowingText"] = "видимих стовпців",
+        ["DataGrid_ContainsText"] = "Містить",
+        ["DataGrid_CollapseAllGroupsTitle"] = "Згорнути всі групи",
+        ["DataGrid_CollapseAllTitle"] = "Згорнути все",
+        ["DataGrid_CustomText"] = "Власне",
+        ["DataGrid_DoesNotContainText"] = "Не містить",
+        ["DataGrid_EmptyText"] = "Немає даних для відображення.",
+        ["DataGrid_EndsWithText"] = "Закінчується на",
+        ["DataGrid_EqualsText"] = "Дорівнює",
+        ["DataGrid_EnumFilterSelectText"] = "Виберіть...",
+        ["DataGrid_EnumNullFilterText"] = "Немає значення",
+        ["DataGrid_ExpandAllGroupsTitle"] = "Розгорнути всі групи",
+        ["DataGrid_ExpandAllTitle"] = "Розгорнути все",
+        ["DataGrid_ExpandChildItemAriaLabel"] = "Розгорнути дочірній елемент",
+        ["DataGrid_ExpandGroupAriaLabel"] = "Розгорнути групу",
+        ["DataGrid_FilterText"] = "Фільтрувати",
+        ["DataGrid_FilterToggleAriaLabel"] = "Перемкнути фільтр",
+        ["DataGrid_FilterOperatorAriaLabel"] = " оператор фільтра ",
+        ["DataGrid_FilterValueAriaLabel"] = " значення фільтра ",
+        ["DataGrid_GreaterThanOrEqualsText"] = "Більше або дорівнює",
+        ["DataGrid_GreaterThanText"] = "Більше ніж",
+        ["DataGrid_GroupPanelText"] = "Перетягніть заголовок стовпця сюди, щоб згрупувати дані за цим стовпцем",
+        ["DataGrid_InText"] = "Міститься в",
+        ["DataGrid_IsEmptyText"] = "Порожнє",
+        ["DataGrid_IsNotEmptyText"] = "Не порожнє",
+        ["DataGrid_IsNotNullText"] = "Не null",
+        ["DataGrid_IsNullText"] = "Дорівнює null",
+        ["DataGrid_LessThanOrEqualsText"] = "Менше або дорівнює",
+        ["DataGrid_LessThanText"] = "Менше ніж",
+        ["DataGrid_LogicalOperatorAriaLabel"] = " логічний оператор фільтра ",
+        ["DataGrid_NotEqualsText"] = "Не дорівнює",
+        ["DataGrid_NotInText"] = "Не міститься в",
+        ["DataGrid_OrOperatorText"] = "Або",
+        ["DataGrid_RemoveGroupAriaLabel"] = "Видалити групування",
+        ["DataGrid_SecondFilterOperatorAriaLabel"] = " другий оператор фільтра ",
+        ["DataGrid_SecondFilterValueAriaLabel"] = " друге значення фільтра ",
+        ["DataGrid_SelectVisibleColumnsAriaLabel"] = "Вибрати видимі стовпці",
+        ["DataGrid_StartsWithText"] = "Починається з",
+        ["Dialog_AlertTitle"] = "Повідомлення",
+        ["Dialog_CancelText"] = "Скасувати",
+        ["Dialog_CloseAriaLabel"] = "Закрити діалогове вікно",
+        ["Dialog_CloseSideDialogAriaLabel"] = "Закрити бічне діалогове вікно",
+        ["Dialog_ConfirmMessage"] = "Підтвердити?",
+        ["Dialog_ConfirmTitle"] = "Підтвердження",
+        ["Dialog_OkText"] = "ОК",
+        ["Dialog_ResizeBarAriaLabel"] = "Змінити розмір бічного діалогового вікна",
+        ["Dialog_ResizeBarTitle"] = "Перетягніть, щоб змінити розмір",
+        ["DropDown_ClearAriaLabel"] = "Очистити",
+        ["DropDown_EmptyAriaLabel"] = "Порожньо",
+        ["DropDown_RemoveChipTitle"] = "Видалити",
+        ["DropDown_SearchAriaLabel"] = "Пошук",
+        ["DropDown_SelectedItemsText"] = "вибраних елементів",
+        ["Login_LoginText"] = "Увійти",
+        ["Login_PasswordRequired"] = "Введіть пароль",
+        ["Login_PasswordText"] = "Пароль",
+        ["Login_RegisterMessageText"] = "Ще не маєте облікового запису?",
+        ["Login_RegisterText"] = "Зареєструватися",
+        ["Login_RememberMeText"] = "Запам'ятати мене",
+        ["Login_ResetPasswordText"] = "Забули пароль?",
+        ["Login_UserRequired"] = "Введіть ім'я користувача",
+        ["Login_UserText"] = "Ім'я користувача",
+        ["Pager_FirstPageTitle"] = "Перша сторінка",
+        ["Pager_FirstPageAriaLabel"] = "Перейти на першу сторінку.",
+        ["Pager_LastPageTitle"] = "Остання сторінка",
+        ["Pager_LastPageAriaLabel"] = "Перейти на останню сторінку.",
+        ["Pager_NextPageTitle"] = "Наступна сторінка",
+        ["Pager_NextPageAriaLabel"] = "Перейти на наступну сторінку.",
+        ["Pager_PageSizeText"] = "елементів на сторінку",
+        ["Pager_PageTitleFormat"] = "Сторінка {0}",
+        ["Pager_PageAriaLabelFormat"] = "Перейти на сторінку {0}.",
+        ["Pager_PagingSummaryFormat"] = "Сторінка {0} з {1} (елементів: {2})",
+        ["Pager_PrevPageTitle"] = "Попередня сторінка",
+        ["Pager_PrevPageAriaLabel"] = "Перейти на попередню сторінку.",
+        ["Pager_ReloadTitle"] = "Оновити",
+        ["Pager_ReloadAriaLabel"] = "Оновити поточну сторінку.",
+        ["Pager_NavigationAriaLabel"] = "Навігація сторінками",
+        ["RequiredValidator_Text"] = "Поле обов'язкове"
+    };
+
     public string Get(string key, CultureInfo culture)
     {
-        return culture.TwoLetterISOLanguageName == "pl" && PolishTranslations.TryGetValue(key, out var translation)
+        var translations = culture.TwoLetterISOLanguageName switch
+        {
+            "pl" => PolishTranslations,
+            "uk" => UkrainianTranslations,
+            _ => null
+        };
+        return translations is not null && translations.TryGetValue(key, out var translation)
             ? translation
             : null;
     }

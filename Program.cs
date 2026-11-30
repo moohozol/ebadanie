@@ -93,7 +93,7 @@ app.UseStatusCodePagesWithReExecute("/not-found");
 app.UseHttpsRedirection();
 app.UseSerilogRequestLogging();
 app.MapControllers();
-app.UseRequestLocalization(options => options.AddSupportedCultures("pl", "en").AddSupportedUICultures("pl", "en").SetDefaultCulture("pl"));
+app.UseRequestLocalization(options => options.AddSupportedCultures("pl", "en", "uk").AddSupportedUICultures("pl", "en", "uk").SetDefaultCulture("pl"));
 app.UseHeaderPropagation();
 app.MapStaticAssets();
 app.UseAuthentication();

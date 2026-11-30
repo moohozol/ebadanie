@@ -13,6 +13,7 @@ public sealed class HomePageTests
     [Theory]
     [InlineData("pl", "Narzędzia wspomagające pracę psychologa i terapeuty.", "Kolory osobowości", "Przejdź do ankiety")]
     [InlineData("en", "Tools that support the work of psychologists and therapists.", "Personality colors", "Go to questionnaire")]
+    [InlineData("uk", "Інструменти на підтримку роботи психолога та терапевта.", "Кольори особистості", "Перейти до опитування")]
     public async Task HomeRendersLocalizedSurveyLink(string language, string lead, string surveyTitle, string linkText)
     {
         var previousCulture = CultureInfo.CurrentUICulture;

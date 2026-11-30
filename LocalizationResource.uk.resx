@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Home" xml:space="preserve"><value>Головна</value></data>
+  <data name="HomeHeroTitle" xml:space="preserve"><value>Простір для кращого розуміння</value></data>
+  <data name="HomeHeroLead" xml:space="preserve"><value>Інструменти на підтримку роботи психолога та терапевта.</value></data>
+  <data name="HomeHeroStory" xml:space="preserve"><value>Кожна людина дивиться на світ з власної перспективи. Опитувальники та дослідження можуть допомогти помітити різноманітність поглядів, краще зрозуміти себе та інших і розпочати змістовну розмову.</value></data>
+  <data name="HomeQuestionnairesTitle" xml:space="preserve"><value>Опитувальники</value></data>
+  <data name="HomeSurveyDescription" xml:space="preserve"><value>Дослідіть різні риси особистості та дізнайтеся, які з них найближчі вам.</value></data>
+  <data name="HomeSurveyLink" xml:space="preserve"><value>Перейти до опитування</value></data>
+  <data name="SidebarDescription" xml:space="preserve"><value>Опитувальники для фахівців</value></data>
+  <data name="WelcomeToYourNewApp" xml:space="preserve"><value>Вітаємо в новому застосунку</value></data>
+  <data name="YourSuccessIsOurBiggestPriority" xml:space="preserve"><value>Ваш успіх — наш головний пріоритет</value></data>
+  <data name="AppDescription" xml:space="preserve"><value>Radzen Blazor Studio дає змогу створювати застосунки одним натисканням.</value></data>
+  <data name="EasyToSetup" xml:space="preserve"><value>Просте налаштування, обслуговування та оновлення.</value></data>
+  <data name="LearnFundamentals" xml:space="preserve"><value>Опануйте основи</value></data>
+  <data name="Documentation" xml:space="preserve"><value>Документація</value></data>
+  <data name="Videos" xml:space="preserve"><value>Відео</value></data>
+  <data name="RadzenComponents" xml:space="preserve"><value>Компоненти Radzen Blazor</value></data>
+  <data name="Demos" xml:space="preserve"><value>Приклади</value></data>
+  <data name="RadzenCommunity" xml:space="preserve"><value>Спільнота Radzen</value></data>
+  <data name="RadzenForums" xml:space="preserve"><value>Форум Radzen Blazor Studio</value></data>
+  <data name="Login" xml:space="preserve"><value>Вхід</value></data>
+  <data name="SignIn" xml:space="preserve"><value>Увійти</value></data>
+  <data name="UserName" xml:space="preserve"><value>Ім'я користувача</value></data>
+  <data name="UserNameRequired" xml:space="preserve"><value>Введіть ім'я користувача</value></data>
+  <data name="Password" xml:space="preserve"><value>Пароль</value></data>
+  <data name="PasswordRequired" xml:space="preserve"><value>Введіть пароль</value></data>
+  <data name="Email" xml:space="preserve"><value>Електронна пошта</value></data>
+  <data name="EmailRequired" xml:space="preserve"><value>Введіть адресу електронної пошти</value></data>
+  <data name="InvalidEmail" xml:space="preserve"><value>Введіть дійсну адресу електронної пошти</value></data>
+  <data name="ConfirmPassword" xml:space="preserve"><value>Підтвердьте пароль</value></data>
+  <data name="ConfirmPasswordRequired" xml:space="preserve"><value>Підтвердження пароля обов'язкове</value></data>
+  <data name="PasswordsMustMatch" xml:space="preserve"><value>Паролі мають збігатися</value></data>
+  <data name="Register" xml:space="preserve"><value>Зареєструватися</value></data>
+  <data name="Registering" xml:space="preserve"><value>Реєстрація...</value></data>
+  <data name="RegistrationAccepted" xml:space="preserve"><value>Реєстрацію прийнято. Перевірте електронну пошту для отримання подальших інструкцій.</value></data>
+  <data name="NoAccountYet" xml:space="preserve"><value>Ще не маєте облікового запису?</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="Save" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="Add" xml:space="preserve"><value>Додати</value></data>
+  <data name="Users" xml:space="preserve"><value>Користувачі</value></data>
+  <data name="Roles" xml:space="preserve"><value>Ролі</value></data>
+  <data name="CannotDeleteUser" xml:space="preserve"><value>Не вдалося видалити користувача</value></data>
+  <data name="CannotDeleteRole" xml:space="preserve"><value>Не вдалося видалити роль</value></data>
+  <data name="CannotCreateUser" xml:space="preserve"><value>Не вдалося створити користувача</value></data>
+  <data name="CannotCreateRole" xml:space="preserve"><value>Не вдалося створити роль</value></data>
+  <data name="CannotUpdateUser" xml:space="preserve"><value>Не вдалося оновити користувача</value></data>
+  <data name="CannotUpdateRole" xml:space="preserve"><value>Не вдалося оновити роль</value></data>
+  <data name="Name" xml:space="preserve"><value>Назва</value></data>
+  <data name="NameRequired" xml:space="preserve"><value>Введіть назву</value></data>
+  <data name="AddApplicationUser" xml:space="preserve"><value>Додати користувача застосунку</value></data>
+  <data name="EditApplicationUser" xml:space="preserve"><value>Редагувати користувача застосунку</value></data>
+  <data name="AddApplicationRole" xml:space="preserve"><value>Додати роль застосунку</value></data>
+  <data name="EditApplicationRole" xml:space="preserve"><value>Редагувати роль застосунку</value></data>
+  <data name="DeleteUserConfirmation" xml:space="preserve"><value>Ви впевнені, що хочете видалити цього користувача?</value></data>
+  <data name="DeleteRoleConfirmation" xml:space="preserve"><value>Ви впевнені, що хочете видалити цю роль?</value></data>
+  <data name="ResetPassword" xml:space="preserve"><value>Скинути пароль</value></data>
+  <data name="Reset" xml:space="preserve"><value>Скинути</value></data>
+  <data name="Resetting" xml:space="preserve"><value>Скидання...</value></data>
+  <data name="PasswordResetAccepted" xml:space="preserve"><value>Пароль скинуто. Перевірте електронну пошту для отримання подальших інструкцій.</value></data>
+  <data name="VerifyItIsYou" xml:space="preserve"><value>Підтвердьте свою особу</value></data>
+  <data name="VerificationCodeSent" xml:space="preserve"><value>Ми надіслали код підтвердження на адресу {0}. Введіть код із листа нижче.</value></data>
+  <data name="SecurityCodeSubmitFailed" xml:space="preserve"><value>Не вдалося надіслати код підтвердження. Спробуйте ще раз.</value></data>
+  <data name="Unauthorized" xml:space="preserve"><value>Доступ заборонено</value></data>
+  <data name="NotAuthorizedMessage" xml:space="preserve"><value>У вас немає дозволу на перегляд цієї сторінки.</value></data>
+  <data name="NotFound" xml:space="preserve"><value>Не знайдено</value></data>
+  <data name="PageUnavailable" xml:space="preserve"><value>Сторінка недоступна. Перепрошуємо.</value></data>
+  <data name="PageNotFoundMessage" xml:space="preserve"><value>Не вдалося знайти сторінку за вказаною адресою.</value></data>
+  <data name="GoToHomepage" xml:space="preserve"><value>Перейти на головну</value></data>
+  <data name="Profile" xml:space="preserve"><value>Профіль</value></data>
+  <data name="ChangePassword" xml:space="preserve"><value>Змінити пароль</value></data>
+  <data name="CannotChangePassword" xml:space="preserve"><value>Не вдалося змінити пароль</value></data>
+  <data name="PasswordChanged" xml:space="preserve"><value>Пароль змінено.</value></data>
+  <data name="OldPassword" xml:space="preserve"><value>Поточний пароль</value></data>
+  <data name="EnterCurrentPassword" xml:space="preserve"><value>Введіть поточний пароль</value></data>
+  <data name="NewPassword" xml:space="preserve"><value>Новий пароль</value></data>
+  <data name="EnterNewPassword" xml:space="preserve"><value>Введіть новий пароль</value></data>
+  <data name="ConfirmNewPassword" xml:space="preserve"><value>Підтвердьте новий пароль</value></data>
+  <data name="PasswordsShouldMatch" xml:space="preserve"><value>Паролі мають збігатися</value></data>
+  <data name="Logout" xml:space="preserve"><value>Вийти</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Вітаємо!</value></data>
+  <data name="LoginInstruction" xml:space="preserve"><value>Введіть дані для входу, щоб продовжити.</value></data>
+  <data name="ApplicationLogo" xml:space="preserve"><value>Логотип застосунку</value></data>
+  <data name="InvalidUserOrPassword" xml:space="preserve"><value>Неправильне ім'я користувача або пароль</value></data>
+  <data name="UserEmailNotConfirmed" xml:space="preserve"><value>Адресу електронної пошти користувача не підтверджено</value></data>
+  <data name="InvalidSecurityCode" xml:space="preserve"><value>Неправильний код безпеки</value></data>
+  <data name="RejoiningServer" xml:space="preserve"><value>Повторне підключення до сервера...</value></data>
+  <data name="RejoinFailedPrefix" xml:space="preserve"><value>Не вдалося підключитися. Наступна спроба через</value></data>
+  <data name="Seconds" xml:space="preserve"><value>с.</value></data>
+  <data name="FailedToRejoin" xml:space="preserve"><value>Не вдалося повторно підключитися.</value></data>
+  <data name="RetryOrReload" xml:space="preserve"><value>Спробуйте ще раз або оновіть сторінку.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Спробувати ще раз</value></data>
+  <data name="SessionPaused" xml:space="preserve"><value>Сервер призупинив сеанс.</value></data>
+  <data name="Resume" xml:space="preserve"><value>Відновити</value></data>
+  <data name="FailedToResumeSession" xml:space="preserve"><value>Не вдалося відновити сеанс.</value></data>
+  <data name="PleaseReloadPage" xml:space="preserve"><value>Оновіть сторінку.</value></data>
+  <data name="SurveyNav" xml:space="preserve"><value>Опитування</value></data>
+  <data name="SurveyTitle" xml:space="preserve"><value>Кольори особистості</value></data>
+  <data name="SurveyLead" xml:space="preserve"><value>Погляньте на себе та інших людей з різних перспектив.</value></data>
+  <data name="SurveyStory1" xml:space="preserve"><value>Кожен із нас привносить у світ власний спосіб мислення, відчуття та дії.</value></data>
+  <data name="SurveyStory2" xml:space="preserve"><value>У тій самій ситуації одна людина шукає нові можливості, інша уважно слухає, а ще інша впорядковує деталі або ухвалює рішення.</value></data>
+  <data name="SurveyStory3" xml:space="preserve"><value>Ці відмінності не обмежують нас жорсткими категоріями: ми змінюємося, навчаємося та реагуємо залежно від обставин.</value></data>
+  <data name="SurveyStory4" xml:space="preserve"><value>Кольори можуть стати початком розмови про те, що нам близьке, а не ярликом чи мірилом цінності.</value></data>
+  <data name="SurveyStory5" xml:space="preserve"><value>Незалежно від особистості, досвіду та поглядів на світ усі люди рівні й заслуговують на повагу.</value></data>
+  <data name="SurveyStory6" xml:space="preserve"><value>Зацікавленість собою та іншими допомагає помітити як наші відмінності, так і те, що нас об'єднує.</value></data>
+  <data name="SurveyIntro" xml:space="preserve"><value>У кожному наборі розташуйте чотири риси від найбільш до найменш відповідної вам. Ви можете перетягувати блоки з рисами або змінювати їхній порядок за допомогою стрілок. Підтвердьте порядок у кожному наборі.</value></data>
+  <data name="SurveyPrivacyNotice" xml:space="preserve"><value>Опитування анонімне. Відповіді залишаються лише в цьому сеансі й не зберігаються.</value></data>
+  <data name="SurveyRule" xml:space="preserve"><value>Перше місце отримує 4 бали, а четверте — 1 бал.</value></data>
+  <data name="SurveyProgress" xml:space="preserve"><value>Підтверджено наборів: {0} з {1}</value></data>
+  <data name="SurveyProgressLabel" xml:space="preserve"><value>Поступ опитування</value></data>
+  <data name="SurveyRowLabel" xml:space="preserve"><value>Набір рис {0}</value></data>
+  <data name="SurveyOrderInstruction" xml:space="preserve"><value>Перетягніть риси або скористайтеся стрілками, щоб розташувати їх від найбільш до найменш відповідної вам.</value></data>
+  <data name="SurveyRankLabel" xml:space="preserve"><value>Місце {0}</value></data>
+  <data name="SurveyMoveUp" xml:space="preserve"><value>Перемістити рису «{0}» вище</value></data>
+  <data name="SurveyMoveDown" xml:space="preserve"><value>Перемістити рису «{0}» нижче</value></data>
+  <data name="SurveyConfirmed" xml:space="preserve"><value>Підтверджено</value></data>
+  <data name="SurveyNeedsConfirmation" xml:space="preserve"><value>Потребує підтвердження</value></data>
+  <data name="SurveyConfirmedNote" xml:space="preserve"><value>Зміна порядку потребує повторного підтвердження.</value></data>
+  <data name="SurveyConfirmButton" xml:space="preserve"><value>Підтвердити порядок</value></data>
+  <data name="SurveyCompleteAllTraits" xml:space="preserve"><value>Заповніть усі риси</value></data>
+  <data name="SurveyViewReport" xml:space="preserve"><value>Переглянути звіт</value></data>
+  <data name="SurveyConfirmAllRowsDevelopment" xml:space="preserve"><value>Підтвердити всі набори (лише для розробки)</value></data>
+  <data name="SurveyReportTitle" xml:space="preserve"><value>Звіт опитування</value></data>
+  <data name="SurveyReportIncompleteTitle" xml:space="preserve"><value>Звіт буде доступний після підтвердження всіх наборів</value></data>
+  <data name="SurveyReportIncompleteMessage" xml:space="preserve"><value>Поверніться до опитування та підтвердьте порядок рис у кожному наборі.</value></data>
+  <data name="SurveyReturnToSurvey" xml:space="preserve"><value>Повернутися до опитування</value></data>
+  <data name="SurveyResultsTitle" xml:space="preserve"><value>Ваш результат</value></data>
+  <data name="SurveyDominantColor" xml:space="preserve"><value>Найвищий результат: {0}</value></data>
+  <data name="SurveyNoDominantColor" xml:space="preserve"><value>Найвищий результат однаковий для кількох кольорів — єдиного домінантного кольору немає.</value></data>
+  <data name="SurveyPoints" xml:space="preserve"><value>балів</value></data>
+  <data name="SurveyPercentage" xml:space="preserve"><value>результат</value></data>
+  <data name="SurveyRestart" xml:space="preserve"><value>Почати спочатку</value></data>
+  <data name="ColorRed" xml:space="preserve"><value>Червоний</value></data>
+  <data name="ColorBlue" xml:space="preserve"><value>Синій</value></data>
+  <data name="ColorYellow" xml:space="preserve"><value>Жовтий</value></data>
+  <data name="ColorGreen" xml:space="preserve"><value>Зелений</value></data>
+</root>
