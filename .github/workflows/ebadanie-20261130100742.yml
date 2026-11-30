@@ -10,7 +10,7 @@ env:
   AZURE_WEBAPP_NAME: ebadanie-20261130100742
   AZURE_WEBAPP_PACKAGE_PATH: ./published
   CONFIGURATION: Release
-  DOTNET_CORE_VERSION: 10.0.x
+  DOTNET_CORE_VERSION: 11.0.x
   WORKING_DIRECTORY: .
 jobs:
   build:
@@ -51,6 +51,12 @@ jobs:
         client-id: ${{ vars.ebadanie_20261130100742_CLIENT_ID_766D }}
         tenant-id: ${{ vars.ebadanie_20261130100742_TENANT_ID_4C8A }}
         subscription-id: ${{ vars.ebadanie_20261130100742_SUBSCRIPTION_ID_4C8A }}
+    - name: Configure .NET 11 runtime
+      uses: azure/cli@v2
+      with:
+        inlineScript: |
+          resourceGroup=$(az webapp show --name "$AZURE_WEBAPP_NAME" --query resourceGroup --output tsv)
+          az webapp config set --resource-group "$resourceGroup" --name "$AZURE_WEBAPP_NAME" --linux-fx-version "DOTNETCORE|11.0"
     - name: Deploy to Azure WebApp
       uses: azure/webapps-deploy@v2
       with:
