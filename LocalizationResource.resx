@@ -93,7 +93,12 @@
   <data name="SurveyNav" xml:space="preserve"><value>Survey</value></data>
   <data name="SurveyTitle" xml:space="preserve"><value>Personality colors</value></data>
   <data name="SurveyLead" xml:space="preserve"><value>Look at yourself and others from different perspectives.</value></data>
-  <data name="SurveyStory" xml:space="preserve"><value>Each of us brings a particular way of thinking, feeling, and acting to the world. In the same situation, one person may seek new possibilities, another listen carefully, and someone else organize the details or make a decision. These differences do not confine us to fixed categories: we change, learn, and respond to our circumstances. Colors can be a starting point for a conversation about what feels familiar, not a label or a measure of worth. Whatever our personalities, experiences, or ways of seeing the world, all people are equal and deserve respect. Curiosity about ourselves and others helps us notice both what makes us different and what connects us.</value></data>
+  <data name="SurveyStory1" xml:space="preserve"><value>Each of us brings a particular way of thinking, feeling, and acting to the world.</value></data>
+  <data name="SurveyStory2" xml:space="preserve"><value>In the same situation, one person may seek new possibilities, another listen carefully, and someone else organize the details or make a decision.</value></data>
+  <data name="SurveyStory3" xml:space="preserve"><value>These differences do not confine us to fixed categories: we change, learn, and respond to our circumstances.</value></data>
+  <data name="SurveyStory4" xml:space="preserve"><value>Colors can be a starting point for a conversation about what feels familiar, not a label or a measure of worth.</value></data>
+  <data name="SurveyStory5" xml:space="preserve"><value>Whatever our personalities, experiences, or ways of seeing the world, all people are equal and deserve respect.</value></data>
+  <data name="SurveyStory6" xml:space="preserve"><value>Curiosity about ourselves and others helps us notice both what makes us different and what connects us.</value></data>
   <data name="SurveyIntro" xml:space="preserve"><value>In each set, order the four traits from most to least like you. You can drag the trait blocks or use the arrows to change their order. Confirm the order in each set.</value></data>
   <data name="SurveyPrivacyNotice" xml:space="preserve"><value>This survey is anonymous. Your answers stay in this session and are not saved.</value></data>
   <data name="SurveyRule" xml:space="preserve"><value>Your top-ranked trait earns 4 points and the fourth-ranked trait earns 1 point.</value></data>

@@ -23,17 +23,20 @@
             </div>
             <img class="survey-hero-illustration" src="images/personality-hero.png" alt="" aria-hidden="true" />
         </div>
-        <p class="survey-story">@L["SurveyStory"]</p>
-        <section class="survey-progress" aria-live="polite">
-            <span>@L["SurveyProgress", _confirmedCount, _rows.Count]</span>
-            <progress value="@_confirmedCount" max="@_rows.Count" aria-label="@L["SurveyProgressLabel"]"></progress>
-        </section>
-        <p class="survey-instruction">@L["SurveyIntro"]</p>
+        <div class="survey-story">
+            <p>@L["SurveyStory1"]</p>
+            <p>@L["SurveyStory2"]</p>
+            <p>@L["SurveyStory3"]</p>
+            <p>@L["SurveyStory4"]</p>
+            <p>@L["SurveyStory5"]</p>
+            <p>@L["SurveyStory6"]</p>
+        </div>
+        <div class="survey-separator" aria-hidden="true"></div>
+        <p class="survey-instruction">@L["SurveyIntro"] @L["SurveyRule"]</p>
         <p class="survey-privacy">
             <RadzenIcon Icon="lock_outline" aria-hidden="true" />
             <span>@L["SurveyPrivacyNotice"]</span>
         </p>
-        <p class="survey-rule">@L["SurveyRule"]</p>
     </header>
 
     <div class="survey-report-actions">
@@ -53,6 +56,11 @@
             </button>
         }
     </div>
+
+    <section class="survey-progress" aria-live="polite">
+        <span>@L["SurveyProgress", _confirmedCount, _rows.Count]</span>
+        <progress value="@_confirmedCount" max="@_rows.Count" aria-label="@L["SurveyProgressLabel"]"></progress>
+    </section>
 
     <div class="survey-rows">
         @for (var rowIndex = 0; rowIndex < _rows.Count; rowIndex++)

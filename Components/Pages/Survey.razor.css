@@ -1,4 +1,5 @@
 .survey-page {
+    --survey-progress-fill: linear-gradient(90deg, var(--app-brand-background, #0078d4), #6c63e8);
     width: 100%;
     max-width: 860px;
     margin: 0 auto;
@@ -41,7 +42,20 @@
 }
 
 .survey-story {
+    display: grid;
+    gap: 0.75rem;
     margin: 1.5rem 0 0;
+}
+
+.survey-story p {
+    margin: 0;
+}
+
+.survey-separator {
+    height: 0.65rem;
+    margin: 2rem 0 1.5rem;
+    border-radius: 999px;
+    background: var(--survey-progress-fill);
 }
 
 .survey-instruction {
@@ -65,8 +79,7 @@
     }
 }
 
-.survey-privacy,
-.survey-rule {
+.survey-privacy {
     display: flex;
     align-items: flex-start;
     gap: 0.55rem;
@@ -86,19 +99,11 @@
     flex: 0 0 auto;
 }
 
-.survey-rule {
-    font-weight: 600;
-}
-
 .survey-progress {
     display: grid;
     gap: 0.5rem;
     margin: 1.25rem 0;
     font-size: 0.95rem;
-}
-
-.survey-header .survey-progress {
-    margin: 2rem 0 1.5rem;
 }
 
 .survey-progress progress {
@@ -118,12 +123,12 @@
 
 .survey-progress progress::-webkit-progress-value {
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--app-brand-background, #0078d4), #6c63e8);
+    background: var(--survey-progress-fill);
 }
 
 .survey-progress progress::-moz-progress-bar {
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--app-brand-background, #0078d4), #6c63e8);
+    background: var(--survey-progress-fill);
 }
 
 .survey-rows {
