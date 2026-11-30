@@ -132,6 +132,7 @@
 .survey-recommendation {
     margin: 1.5rem 0;
     padding: 1.25rem;
+    container-type: inline-size;
     border: 1px solid var(--profile-accent);
     border-radius: var(--app-radius-card, 16px);
     background: var(--app-surface-background, var(--app-glass-solid, #fff));
@@ -156,6 +157,19 @@
     width: 2.25rem;
     height: 2rem;
     margin: 0;
+}
+
+.survey-recommendation-traits {
+    display: grid;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.survey-recommendation-illustration {
+    display: block;
+    width: min(100%, 15rem);
+    height: auto;
+    margin: 0 auto;
 }
 
 .survey-recommendation p,
@@ -275,6 +289,13 @@
     .survey-report-incomplete,
     .survey-results {
         padding: 1.25rem;
+    }
+}
+
+@container (min-width: 34rem) {
+    .survey-recommendation-traits {
+        grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+        gap: 1.5rem;
     }
 }
 

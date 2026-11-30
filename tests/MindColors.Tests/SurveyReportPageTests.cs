@@ -110,6 +110,7 @@ public sealed class SurveyReportPageTests
             Assert.Contains(fallback, html);
             Assert.DoesNotContain(dominant, html);
             Assert.Contains("class=\"survey-score-art survey-recommendation-mark color-red\" aria-hidden=\"true\"", html);
+            Assert.Contains("src=\"images/survey-profile-red.svg\"", html);
         }
         finally
         {
@@ -146,6 +147,7 @@ public sealed class SurveyReportPageTests
 
         Assert.Contains($"class=\"survey-recommendation color-{cssColor}\"", html);
         Assert.Contains($"class=\"survey-score-art survey-recommendation-mark color-{cssColor}\"", html);
+        Assert.Matches($"(?s)class=\"survey-recommendation-traits\"[^>]*>\\s*<img class=\"survey-recommendation-illustration\" src=\"images/survey-profile-{cssColor}\\.svg\" alt(?:=\"\")? aria-hidden=\"true\"[^>]*>\\s*<div[^>]*>\\s*<h4[^>]*>.*?</h4>\\s*<ul[^>]*>\\s*<li", html);
     }
 
     [Theory]

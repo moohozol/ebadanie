@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" fill="none">
+  <defs>
+    <linearGradient id="green" x1="36" y1="25" x2="195" y2="158" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d8efd1"/>
+      <stop offset=".55" stop-color="#67b58e"/>
+      <stop offset="1" stop-color="#66aaa9"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="49" y1="37" x2="181" y2="147" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#c5ebd7" stop-opacity=".4"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7"/>
+      <feOffset dy="7"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <ellipse cx="120" cy="169" rx="86" ry="11" fill="#67b58e" opacity=".15"/>
+  <path d="M40 104C24 72 51 36 83 36c20 0 29 10 47 4 35-12 68 7 70 39 3 33-22 49-46 61-30 14-96-1-114-36Z" fill="url(#green)" opacity=".34"/>
+  <circle cx="190" cy="51" r="12" fill="#67b58e" opacity=".36"/>
+  <circle cx="48" cy="137" r="9" fill="#67b58e" opacity=".36"/>
+  <g filter="url(#shadow)">
+    <path d="M52 74c0-22 19-40 43-40s43 18 43 40-19 40-43 40h-4l-17 13 3-17C62 103 52 90 52 74Z" fill="url(#glass)" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
+    <path d="M101 104c0-22 19-40 43-40s43 18 43 40c0 15-10 29-24 35l3 15-16-11h-6c-24 0-43-17-43-39Z" fill="url(#green)" fill-opacity=".58" stroke="#fff" stroke-opacity=".72" stroke-width="2"/>
+    <path d="M72 75h44M72 87h30" stroke="#67b58e" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>
+    <path d="M123 105c5-7 11-10 18-10s13 3 18 10" stroke="#fff" stroke-opacity=".85" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="141" cy="114" r="4" fill="#fff" opacity=".8"/>
+  </g>
+</svg>

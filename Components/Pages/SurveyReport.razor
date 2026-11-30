@@ -81,13 +81,18 @@
             {
                 <article class="survey-recommendation @GetColorClass(recommendation.Color)">
                     <h3><span class="survey-score-art survey-recommendation-mark @GetColorClass(recommendation.Color)" aria-hidden="true"></span>@GetColorName(recommendation.Color)</h3>
-                    <h4>@(recommendation.Weight == 4 ? L["SurveyRecommendationDominantTraits"] : L["SurveyRecommendationTraits", recommendation.Weight])</h4>
-                    <ul>
-                        @foreach (var trait in recommendation.Traits)
-                        {
-                            <li>@trait.Text</li>
-                        }
-                    </ul>
+                    <div class="survey-recommendation-traits">
+                        <img class="survey-recommendation-illustration" src="@($"images/survey-profile-{recommendation.Color.ToString().ToLowerInvariant()}.svg")" alt="" aria-hidden="true" />
+                        <div>
+                            <h4>@(recommendation.Weight == 4 ? L["SurveyRecommendationDominantTraits"] : L["SurveyRecommendationTraits", recommendation.Weight])</h4>
+                            <ul>
+                                @foreach (var trait in recommendation.Traits)
+                                {
+                                    <li>@trait.Text</li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
                     <h4>@L["SurveyRecommendationDescriptions"]</h4>
                     @foreach (var trait in recommendation.Traits)
                     {
