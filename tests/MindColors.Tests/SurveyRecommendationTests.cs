@@ -1,4 +1,5 @@
 using MindColors.Features.Survey;
+using System.Text.RegularExpressions;
 using Xunit;
 
 namespace MindColors.Tests;
@@ -16,13 +17,17 @@ public sealed class SurveyRecommendationTests
         Assert.Equal(60, descriptions.Count);
         Assert.All(descriptions.Values, value =>
         {
-            Assert.False(string.IsNullOrWhiteSpace(value["3"]));
-            Assert.False(string.IsNullOrWhiteSpace(value["4"]));
+            foreach (var weight in new[] { "3", "4" })
+            {
+                var text = value[weight];
+                Assert.False(string.IsNullOrWhiteSpace(text));
+                Assert.InRange(Regex.Matches(text, @"[.!?](?=\s|$)").Count, 3, 5);
+            }
         });
         if (language == "pl")
         {
-            Assert.Equal("Lubisz konkurować.", descriptions["competing"]["4"]);
-            Assert.Equal("Zwykle konkurujesz z innymi.", descriptions["competing"]["3"]);
+            Assert.Contains("lubisz konkurować.", descriptions["competing"]["4"]);
+            Assert.Contains("zwykle konkurujesz z innymi.", descriptions["competing"]["3"]);
         }
     }
 

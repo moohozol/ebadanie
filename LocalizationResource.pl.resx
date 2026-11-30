@@ -133,7 +133,8 @@
   <data name="SurveyNoDominantColor" xml:space="preserve"><value>Masz remis na najwyższym wyniku — nie ma jednego dominującego koloru.</value></data>
   <data name="SurveyPoints" xml:space="preserve"><value>punktów</value></data>
   <data name="SurveyPercentage" xml:space="preserve"><value>wynik</value></data>
-  <data name="SurveyRecommendationsTitle" xml:space="preserve"><value>Opisy Twoich cech</value></data>
+  <data name="SurveyRecommendationsTitle" xml:space="preserve"><value>Interpretacja wyników</value></data>
+  <data name="SurveyRecommendationDominantTraits" xml:space="preserve"><value>Cechy, które postrzegasz u siebie jako dominujące</value></data>
   <data name="SurveyRecommendationTraits" xml:space="preserve"><value>Cechy ocenione na {0} punkty:</value></data>
   <data name="SurveyRecommendationDescriptions" xml:space="preserve"><value>Opisy</value></data>
   <data name="SurveyScoreLevel" xml:space="preserve"><value>Poziom: {0}</value></data>

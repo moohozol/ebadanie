@@ -135,7 +135,8 @@
   <data name="SurveyNoDominantColor" xml:space="preserve"><value>Найвищий результат однаковий для кількох кольорів — єдиного домінантного кольору немає.</value></data>
   <data name="SurveyPoints" xml:space="preserve"><value>балів</value></data>
   <data name="SurveyPercentage" xml:space="preserve"><value>результат</value></data>
-  <data name="SurveyRecommendationsTitle" xml:space="preserve"><value>Описи ваших рис</value></data>
+  <data name="SurveyRecommendationsTitle" xml:space="preserve"><value>Інтерпретація результатів</value></data>
+  <data name="SurveyRecommendationDominantTraits" xml:space="preserve"><value>Риси, які ви вважаєте домінантними у себе</value></data>
   <data name="SurveyRecommendationTraits" xml:space="preserve"><value>Риси, оцінені на {0} бали:</value></data>
   <data name="SurveyRecommendationDescriptions" xml:space="preserve"><value>Описи</value></data>
   <data name="SurveyScoreLevel" xml:space="preserve"><value>Рівень: {0}</value></data>

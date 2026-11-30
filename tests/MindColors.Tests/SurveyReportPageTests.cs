@@ -15,10 +15,10 @@ namespace MindColors.Tests;
 public sealed class SurveyReportPageTests
 {
     [Theory]
-    [InlineData("pl", "Raport z badania kwestionariuszem Kolory osobowości", "Poznaj swój wynik i spójrz na siebie oraz innych ludzi z różnych perspektyw.", "Poziom: Niski", "Poziom: Średni", "Poziom: Wysoki")]
-    [InlineData("en", "Personality colors questionnaire report", "Explore your results and look at yourself and others from different perspectives.", "Level: Low", "Level: Medium", "Level: High")]
-    [InlineData("uk", "Звіт за опитувальником Кольори особистості", "Ознайомтеся зі своїм результатом і погляньте на себе та інших людей з різних перспектив.", "Рівень: Низький", "Рівень: Середній", "Рівень: Високий")]
-    public async Task CompletedReportRendersLocalizedHeroAndResults(string language, string title, string lead, string low, string medium, string high)
+    [InlineData("pl", "Raport z badania kwestionariuszem Kolory osobowości", "Poznaj swój wynik i spójrz na siebie oraz innych ludzi z różnych perspektyw.", "Poziom: Niski", "Poziom: Średni", "Poziom: Wysoki", "Interpretacja wyników", "Cechy, które postrzegasz u siebie jako dominujące")]
+    [InlineData("en", "Personality colors questionnaire report", "Explore your results and look at yourself and others from different perspectives.", "Level: Low", "Level: Medium", "Level: High", "Interpreting your results", "Traits you see as dominant in yourself")]
+    [InlineData("uk", "Звіт за опитувальником Кольори особистості", "Ознайомтеся зі своїм результатом і погляньте на себе та інших людей з різних перспектив.", "Рівень: Низький", "Рівень: Середній", "Рівень: Високий", "Інтерпретація результатів", "Риси, які ви вважаєте домінантними у себе")]
+    public async Task CompletedReportRendersLocalizedHeroAndResults(string language, string title, string lead, string low, string medium, string high, string interpretation, string dominantTraits)
     {
         var previousCulture = CultureInfo.CurrentUICulture;
         try
@@ -47,6 +47,10 @@ public sealed class SurveyReportPageTests
 
             Assert.Contains(title, html);
             Assert.Contains(lead, html);
+            Assert.Contains(interpretation, html);
+            Assert.Contains(dominantTraits, html);
+            Assert.Matches("class=\"survey-score-art survey-recommendation-mark color-red\" aria-hidden=\"true\"", html);
+            Assert.Matches("class=\"survey-score-art survey-recommendation-mark color-blue\" aria-hidden=\"true\"", html);
             Assert.Matches("class=\"survey-report-image\" src=\"images/report-hero.svg\" alt(?:=\"\")? aria-hidden=\"true\"", html);
             Assert.Contains("class=\"survey-results\"", html);
             Assert.Equal(4, html.Split("class=\"survey-score color-", StringSplitOptions.None).Length - 1);
@@ -63,6 +67,49 @@ public sealed class SurveyReportPageTests
             Assert.Contains(definition.Rows[0].Traits.Single(trait => trait.Color == SurveyColor.Red).Text, html);
             Assert.Contains(descriptions["competing"]["4"], html);
             Assert.DoesNotContain(descriptions["competing"]["3"], html);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previousCulture;
+        }
+    }
+
+    [Theory]
+    [InlineData("pl", "Cechy ocenione na 3 punkty:", "Cechy, które postrzegasz u siebie jako dominujące")]
+    [InlineData("en", "Traits ranked 3 points:", "Traits you see as dominant in yourself")]
+    [InlineData("uk", "Риси, оцінені на 3 бали:", "Риси, які ви вважаєте домінантними у себе")]
+    public async Task FallbackTraitsUseTheWeightThreeHeading(string language, string fallback, string dominant)
+    {
+        var previousCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+            var definition = SurveyDataLoader.Load(Path.Combine(AppContext.BaseDirectory, "SurveyData", $"survey.{language}.json"));
+            var flow = new SurveyFlowState();
+            flow.StartOrResume(language, definition);
+            for (var index = 0; index < definition.Rows.Count; index++)
+            {
+                var row = definition.Rows[index];
+                var others = new[] { SurveyColor.Blue, SurveyColor.Yellow, SurveyColor.Green };
+                var colors = new[] { others[index % 3], SurveyColor.Red, others[(index + 1) % 3], others[(index + 2) % 3] };
+                var traits = row.Traits.ToDictionary(trait => trait.Color);
+                flow.Session.SetRanking(row.Id, colors.Select(color => traits[color].Id).ToArray());
+                flow.Session.ConfirmRow(row.Id);
+            }
+
+            await using var services = new ServiceCollection()
+                .AddLogging()
+                .AddLocalization()
+                .AddSingleton(flow)
+                .AddSingleton<IWebHostEnvironment>(new TestEnvironment())
+                .AddSingleton<NavigationManager, TestNavigationManager>()
+                .BuildServiceProvider();
+            await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+            var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
+                (await renderer.RenderComponentAsync<SurveyReport>()).ToHtmlString()));
+            Assert.Contains(fallback, html);
+            Assert.DoesNotContain(dominant, html);
+            Assert.Contains("class=\"survey-score-art survey-recommendation-mark color-red\" aria-hidden=\"true\"", html);
         }
         finally
         {
