@@ -12,7 +12,7 @@
 .survey-hero {
     display: grid;
     align-items: center;
-    gap: 0.5rem;
+    gap: 1.25rem;
 }
 
 .survey-hero h1 {
@@ -36,15 +36,22 @@
     line-height: 1.55;
 }
 
-.survey-intro,
-.survey-instruction {
+.survey-intro {
     max-width: 68ch;
+}
+
+.survey-story {
+    margin: 1.5rem 0 0;
+}
+
+.survey-instruction {
+    margin: 0;
 }
 
 @media (min-width: 900px) {
     .survey-hero {
         grid-template-columns: minmax(0, 7fr) minmax(14rem, 3fr);
-        gap: 0;
+        gap: 1.5rem;
     }
 
     .survey-hero-content {
@@ -63,7 +70,7 @@
     display: flex;
     align-items: flex-start;
     gap: 0.55rem;
-    margin: 0.75rem 0 0;
+    margin: 1.5rem 0 0;
     font-size: 0.95rem;
 }
 
@@ -88,6 +95,10 @@
     gap: 0.5rem;
     margin: 1.25rem 0;
     font-size: 0.95rem;
+}
+
+.survey-header .survey-progress {
+    margin: 2rem 0 1.5rem;
 }
 
 .survey-progress progress {

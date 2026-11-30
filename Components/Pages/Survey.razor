@@ -24,6 +24,10 @@
             <img class="survey-hero-illustration" src="images/personality-hero.png" alt="" aria-hidden="true" />
         </div>
         <p class="survey-story">@L["SurveyStory"]</p>
+        <section class="survey-progress" aria-live="polite">
+            <span>@L["SurveyProgress", _confirmedCount, _rows.Count]</span>
+            <progress value="@_confirmedCount" max="@_rows.Count" aria-label="@L["SurveyProgressLabel"]"></progress>
+        </section>
         <p class="survey-instruction">@L["SurveyIntro"]</p>
         <p class="survey-privacy">
             <RadzenIcon Icon="lock_outline" aria-hidden="true" />
@@ -49,11 +53,6 @@
             </button>
         }
     </div>
-
-    <section class="survey-progress" aria-live="polite">
-        <span>@L["SurveyProgress", _confirmedCount, _rows.Count]</span>
-        <progress value="@_confirmedCount" max="@_rows.Count" aria-label="@L["SurveyProgressLabel"]"></progress>
-    </section>
 
     <div class="survey-rows">
         @for (var rowIndex = 0; rowIndex < _rows.Count; rowIndex++)
