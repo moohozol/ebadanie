@@ -4,12 +4,14 @@
 @inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
 
 <PageTitle>@L["NotFound"]</PageTitle>
-<RadzenRow AlignItems="Radzen.AlignItems.Center">
-    <RadzenColumn Size="12">
-        <RadzenText TextStyle="Radzen.Blazor.TextStyle.DisplayH4" class="rz-mt-6 rz-mt-md-12 rz-pt-md-12 rz-mx-auto" Text="@(L["PageUnavailable"])" TextAlign="Radzen.TextAlign.Center" />
-        <RadzenText Text="@(L["PageNotFoundMessage"])" TextStyle="Radzen.Blazor.TextStyle.Subtitle1" class="rz-mb-4 rz-mb-sm-12" TextAlign="Radzen.TextAlign.Center" />
-        <RadzenText TextStyle="Radzen.Blazor.TextStyle.Body1" class="rz-mb-4 rz-mb-sm-12" TextAlign="Radzen.TextAlign.Center">
-            <RadzenLink Path="/" Text="@(L["GoToHomepage"])" />
-        </RadzenText>
-    </RadzenColumn>
-</RadzenRow>
+<main class="not-found-page">
+    <div class="not-found-card app-glass-surface">
+        <img class="not-found-image" src="images/not-found.svg" alt="" aria-hidden="true" />
+        <div class="not-found-content">
+            <p class="not-found-code">404</p>
+            <h1>@L["PageUnavailable"]</h1>
+            <p class="not-found-message">@L["PageNotFoundMessage"]</p>
+            <a class="not-found-home" href="/">@L["GoToHomepage"] <span aria-hidden="true">→</span></a>
+        </div>
+    </div>
+</main>

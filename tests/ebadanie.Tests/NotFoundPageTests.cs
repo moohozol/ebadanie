@@ -1,0 +1,129 @@
+using System.Globalization;
+using System.Diagnostics;
+using System.Net;
+using System.Net.Sockets;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Web;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Xunit;
+using NotFoundPage = MindColors.Components.Pages.NotFound;
+
+namespace MindColors.Tests;
+
+public sealed class NotFoundPageTests
+{
+    [Theory]
+    [InlineData("pl", "Ta strona jest niedostępna. Przepraszamy.", "Przejdź do strony głównej")]
+    [InlineData("en", "The page isn't available. Sorry about that.", "Go to homepage")]
+    [InlineData("uk", "Сторінка недоступна. Перепрошуємо.", "Перейти на головну")]
+    public async Task PageRendersLocalizedMessageAndHomeLink(string language, string message, string home)
+    {
+        var previousCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+            await using var services = new ServiceCollection().AddLogging().AddLocalization().BuildServiceProvider();
+            await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+
+            var html = await renderer.Dispatcher.InvokeAsync(async () =>
+                (await renderer.RenderComponentAsync<NotFoundPage>()).ToHtmlString());
+            html = WebUtility.HtmlDecode(html);
+
+            Assert.Contains(message, html);
+            Assert.Contains(home, html);
+            Assert.Contains("href=\"/\"", html);
+            Assert.Contains("src=\"images/not-found.svg\"", html);
+            Assert.Contains("aria-hidden=\"true\"", html);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previousCulture;
+        }
+    }
+
+    [Fact]
+    public void NotFoundRouteAllowsAnonymousAccess()
+    {
+        Assert.Contains(typeof(NotFoundPage).GetCustomAttributes(typeof(RouteAttribute), false).Cast<RouteAttribute>(),
+            route => route.Template == "/not-found");
+        Assert.True(Attribute.IsDefined(typeof(NotFoundPage), typeof(AllowAnonymousAttribute)));
+    }
+
+    [Fact]
+    public async Task UnknownRouteReturnsLocalized404AndHomeIsAccessibleAnonymously()
+    {
+        var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        var port = ((IPEndPoint)listener.LocalEndpoint).Port;
+        listener.Stop();
+
+        var database = Path.Combine(Path.GetTempPath(), $"mindcolors-404-{Guid.NewGuid():N}.db");
+        var startInfo = new ProcessStartInfo("dotnet")
+        {
+            WorkingDirectory = AppContext.BaseDirectory,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        };
+        startInfo.ArgumentList.Add(typeof(NotFoundPage).Assembly.Location);
+        startInfo.ArgumentList.Add("--urls");
+        startInfo.ArgumentList.Add($"http://127.0.0.1:{port}");
+        startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = "Development";
+        startInfo.Environment["ConnectionStrings__MindColorsConnection"] = $"Data Source={database}";
+
+        using var server = Process.Start(startInfo)!;
+        var output = server.StandardOutput.ReadToEndAsync();
+        var errors = server.StandardError.ReadToEndAsync();
+        try
+        {
+            using var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })
+            {
+                BaseAddress = new Uri($"http://127.0.0.1:{port}")
+            };
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+            while (true)
+            {
+                if (server.HasExited)
+                    throw new InvalidOperationException($"App exited during startup: {await output}\n{await errors}");
+
+                try
+                {
+                    using var ready = await client.GetAsync("/", timeout.Token);
+                    break;
+                }
+                catch (HttpRequestException) when (!timeout.IsCancellationRequested)
+                {
+                    await Task.Delay(100, timeout.Token);
+                }
+            }
+
+            using var request = new HttpRequestMessage(HttpMethod.Get, "/missing-page?example=1");
+            request.Headers.AcceptLanguage.ParseAdd("en");
+            using var response = await client.SendAsync(request, timeout.Token);
+            var html = WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync(timeout.Token));
+
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+            Assert.Contains("The page isn't available. Sorry about that.", html);
+            Assert.Contains("href=\"/\"", html);
+            Assert.Contains("Go to homepage", html);
+
+            using var home = await client.GetAsync("/", timeout.Token);
+            Assert.Equal(HttpStatusCode.OK, home.StatusCode);
+            using var page = await client.GetAsync("/not-found", timeout.Token);
+            Assert.Equal(HttpStatusCode.OK, page.StatusCode);
+        }
+        finally
+        {
+            if (!server.HasExited)
+                server.Kill(entireProcessTree: true);
+            await server.WaitForExitAsync();
+            await Task.WhenAll(output, errors);
+            File.Delete(database);
+            File.Delete(database + "-shm");
+            File.Delete(database + "-wal");
+        }
+    }
+}
