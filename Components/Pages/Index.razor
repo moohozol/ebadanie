@@ -1,34 +1,32 @@
-@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
 @page "/"
-
 @attribute [AllowAnonymous]
-<PageTitle>@L["Home"]</PageTitle>
-<RadzenRow Gap="5" RowGap="5">
-    <RadzenColumn Size="12">
-        <RadzenText Text="@(L["WelcomeToYourNewApp"])" TextStyle="Radzen.Blazor.TextStyle.DisplayH2" TagName="Radzen.Blazor.TagName.Auto"></RadzenText>
-        <RadzenText Text="@(L["YourSuccessIsOurBiggestPriority"])" TextStyle="Radzen.Blazor.TextStyle.H4" TagName="Radzen.Blazor.TagName.H2" class="mt-5"></RadzenText>
-        <RadzenText Text="@(L["AppDescription"])" TextStyle="Radzen.Blazor.TextStyle.Body1" TagName="Radzen.Blazor.TagName.Auto" class="mt-4" Style="font-size: 20px; line-height: 24px"></RadzenText>
-        <RadzenText Text="@(L["EasyToSetup"])" TextStyle="Radzen.Blazor.TextStyle.Body1" TagName="Radzen.Blazor.TagName.Auto" class="mt-3" Style="font-size: 20px; line-height: 24px"></RadzenText>
-        <RadzenCard Style="margin-top: 40px; padding: 20px 40px 40px;">
-            <RadzenRow>
-                <RadzenColumn Size="12" SizeMD="4">
-                    <RadzenIcon Icon="smart_button" Style="margin-top: 20px; width: 48px; height: 48px; font-size: 48px; color: var(--rz-text-title-color);"></RadzenIcon>
-                    <RadzenText Text="@(L["LearnFundamentals"])" TextStyle="Radzen.Blazor.TextStyle.DisplayH6" TagName="Radzen.Blazor.TagName.H3"></RadzenText>
-                    <RadzenLink Text="@(L["Documentation"])" Path="https://www.radzen.com/blazor-studio/documentation/" Icon="east" Target="_blank" Style="font-size: 18px"></RadzenLink>
-                    <RadzenLink Text="@(L["Videos"])" Path="https://youtube.com/playlist?list=PLQyJPeb3xHcBij_RbHD__2TOo8Jv5HQVc" Icon="east" Target="_blank" Style="display: block; font-size: 18px"></RadzenLink>
-                </RadzenColumn>
-                <RadzenColumn Size="12" SizeMD="4">
-                    <RadzenIcon Icon="code" Style="margin-top: 20px; width: 48px; height: 48px; font-size: 48px; color: var(--rz-text-title-color);"></RadzenIcon>
-                    <RadzenText Text="@(L["RadzenComponents"])" TextStyle="Radzen.Blazor.TextStyle.DisplayH6" TagName="Radzen.Blazor.TagName.H3"></RadzenText>
-                    <RadzenLink Text="@(L["Demos"])" Path="https://blazor.radzen.com" Icon="east" Target="_blank" Style="font-size: 18px"></RadzenLink>
-                </RadzenColumn>
-                <RadzenColumn Size="12" SizeMD="4">
-                    <RadzenIcon Icon="people_outline" Style="margin-top: 20px; width: 48px; height: 48px; font-size: 48px; color: var(--rz-text-title-color);"></RadzenIcon>
-                    <RadzenText Text="@(L["RadzenCommunity"])" TextStyle="Radzen.Blazor.TextStyle.DisplayH6" TagName="Radzen.Blazor.TagName.H3"></RadzenText>
-                    <RadzenLink Text="@(L["RadzenForums"])" Path="https://forum.radzen.com/c/radzen-blazor-studio/12" Icon="east" Target="_blank" Style="font-size: 18px"></RadzenLink>
-                </RadzenColumn>
-            </RadzenRow>
-        </RadzenCard>
-    </RadzenColumn>
-</RadzenRow>
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
 
+<PageTitle>@L["Home"]</PageTitle>
+
+<main class="home-page">
+    <header class="home-hero">
+        <div class="home-hero-content">
+            <h1>@L["HomeHeroTitle"]</h1>
+            <p class="home-hero-lead">@L["HomeHeroLead"]</p>
+            <p class="home-hero-story">@L["HomeHeroStory"]</p>
+        </div>
+        <img class="home-hero-image" src="images/personality-hero.png" alt="" aria-hidden="true" />
+    </header>
+
+    <section class="home-questionnaires" aria-labelledby="home-questionnaires-title">
+        <h2 id="home-questionnaires-title">@L["HomeQuestionnairesTitle"]</h2>
+        <div class="home-questionnaire-grid">
+            <article class="home-questionnaire-card app-glass-surface">
+                <img class="home-card-image" src="images/personality-hero.png" alt="" aria-hidden="true" loading="lazy" />
+                <div class="home-card-content">
+                    <h3>@L["SurveyTitle"]</h3>
+                    <p>@L["HomeSurveyDescription"]</p>
+                    <a class="home-card-link" href="survey">
+                        @L["HomeSurveyLink"] <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>

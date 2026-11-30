@@ -5,6 +5,12 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Home" xml:space="preserve"><value>Home</value></data>
+  <data name="HomeHeroTitle" xml:space="preserve"><value>A space for deeper understanding</value></data>
+  <data name="HomeHeroLead" xml:space="preserve"><value>Tools that support the work of psychologists and therapists.</value></data>
+  <data name="HomeHeroStory" xml:space="preserve"><value>Each person sees the world from their own perspective. Questionnaires and assessments can help us appreciate these different viewpoints, understand ourselves and others better, and start a meaningful conversation.</value></data>
+  <data name="HomeQuestionnairesTitle" xml:space="preserve"><value>Questionnaires</value></data>
+  <data name="HomeSurveyDescription" xml:space="preserve"><value>Explore different personality traits and discover which feel closest to you.</value></data>
+  <data name="HomeSurveyLink" xml:space="preserve"><value>Go to questionnaire</value></data>
   <data name="SidebarDescription" xml:space="preserve"><value>Questionnaires for professionals</value></data>
   <data name="WelcomeToYourNewApp" xml:space="preserve"><value>Welcome to your new app</value></data>
   <data name="YourSuccessIsOurBiggestPriority" xml:space="preserve"><value>Your Success Is Our Biggest Priority</value></data>

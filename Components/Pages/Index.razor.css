@@ -1,0 +1,139 @@
+.home-page {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding-bottom: 3rem;
+}
+
+.home-hero {
+    display: grid;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 0 2.5rem;
+}
+
+.home-hero-content {
+    min-width: 0;
+}
+
+.home-hero h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.15rem, 5vw, 3.25rem);
+    line-height: 1.12;
+}
+
+.home-hero-lead {
+    margin: 0 0 1rem;
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
+    line-height: 1.45;
+}
+
+.home-hero-story {
+    max-width: 58ch;
+    margin: 0;
+    line-height: 1.65;
+}
+
+.home-hero-image {
+    display: block;
+    width: min(100%, 34rem);
+    height: auto;
+    margin: 0 auto;
+}
+
+.home-questionnaires {
+    padding-top: 0.5rem;
+}
+
+.home-questionnaires h2 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.6rem, 3vw, 2rem);
+}
+
+.home-questionnaire-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+    gap: 1.25rem;
+}
+
+.home-questionnaire-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border: 1px solid var(--app-glass-border, var(--rz-border-color, #d1d1d1));
+}
+
+.home-card-image {
+    display: block;
+    width: min(40%, 11rem);
+    height: auto;
+    flex: 0 0 auto;
+}
+
+.home-card-content {
+    min-width: 0;
+}
+
+.home-card-content h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.3rem;
+}
+
+.home-card-content p {
+    margin: 0 0 1rem;
+    line-height: 1.55;
+}
+
+.home-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--app-radius-medium, 8px);
+    color: var(--app-brand-on-background, #fff);
+    background: var(--app-brand-background, #0078d4);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.home-card-link:hover {
+    color: var(--app-brand-on-background, #fff);
+    background: var(--app-brand-hover, #106ebe);
+}
+
+.home-card-link:focus-visible {
+    outline: 3px solid var(--app-focus-ring, #0078d4);
+    outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+    .home-hero {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 2rem;
+        padding: 1.5rem 0 3.5rem;
+    }
+
+    .home-hero-image {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .home-hero-content {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 420px) {
+    .home-questionnaire-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .home-card-image {
+        width: min(65%, 11rem);
+        align-self: center;
+    }
+}
