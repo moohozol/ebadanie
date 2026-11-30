@@ -1,4 +1,4 @@
-# MindColors
+# ebadanie
 
 Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na Radzen.Blazor. Repo pełni rolę czystego szablonu bazowego do powielania w kolejnych projektach.
 
@@ -15,7 +15,7 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 
 ## Start nowego projektu z tego szablonu
 
-1. Utwórz nowe repozytorium na bazie `MindColors` (*Use this template* na GitHubie lub klon bez historii poprzednich zmian i podpięcie nowego `origin`).
+1. Utwórz nowe repozytorium na bazie `ebadanie` (*Use this template* na GitHubie lub klon bez historii poprzednich zmian i podpięcie nowego `origin`).
 2. Zmień nazwę solucji, pliku `.csproj` oraz głównej przestrzeni nazw (`MindColors` $\rightarrow$ nazwa nowego projektu).
 3. Zaktualizuj `appsettings.json` (nowa nazwa pliku/bazy SQLite w `ConnectionStrings`, ewentualny typ licencji `QuestPDF:License`) oraz skonfiguruj sekrety (`Smtp__Password`) poza repozytorium.
 4. Jeśli zmieniasz schemat bazy danych na starcie, wygeneruj nową migrację EF Core i usuń lokalny plik testowej bazy `DataBase`.
@@ -45,7 +45,7 @@ W katalogu z plikiem `.csproj` wykonaj:
 ```powershell
 dotnet restore
 dotnet build
-dotnet run --project .\MindColors.csproj
+dotnet run --project .\ebadanie.csproj
 ```
 
 ## Konfiguracja
@@ -68,7 +68,7 @@ Nowe klucze tłumaczeń dodawaj do `LocalizationResource.resx` (angielski), `Loc
 
 ## Zewnętrzne biblioteki i licencje
 
-Poniższa tabela obejmuje bezpośrednie zależności z `MindColors.csproj`. Wersje „rozwiązane” opisują aktualny stan restore; wpisy z wildcardem mogą wskazać nowsze wersje przy kolejnym restore.
+Poniższa tabela obejmuje bezpośrednie zależności z `ebadanie.csproj`.
 
 | Biblioteka | Wersja zadeklarowana (rozwiązana obecnie) | Zastosowanie | Licencja upstream |
 |---|---|---|---|
@@ -89,4 +89,4 @@ Microsoft .NET i ASP.NET Core są dostarczane przez SDK/framework, a nie jako be
 
 `QuestPDF:License` jest ustawiony na `Community`. Według aktualnych warunków QuestPDF licencja Community jest dostępna m.in. dla osób i organizacji o rocznych przychodach brutto poniżej 1 mln USD. Niezależnie od przychodów mogą kwalifikować się określone organizacje charytatywne, publiczne lub non-profit instytucje akademickie oraz projekty open source rozpowszechniane na licencji zatwierdzonej przez OSI. Organizacje rządowe i sektora publicznego oraz spółki giełdowe nie kwalifikują się; wyjątkiem są kwalifikujące się publiczne instytucje akademickie. Przed wdrożeniem sprawdź aktualne kryteria i warunki: [QuestPDF — licencje i kwalifikacja](https://www.questpdf.com/pricing.html).
 
-Przed dystrybucją aplikacji sprawdź warunki wszystkich bibliotek bezpośrednich i przechodnich oraz dołącz wymagane informacje o prawach autorskich/licencjach. Listę pakietów przechodnich można uzyskać poleceniem `dotnet list MindColors.csproj package --include-transitive`.
+Przed dystrybucją aplikacji sprawdź warunki wszystkich bibliotek bezpośrednich i przechodnich oraz dołącz wymagane informacje o prawach autorskich/licencjach. Listę pakietów przechodnich można uzyskać poleceniem `dotnet list ebadanie.csproj package --include-transitive`.

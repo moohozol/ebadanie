@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="MindColors.csproj" />
-  <Project Path="tests\MindColors.Tests\MindColors.Tests.csproj" />
-</Solution>

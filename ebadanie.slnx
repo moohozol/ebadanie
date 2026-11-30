@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ebadanie.csproj" />
+  <Project Path="tests\ebadanie.Tests\ebadanie.Tests.csproj" />
+</Solution>
