@@ -150,6 +150,28 @@ public sealed class SurveyIntroductionPageTests
         }
     }
 
+    [Theory]
+    [InlineData("Development", true)]
+    [InlineData("Production", false)]
+    public async Task DevelopmentShortcutVisibilityFollowsHostEnvironment(string environmentName, bool isVisible)
+    {
+        await using var services = new ServiceCollection()
+            .AddLogging()
+            .AddLocalization()
+            .AddOptions()
+            .AddSingleton<IWebHostEnvironment>(new TestEnvironment(environmentName))
+            .AddSingleton<NavigationManager, TestNavigationManager>()
+            .AddSingleton<IJSRuntime, TestJSRuntime>()
+            .AddSingleton<SurveyDefinitionProvider>()
+            .AddSingleton<SurveyFlowState>()
+            .BuildServiceProvider();
+        await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+        var html = await renderer.Dispatcher.InvokeAsync(async () =>
+            (await renderer.RenderComponentAsync<Survey>()).ToHtmlString());
+
+        Assert.Equal(isVisible, html.Contains("class=\"survey-dev-button\"", StringComparison.Ordinal));
+    }
+
     private sealed class TestNavigationManager : NavigationManager
     {
         public TestNavigationManager() => Initialize("http://localhost/", "http://localhost/survey");
@@ -166,10 +188,12 @@ public sealed class SurveyIntroductionPageTests
 
     private sealed class TestEnvironment : IWebHostEnvironment
     {
+        public TestEnvironment(string environmentName = "Development") => EnvironmentName = environmentName;
+
         public string ApplicationName { get; set; } = "MindColors";
         public IFileProvider WebRootFileProvider { get; set; } = new NullFileProvider();
         public string WebRootPath { get; set; } = "";
-        public string EnvironmentName { get; set; } = "Development";
+        public string EnvironmentName { get; set; }
         public string ContentRootPath { get; set; } = AppContext.BaseDirectory;
         public IFileProvider ContentRootFileProvider { get; set; } = new NullFileProvider();
     }
