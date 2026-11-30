@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Net;
 using System.Reflection;
 using System.Resources;
+using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
@@ -74,6 +75,45 @@ public sealed class SurveyIntroductionPageTests
         var type = typeof(SurveyIntroduction);
         Assert.Contains(type.GetCustomAttributes<RouteAttribute>(), route => route.Template == "/survey/introduction");
         Assert.NotNull(type.GetCustomAttribute<AllowAnonymousAttribute>());
+    }
+
+    [Theory]
+    [InlineData("pl", "Wprowadzenie")]
+    [InlineData("en", "Introduction")]
+    [InlineData("uk", "Вступ")]
+    public void IntroductionMenuLabelIsLocalized(string language, string label)
+    {
+        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+        Assert.Equal(label, resources.GetString("SidebarColorDescription", CultureInfo.GetCultureInfo(language)));
+    }
+
+    [Theory]
+    [InlineData("pl", "Inspiracją do powstania narzędzia jest książka Thomasa Eriksona", "Otoczeni przez idiotów", "4LWa0AEACAAJ")]
+    [InlineData("pl-PL", "Inspiracją do powstania narzędzia jest książka Thomasa Eriksona", "Otoczeni przez idiotów", "4LWa0AEACAAJ")]
+    [InlineData("en", "This tool was inspired by Thomas Erikson's book", "Surrounded by Idiots", "qs__uwEACAAJ")]
+    [InlineData("en-GB", "This tool was inspired by Thomas Erikson's book", "Surrounded by Idiots", "qs__uwEACAAJ")]
+    [InlineData("uk", "Натхненням для створення інструмента стала книга Томаса Еріксона", "В оточенні ідіотів, або як зрозуміти тих, кого неможливо зрозуміти", "JwDfDwAAQBAJ")]
+    [InlineData("uk-UA", "Натхненням для створення інструмента стала книга Томаса Еріксона", "В оточенні ідіотів, або як зрозуміти тих, кого неможливо зрозуміти", "JwDfDwAAQBAJ")]
+    public async Task IntroductionEndsWithLocalizedBookReference(string language, string attribution, string title, string editionId)
+    {
+        var previousCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+            await using var services = new ServiceCollection().AddLogging().AddLocalization().BuildServiceProvider();
+            await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+            var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
+                (await renderer.RenderComponentAsync<SurveyIntroduction>()).ToHtmlString()));
+
+            var href = $"href=\"https://books.google.com/books?id={editionId}\"";
+            Assert.Contains(attribution, html);
+            Assert.Matches($@"<cite\b[^>]*><a {Regex.Escape(href)}[^>]*>{Regex.Escape(title)}</a></cite>", html);
+            Assert.True(html.IndexOf("href=\"survey\"", StringComparison.Ordinal) < html.IndexOf(href, StringComparison.Ordinal));
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previousCulture;
+        }
     }
 
     [Theory]

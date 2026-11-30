@@ -84,6 +84,15 @@
     outline-offset: 3px;
 }
 
+.color-introduction-source {
+    margin: 2rem 0 0;
+    line-height: 1.6;
+}
+
+.color-introduction-source a {
+    color: inherit;
+}
+
 @container (min-width: 34rem) {
     .color-portrait-content {
         grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
