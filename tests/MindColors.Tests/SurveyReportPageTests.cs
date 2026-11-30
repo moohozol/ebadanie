@@ -118,6 +118,37 @@ public sealed class SurveyReportPageTests
     }
 
     [Theory]
+    [InlineData(SurveyColor.Red, "red")]
+    [InlineData(SurveyColor.Blue, "blue")]
+    [InlineData(SurveyColor.Yellow, "yellow")]
+    [InlineData(SurveyColor.Green, "green")]
+    public async Task RecommendationBlockUsesItsColor(SurveyColor color, string cssColor)
+    {
+        var definition = SurveyDataLoader.Load(Path.Combine(AppContext.BaseDirectory, "SurveyData", "survey.pl.json"));
+        var flow = new SurveyFlowState();
+        flow.StartOrResume("pl", definition);
+        foreach (var row in definition.Rows)
+        {
+            flow.Session.SetRanking(row.Id, row.Traits.OrderBy(trait => trait.Color == color ? 0 : 1).Select(trait => trait.Id).ToArray());
+            flow.Session.ConfirmRow(row.Id);
+        }
+
+        await using var services = new ServiceCollection()
+            .AddLogging()
+            .AddLocalization()
+            .AddSingleton(flow)
+            .AddSingleton<IWebHostEnvironment>(new TestEnvironment())
+            .AddSingleton<NavigationManager, TestNavigationManager>()
+            .BuildServiceProvider();
+        await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+        var html = await renderer.Dispatcher.InvokeAsync(async () =>
+            (await renderer.RenderComponentAsync<SurveyReport>()).ToHtmlString());
+
+        Assert.Contains($"class=\"survey-recommendation color-{cssColor}\"", html);
+        Assert.Contains($"class=\"survey-score-art survey-recommendation-mark color-{cssColor}\"", html);
+    }
+
+    [Theory]
     [InlineData(false)]
     [InlineData(true)]
     public async Task OnlyAnUnambiguousLeaderHasAnEnlargedShape(bool tie)

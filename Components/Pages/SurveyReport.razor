@@ -79,7 +79,7 @@
             <h2 id="survey-recommendations-title">@L["SurveyRecommendationsTitle"]</h2>
             @foreach (var recommendation in _recommendations)
             {
-                <article class="survey-recommendation">
+                <article class="survey-recommendation @GetColorClass(recommendation.Color)">
                     <h3><span class="survey-score-art survey-recommendation-mark @GetColorClass(recommendation.Color)" aria-hidden="true"></span>@GetColorName(recommendation.Color)</h3>
                     <h4>@(recommendation.Weight == 4 ? L["SurveyRecommendationDominantTraits"] : L["SurveyRecommendationTraits", recommendation.Weight])</h4>
                     <ul>
