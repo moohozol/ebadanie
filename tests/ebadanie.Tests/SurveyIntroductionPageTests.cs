@@ -160,21 +160,30 @@ public sealed class SurveyIntroductionPageTests
     [InlineData("Production", false)]
     public async Task DevelopmentShortcutVisibilityFollowsHostEnvironment(string environmentName, bool isVisible)
     {
-        await using var services = new ServiceCollection()
-            .AddLogging()
-            .AddLocalization()
-            .AddOptions()
-            .AddSingleton<IWebHostEnvironment>(new TestEnvironment(environmentName))
-            .AddSingleton<NavigationManager, TestNavigationManager>()
-            .AddSingleton<IJSRuntime, TestJSRuntime>()
-            .AddSingleton<SurveyDefinitionProvider>()
-            .AddSingleton<SurveyFlowState>()
-            .BuildServiceProvider();
-        await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
-        var html = await renderer.Dispatcher.InvokeAsync(async () =>
-            (await renderer.RenderComponentAsync<Survey>()).ToHtmlString());
+        var previousCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en");
+            await using var services = new ServiceCollection()
+                .AddLogging()
+                .AddLocalization()
+                .AddOptions()
+                .AddSingleton<IWebHostEnvironment>(new TestEnvironment(environmentName))
+                .AddSingleton<NavigationManager, TestNavigationManager>()
+                .AddSingleton<IJSRuntime, TestJSRuntime>()
+                .AddSingleton<SurveyDefinitionProvider>()
+                .AddSingleton<SurveyFlowState>()
+                .BuildServiceProvider();
+            await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+            var html = await renderer.Dispatcher.InvokeAsync(async () =>
+                (await renderer.RenderComponentAsync<Survey>()).ToHtmlString());
 
-        Assert.Equal(isVisible, html.Contains("class=\"survey-dev-button\"", StringComparison.Ordinal));
+            Assert.Equal(isVisible, html.Contains("class=\"survey-dev-button\"", StringComparison.Ordinal));
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previousCulture;
+        }
     }
 
     private sealed class TestNavigationManager : NavigationManager
