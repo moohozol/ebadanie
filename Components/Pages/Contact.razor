@@ -10,10 +10,51 @@
             <h1>@L["ContactTitle"]</h1>
             <p>@L["ContactLead"]</p>
             <div class="contact-actions">
-                <a class="app-link-button" href="mailto:pomoc@terapeutycznesos.pl">pomoc@terapeutycznesos.pl</a>
                 <a class="app-link-button" href="tel:+480577120900">+480577120900</a>
             </div>
         </div>
         <img class="contact-hero-image" src="images/contact-hero.png" alt="" aria-hidden="true" />
     </header>
+    <section class="contact-form-section app-glass-surface" aria-labelledby="contact-form-title">
+        <h2 id="contact-form-title">@L["ContactFormTitle"]</h2>
+        <p>@L["ContactPrivacyWarning"]</p>
+        @if (ResultMessage is not null)
+        {
+            <p class="contact-result" role="status">@ResultMessage</p>
+        }
+        <form method="post" action="contact/send">
+            <AntiforgeryToken />
+            <div class="contact-field">
+                <label for="contact-name">@L["ContactName"]</label>
+                <input id="contact-name" name="Name" required maxlength="100" autocomplete="name" />
+            </div>
+            <div class="contact-field">
+                <label for="contact-email">@L["ContactEmail"]</label>
+                <input id="contact-email" name="Email" type="email" required maxlength="254" autocomplete="email" />
+            </div>
+            <div class="contact-field">
+                <label for="contact-message">@L["ContactMessage"]</label>
+                <textarea id="contact-message" name="Message" required maxlength="4000" rows="7"></textarea>
+            </div>
+            <div class="contact-honeypot" aria-hidden="true">
+                <label for="contact-website">Website</label>
+                <input id="contact-website" name="Website" tabindex="-1" autocomplete="off" />
+            </div>
+            <button type="submit" class="app-link-button">@L["ContactSend"]</button>
+        </form>
+    </section>
 </main>
+
+@code {
+    [SupplyParameterFromQuery(Name = "result")]
+    public string Result { get; set; }
+
+    private string ResultMessage => Result switch
+    {
+        "sent" => L["ContactSent"],
+        "invalid" => L["ContactInvalid"],
+        "limited" => L["ContactLimited"],
+        "failed" => L["ContactFailed"],
+        _ => null
+    };
+}

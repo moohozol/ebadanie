@@ -32,3 +32,57 @@
     height: auto;
     margin: 0 auto;
 }
+
+.contact-form-section {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--app-glass-border, var(--rz-border-color, #d1d1d1));
+}
+
+.contact-form-section h2 {
+    margin: 0 0 0.75rem;
+}
+
+.contact-form-section form {
+    max-width: 42rem;
+}
+
+.contact-field {
+    display: grid;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+
+.contact-field label {
+    font-weight: 600;
+}
+
+.contact-field input,
+.contact-field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.65rem;
+    border: 1px solid var(--rz-border-color, #999);
+    border-radius: var(--app-radius-medium, 8px);
+    color: var(--rz-text-color);
+    background: var(--rz-base-background-color);
+    font: inherit;
+}
+
+.contact-field input:focus-visible,
+.contact-field textarea:focus-visible {
+    outline: 3px solid var(--app-focus-ring, #0078d4);
+    outline-offset: 2px;
+}
+
+.contact-honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.contact-form-section button {
+    border: 0;
+    cursor: pointer;
+}

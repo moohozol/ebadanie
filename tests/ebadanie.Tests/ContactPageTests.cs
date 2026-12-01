@@ -14,9 +14,9 @@ namespace MindColors.Tests;
 public sealed class ContactPageTests
 {
     [Theory]
-    [InlineData("pl", "Kontakt", "Masz pytanie? Napisz do nas lub zadzwoń.", "O nas")]
-    [InlineData("en", "Contact", "Have a question? Write to us or give us a call.", "About us")]
-    [InlineData("uk", "Контакт", "Маєте запитання? Напишіть нам або зателефонуйте.", "Про нас")]
+    [InlineData("pl", "Kontakt", "Masz pytanie? Napisz do nas lub zadzwoń.", "Ludzie i zwierzaki")]
+    [InlineData("en", "Contact", "Have a question? Write to us or give us a call.", "People and pets")]
+    [InlineData("uk", "Контакт", "Маєте запитання? Напишіть нам або зателефонуйте.", "Люди та улюбленці")]
     public async Task ContactPageRendersLocalizedContentAndContactLinks(string language, string title, string lead, string aboutLabel)
     {
         var previousCulture = CultureInfo.CurrentUICulture;
@@ -30,7 +30,11 @@ public sealed class ContactPageTests
 
             Assert.Contains(title, html);
             Assert.Contains(lead, html);
-            Assert.Matches("<a class=\"app-link-button\" href=\"mailto:pomoc@terapeutycznesos.pl\"[^>]*>pomoc@terapeutycznesos.pl</a>", html);
+            Assert.DoesNotContain("mailto:", html);
+            Assert.Contains("action=\"contact/send\"", html);
+            Assert.Contains("name=\"Name\"", html);
+            Assert.Contains("name=\"Email\"", html);
+            Assert.Contains("name=\"Message\"", html);
             Assert.Matches("<a class=\"app-link-button\" href=\"tel:\\+480577120900\"[^>]*>\\+480577120900</a>", html);
             Assert.Contains("src=\"images/contact-hero.png\"", html);
 

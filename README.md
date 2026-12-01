@@ -61,11 +61,24 @@ Ustawienia aplikacji znajdują się w `appsettings.json`, `appsettings.Developme
 |---|---|
 | `ConnectionStrings:MindColorsConnection` | SQLite; domyślny plik lokalny to `DataBase`. |
 | `Smtp:Host`, `Smtp:Port`, `Smtp:Ssl`, `Smtp:User`, `Smtp:Password` | Wysyłka potwierdzeń rejestracji i wiadomości do resetowania hasła. Wartości w repozytorium są przykładowe; skonfiguruj właściwe dane poza repozytorium, np. przez User Secrets lub zmienne środowiskowe (`Smtp__Password`). |
+| `ContactSmtp:TenantId`, `ContactSmtp:ClientId`, `ContactSmtp:ManagedIdentityClientId`, `ContactSmtp:Mailbox` | Formularz kontaktowy: identyfikatory dzierżawy, aplikacji Entra i przypisanej tożsamości zarządzanej oraz główny adres skrzynki nadawczej Exchange Online. Brak lub błąd konfiguracji uniemożliwia wysyłkę. |
 | `Serilog` | Poziomy logowania, wzbogacanie kontekstem i wyjście do konsoli. |
 | `QuestPDF:License` | Typ licencji ustawiany przy starcie aplikacji; obecnie `Community`. |
 | `Survey:ShuffleOrder` w `application.json` | Opcjonalne losowanie kolejności 15 wierszy oraz cech w wierszu; domyślnie wyłączone. Losowanie nie zmienia składu wierszy, przypisania kolorów ani wyniku. |
 
 Nowe klucze tłumaczeń dodawaj do `LocalizationResource.resx` (angielski), `LocalizationResource.pl.resx` (polski) i `LocalizationResource.uk.resx` (ukraiński). Teksty wbudowanych kontrolek Radzen znajdują się w `ApplicationRadzenLocalizer.cs`.
+
+### Formularz kontaktowy w Azure App Service
+
+Formularz korzysta z Exchange Online SMTP AUTH z OAuth app-only: `smtp.office365.com:587` i obowiązkowy STARTTLS. Aplikacja Entra uzyskuje token przy użyciu federacji z **user-assigned managed identity** przypisaną do App Service; nie jest używane hasło skrzynki. Konieczne są `SMTP.SendAsApp`, zgoda administratora, rejestracja service principal w Exchange i `FullAccess` do jednej wskazanej skrzynki. FullAccess jest szerszy niż sama wysyłka. Szczegóły: [Microsoft — SMTP OAuth](https://learn.microsoft.com/en-us/exchange/client-developer/legacy-protocols/how-to-authenticate-an-imap-pop-smtp-application-by-using-oauth) i [federacja tożsamości](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity).
+
+Microsoft dokumentuje oba mechanizmy; ich połączenie w tej dzierżawie wymaga jeszcze weryfikacji po konfiguracji. Nie zakładamy bezpośredniego uwierzytelnienia samej managed identity do SMTP.
+
+W App Service ustaw `ContactSmtp__TenantId`, `ContactSmtp__ClientId`, `ContactSmtp__ManagedIdentityClientId` oraz `ContactSmtp__Mailbox` (główna skrzynka nadawcza, nie alias). Nadawcą jest `pomoc@ebadanie.com`, a wiadomości kierowane są na jej alias `pomoc@terapeutycznesos.pl`. Ustawienie SMTP AUTH dla skrzynki oraz zasady dzierżawy muszą pozwalać na tę metodę; **Security Defaults wyłączają SMTP AUTH**. Nie wyłączaj zabezpieczeń globalnych w celu obejścia blokady — skonsultuj alternatywę z administratorem. Zapis ustawień App Service może zrestartować działającą aplikację.
+
+Sprawdź połączenie wychodzące na port 587, limity i koszty oraz po wdrożeniu wyślij wiadomość testową i sprawdź jej doręczenie. Przyjęcie przez serwer SMTP nie gwarantuje doręczenia. Konfiguracja Azure i rzeczywista wysyłka nie są potwierdzone samymi testami lokalnymi.
+
+Formularz stosuje limit 3 prób na adres klienta i 30 na całą instancję w ciągu 10 minut. Liczniki są w pamięci, resetują się po restarcie i nie są współdzielone między instancjami; adresy przekazywane przez proxy zależą od konfiguracji zaufanych proxy. Przy większej skali lub nasilonym spamie potrzebna jest dodatkowa, współdzielona ochrona na brzegu sieci. Treść formularza nie jest zapisywana po błędzie wysyłki lub walidacji.
 
 ## Obsługa błędów
 
@@ -77,6 +90,8 @@ Poniższa tabela obejmuje bezpośrednie zależności z `ebadanie.csproj`.
 
 | Biblioteka | Wersja zadeklarowana (rozwiązana obecnie) | Zastosowanie | Licencja upstream |
 |---|---|---|---|
+| `Azure.Identity` | `1.17.2` | Pobieranie tokenu aplikacji przez federowaną tożsamość zarządzaną. | [MIT](https://github.com/Azure/azure-sdk-for-net/blob/main/LICENSE.txt) |
+| `MailKit` | `5.0.0` | SMTP z STARTTLS i OAuth2; korzysta z MimeKit.Core. | [MIT](https://github.com/jstedfast/MailKit/blob/master/LICENSE) |
 | `Radzen.Blazor` | `*` (`13.3.0`) | Komponenty interfejsu i lokalizacja kontrolek Radzen. | [MIT](https://opensource.org/license/mit) |
 | `DocumentFormat.OpenXml` | `2.20.0` | Tworzenie eksportów Excel w `ExportController`. | [MIT](https://opensource.org/license/mit) |
 | `Microsoft.EntityFrameworkCore`, `Microsoft.EntityFrameworkCore.Sqlite`, `Microsoft.EntityFrameworkCore.Design` | `11.*-*` (`11.0.0`) | ORM, SQLite i narzędzia projektowe/migracje. | [MIT](https://opensource.org/license/mit) |

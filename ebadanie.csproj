@@ -8,8 +8,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Azure.Identity" Version="1.17.2" />
     <PackageReference Include="FluentValidation" Version="12.2.0" />
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
+    <PackageReference Include="MailKit" Version="5.0.0" />
     <PackageReference Include="MiniExcel" Version="2.0.0" />
     <PackageReference Include="QuestPDF" Version="2026.9.2" />
     <PackageReference Include="Radzen.Blazor" Version="*" />

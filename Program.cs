@@ -13,6 +13,7 @@ using FluentValidation;
 using MindColors.Features.Identity.Users;
 using QuestPDF.Infrastructure;
 using MindColors.Middleware;
+using MindColors.Features.Contact;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddJsonFile("application.json", optional: false, reloadOnChange: true);
@@ -31,7 +32,7 @@ builder.Host.UseSerilog((context, services, loggerConfiguration) => loggerConfig
 
 // Add services to the container.
 builder.Services.AddRazorComponents().AddInteractiveServerComponents().AddHubOptions(options => options.MaximumReceiveMessageSize = 10 * 1024 * 1024);
-builder.Services.AddControllers();
+builder.Services.AddControllersWithViews();
 builder.Services.AddValidatorsFromAssemblyContaining<ApplicationUserValidator>();
 builder.Services.AddScoped<ILocalizer, ApplicationRadzenLocalizer>();
 builder.Services.AddRadzenComponents();
@@ -42,6 +43,10 @@ builder.Services.AddRadzenCookieThemeService(options =>
 });
 builder.Services.AddHttpClient();
 builder.Services.AddLocalization();
+builder.Services.AddSingleton<ContactRateLimiter>();
+builder.Services.AddSingleton<IContactTokenProvider, ContactTokenProvider>();
+builder.Services.AddScoped<IContactSmtpTransport, ContactSmtpTransport>();
+builder.Services.AddScoped<IContactMailSender, ContactMailSender>();
 builder.Services.Configure<MindColors.Features.MindColors.SurveySettings>(
     builder.Configuration.GetSection("Survey"));
 builder.Services.AddScoped<MindColors.Features.MindColors.SurveyDefinitionProvider>();
