@@ -3,6 +3,8 @@ using System.Security.Cryptography;
 using Microsoft.Data.SqlClient;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
 using MindColors.Features.MindColors;
 using Xunit;
@@ -15,6 +17,43 @@ public sealed class ReportStorageTests
     public void ManagedIdentityAuthenticationProviderIsAvailable()
     {
         Assert.NotNull(SqlAuthenticationProvider.GetProvider(SqlAuthenticationMethod.ActiveDirectoryManagedIdentity));
+    }
+
+    [Fact]
+    public async Task ExistingSqliteReportSurvivesSchemaMigration()
+    {
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
+            .UseSqlite(connection).Options);
+        await using (var db = factory.CreateDbContext())
+        {
+            await db.GetService<IMigrator>().MigrateAsync("20261201000000_CreateReportStorage");
+        }
+
+        var storage = CreateStorage(factory, TimeProvider.System);
+        var code = await storage.SaveAsync(CreateSnapshot());
+        await MigrateAsync(factory);
+        var restored = await storage.LoadAsync(code);
+
+        Assert.NotNull(restored);
+        Assert.Equal("private trait", restored.Answers[0].RankedTraitIds[0]);
+        await using var migrated = factory.CreateDbContext();
+        Assert.Contains("20261201180000_MoveReportsToMindColorsSchema", await migrated.Database.GetAppliedMigrationsAsync());
+    }
+
+    [Fact]
+    public void SqlServerMigrationMovesExistingTableToMindColorsSchema()
+    {
+        using var db = new ReportStorageContext(new DbContextOptionsBuilder<ReportStorageContext>()
+            .UseSqlServer("Server=localhost;Database=unused;Integrated Security=true;TrustServerCertificate=true").Options);
+        var sql = db.GetService<IMigrator>().GenerateScript(
+            "20261201000000_CreateReportStorage", "20261201180000_MoveReportsToMindColorsSchema");
+
+        Assert.Contains("ALTER SCHEMA [MindColors] TRANSFER [dbo].[Reports]", sql);
+        var entity = db.Model.FindEntityType(typeof(StoredSurveyReport))!;
+        Assert.Equal("MindColors", entity.GetSchema());
+        Assert.Equal("Reports", entity.GetTableName());
     }
 
     [Fact]

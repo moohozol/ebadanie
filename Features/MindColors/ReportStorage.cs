@@ -15,6 +15,7 @@ public sealed class ReportStorageContext(DbContextOptions<ReportStorageContext> 
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
+        builder.Entity<StoredSurveyReport>().ToTable("Reports", "MindColors");
         builder.Entity<StoredSurveyReport>().HasKey(report => report.Id);
         builder.Entity<StoredSurveyReport>().Property(report => report.AccessHash).HasMaxLength(64).IsRequired();
         builder.Entity<StoredSurveyReport>().HasIndex(report => report.AccessHash).IsUnique();
@@ -52,6 +53,32 @@ public sealed class CreateReportStorage : Migration
     }
 
     protected override void Down(MigrationBuilder migrationBuilder) => migrationBuilder.DropTable("Reports");
+}
+
+[DbContext(typeof(ReportStorageContext))]
+[Migration("20261201180000_MoveReportsToMindColorsSchema")]
+public sealed class MoveReportsToMindColorsSchema : Migration
+{
+    protected override void Up(MigrationBuilder migrationBuilder)
+    {
+        if (ActiveProvider == "Microsoft.EntityFrameworkCore.Sqlite")
+            return;
+        if (ActiveProvider != "Microsoft.EntityFrameworkCore.SqlServer")
+            throw new NotSupportedException($"Unsupported database provider: {ActiveProvider}");
+
+        migrationBuilder.EnsureSchema("MindColors");
+        migrationBuilder.RenameTable(name: "Reports", schema: "dbo", newSchema: "MindColors");
+    }
+
+    protected override void Down(MigrationBuilder migrationBuilder)
+    {
+        if (ActiveProvider == "Microsoft.EntityFrameworkCore.Sqlite")
+            return;
+        if (ActiveProvider != "Microsoft.EntityFrameworkCore.SqlServer")
+            throw new NotSupportedException($"Unsupported database provider: {ActiveProvider}");
+
+        migrationBuilder.RenameTable(name: "Reports", schema: "MindColors", newSchema: "dbo");
+    }
 }
 
 public sealed class ReportStorage(

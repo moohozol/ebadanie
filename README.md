@@ -75,7 +75,7 @@ Nowe klucze tłumaczeń dodawaj do `LocalizationResource.resx` (angielski), `Loc
 
 ### Lokalne zapisywanie raportów
 
-LocalDB tworzy dwie nowe bazy przy pierwszym użyciu; istniejący plik SQLite `DataBase` nie jest usuwany ani automatycznie migrowany. Raporty nie są zapisywane bez zgody użytkownika. Aby lokalnie włączyć ich zapis, wygeneruj **raz** klucz i zachowaj go w User Secrets:
+LocalDB tworzy dwie nowe bazy przy pierwszym użyciu; istniejący plik SQLite `DataBase` nie jest usuwany ani automatycznie migrowany. Istniejąca tabela raportów `dbo.Reports` jest lokalnie automatycznie przenoszona do `MindColors.Reports` przy pierwszym użyciu raportów. Raporty nie są zapisywane bez zgody użytkownika. Aby lokalnie włączyć ich zapis, wygeneruj **raz** klucz i zachowaj go w User Secrets:
 
 ```powershell
 $bytes = New-Object byte[] 32
@@ -91,7 +91,7 @@ Na produkcji skonfiguruj osobną trwałą bazę SQL Server, stabilny klucz zabez
 
 ### Przygotowanie Azure SQL i klucza raportów
 
-Poniższa procedura dotyczy **nowej, pustej bazy** `ebadanie`, współdzielonej przez Identity i raporty. Nie przenosi użytkowników ani ról z dotychczasowej bazy. Przed zastosowaniem na innej bazie sprawdź istniejący schemat, historię migracji i kopię zapasową. Ustawienia App Service mogą spowodować restart; nie zmieniaj ich ani nie wdrażaj przed uzgodnieniem terminu.
+Poniższa procedura dotyczy nowej bazy `ebadanie`, współdzielonej przez Identity i raporty, także jeśli wykonano już w niej pierwsze migracje i istnieje `dbo.Reports`. Nie przenosi użytkowników ani ról z dotychczasowej bazy. Przed migracją sprawdź istniejący schemat, historię migracji i kopię zapasową. Przeniesienie tabeli wymaga skoordynowania z wdrożeniem: stara wersja aplikacji korzysta z `dbo.Reports`, nowa z `MindColors.Reports`, więc w czasie przejścia zapis i odczyt raportów mogą być niedostępne. Ustawienia App Service mogą spowodować restart; nie zmieniaj ich ani nie wdrażaj przed uzgodnieniem terminu.
 
 1. Sprawdź, czy SQL Server ma administratora Microsoft Entra, system-assigned managed identity aplikacji ma użytkownika w bazie oraz App Service ma dostęp sieciowy do serwera SQL. Preferuj prywatne połączenie lub ograniczone reguły sieciowe zamiast szerokiego dostępu dla usług Azure. Zweryfikuj koszty i dostępność sieci przed zmianami.
 2. Na komputerze deweloperskim, z tej samej wersji kodu, wygeneruj skrypty SQL Server. Wymagane są .NET SDK i zgodne narzędzie `dotnet-ef` w wersji 11; skrypty nie łączą się z bazą. Uruchom poniższe polecenia w osobnym oknie PowerShell i zamknij je po wygenerowaniu skryptów, aby zmienne nie pozostały w późniejszych uruchomieniach. **Nie ustawiaj produkcyjnych danych połączenia w tym kroku.**
@@ -107,11 +107,11 @@ Poniższa procedura dotyczy **nowej, pustej bazy** `ebadanie`, współdzielonej 
    if ($LASTEXITCODE -ne 0) { throw 'Nie udało się wygenerować migracji raportów.' }
    ```
 
-3. Administrator bazy przegląda skrypty i wykonuje je kolejno: Identity, potem raporty, na właściwej bazie `ebadanie`, z domyślnym schematem `dbo`. Użyj narzędzia obsługującego `GO` (SSMS lub `sqlcmd -I -b`); `-I` włącza `QUOTED_IDENTIFIER`, wymagane dla indeksów filtrowanych. Oba konteksty używają `dbo.__EFMigrationsHistory` i różnych identyfikatorów migracji. Sprawdź, że zawiera `00000000000000_CreateIdentitySchema` i `20261201000000_CreateReportStorage`, oraz że utworzono `dbo.Reports` i siedem tabel `dbo.AspNet*`. Skrypty można ponownie wykonać, ale idempotentność nie naprawia ręcznie zmienionego lub niekompletnego schematu. Zmiany schematu wykonuje odrębna tożsamość administracyjna, nie aplikacja.
-4. Administrator nadaje istniejącemu użytkownikowi managed identity aplikacji jedynie poniższe uprawnienia w bazie `ebadanie`. Zastąp `[APP_IDENTITY]` dokładną nazwą utworzonego użytkownika bazy, nie nazwą serwera ani kluczem. Nie nadawaj aplikacji `db_owner`, `db_ddladmin` ani dostępu do całej bazy. Przy kolejnych migracjach przejrzyj nowe wymagane uprawnienia.
+3. Administrator bazy przegląda skrypty i wykonuje je kolejno: Identity, potem raporty, na właściwej bazie `ebadanie`, z domyślnym schematem `dbo`. Użyj narzędzia obsługującego `GO` (SSMS lub `sqlcmd -I -b`); `-I` włącza `QUOTED_IDENTIFIER`, wymagane dla indeksów filtrowanych. Oba konteksty używają `dbo.__EFMigrationsHistory` i różnych identyfikatorów migracji. Sprawdź, że zawiera `00000000000000_CreateIdentitySchema`, `20261201000000_CreateReportStorage` i `20261201180000_MoveReportsToMindColorsSchema`, oraz że istnieją `MindColors.Reports` i siedem tabel `dbo.AspNet*`. Nowa migracja przenosi istniejącą tabelę wraz z danymi i indeksami; nie zmieniaj wcześniejszej historii ani nie usuwaj tabeli. Skrypty można ponownie wykonać, ale idempotentność nie naprawia ręcznie zmienionego lub niekompletnego schematu. Zmiany schematu wykonuje odrębna tożsamość administracyjna, nie aplikacja.
+4. Po migracji administrator nadaje istniejącemu użytkownikowi managed identity aplikacji poniższe uprawnienia w bazie `ebadanie`. **Przeniesienie obiektu między schematami usuwa jego jawne uprawnienia**: nawet jeśli przyznano je wcześniej dla `dbo.Reports`, trzeba nadać je ponownie dla `MindColors.Reports`. Zastąp `[APP_IDENTITY]` dokładną nazwą utworzonego użytkownika bazy, nie nazwą serwera ani kluczem. Nie nadawaj aplikacji `db_owner`, `db_ddladmin` ani dostępu do całej bazy. Przy kolejnych migracjach przejrzyj nowe wymagane uprawnienia.
 
    ```sql
-   GRANT SELECT, INSERT, DELETE ON OBJECT::dbo.Reports TO [APP_IDENTITY];
+   GRANT SELECT, INSERT, DELETE ON OBJECT::MindColors.Reports TO [APP_IDENTITY];
    GRANT SELECT, INSERT, UPDATE, DELETE ON OBJECT::dbo.AspNetUsers TO [APP_IDENTITY];
    GRANT SELECT, INSERT, UPDATE, DELETE ON OBJECT::dbo.AspNetRoles TO [APP_IDENTITY];
    GRANT SELECT, INSERT, UPDATE, DELETE ON OBJECT::dbo.AspNetUserClaims TO [APP_IDENTITY];
