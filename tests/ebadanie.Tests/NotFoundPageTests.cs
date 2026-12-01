@@ -73,6 +73,7 @@ public sealed class NotFoundPageTests
         startInfo.ArgumentList.Add("--urls");
         startInfo.ArgumentList.Add($"http://127.0.0.1:{port}");
         startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = "Development";
+        startInfo.Environment["Database__Provider"] = "Sqlite";
         startInfo.Environment["ConnectionStrings__MindColorsConnection"] = $"Data Source={database}";
 
         using var server = Process.Start(startInfo)!;

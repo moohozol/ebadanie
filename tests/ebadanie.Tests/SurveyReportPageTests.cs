@@ -62,6 +62,8 @@ public sealed class SurveyReportPageTests
             Assert.Matches("class=\"survey-score-art survey-recommendation-mark color-blue\" aria-hidden=\"true\"", html);
             Assert.Matches("class=\"survey-report-image\" src=\"images/report-hero.png\" alt(?:=\"\")? aria-hidden=\"true\"", html);
             Assert.Contains("class=\"survey-results\"", html);
+            Assert.Contains("report-save-choice", html);
+            Assert.DoesNotContain("report-access-title", html);
             Assert.Contains("rz-chart", html);
             Assert.Contains("class=\"survey-chart-visual\" aria-hidden=\"true\"", html);
             Assert.Equal(4, html.Split("class=\"survey-score color-", StringSplitOptions.None).Length - 1);

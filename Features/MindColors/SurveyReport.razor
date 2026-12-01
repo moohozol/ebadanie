@@ -5,10 +5,15 @@
 @using Microsoft.AspNetCore.Authorization
 @using Microsoft.AspNetCore.Hosting
 @using Microsoft.Extensions.Localization
+@using Microsoft.JSInterop
+@using QRCoder
+@using System.Resources
 @inject SurveyFlowState FlowState
 @inject NavigationManager Navigation
-@inject IStringLocalizer<LocalizationResource> L
 @inject IWebHostEnvironment HostEnvironment
+@inject IServiceProvider Services
+@inject IJSRuntime JS
+@inject ILogger<SurveyReport> Logger
 
 <PageTitle>@L["SurveyReportTitle"]</PageTitle>
 
@@ -21,6 +26,16 @@
             <button type="button" class="survey-report-button" @onclick="ReturnToSurvey">
                 @L["SurveyReturnToSurvey"]
             </button>
+            <form @onsubmit="RestoreReport" @onsubmit:preventDefault>
+                <label for="report-access-code">@L["SurveyReportAccessLabel"]</label>
+                <input id="report-access-code" type="text" autocomplete="off" spellcheck="false"
+                       maxlength="43" @bind="_inputCode" />
+                <button type="submit" class="survey-report-button" disabled="@_loading">@L["SurveyReportRestore"]</button>
+            </form>
+            @if (_restoreMessage is not null)
+            {
+                <p role="alert">@L[_restoreMessage]</p>
+            }
         </section>
 
     }
@@ -36,6 +51,30 @@
             </div>
             <img class="survey-report-image" src="images/report-hero.png" alt="" aria-hidden="true" />
         </header>
+
+        @if (_accessCode is null && FlowState.Result is not null)
+        {
+            <section class="survey-report-access" aria-labelledby="report-save-title">
+                <h2 id="report-save-title">@L["SurveyReportSaveTitle"]</h2>
+                <p>@L["SurveyReportSaveNotice"]</p>
+                <label for="report-save-choice-input">@L["SurveyReportSaveChoice"]</label>
+                <RadzenSwitch id="report-save-choice" Value="false" Change="@SaveReport" Disabled="@_loading" />
+                @if (_saveFailed)
+                {
+                    <p role="alert">@L["SurveyReportSaveError"]</p>
+                }
+            </section>
+        }
+
+        @if (_accessCode is not null)
+        {
+            <section class="survey-report-access" aria-labelledby="report-access-title">
+                <h2 id="report-access-title">@L["SurveyReportAccessTitle"]</h2>
+                <p>@L["SurveyReportAccessNotice"]</p>
+                <p><code>@_accessCode</code></p>
+                <img src="@_qrImage" alt="@L["SurveyReportQrAlt"]" width="220" height="220" />
+            </section>
+        }
 
         <section class="survey-results" aria-labelledby="survey-results-title" aria-live="polite">
             <div class="survey-results-heading">
@@ -54,7 +93,7 @@
             <div class="survey-scores">
                 @foreach (var score in _result.Scores)
                 {
-                    var level = SurveyScoring.GetLevel(score.Percentage);
+                    var level = _levels is null ? SurveyScoring.GetLevel(score.Percentage) : _levels[score.Color];
                     var levelText = L["SurveyScoreLevel", L[$"SurveyScoreLevel{level}"].Value];
                     <article class="survey-score @GetColorClass(score.Color)">
                         <img class="@(_result.DominantColor == score.Color ? "survey-score-illustration survey-score-illustration-dominant" : "survey-score-illustration")" src="@GetProfileIllustration(score.Color)" alt="" aria-hidden="true" />
@@ -133,22 +172,160 @@
 </main>
 
 @code {
+    #nullable enable
     private SurveyResult _result = null!;
     private IReadOnlyList<SurveyRecommendation> _recommendations = [];
     private ChartScore[] _chartScores = [];
     private string[] _chartFills = [];
+    private IReadOnlyDictionary<SurveyColor, SurveyScoreLevel>? _levels;
+    private string? _accessCode;
+    private string? _qrImage;
+    private string _inputCode = "";
+    private string? _restoreMessage;
+    private bool _loading;
+    private bool _saveFailed;
+    private CultureInfo? _reportCulture;
+    private ReportLocalizer L => new(_reportCulture ?? CultureInfo.CurrentUICulture);
 
     protected override void OnInitialized()
     {
-        _result = FlowState.Result;
-        if (_result is not null)
+        if (FlowState.SavedReport is not null)
         {
+            ShowSnapshot(FlowState.SavedReport, FlowState.ReportAccessCode);
+            return;
+        }
+
+        if (FlowState.Result is { } result)
+        {
+            _result = result;
             _chartScores = _result.Scores.Select(score => new ChartScore(GetColorName(score.Color), score.Percentage)).ToArray();
             _chartFills = _result.Scores.Select(score => GetChartColor(score.Color)).ToArray();
             var directory = Path.Combine(HostEnvironment.ContentRootPath, "Features", "MindColors", "Data");
             var descriptions = SurveyRecommendations.LoadDescriptions(directory, FlowState.Definition);
             _recommendations = SurveyRecommendations.Create(FlowState, descriptions);
         }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        try
+        {
+            var code = await JS.InvokeAsync<string?>("mindColorsReport.takeCode");
+            if (!string.IsNullOrEmpty(code))
+            {
+                _inputCode = code;
+                await RestoreReport();
+                StateHasChanged();
+            }
+        }
+        catch (JSException exception)
+        {
+            Logger.LogWarning(exception, "Could not read the report access code from the browser.");
+            _restoreMessage = "SurveyReportRestoreError";
+            StateHasChanged();
+        }
+    }
+
+    private async Task RestoreReport()
+    {
+        if (_loading)
+        {
+            return;
+        }
+        _loading = true;
+        _restoreMessage = null;
+        try
+        {
+            var storage = Services.GetRequiredService<ReportStorage>();
+            var snapshot = await storage.LoadAsync(_inputCode.Trim());
+            if (snapshot is null)
+            {
+                _restoreMessage = "SurveyReportNotFound";
+                return;
+            }
+            ShowSnapshot(snapshot, _inputCode.Trim());
+            _inputCode = "";
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(exception, "Could not restore a survey report.");
+            _restoreMessage = "SurveyReportRestoreError";
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task SaveReport(bool save)
+    {
+        if (!save || _loading)
+        {
+            return;
+        }
+        _loading = true;
+        _saveFailed = false;
+        try
+        {
+            GetPublicBaseUri();
+            var directory = Path.Combine(HostEnvironment.ContentRootPath, "Features", "MindColors", "Data");
+            var descriptions = SurveyRecommendations.LoadDescriptions(directory, FlowState.Definition);
+            var snapshot = SurveyReportSnapshot.Create(FlowState, descriptions);
+            var code = await Services.GetRequiredService<ReportStorage>().SaveAsync(snapshot);
+            FlowState.SetSavedReport(snapshot, code);
+            ShowSnapshot(snapshot, code);
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(exception, "Could not save the survey report.");
+            _saveFailed = true;
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private void ShowSnapshot(SurveyReportSnapshot snapshot, string? code)
+    {
+        _reportCulture = CultureInfo.GetCultureInfo(snapshot.Language);
+        _result = snapshot.Result;
+        _levels = snapshot.Levels;
+        _recommendations = snapshot.Recommendations;
+        _chartScores = _result.Scores.Select(score => new ChartScore(GetColorName(score.Color), score.Percentage)).ToArray();
+        _chartFills = _result.Scores.Select(score => GetChartColor(score.Color)).ToArray();
+        _accessCode = code;
+        if (code is not null)
+        {
+            var reportUri = new Uri(GetPublicBaseUri(), "mindcolors/report");
+            var url = $"{reportUri}#report={code}";
+            using var generator = new QRCodeGenerator();
+            using var data = generator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q);
+            var svg = new SvgQRCode(data).GetGraphic(4);
+            _qrImage = $"data:image/svg+xml;base64,{Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(svg))}";
+        }
+    }
+
+    private Uri GetPublicBaseUri()
+    {
+        var configured = Services.GetService<IConfiguration>()?["ReportStorage:PublicBaseUrl"];
+        if (string.IsNullOrWhiteSpace(configured) && HostEnvironment.IsDevelopment())
+        {
+            configured = Navigation.BaseUri;
+        }
+        if (!Uri.TryCreate(configured, UriKind.Absolute, out var uri) ||
+            (uri.Scheme != Uri.UriSchemeHttps && !(HostEnvironment.IsDevelopment() && uri.Scheme == Uri.UriSchemeHttp)) ||
+            !string.IsNullOrEmpty(uri.UserInfo) || !string.IsNullOrEmpty(uri.Query) || !string.IsNullOrEmpty(uri.Fragment) ||
+            !uri.AbsolutePath.EndsWith('/'))
+        {
+            throw new InvalidOperationException("ReportStorage:PublicBaseUrl must be an absolute HTTPS base URL ending in '/'.");
+        }
+        return uri;
     }
 
     private void ReturnToSurvey()
@@ -158,7 +335,10 @@
 
     private void RestartSurvey()
     {
-        FlowState.Restart();
+        if (FlowState.HasStarted)
+        {
+            FlowState.Restart();
+        }
         Navigation.NavigateTo("/mindcolors");
     }
 
@@ -177,9 +357,9 @@
         return $"images/survey-profile-{color.ToString().ToLowerInvariant()}.png";
     }
 
-    private static string FormatPercentage(double percentage)
+    private string FormatPercentage(double percentage)
     {
-        return percentage.ToString("0", CultureInfo.CurrentCulture);
+        return percentage.ToString("0", _reportCulture ?? CultureInfo.CurrentCulture);
     }
 
     private static string GetChartColor(SurveyColor color) => color switch
@@ -192,4 +372,15 @@
     };
 
     private sealed record ChartScore(string Label, double Percentage);
+
+    private sealed class ReportLocalizer(CultureInfo culture)
+    {
+        private static readonly ResourceManager Resources = new(typeof(LocalizationResource));
+
+        public LocalizedString this[string key] =>
+            new(key, Resources.GetString(key, culture) ?? key);
+
+        public LocalizedString this[string key, params object[] arguments] =>
+            new(key, string.Format(culture, Resources.GetString(key, culture) ?? key, arguments));
+    }
 }

@@ -5,13 +5,13 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 ## Funkcje
 
 - Logowanie, rejestracja, potwierdzanie adresu e-mail, weryfikacja kodem, reset hasła i profil użytkownika.
-- Zarządzanie użytkownikami i rolami z użyciem ASP.NET Core Identity oraz SQLite.
+- Zarządzanie użytkownikami i rolami z użyciem ASP.NET Core Identity i lokalnie SQL Server Express LocalDB.
 - Endpointy OData dla użytkowników i ról; migracje bazy danych są uruchamiane przy starcie aplikacji.
 - Interfejs po polsku (domyślnie), angielsku i ukraińsku, z przełącznikiem języka także na ekranie logowania. Tłumaczenia angielskie i ukraińskie są robocze.
 - Walidacja danych użytkownika i roli przez FluentValidation.
 - Logowanie Serilog do konsoli oraz ujednolicony format błędów API `Result<T>`.
 - Eksport arkuszy Excel przez Open XML SDK. MiniExcel i QuestPDF są dodane jako zależności, ale ich funkcje eksportu nie są jeszcze podłączone do aplikacji.
-- Anonimowy kwestionariusz kolorów osobowości dostępny bez logowania: ranking cech w 15 wierszach, jawne potwierdzanie odpowiedzi, obliczanie i sortowanie wyniku. Odpowiedzi pozostają w pamięci sesji i nie są zapisywane; wykres nie jest jeszcze zaimplementowany.
+- Anonimowy kwestionariusz kolorów osobowości: raport pozostaje w sesji, chyba że użytkownik zdecyduje się go zapisać. Zapisany raport można otworzyć kodem dostępu lub kodem QR przez rok.
 
 ## TODO
 
@@ -42,6 +42,7 @@ Kod backendu jest organizowany według **Vertical Slice Architecture**: każdy o
 
 - .NET SDK 11.0
 - Dostęp do NuGet podczas pierwszego przywracania pakietów
+- Na Windows: SQL Server Express LocalDB z instancją `MSSQLLocalDB`
 
 ## Uruchomienie
 
@@ -59,7 +60,10 @@ Ustawienia aplikacji znajdują się w `appsettings.json`, `appsettings.Developme
 
 | Ustawienie | Zastosowanie |
 |---|---|
-| `ConnectionStrings:MindColorsConnection` | SQLite; domyślny plik lokalny to `DataBase`. |
+| `Database:Provider`, `ConnectionStrings:MindColorsConnection` | W Development: `SqlServer` i osobna baza LocalDB dla Identity. Domyślna konfiguracja poza Development zachowuje dotychczasowe SQLite; na SQL Server ustaw `Database__Provider=SqlServer` i odpowiedni connection string. |
+| `ConnectionStrings:ReportStorage` | Osobna baza SQL Server na raporty; lokalnie `MindColorsReportsLocal` w LocalDB. |
+| `ReportStorage:EncryptionKey` | Stały, tajny klucz Base64 o długości 32 bajtów, skonfigurowany poza repozytorium. Jego utrata lub zastąpienie uniemożliwia odczyt zapisanych raportów. |
+| `ReportStorage:PublicBaseUrl` | Publiczny bazowy adres HTTPS zakończony `/`, wymagany poza Development do generowania QR; w Development domyślnie bieżący adres aplikacji. |
 | `Smtp:Host`, `Smtp:Port`, `Smtp:Ssl`, `Smtp:User`, `Smtp:Password` | Wysyłka potwierdzeń rejestracji i wiadomości do resetowania hasła. Wartości w repozytorium są przykładowe; skonfiguruj właściwe dane poza repozytorium, np. przez User Secrets lub zmienne środowiskowe (`Smtp__Password`). |
 | `ContactSmtp:TenantId`, `ContactSmtp:ClientId`, `ContactSmtp:ManagedIdentityClientId`, `ContactSmtp:Mailbox` | Formularz kontaktowy: identyfikatory dzierżawy, aplikacji Entra i przypisanej tożsamości zarządzanej oraz główny adres skrzynki nadawczej Exchange Online. Brak lub błąd konfiguracji uniemożliwia wysyłkę. |
 | `Serilog` | Poziomy logowania, wzbogacanie kontekstem i wyjście do konsoli. |
@@ -67,6 +71,22 @@ Ustawienia aplikacji znajdują się w `appsettings.json`, `appsettings.Developme
 | `Survey:ShuffleOrder` w `application.json` | Opcjonalne losowanie kolejności 15 wierszy oraz cech w wierszu; domyślnie wyłączone. Losowanie nie zmienia składu wierszy, przypisania kolorów ani wyniku. |
 
 Nowe klucze tłumaczeń dodawaj do `LocalizationResource.resx` (angielski), `LocalizationResource.pl.resx` (polski) i `LocalizationResource.uk.resx` (ukraiński). Teksty wbudowanych kontrolek Radzen znajdują się w `ApplicationRadzenLocalizer.cs`.
+
+### Lokalne zapisywanie raportów
+
+LocalDB tworzy dwie nowe bazy przy pierwszym użyciu; istniejący plik SQLite `DataBase` nie jest usuwany ani automatycznie migrowany. Raporty nie są zapisywane bez zgody użytkownika. Aby lokalnie włączyć ich zapis, wygeneruj **raz** klucz i zachowaj go w User Secrets:
+
+```powershell
+$bytes = New-Object byte[] 32
+$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$rng.GetBytes($bytes)
+$rng.Dispose()
+dotnet user-secrets set "ReportStorage:EncryptionKey" ([Convert]::ToBase64String($bytes))
+```
+
+User Secrets nie szyfruje danych i służy wyłącznie do lokalnego programowania. Nie uruchamiaj tego polecenia ponownie dla istniejących raportów. Odpowiedzi, wynik i treść rekomendacji są szyfrowane AES-GCM; w bazie przechowywany jest skrót losowego kodu, a nie sam kod. Kod i QR dają dostęp każdemu, kto je posiada. Raport przestaje być dostępny po roku; wygasłe rekordy są usuwane przy kolejnym zapisie, więc fizyczne usunięcie może nastąpić później. Kopie zapasowe również wymagają odrębnej polityki retencji.
+
+Na produkcji skonfiguruj osobną trwałą bazę SQL Server, stabilny klucz zabezpieczony np. odwołaniem do Azure Key Vault, bazowy adres HTTPS i kopie zapasowe. Ogranicz dostęp do bazy, klucza oraz kopii; przed wdrożeniem sprawdź migracje, uprawnienia, odzyskiwanie i koszty. Nie przechowuj SQLite w `/home` na Linux App Service: [Microsoft wskazuje brak obsługi wymaganych blokad](https://learn.microsoft.com/en-us/troubleshoot/azure/app-service/faqs-app-service-linux-new#can-i-use-a-file-based-database-like-sqlite-with-my-linux-web-app). Ta zmiana nie konfiguruje Azure ani nie przenosi istniejących danych Identity.
 
 ### Formularz kontaktowy w Azure App Service
 
@@ -96,7 +116,8 @@ Poniższa tabela obejmuje bezpośrednie zależności z `ebadanie.csproj`.
 | `MailKit` | `5.0.0` | SMTP z STARTTLS i OAuth2; korzysta z MimeKit.Core. | [MIT](https://github.com/jstedfast/MailKit/blob/master/LICENSE) |
 | `Radzen.Blazor` | `*` (`13.3.0`) | Komponenty interfejsu i lokalizacja kontrolek Radzen. | [MIT](https://opensource.org/license/mit) |
 | `DocumentFormat.OpenXml` | `2.20.0` | Tworzenie eksportów Excel w `ExportController`. | [MIT](https://opensource.org/license/mit) |
-| `Microsoft.EntityFrameworkCore`, `Microsoft.EntityFrameworkCore.Sqlite`, `Microsoft.EntityFrameworkCore.Design` | `11.*-*` (`11.0.0`) | ORM, SQLite i narzędzia projektowe/migracje. | [MIT](https://opensource.org/license/mit) |
+| `Microsoft.EntityFrameworkCore`, `Microsoft.EntityFrameworkCore.Sqlite`, `Microsoft.EntityFrameworkCore.SqlServer`, `Microsoft.EntityFrameworkCore.Design` | `11.*-*` (`11.0.0`) | ORM, SQLite, SQL Server i narzędzia projektowe/migracje. | [MIT](https://opensource.org/license/mit) |
+| `QRCoder` | `1.7.0` | Lokalne generowanie kodów QR. | [MIT](https://github.com/codebude/QRCoder/blob/master/LICENSE.txt) |
 | `Microsoft.AspNetCore.Identity.EntityFrameworkCore`, `Microsoft.AspNetCore.HeaderPropagation` | `11.*-*` (`11.0.0`) | Tożsamość użytkowników i przekazywanie nagłówka cookie. | [MIT](https://opensource.org/license/mit) |
 | `Microsoft.AspNetCore.OData` | `9.*-*` (`9.5.0`) | Endpointy OData dla użytkowników i ról. | [MIT](https://opensource.org/license/mit) |
 | `FluentValidation`, `FluentValidation.DependencyInjectionExtensions` | `12.2.0` | Reguły walidacji oraz rejestracja walidatorów w DI. | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |

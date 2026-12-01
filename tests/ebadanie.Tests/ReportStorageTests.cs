@@ -1,0 +1,110 @@
+using System.Text;
+using System.Security.Cryptography;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using MindColors.Features.MindColors;
+using Xunit;
+
+namespace MindColors.Tests;
+
+public sealed class ReportStorageTests
+{
+    [Fact]
+    public async Task SavesEncryptedSnapshotAndRestoresItWithOnlyTheCorrectCode()
+    {
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
+            .UseSqlite(connection).Options);
+        var clock = new TestClock(new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero));
+        var storage = CreateStorage(factory, clock);
+        var snapshot = CreateSnapshot();
+
+        var code = await storage.SaveAsync(snapshot);
+        var restored = await CreateStorage(factory, clock).LoadAsync(code);
+
+        Assert.Equal(43, code.Length);
+        Assert.NotNull(restored);
+        Assert.Equal(snapshot.Result.Scores, restored.Result.Scores);
+        Assert.Equal(snapshot.Recommendations.SelectMany(item => item.Traits), restored.Recommendations.SelectMany(item => item.Traits));
+        Assert.Equal(snapshot.Answers.SelectMany(item => item.RankedTraitIds), restored.Answers.SelectMany(item => item.RankedTraitIds));
+        Assert.Null(await storage.LoadAsync(new string('A', 43)));
+        Assert.Null(await storage.LoadAsync(code + "x"));
+
+        await using var db = factory.CreateDbContext();
+        var row = await db.Reports.SingleAsync();
+        Assert.NotEqual(code, row.AccessHash);
+        Assert.DoesNotContain("private trait", Encoding.UTF8.GetString(row.Payload));
+        Assert.DoesNotContain(code, Encoding.UTF8.GetString(row.Payload));
+    }
+
+    [Fact]
+    public async Task ExpiredReportsCannotBeLoadedAndAreDeletedOnTheNextSave()
+    {
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
+            .UseSqlite(connection).Options);
+        var clock = new TestClock(new DateTimeOffset(2024, 2, 29, 12, 0, 0, TimeSpan.Zero));
+        var storage = CreateStorage(factory, clock);
+        var oldCode = await storage.SaveAsync(CreateSnapshot());
+        clock.Now = clock.Now.AddYears(1).AddTicks(1);
+        Assert.Null(await storage.LoadAsync(oldCode));
+
+        var newCode = await storage.SaveAsync(CreateSnapshot());
+        Assert.NotNull(await storage.LoadAsync(newCode));
+        await using var db = factory.CreateDbContext();
+        Assert.Equal(1, await db.Reports.CountAsync());
+    }
+
+    [Fact]
+    public async Task SwappingEncryptedPayloadsBetweenCodesIsRejected()
+    {
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
+            .UseSqlite(connection).Options);
+        var storage = CreateStorage(factory, TimeProvider.System);
+        var firstCode = await storage.SaveAsync(CreateSnapshot());
+        var secondCode = await storage.SaveAsync(CreateSnapshot());
+        await using (var db = factory.CreateDbContext())
+        {
+            var firstHash = Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(firstCode)));
+            var secondHash = Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(secondCode)));
+            var first = await db.Reports.SingleAsync(report => report.AccessHash == firstHash);
+            var second = await db.Reports.SingleAsync(report => report.AccessHash == secondHash);
+            first.Payload = second.Payload;
+            await db.SaveChangesAsync();
+        }
+
+        await Assert.ThrowsAsync<AuthenticationTagMismatchException>(() => storage.LoadAsync(firstCode));
+    }
+
+    private static ReportStorage CreateStorage(IDbContextFactory<ReportStorageContext> factory, TimeProvider clock)
+    {
+        var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["ReportStorage:EncryptionKey"] = Convert.ToBase64String(Enumerable.Range(0, 32).Select(value => (byte)value).ToArray())
+        }).Build();
+        return new ReportStorage(factory, config, clock);
+    }
+
+    private static SurveyReportSnapshot CreateSnapshot() => new(
+        "en",
+        [new SurveyRowAnswer("row", ["private trait"], true)],
+        new SurveyResult([new SurveyColorScore(SurveyColor.Red, 42, 70, 1)], SurveyColor.Red),
+        new Dictionary<SurveyColor, SurveyScoreLevel> { [SurveyColor.Red] = SurveyScoreLevel.High },
+        [new SurveyRecommendation(SurveyColor.Red, 4, [new SurveyRecommendationTrait("private trait", "private description")])]);
+
+    private sealed class TestClock(DateTimeOffset now) : TimeProvider
+    {
+        public DateTimeOffset Now { get; set; } = now;
+        public override DateTimeOffset GetUtcNow() => Now;
+    }
+
+    private sealed class TestContextFactory(DbContextOptions<ReportStorageContext> options) : IDbContextFactory<ReportStorageContext>
+    {
+        public ReportStorageContext CreateDbContext() => new(options);
+    }
+}

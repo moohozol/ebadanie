@@ -5,6 +5,7 @@
     <TargetFramework>net11.0</TargetFramework>
     <AssemblyName>ebadanie</AssemblyName>
     <RootNamespace>MindColors</RootNamespace>
+    <UserSecretsId>ebadanie-local-reports</UserSecretsId>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
@@ -19,6 +20,8 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.*-*" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.*-*" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.*-*" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.*-*" />
+    <PackageReference Include="QRCoder" Version="1.7.0" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.*-*" />
     <PackageReference Include="Microsoft.AspNetCore.HeaderPropagation" Version="11.*-*" />
     <PackageReference Include="Microsoft.AspNetCore.OData" Version="9.*-*" />

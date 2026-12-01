@@ -15,6 +15,7 @@ using QuestPDF.Infrastructure;
 using MindColors.Middleware;
 using MindColors.Features.Contact;
 using MindColors.Features.Mail;
+using MindColors.Features.MindColors;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddJsonFile("application.json", optional: false, reloadOnChange: true);
@@ -53,20 +54,34 @@ builder.Services.Configure<MindColors.Features.MindColors.SurveySettings>(
     builder.Configuration.GetSection("Survey"));
 builder.Services.AddScoped<MindColors.Features.MindColors.SurveyDefinitionProvider>();
 builder.Services.AddScoped<MindColors.Features.MindColors.SurveyFlowState>();
-builder.Services.AddScoped<MindColors.MindColorsService>();
-builder.Services.AddDbContext<MindColors.Data.MindColorsContext>(options =>
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddDbContextFactory<ReportStorageContext>(options =>
 {
-    options.UseSqlite(builder.Configuration.GetConnectionString("MindColorsConnection"));
+    var connection = builder.Configuration.GetConnectionString("ReportStorage")
+        ?? throw new InvalidOperationException("The ReportStorage connection string must be configured.");
+    options.UseSqlServer(connection);
 });
+builder.Services.AddScoped<ReportStorage>();
+builder.Services.AddScoped<MindColors.MindColorsService>();
+var databaseProvider = builder.Configuration["Database:Provider"] ?? "Sqlite";
+if (databaseProvider is not ("SqlServer" or "Sqlite"))
+{
+    throw new InvalidOperationException("Database:Provider must be SqlServer or Sqlite.");
+}
+void ConfigureMindColorsDatabase(DbContextOptionsBuilder options)
+{
+    if (databaseProvider == "SqlServer")
+        options.UseSqlServer(builder.Configuration.GetConnectionString("MindColorsConnection"));
+    else
+        options.UseSqlite(builder.Configuration.GetConnectionString("MindColorsConnection"));
+}
+builder.Services.AddDbContext<MindColors.Data.MindColorsContext>(ConfigureMindColorsDatabase);
 builder.Services.AddHttpClient("MindColors").ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { UseCookies = false }).AddHeaderPropagation(o => o.Headers.Add("Cookie"));
 builder.Services.AddHeaderPropagation(o => o.Headers.Add("Cookie"));
 builder.Services.AddAuthentication();
 builder.Services.AddAuthorization();
 builder.Services.AddScoped<MindColors.SecurityService>();
-builder.Services.AddDbContext<ApplicationIdentityDbContext>(options =>
-{
-    options.UseSqlite(builder.Configuration.GetConnectionString("MindColorsConnection"));
-});
+builder.Services.AddDbContext<ApplicationIdentityDbContext>(ConfigureMindColorsDatabase);
 builder.Services.AddIdentity<ApplicationUser, ApplicationRole>().AddEntityFrameworkStores<ApplicationIdentityDbContext>().AddDefaultTokenProviders();
 builder.Services.AddControllers().AddOData(o =>
 {
@@ -98,6 +113,17 @@ if (!app.Environment.IsDevelopment())
 
 app.UseStatusCodePagesWithReExecute("/not-found");
 app.UseHttpsRedirection();
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path.Equals("/mindcolors/report", StringComparison.OrdinalIgnoreCase) ||
+        context.Request.Path.Equals("/survey/report", StringComparison.OrdinalIgnoreCase))
+    {
+        context.Response.Headers.CacheControl = "no-store";
+        context.Response.Headers["Referrer-Policy"] = "no-referrer";
+        context.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
+    }
+    await next();
+});
 app.UseSerilogRequestLogging();
 app.MapControllers();
 app.UseRequestLocalization(options => options.AddSupportedCultures("pl", "en", "uk").AddSupportedUICultures("pl", "en", "uk").SetDefaultCulture("pl"));
