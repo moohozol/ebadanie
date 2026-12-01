@@ -31,30 +31,36 @@
         </RadzenRow>
     </RadzenHeader>
     <RadzenBody Expanded="@sidebarExpanded">
-        <RadzenRow class="rz-mx-auto rz-px-4 rz-pt-2 rz-pt-md-4 rz-pt-lg-6 rz-pt-xl-12 rz-pb-2 rz-pb-lg-12" Style="max-width: 1440px;">
+        <RadzenRow class="rz-mx-auto rz-px-4 rz-pt-4 rz-pb-4" Style="max-width: 1440px;">
             <RadzenColumn Size="12">
             @Body
             </RadzenColumn>
         </RadzenRow>
     </RadzenBody>
     <RadzenSidebar @bind-Expanded="@sidebarExpanded">
-        <div class="sidebar-brand">
-            <img class="sidebar-brand-icon" src="images/mindcolors-assessment.svg" alt="" aria-hidden="true" />
-            <div class="sidebar-brand-copy">
-                <span class="sidebar-brand-name">ebadanie.com</span>
-                <span class="sidebar-brand-description">@L["SidebarDescription"]</span>
+        <div class="sidebar-layout">
+            <div class="sidebar-brand">
+                <img class="sidebar-brand-icon" src="images/mindcolors-assessment.svg" alt="" aria-hidden="true" />
+                <div class="sidebar-brand-copy">
+                    <span class="sidebar-brand-name">ebadanie.com</span>
+                    <span class="sidebar-brand-description">@L["SidebarDescription"]</span>
+                </div>
             </div>
+            <RadzenPanelMenu class="sidebar-navigation">
+                <RadzenPanelMenuItem Text="@(L["Home"])" Path="/" Icon="home" Match="NavLinkMatch.All" />
+                <RadzenPanelMenuItem Text="@(L["SidebarMindColors"])" Icon="palette" Expanded="true">
+                    <RadzenPanelMenuItem Text="@(L["SidebarColorDescription"])" Path="mindcolors/introduction" Icon="article" Match="NavLinkMatch.All" />
+                    <RadzenPanelMenuItem Text="@(L["SidebarQuestionnaire"])" Path="mindcolors" Icon="assignment" Match="NavLinkMatch.All" />
+                </RadzenPanelMenuItem>
+                <RadzenPanelMenuItem Text="@(L["SidebarAbout"])" Path="about" Icon="people" Match="NavLinkMatch.All" />
+                <RadzenPanelMenuItem Text="@(L["SidebarLicense"])" Path="license" Icon="description" Match="NavLinkMatch.All" />
+            </RadzenPanelMenu>
+            <RadzenStack AlignItems="Radzen.AlignItems.Center" Gap="0" class="sidebar-footer rz-py-4 rz-py-lg-6">
+                <RadzenText Text="@(L["SidebarAiAttribution"])" TextStyle="Radzen.Blazor.TextStyle.Caption" TagName="Radzen.Blazor.TagName.P" TextAlign="Radzen.TextAlign.Center" />
+                <RadzenText Text="@(L["SidebarMitNotice"])" TextStyle="Radzen.Blazor.TextStyle.Caption" TagName="Radzen.Blazor.TagName.P" TextAlign="Radzen.TextAlign.Center" />
+                <RadzenText Text="ebadanie.com v1.0.0" TextStyle="Radzen.Blazor.TextStyle.Caption" TagName="Radzen.Blazor.TagName.P" TextAlign="Radzen.TextAlign.Center" />
+                <RadzenText Text="Copyright Ⓒ 2026" TextStyle="Radzen.Blazor.TextStyle.Caption" class="rz-mb-0" TagName="Radzen.Blazor.TagName.P" TextAlign="Radzen.TextAlign.Center" />
+            </RadzenStack>
         </div>
-        <RadzenPanelMenu>
-            <RadzenPanelMenuItem Text="@(L["Home"])" Path="/" Icon="home" Match="NavLinkMatch.All" />
-            <RadzenPanelMenuItem Text="@(L["SidebarMindColors"])" Icon="palette" Expanded="true">
-                <RadzenPanelMenuItem Text="@(L["SidebarColorDescription"])" Path="mindcolors/introduction" Icon="article" Match="NavLinkMatch.All" />
-                <RadzenPanelMenuItem Text="@(L["SidebarQuestionnaire"])" Path="mindcolors" Icon="assignment" Match="NavLinkMatch.All" />
-            </RadzenPanelMenuItem>
-        </RadzenPanelMenu>
-        <RadzenStack AlignItems="Radzen.AlignItems.Center" Gap="0" class="sidebar-footer rz-py-4 rz-py-lg-6">
-            <RadzenText Text="ebadanie.com v1.0.0" TextStyle="Radzen.Blazor.TextStyle.Caption" TagName="Radzen.Blazor.TagName.P" TextAlign="Radzen.TextAlign.Center" />
-            <RadzenText Text="Copyright Ⓒ 2026" TextStyle="Radzen.Blazor.TextStyle.Caption" class="rz-mb-0" TagName="Radzen.Blazor.TagName.P" TextAlign="Radzen.TextAlign.Center" />
-        </RadzenStack>
     </RadzenSidebar>
 </RadzenLayout>

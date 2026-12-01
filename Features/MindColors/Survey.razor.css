@@ -1,9 +1,5 @@
 .survey-page {
     --survey-progress-fill: linear-gradient(90deg, var(--app-brand-background, #0078d4), #6c63e8);
-    width: 100%;
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 0 0 2rem;
 }
 
 .survey-header {
@@ -11,9 +7,7 @@
 }
 
 .survey-hero {
-    display: grid;
-    align-items: center;
-    gap: 1.25rem;
+    padding-bottom: 0;
 }
 
 .survey-hero h1 {
@@ -70,12 +64,7 @@
     margin: 0;
 }
 
-@media (min-width: 900px) {
-    .survey-hero {
-        grid-template-columns: minmax(0, 6fr) minmax(14rem, 4fr);
-        gap: 1.5rem;
-    }
-
+@media (min-width: 768px) {
     .survey-hero-content {
         grid-column: 2;
         grid-row: 1;

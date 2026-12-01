@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400">
+  <defs>
+    <linearGradient id="about-glass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff" stop-opacity=".96"/>
+      <stop offset=".58" stop-color="#dcecff" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#b6a8f4" stop-opacity=".68"/>
+    </linearGradient>
+    <linearGradient id="about-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#9edaff"/>
+      <stop offset=".55" stop-color="#548deb"/>
+      <stop offset="1" stop-color="#645ad2"/>
+    </linearGradient>
+    <linearGradient id="about-warm" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffd898"/>
+      <stop offset="1" stop-color="#e87985"/>
+    </linearGradient>
+    <linearGradient id="about-green" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d4eaa7"/>
+      <stop offset="1" stop-color="#66b6ae"/>
+    </linearGradient>
+    <filter id="about-shadow" x="-35%" y="-35%" width="170%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9"/>
+      <feOffset dy="8"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <ellipse cx="260" cy="340" rx="182" ry="24" fill="#758bd0" opacity=".14"/>
+  <circle cx="92" cy="139" r="44" fill="url(#about-warm)" opacity=".42"/>
+  <circle cx="421" cy="130" r="47" fill="url(#about-green)" opacity=".5"/>
+  <circle cx="442" cy="267" r="31" fill="url(#about-blue)" opacity=".28"/>
+  <circle cx="77" cy="273" r="15" fill="#f3bd71" opacity=".62"/>
+  <g filter="url(#about-shadow)">
+    <path d="M67 326c6-53 34-82 79-82s73 29 79 82H67Z" fill="url(#about-warm)" opacity=".88"/>
+    <circle cx="146" cy="196" r="39" fill="#ffd7b7"/>
+    <path d="M106 194c1-32 19-51 42-51 25 0 40 17 41 46-13-7-25-19-30-29-12 17-28 27-53 34Z" fill="#75536a"/>
+    <path d="M219 327c4-66 37-102 84-102s80 36 84 102H219Z" fill="url(#about-blue)" opacity=".88"/>
+    <circle cx="303" cy="169" r="46" fill="#f1c9a7"/>
+    <path d="M258 166c2-37 23-58 49-58 27 0 45 21 45 57-17-2-34-12-47-29-11 16-27 26-47 30Z" fill="#4a5269"/>
+    <path d="M344 326c5-52 32-80 75-80s70 28 75 80H344Z" fill="url(#about-green)" opacity=".9"/>
+    <circle cx="419" cy="199" r="38" fill="#e9b894"/>
+    <path d="M382 195c3-29 19-47 40-47 23 0 37 17 38 44-20-4-34-14-43-27-8 15-20 24-35 30Z" fill="#735b48"/>
+  </g>
+  <g filter="url(#about-shadow)">
+    <path d="M177 66h166a22 22 0 0 1 22 22v31a22 22 0 0 1-22 22h-73l-25 23v-23h-68a22 22 0 0 1-22-22V88a22 22 0 0 1 22-22Z" fill="url(#about-glass)" stroke="#fff" stroke-opacity=".92" stroke-width="2"/>
+    <circle cx="218" cy="103" r="9" fill="#e99a8f"/>
+    <circle cx="260" cy="103" r="9" fill="#728be0"/>
+    <circle cx="302" cy="103" r="9" fill="#7fbea7"/>
+  </g>
+  <circle cx="111" cy="316" r="8" fill="#fff" opacity=".45"/>
+  <circle cx="399" cy="71" r="11" fill="#fff" opacity=".54"/>
+</svg>

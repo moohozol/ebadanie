@@ -1,0 +1,86 @@
+.license-hero-content {
+    min-width: 0;
+}
+
+.license-hero h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+}
+
+.license-hero p {
+    max-width: 68ch;
+    margin: 0;
+    font-size: clamp(1.1rem, 2vw, 1.25rem);
+    line-height: 1.55;
+}
+
+.license-hero-image {
+    display: block;
+    width: min(100%, 25rem);
+    height: auto;
+    margin: 0 auto;
+}
+
+.license-page h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 1.5rem 0 0.75rem;
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+}
+
+.license-section-icon {
+    display: inline-flex;
+    flex: 0 0 2.25rem;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    color: var(--rz-primary, #0969da);
+    background: var(--app-brand-subtle, #eaf3fc);
+    font-size: 1.15rem;
+}
+
+.license-conditions-icon {
+    display: block;
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+.license-terms {
+    padding: clamp(1.25rem, 4vw, 2rem);
+    line-height: 1.65;
+}
+
+.license-terms h2:first-child {
+    margin-top: 0;
+}
+
+.license-terms ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding-inline-start: 1.5rem;
+}
+
+.license-terms p {
+    margin: 0 0 0.9rem;
+}
+
+.license-reference-button {
+    margin-top: 0.25rem;
+}
+
+@media (min-width: 768px) {
+    .license-hero-image {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .license-hero-content {
+        grid-column: 1;
+        grid-row: 1;
+    }
+}

@@ -4,14 +4,14 @@
 @inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
 
 <PageTitle>@L["NotFound"]</PageTitle>
-<main class="not-found-page">
+<main class="app-page not-found-page">
     <div class="not-found-card app-glass-surface">
         <img class="not-found-image" src="images/not-found.svg" alt="" aria-hidden="true" />
         <div class="not-found-content">
             <p class="not-found-code">404</p>
             <h1>@L["PageUnavailable"]</h1>
             <p class="not-found-message">@L["PageNotFoundMessage"]</p>
-            <a class="not-found-home" href="/">@L["GoToHomepage"] <span aria-hidden="true">→</span></a>
+            <a class="app-link-button not-found-home" href="/">@L["GoToHomepage"] <span aria-hidden="true">→</span></a>
         </div>
     </div>
 </main>

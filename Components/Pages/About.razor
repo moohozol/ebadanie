@@ -1,0 +1,112 @@
+@page "/about"
+@attribute [AllowAnonymous]
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
+
+<PageTitle>@L["AboutTitle"]</PageTitle>
+
+<main class="app-page about-page">
+    <header class="app-page-hero about-hero">
+        <div class="about-hero-content">
+            <h1>@L["AboutTitle"]</h1>
+            <p>@L["AboutLead"]</p>
+        </div>
+        <img class="about-hero-image" src="images/about-hero.svg" alt="" aria-hidden="true" />
+    </header>
+
+    <section class="about-approach app-glass-surface" aria-labelledby="about-approach-title">
+        <h2 id="about-approach-title">@L["AboutApproachTitle"]</h2>
+        <p>@L["AboutApproach"]</p>
+    </section>
+
+    <section class="about-team" aria-labelledby="about-team-title">
+        <header class="about-section-heading">
+            <h2 id="about-team-title">@L["AboutTeamTitle"]</h2>
+            <p>@L["AboutTeamIntro"]</p>
+        </header>
+
+        <div class="about-team-grid">
+            <article class="about-person-card app-glass-surface">
+                <div class="about-person-heading">
+                    <span class="about-person-icon" aria-hidden="true">
+                        <svg class="about-person-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <rect x="5.5" y="3.5" width="13" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" />
+                            <path d="M9 8h6M9 11.5h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" />
+                            <path d="m12.5 17 4.8-4.8 2 2-4.8 4.8-3 .9z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" />
+                        </svg>
+                    </span>
+                    <div class="about-person-heading-copy">
+                        <h3>@L["AboutKrzysztofName"]</h3>
+                        <p class="about-person-role">@L["AboutKrzysztofRole"]</p>
+                    </div>
+                </div>
+                <p class="about-person-description">@L["AboutKrzysztofDescription"]</p>
+            </article>
+            <article class="about-person-card app-glass-surface">
+                <div class="about-person-heading">
+                    <span class="about-person-icon" aria-hidden="true">
+                        <svg class="about-person-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <circle cx="12" cy="8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6" />
+                            <circle cx="5.8" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5" />
+                            <circle cx="18.2" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5" />
+                            <path d="M6.5 19c.4-3.2 2.2-5 5.5-5s5.1 1.8 5.5 5M2.5 18c.2-2.4 1.3-3.7 3.4-4M21.5 18c-.2-2.4-1.3-3.7-3.4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" />
+                        </svg>
+                    </span>
+                    <div class="about-person-heading-copy">
+                        <h3>@L["AboutDorotaName"]</h3>
+                        <p class="about-person-role">@L["AboutDorotaRole"]</p>
+                    </div>
+                </div>
+                <p class="about-person-description">@L["AboutDorotaDescription"]</p>
+            </article>
+            <article class="about-person-card app-glass-surface">
+                <div class="about-person-heading">
+                    <span class="about-person-icon" aria-hidden="true">
+                        <svg class="about-person-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M12 3.5 19 6v5.3c0 4.2-2.7 7.3-7 9.2-4.3-1.9-7-5-7-9.2V6z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" />
+                            <path d="m8.5 11.8 2.3 2.3 4.8-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" />
+                        </svg>
+                    </span>
+                    <div class="about-person-heading-copy">
+                        <h3>@L["AboutJakubName"]</h3>
+                        <p class="about-person-role">@L["AboutJakubRole"]</p>
+                    </div>
+                </div>
+                <p class="about-person-description">@L["AboutJakubDescription"]</p>
+            </article>
+            <article class="about-person-card app-glass-surface">
+                <div class="about-person-heading">
+                    <span class="about-person-icon" aria-hidden="true">
+                        <svg class="about-person-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <circle cx="12" cy="12" r="2" fill="currentColor" />
+                            <path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" />
+                        </svg>
+                    </span>
+                    <div class="about-person-heading-copy">
+                        <h3>@L["AboutJoannaName"]</h3>
+                        <p class="about-person-role">@L["AboutJoannaRole"]</p>
+                    </div>
+                </div>
+                <p class="about-person-description">@L["AboutJoannaDescription"]</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="about-pets app-glass-surface" aria-labelledby="about-pets-title">
+        <div class="about-pets-art">
+            <img class="about-pets-image" src="images/about-pets.svg" alt="@L["AboutPetsImageAlt"]" loading="lazy" />
+        </div>
+        <div class="about-pets-copy">
+            <h2 id="about-pets-title">@L["AboutPetsTitle"]</h2>
+            <p>@L["AboutPetsDescription"]</p>
+            <p class="about-pets-names">@L["AboutPetsNames"]</p>
+        </div>
+    </section>
+
+    <section class="about-purpose app-glass-surface" aria-labelledby="about-purpose-title">
+        <h2 id="about-purpose-title">@L["AboutPurposeTitle"]</h2>
+        <p>@L["AboutPurpose"]</p>
+        <a class="app-link-button about-action-button" href="mindcolors/introduction">
+            @L["AboutQuestionnaireLink"] <span aria-hidden="true">→</span>
+        </a>
+    </section>
+</main>

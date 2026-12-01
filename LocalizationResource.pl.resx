@@ -6,12 +6,55 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Home" xml:space="preserve"><value>Strona główna</value></data>
   <data name="HomeHeroTitle" xml:space="preserve"><value>Przestrzeń do lepszego zrozumienia</value></data>
-  <data name="HomeHeroLead" xml:space="preserve"><value>Narzędzia wspomagające pracę psychologa i terapeuty.</value></data>
-  <data name="HomeHeroStory" xml:space="preserve"><value>Każdy człowiek patrzy na świat z własnej perspektywy. Kwestionariusze i badania mogą pomóc dostrzec różnorodność tych spojrzeń, lepiej zrozumieć siebie i innych oraz rozpocząć wartościową rozmowę.</value></data>
+  <data name="HomeHeroLead" xml:space="preserve"><value>To ćwiczenia refleksyjne, a nie narzędzia o potwierdzonej jakości psychometrycznej.</value></data>
+  <data name="HomeHeroStory" xml:space="preserve"><value>Każdy z nas postrzega rzeczywistość ze swojej perspektywy. Rozgość się, poznaj nasze narzędzia i odkryj, jak różne spojrzenia mogą pomóc lepiej rozumieć siebie i innych oraz prowadzić wartościowe rozmowy.</value></data>
   <data name="HomeQuestionnairesTitle" xml:space="preserve"><value>Kwestionariusze</value></data>
-  <data name="HomeSurveyDescription" xml:space="preserve"><value>Przyjrzyj się różnym cechom osobowości i odkryj, które są Ci najbliższe.</value></data>
+  <data name="HomeSurveyTitle" xml:space="preserve"><value>Kolory umysłu</value></data>
+  <data name="HomeSurveyDescription" xml:space="preserve"><value>Odkryj, które cechy są Ci bliskie, i wykorzystaj te spostrzeżenia, by z większą uważnością porozumiewać się z innymi.</value></data>
   <data name="HomeSurveyLink" xml:space="preserve"><value>Przejdź do kwestionariusza</value></data>
-  <data name="SidebarDescription" xml:space="preserve"><value>Kwestionariusze dla specjalistów</value></data>
+  <data name="SidebarDescription" xml:space="preserve"><value>Poznaj siebie. Rozwijaj relacje.</value></data>
+  <data name="SidebarAiAttribution" xml:space="preserve"><value>Realizacja techniczna projektu oraz informacje powstały dzięki użyciu AI.</value></data>
+  <data name="SidebarMitNotice" xml:space="preserve"><value>Treści objęte MIT są bezpłatne do użytku prywatnego i komercyjnego; przy rozpowszechnianiu zachowaj informację licencyjną.</value></data>
+  <data name="SidebarLicense" xml:space="preserve"><value>Licencja</value></data>
+  <data name="LicenseTitle" xml:space="preserve"><value>Licencja</value></data>
+  <data name="LicenseIntro" xml:space="preserve"><value>Robimy to dla ludzi. Treści serwisu — narzędzia, opisy ćwiczeń, podpowiedzi i inne materiały — możesz swobodnie wykorzystywać, by rozwijać własne umiejętności miękkie lub wspierać klientów, w celach prywatnych i komercyjnych. Udostępniamy te treści na licencji MIT. Kod aplikacji nie jest objęty tą licencją i nie udostępniamy go do ponownego wykorzystania.</value></data>
+  <data name="LicensePermissionsTitle" xml:space="preserve"><value>Na co pozwala licencja MIT?</value></data>
+  <data name="LicensePermissionUse" xml:space="preserve"><value>Korzystać z objętych nią treści i kopiować je.</value></data>
+  <data name="LicensePermissionModify" xml:space="preserve"><value>Modyfikować treści, łączyć je z innymi materiałami i tworzyć opracowania.</value></data>
+  <data name="LicensePermissionDistribute" xml:space="preserve"><value>Publikować i rozpowszechniać treści, udzielać dalszych licencji oraz sprzedawać ich kopie.</value></data>
+  <data name="LicensePermissionCommercial" xml:space="preserve"><value>Korzystać z treści także w działalności komercyjnej.</value></data>
+  <data name="LicenseConditionsTitle" xml:space="preserve"><value>Warunki i ograniczenia</value></data>
+  <data name="LicenseNotice" xml:space="preserve"><value>Przy rozpowszechnianiu kopii lub istotnych części materiałów objętych MIT zachowaj dołączone informacje o prawach autorskich i treść licencji.</value></data>
+  <data name="LicenseWarranty" xml:space="preserve"><value>Materiały są udostępniane „tak jak są”, bez gwarancji. Licencja ogranicza odpowiedzialność autorów w zakresie dozwolonym przez prawo.</value></data>
+  <data name="LicenseScope" xml:space="preserve"><value>Licencja MIT obejmuje treści serwisu, nie kod aplikacji. Nie obejmuje też automatycznie materiałów osób trzecich, na przykład bibliotek, grafik czy fontów; te mogą mieć odrębne licencje i warunki wskazane przy danym zasobie.</value></data>
+  <data name="LicenseScopeTitle" xml:space="preserve"><value>Zakres licencji</value></data>
+  <data name="LicenseOfficialLink" xml:space="preserve"><value>Pełny tekst licencji MIT</value></data>
+  <data name="SidebarAbout" xml:space="preserve"><value>Poznajmy się</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>Poznajmy się — po prostu, po ludzku</value></data>
+  <data name="AboutLead" xml:space="preserve"><value>Ten serwis wyrósł z lat szkoleń i pracy z ludźmi. Wielokrotnie widzieliśmy, że ludzie szukają sposobu, by lepiej rozumieć siebie, drugą osobę i to, co dzieje się między nimi. Chcemy dzielić się narzędziami, które pomagają zrobić miejsce na ciekawość, dobrą rozmowę i odrobinę więcej życzliwości.</value></data>
+  <data name="AboutApproachTitle" xml:space="preserve"><value>Psychologia, która służy relacjom</value></data>
+  <data name="AboutApproach" xml:space="preserve"><value>Nie obiecujemy recepty na „lepsze życie” ani nie udajemy, że kwestionariusz opisze całą osobę. Odwołujemy się do psychologii i doświadczenia zawodowego, by tworzyć ćwiczenia do refleksji i rozmowy — bez etykietowania. Najważniejszy jest dla nas człowiek po drugiej stronie.</value></data>
+  <data name="AboutTeamTitle" xml:space="preserve"><value>Ludzie stojący za tym projektem</value></data>
+  <data name="AboutTeamIntro" xml:space="preserve"><value>Każdy z nas wnosi tu coś innego. Łączy nas przekonanie, że trochę więcej zrozumienia potrafi zmienić ton całej rozmowy.</value></data>
+  <data name="AboutKrzysztofName" xml:space="preserve"><value>Krzysztof Wiśniewski</value></data>
+  <data name="AboutKrzysztofRole" xml:space="preserve"><value>Twórca narzędzia i jego merytorycznej zawartości</value></data>
+  <data name="AboutKrzysztofDescription" xml:space="preserve"><value>Psycholog biznesu, terapeuta, trener i wykładowca. W tym projekcie łączy doświadczenie z pytaniem, jak pomóc ludziom lepiej rozumieć siebie i porozumiewać się z innymi.</value></data>
+  <data name="AboutDorotaName" xml:space="preserve"><value>Dorota Wiśniewska</value></data>
+  <data name="AboutDorotaRole" xml:space="preserve"><value>Szefowa wszystkich szefów</value></data>
+  <data name="AboutDorotaDescription" xml:space="preserve"><value>Właścicielka firmy i koordynatorka zespołu, terapeutka, coachka i doradczyni biznesu. Dba, by pomysły spotykały się z codziennością — i by po drodze nie zgubił się człowiek.</value></data>
+  <data name="AboutJakubName" xml:space="preserve"><value>Jakub Wiśniewski</value></data>
+  <data name="AboutJakubRole" xml:space="preserve"><value>Mistrz QA i coachingu</value></data>
+  <data name="AboutJakubDescription" xml:space="preserve"><value>Trener umiejętności miękkich i koordynator organizacyjny. Dba, by nasze narzędzia były przemyślane, zrozumiałe i użyteczne — a dobre pytania trafiały do właściwych rozmów.</value></data>
+  <data name="AboutJoannaName" xml:space="preserve"><value>Joanna Jankowicz-Wiśniewska</value></data>
+  <data name="AboutJoannaRole" xml:space="preserve"><value>Guru diagnozy i terapii sensorycznej</value></data>
+  <data name="AboutJoannaDescription" xml:space="preserve"><value>Terapeutka integracji sensorycznej i doradczyni. Wspiera dzieci i rodziny w rozumieniu potrzeb sensorycznych, diagnozie i terapii.</value></data>
+  <data name="AboutPurposeTitle" xml:space="preserve"><value>Dlaczego nam na tym zależy</value></data>
+  <data name="AboutPurpose" xml:space="preserve"><value>Nie tworzymy tego serwisu z myślą o komercyjnym efekcie. Chcemy podać dalej coś dobrego: narzędzia, które mogą pomóc komuś zatrzymać się, lepiej usłyszeć siebie i drugą osobę albo rozpocząć ważną rozmowę. Jeśli znajdziesz tu jeden mały trop, który ułatwi porozumienie — bardzo się cieszymy.</value></data>
+  <data name="AboutPetsTitle" xml:space="preserve"><value>Bez nas nie byłoby tego projektu</value></data>
+  <data name="AboutPetsDescription" xml:space="preserve"><value>W domu przypominają nam, że czułość, obecność i odrobina zabawy potrafią rozjaśnić nawet zwyczajny dzień. Nasza wesoła ekipa to:</value></data>
+  <data name="AboutPetsNames" xml:space="preserve"><value>Chrupka, Żelka, Delicja, Pina, Colada, Sofijka, Wafelek, Krotka, Carmela, Drops, Oreos, Tina i Truskawka.</value></data>
+  <data name="AboutPetsImageAlt" xml:space="preserve"><value>Dwa psy, trzy koty i chomik razem</value></data>
+  <data name="AboutQuestionnaireLink" xml:space="preserve"><value>Poznaj Kolory umysłu</value></data>
   <data name="WelcomeToYourNewApp" xml:space="preserve"><value>Witamy w nowej aplikacji</value></data>
   <data name="YourSuccessIsOurBiggestPriority" xml:space="preserve"><value>Twój sukces jest dla nas najważniejszy</value></data>
   <data name="AppDescription" xml:space="preserve"><value>Radzen Blazor Studio pozwala tworzyć aplikacje za pomocą jednego kliknięcia.</value></data>

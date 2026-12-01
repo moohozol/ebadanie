@@ -109,6 +109,7 @@ public sealed class NotFoundPageTests
             Assert.Contains("The page isn't available. Sorry about that.", html);
             Assert.Contains("href=\"/\"", html);
             Assert.Contains("Go to homepage", html);
+            Assert.Contains("class=\"app-link-button not-found-home\"", html);
 
             using var home = await client.GetAsync("/", timeout.Token);
             Assert.Equal(HttpStatusCode.OK, home.StatusCode);
@@ -124,6 +125,7 @@ public sealed class NotFoundPageTests
                     using var routeResponse = await client.SendAsync(routeRequest, timeout.Token);
                     var routeHtml = WebUtility.HtmlDecode(await routeResponse.Content.ReadAsStringAsync(timeout.Token));
                     Assert.Equal(HttpStatusCode.OK, routeResponse.StatusCode);
+                    Assert.Contains("class=\"app-page ", routeHtml);
                     Assert.Contains(path.EndsWith("/introduction") ? "color-introduction" :
                         path.EndsWith("/report") ? "survey-report-incomplete" : "survey-page", routeHtml);
                 }

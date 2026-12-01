@@ -1,0 +1,50 @@
+@page "/license"
+@attribute [AllowAnonymous]
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
+
+<PageTitle>@L["LicenseTitle"]</PageTitle>
+
+<main class="app-page license-page">
+    <header class="app-page-hero license-hero">
+        <div class="license-hero-content">
+            <h1>@L["LicenseTitle"]</h1>
+            <p>@L["LicenseIntro"]</p>
+        </div>
+        <img class="license-hero-image" src="images/license-hero.svg" alt="" aria-hidden="true" />
+    </header>
+
+    <section class="license-terms app-glass-surface">
+        <h2 class="license-section-title">
+            <span class="license-section-icon" aria-hidden="true"><RadzenIcon Icon="check_circle_outline" /></span>
+            @L["LicensePermissionsTitle"]
+        </h2>
+        <ul>
+            <li>@L["LicensePermissionUse"]</li>
+            <li>@L["LicensePermissionModify"]</li>
+            <li>@L["LicensePermissionDistribute"]</li>
+            <li>@L["LicensePermissionCommercial"]</li>
+        </ul>
+
+        <h2 class="license-section-title">
+            <span class="license-section-icon" aria-hidden="true">
+                <svg class="license-conditions-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.75" />
+                    <path d="M12 10.5v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" />
+                    <circle cx="12" cy="7.25" r="1" fill="currentColor" />
+                </svg>
+            </span>
+            @L["LicenseConditionsTitle"]
+        </h2>
+        <p>@L["LicenseNotice"]</p>
+        <p>@L["LicenseWarranty"]</p>
+
+        <h2 class="license-section-title">
+            <span class="license-section-icon" aria-hidden="true"><RadzenIcon Icon="description" /></span>
+            @L["LicenseScopeTitle"]
+        </h2>
+        <p>@L["LicenseScope"]</p>
+        <a class="app-link-button license-reference-button" href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">
+            @L["LicenseOfficialLink"] <span aria-hidden="true">→</span>
+        </a>
+    </section>
+</main>

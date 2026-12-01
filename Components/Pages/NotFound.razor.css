@@ -11,7 +11,7 @@
     box-sizing: border-box;
     display: grid;
     align-items: center;
-    width: min(100%, 62rem);
+    width: min(100%, var(--app-page-max-width, 67.5rem));
     gap: 1rem;
     padding: clamp(1.5rem, 5vw, 3.5rem);
     border: 1px solid var(--app-glass-border, #d1d1d1);
@@ -47,29 +47,6 @@
     color: var(--app-neutral-foreground-2, #424242);
     font-size: 1.1rem;
     line-height: 1.55;
-}
-
-.not-found-home {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    min-height: 2.75rem;
-    padding: 0.5rem 0.85rem;
-    border-radius: var(--app-radius-medium, 8px);
-    color: var(--app-brand-on-background, #fff);
-    background: var(--app-brand-background, #0078d4);
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.not-found-home:hover {
-    color: var(--app-brand-on-background, #fff);
-    background: var(--app-brand-hover, #106ebe);
-}
-
-.not-found-home:focus-visible {
-    outline: 3px solid var(--app-focus-ring, #0078d4);
-    outline-offset: 3px;
 }
 
 @media (min-width: 768px) {

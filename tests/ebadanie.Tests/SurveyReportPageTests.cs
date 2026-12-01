@@ -48,6 +48,8 @@ public sealed class SurveyReportPageTests
             Assert.Contains(lead, html);
             Assert.Contains(interpretation, html);
             Assert.Contains(dominantTraits, html);
+            Assert.Contains("class=\"app-page survey-report-page\"", html);
+            Assert.Contains("class=\"app-page-hero survey-report-header\"", html);
             Assert.Matches("class=\"survey-score-art survey-recommendation-mark color-red\" aria-hidden=\"true\"", html);
             Assert.Matches("class=\"survey-score-art survey-recommendation-mark color-blue\" aria-hidden=\"true\"", html);
             Assert.Matches("class=\"survey-report-image\" src=\"images/report-hero.svg\" alt(?:=\"\")? aria-hidden=\"true\"", html);

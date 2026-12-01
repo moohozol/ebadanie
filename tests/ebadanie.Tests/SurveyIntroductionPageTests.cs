@@ -36,7 +36,9 @@ public sealed class SurveyIntroductionPageTests
                 (await renderer.RenderComponentAsync<SurveyIntroduction>()).ToHtmlString()));
 
             Assert.Contains(resources.GetString("ColorIntroductionLead", culture)!, html);
+            Assert.Contains("class=\"app-page color-introduction\"", html);
             Assert.Contains("href=\"mindcolors\"", html);
+            Assert.Contains("class=\"app-link-button color-introduction-link\"", html);
             foreach (var color in Enum.GetValues<SurveyColor>())
             {
                 var name = color.ToString().ToLowerInvariant();
@@ -107,7 +109,7 @@ public sealed class SurveyIntroductionPageTests
             var url = $"https://books.google.com/books?id={editionId}";
             var href = $"href=\"{url}\"";
             Assert.Contains(attribution, html);
-            Assert.Matches($@"{Regex.Escape(authorYear)} <cite\b[^>]*>{Regex.Escape(title)}</cite>{Regex.Escape(publication)} <a {Regex.Escape(href)}[^>]*>{Regex.Escape(url)}</a>", html);
+            Assert.Matches($@"{Regex.Escape(authorYear)} <cite\b[^>]*>{Regex.Escape(title)}</cite>{Regex.Escape(publication)}</p>\s*<a class=""app-link-button color-introduction-book-link"" {Regex.Escape(href)}[^>]*>{Regex.Escape(url)}</a>", html);
             Assert.True(html.IndexOf("href=\"mindcolors\"", StringComparison.Ordinal) < html.IndexOf(href, StringComparison.Ordinal));
         }
         finally
@@ -140,7 +142,9 @@ public sealed class SurveyIntroductionPageTests
             var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
                 (await renderer.RenderComponentAsync<Survey>()).ToHtmlString()));
 
-            Assert.Contains("class=\"survey-confirm-button survey-introduction-link\" href=\"mindcolors/introduction\"", html);
+            Assert.Contains("class=\"app-page survey-page\"", html);
+            Assert.Contains("class=\"app-page-hero survey-hero\"", html);
+            Assert.Contains("class=\"app-link-button survey-introduction-link\" href=\"mindcolors/introduction\"", html);
             Assert.Contains(linkText, html);
         }
         finally

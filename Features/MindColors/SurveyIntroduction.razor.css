@@ -1,12 +1,5 @@
-.color-introduction {
-    width: 100%;
-    max-width: 860px;
-    margin: 0 auto;
-    padding-bottom: 3rem;
-}
-
 .color-introduction-header {
-    padding: 1rem 0 0.5rem;
+    padding-bottom: 1rem;
 }
 
 .color-introduction-header h1 {
@@ -61,36 +54,19 @@
 .color-yellow { --portrait-color: 232 180 72; }
 .color-green { --portrait-color: 103 181 142; }
 
-.color-introduction-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    min-height: 2.75rem;
-    padding: 0.5rem 0.85rem;
-    border-radius: var(--app-radius-medium, 8px);
-    color: var(--app-brand-on-background, #fff);
-    background: var(--app-brand-background, #0078d4);
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.color-introduction-link:hover {
-    color: var(--app-brand-on-background, #fff);
-    background: var(--app-brand-hover, #106ebe);
-}
-
-.color-introduction-link:focus-visible {
-    outline: 3px solid var(--app-focus-ring, #0078d4);
-    outline-offset: 3px;
-}
-
 .color-introduction-source {
     margin: 2rem 0 0;
     line-height: 1.6;
 }
 
-.color-introduction-source a {
+.color-introduction-source a:not(.app-link-button) {
     color: inherit;
+}
+
+.color-introduction-book-link {
+    max-width: 100%;
+    margin-top: 0.5rem;
+    overflow-wrap: anywhere;
 }
 
 .color-introduction-citation {
@@ -101,7 +77,7 @@
 
 @container (min-width: 34rem) {
     .color-portrait-content {
-        grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
         gap: 1.5rem;
     }
 }

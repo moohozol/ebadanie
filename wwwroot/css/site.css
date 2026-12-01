@@ -25,6 +25,7 @@
     --app-radius-medium: 8px;
     --app-radius-large: 12px;
     --app-radius-card: 16px;
+    --app-page-max-width: 1080px;
 }
 
 body {
@@ -254,6 +255,46 @@ a:focus {
     color: var(--rz-link-hover-color);
 }
 
+.app-page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--app-page-max-width);
+    margin: 0 auto;
+    padding: 1rem 0 3rem;
+}
+
+.app-page-hero {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-bottom: 2.5rem;
+}
+
+.app-link-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--app-radius-medium, 8px);
+    color: var(--app-brand-on-background, #fff);
+    background: var(--app-brand-background, #0078d4);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.app-link-button:hover,
+.app-link-button:focus {
+    color: var(--app-brand-on-background, #fff);
+    background: var(--app-brand-hover, #106ebe);
+}
+
+.app-link-button:focus-visible {
+    outline: 3px solid var(--app-focus-ring, #0078d4);
+    outline-offset: 3px;
+}
+
 .rz-layout {
     background-color: transparent;
 }
@@ -281,6 +322,14 @@ a:focus {
     border-right: 1px solid var(--app-glass-border, var(--rz-border-color));
     border-radius: 0;
     box-shadow: 8px 0 28px rgb(15 23 42 / 4%);
+}
+
+.sidebar-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 100%;
+    overflow-y: auto;
 }
 
 .sidebar-brand {
@@ -326,6 +375,10 @@ a:focus {
     --rz-panel-menu-item-border: 1px solid var(--app-glass-border);
     background: transparent;
     padding: 0.4rem 0.35rem;
+}
+
+.sidebar-navigation {
+    flex: 0 0 auto;
 }
 
 .rz-sidebar .rz-panel-menu {
@@ -387,14 +440,17 @@ a:focus {
 }
 
 .sidebar-footer {
-    margin: 0.75rem;
+    flex: 0 0 auto;
+    margin: auto 0.75rem 0.75rem;
     padding: 0.75rem 0.5rem;
     border-top: 1px solid var(--app-glass-border, var(--rz-border-color));
     color: var(--app-neutral-foreground-2);
 }
 
 .sidebar-footer .rz-text {
+    max-width: 100%;
     font-size: 0.72rem;
+    overflow-wrap: anywhere;
 }
 
 .rz-button:not(.rz-primary):not(.rz-danger):not(.rz-success):not(.rz-warning):not(.rz-info) {
@@ -587,6 +643,13 @@ textarea:focus-visible {
 
     .rz-panel-menu .rz-navigation-item-link {
         margin-inline: 0.4rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .app-page-hero {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 2rem;
     }
 }
 

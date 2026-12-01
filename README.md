@@ -13,6 +13,10 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 - Eksport arkuszy Excel przez Open XML SDK. MiniExcel i QuestPDF są dodane jako zależności, ale ich funkcje eksportu nie są jeszcze podłączone do aplikacji.
 - Anonimowy kwestionariusz kolorów osobowości dostępny bez logowania: ranking cech w 15 wierszach, jawne potwierdzanie odpowiedzi, obliczanie i sortowanie wyniku. Odpowiedzi pozostają w pamięci sesji i nie są zapisywane; wykres nie jest jeszcze zaimplementowany.
 
+## TODO
+
+- Uzupełnić opis celów kwestionariusza: jasno wyjaśnić, że nie jest on standaryzowanym narzędziem psychometrycznym i nie aspiruje do tego, by nim zostać. Jego rolą jest wspieranie komunikacji, zwiększanie świadomości różnic w ludzkich postawach oraz pomaganie ludziom pełniej rozumieć siebie i innych.
+
 ## Start nowego projektu z tego szablonu
 
 1. Utwórz nowe repozytorium na bazie `ebadanie` (*Use this template* na GitHubie lub klon bez historii poprzednich zmian i podpięcie nowego `origin`).
