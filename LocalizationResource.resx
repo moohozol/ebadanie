@@ -32,7 +32,8 @@
   <data name="SidebarAbout" xml:space="preserve"><value>Meet the team</value></data>
   <data name="SidebarAboutPage" xml:space="preserve"><value>People and pets</value></data>
   <data name="ContactTitle" xml:space="preserve"><value>Contact</value></data>
-  <data name="ContactLead" xml:space="preserve"><value>Have a question? Write to us or give us a call.</value></data>
+  <data name="ContactLead" xml:space="preserve"><value>Have a question? Write to us.</value></data>
+  <data name="ContactPhoneLead" xml:space="preserve"><value>Prefer to talk? Call us on:</value></data>
   <data name="ContactFormTitle" xml:space="preserve"><value>Write to us</value></data>
   <data name="ContactPrivacyWarning" xml:space="preserve"><value>Please do not send confidential information or health information through this form.</value></data>
   <data name="ContactName" xml:space="preserve"><value>Name</value></data>
@@ -41,7 +42,7 @@
   <data name="ContactSend" xml:space="preserve"><value>Send message</value></data>
   <data name="ContactSent" xml:space="preserve"><value>Your message was accepted for delivery. Thank you!</value></data>
   <data name="ContactInvalid" xml:space="preserve"><value>Check the form and try again. The fields were not saved.</value></data>
-  <data name="ContactLimited" xml:space="preserve"><value>Too many attempts. Please try again later. The fields were not saved.</value></data>
+  <data name="ContactLimited" xml:space="preserve"><value>Too many attempts. Please wait at least 3 minutes between attempts and try again later. The fields were not saved.</value></data>
   <data name="ContactFailed" xml:space="preserve"><value>We couldn't send your message. Please try again later or call us. The fields were not saved.</value></data>
   <data name="AboutTitle" xml:space="preserve"><value>Let's get to know one another — simply, human to human</value></data>
   <data name="AboutLead" xml:space="preserve"><value>This site grew out of years of training and working with people. Again and again, we saw people looking for ways to better understand themselves, one another, and what happens between them. We want to share tools that make room for curiosity, good conversations, and a little more kindness.</value></data>

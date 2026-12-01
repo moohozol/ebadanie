@@ -65,6 +65,7 @@ public sealed class ContactSubmissionTests
         spam.Website = "https://spam.example";
 
         Assert.Equal("/contact?result=invalid", Assert.IsType<LocalRedirectResult>(await controller.Send(invalid, CancellationToken.None)).Url);
+        controller.HttpContext.Connection.RemoteIpAddress = IPAddress.IPv6Loopback;
         Assert.Equal("/contact?result=sent", Assert.IsType<LocalRedirectResult>(await controller.Send(spam, CancellationToken.None)).Url);
         Assert.Null(sender.Submission);
     }
@@ -85,23 +86,80 @@ public sealed class ContactSubmissionTests
     }
 
     [Fact]
-    public async Task AttemptsAreLimitedPerAddressAndGlobally()
+    public async Task RepeatedSubmissionIsBlockedForTheSameAddress()
     {
         var sender = new FakeSender();
         using var limiter = new ContactRateLimiter();
         var controller = CreateController(sender, limiter);
-        for (var i = 0; i < 3; i++)
-        {
-            Assert.Equal("/contact?result=sent", Assert.IsType<LocalRedirectResult>(await controller.Send(ValidSubmission(), CancellationToken.None)).Url);
-        }
-        Assert.Equal("/contact?result=limited", Assert.IsType<LocalRedirectResult>(await controller.Send(ValidSubmission(), CancellationToken.None)).Url);
 
+        Assert.Equal("/contact?result=sent", Assert.IsType<LocalRedirectResult>(await controller.Send(ValidSubmission(), CancellationToken.None)).Url);
+        controller.HttpContext.Connection.RemoteIpAddress = IPAddress.Loopback.MapToIPv6();
+        Assert.Equal("/contact?result=limited", Assert.IsType<LocalRedirectResult>(await controller.Send(ValidSubmission(), CancellationToken.None)).Url);
+        Assert.Equal(1, sender.SendCount);
+    }
+
+    [Fact]
+    public void ClientIntervalIsMeasuredFromEachAcceptedAttempt()
+    {
+        var clock = new TestTimeProvider();
+        using var limiter = new ContactRateLimiter(clock);
+
+        Assert.True(limiter.TryAcquire("client-a"));
+        Assert.False(limiter.TryAcquire("client-a"));
+        Assert.True(limiter.TryAcquire("client-b"));
+        clock.Advance(TimeSpan.FromMinutes(3) - TimeSpan.FromTicks(1));
+        Assert.False(limiter.TryAcquire("client-a"));
+        clock.Advance(TimeSpan.FromTicks(1));
+        Assert.True(limiter.TryAcquire("client-a"));
+        clock.Advance(TimeSpan.FromMinutes(1));
+        Assert.True(limiter.TryAcquire("client-b"));
+        clock.Advance(TimeSpan.FromMinutes(2));
+        Assert.True(limiter.TryAcquire("client-a"));
+        Assert.False(limiter.TryAcquire("client-b"));
+        clock.Advance(TimeSpan.FromMinutes(1));
+        Assert.True(limiter.TryAcquire("client-b"));
+    }
+
+    [Fact]
+    public async Task InvalidAttemptAlsoStartsClientInterval()
+    {
+        var clock = new TestTimeProvider();
+        using var limiter = new ContactRateLimiter(clock);
+        var sender = new FakeSender();
+        var controller = CreateController(sender, limiter);
+        var invalid = ValidSubmission();
+        invalid.Email = "bad";
+
+        Assert.Equal("/contact?result=invalid", Assert.IsType<LocalRedirectResult>(await controller.Send(invalid, CancellationToken.None)).Url);
+        Assert.Equal("/contact?result=limited", Assert.IsType<LocalRedirectResult>(await controller.Send(ValidSubmission(), CancellationToken.None)).Url);
+        clock.Advance(TimeSpan.FromMinutes(3));
+        Assert.Equal("/contact?result=sent", Assert.IsType<LocalRedirectResult>(await controller.Send(ValidSubmission(), CancellationToken.None)).Url);
+        Assert.Equal(1, sender.SendCount);
+    }
+
+    [Fact]
+    public void AttemptsAreLimitedGloballyIncludingClientRejections()
+    {
         using var globalLimiter = new ContactRateLimiter();
-        for (var i = 0; i < 30; i++)
+        Assert.True(globalLimiter.TryAcquire("client"));
+        Assert.False(globalLimiter.TryAcquire("client"));
+        for (var i = 0; i < 28; i++)
         {
             Assert.True(globalLimiter.TryAcquire($"client-{i}"));
         }
         Assert.False(globalLimiter.TryAcquire("another-client"));
+    }
+
+    [Fact]
+    public async Task ConcurrentAttemptsForOneClientAllowOnlyOne()
+    {
+        using var limiter = new ContactRateLimiter(new TestTimeProvider());
+        var attempts = Enumerable.Range(0, 20)
+            .Select(_ => Task.Run(() => limiter.TryAcquire("client")));
+
+        var results = await Task.WhenAll(attempts);
+
+        Assert.Single(results, acquired => acquired);
     }
 
     [Fact]
@@ -204,6 +262,7 @@ public sealed class ContactSubmissionTests
     private sealed class FakeSender : IContactMailSender
     {
         public ContactSubmission? Submission { get; private set; }
+        public int SendCount { get; private set; }
         public Exception? Failure { get; init; }
 
         public Task SendAsync(ContactSubmission submission, CancellationToken cancellationToken)
@@ -212,9 +271,19 @@ public sealed class ContactSubmissionTests
             {
                 throw Failure;
             }
+            SendCount++;
             Submission = submission;
             return Task.CompletedTask;
         }
+    }
+
+    private sealed class TestTimeProvider : TimeProvider
+    {
+        private long timestamp;
+
+        public override long TimestampFrequency => TimeSpan.TicksPerSecond;
+        public override long GetTimestamp() => Interlocked.Read(ref timestamp);
+        public void Advance(TimeSpan interval) => Interlocked.Add(ref timestamp, interval.Ticks);
     }
 
     private sealed class FakeTokenProvider : IContactTokenProvider

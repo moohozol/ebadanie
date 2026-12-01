@@ -8,22 +8,16 @@
     line-height: 1.14;
 }
 
-.contact-hero p {
+.contact-hero-content > p,
+.contact-hero-aside p {
     margin: 0;
     font-size: clamp(1.1rem, 2vw, 1.3rem);
     line-height: 1.55;
 }
 
-.contact-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
-}
-
-.contact-actions a {
-    max-width: 100%;
-    overflow-wrap: anywhere;
+.contact-hero-aside {
+    min-width: 0;
+    text-align: center;
 }
 
 .contact-hero-image {
@@ -33,7 +27,14 @@
     margin: 0 auto;
 }
 
+.contact-hero-aside .app-link-button {
+    margin-top: 1rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
 .contact-form-section {
+    margin-top: 1.5rem;
     padding: clamp(1.25rem, 3vw, 2rem);
     border: 1px solid var(--app-glass-border, var(--rz-border-color, #d1d1d1));
 }
@@ -52,12 +53,12 @@
     margin-bottom: 1rem;
 }
 
-.contact-field label {
+.contact-field ::deep label {
     font-weight: 600;
 }
 
-.contact-field input,
-.contact-field textarea {
+.contact-field ::deep input,
+.contact-field ::deep textarea {
     box-sizing: border-box;
     width: 100%;
     padding: 0.65rem;
@@ -68,8 +69,8 @@
     font: inherit;
 }
 
-.contact-field input:focus-visible,
-.contact-field textarea:focus-visible {
+.contact-field ::deep input:focus-visible,
+.contact-field ::deep textarea:focus-visible {
     outline: 3px solid var(--app-focus-ring, #0078d4);
     outline-offset: 2px;
 }
@@ -80,9 +81,4 @@
     width: 1px;
     height: 1px;
     overflow: hidden;
-}
-
-.contact-form-section button {
-    border: 0;
-    cursor: pointer;
 }

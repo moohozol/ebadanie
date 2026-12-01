@@ -32,7 +32,8 @@
   <data name="SidebarAbout" xml:space="preserve"><value>Познайоммося</value></data>
   <data name="SidebarAboutPage" xml:space="preserve"><value>Люди та улюбленці</value></data>
   <data name="ContactTitle" xml:space="preserve"><value>Контакт</value></data>
-  <data name="ContactLead" xml:space="preserve"><value>Маєте запитання? Напишіть нам або зателефонуйте.</value></data>
+  <data name="ContactLead" xml:space="preserve"><value>Маєте запитання? Напишіть нам.</value></data>
+  <data name="ContactPhoneLead" xml:space="preserve"><value>Бажаєте поговорити? Зателефонуйте за номером:</value></data>
   <data name="ContactFormTitle" xml:space="preserve"><value>Напишіть нам</value></data>
   <data name="ContactPrivacyWarning" xml:space="preserve"><value>Не надсилайте через цю форму конфіденційну інформацію чи дані про здоров’я.</value></data>
   <data name="ContactName" xml:space="preserve"><value>Ім’я</value></data>
@@ -41,7 +42,7 @@
   <data name="ContactSend" xml:space="preserve"><value>Надіслати повідомлення</value></data>
   <data name="ContactSent" xml:space="preserve"><value>Повідомлення прийнято до надсилання. Дякуємо!</value></data>
   <data name="ContactInvalid" xml:space="preserve"><value>Перевірте дані форми та спробуйте ще раз. Поля не збережено.</value></data>
-  <data name="ContactLimited" xml:space="preserve"><value>Забагато спроб надсилання. Спробуйте пізніше. Поля не збережено.</value></data>
+  <data name="ContactLimited" xml:space="preserve"><value>Забагато спроб надсилання. Між спробами має минути щонайменше 3 хвилини. Спробуйте пізніше. Поля не збережено.</value></data>
   <data name="ContactFailed" xml:space="preserve"><value>Не вдалося надіслати повідомлення. Спробуйте пізніше або зателефонуйте нам. Поля не збережено.</value></data>
   <data name="AboutTitle" xml:space="preserve"><value>Познайоммося — просто, по-людськи</value></data>
   <data name="AboutLead" xml:space="preserve"><value>Цей сайт виріс із багатьох років навчання та роботи з людьми. Ми не раз бачили, як часто люди шукають спосіб краще зрозуміти себе, іншу людину і те, що відбувається між ними. Ми хочемо ділитися інструментами, які допомагають відкритися цікавості, добрій розмові та трохи більшій доброзичливості.</value></data>

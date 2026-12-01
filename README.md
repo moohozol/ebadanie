@@ -78,7 +78,9 @@ W App Service ustaw `ContactSmtp__TenantId`, `ContactSmtp__ClientId`, `ContactSm
 
 Sprawdź połączenie wychodzące na port 587, limity i koszty oraz po wdrożeniu wyślij wiadomość testową i sprawdź jej doręczenie. Przyjęcie przez serwer SMTP nie gwarantuje doręczenia. Konfiguracja Azure i rzeczywista wysyłka nie są potwierdzone samymi testami lokalnymi.
 
-Formularz stosuje limit 3 prób na adres klienta i 30 na całą instancję w ciągu 10 minut. Liczniki są w pamięci, resetują się po restarcie i nie są współdzielone między instancjami; adresy przekazywane przez proxy zależą od konfiguracji zaufanych proxy. Przy większej skali lub nasilonym spamie potrzebna jest dodatkowa, współdzielona ochrona na brzegu sieci. Treść formularza nie jest zapisywana po błędzie wysyłki lub walidacji.
+Formularz dopuszcza jedną próbę na adres klienta co 3 minuty oraz 30 prób na całą instancję w ciągu 10 minut. Limity obejmują także nieprawidłowe zgłoszenia i błędy wysyłki. Liczniki są w pamięci, resetują się po restarcie i nie są współdzielone między instancjami; użytkownicy korzystający z tego samego adresu IP dzielą limit. Za proxy adres klienta może pochodzić z przekazywanych nagłówków, a obecna konfiguracja nie ogranicza zaufanych proxy: wiarygodność adresu wymaga potwierdzenia dla rzeczywistej topologii Azure i sposobu obsługi nagłówka X-Forwarded-For. Przy większej skali lub nasilonym spamie potrzebna jest dodatkowa, współdzielona ochrona na brzegu sieci. Treść formularza nie jest zapisywana po błędzie wysyłki lub walidacji.
+
+Dla przyszłej wysyłki inicjowanej wewnętrznie zarejestrowano osobny `InternalMailRateLimiter`: dopuszcza trzy próby w dowolnej minucie, niezależnie od limitów formularza. Przyszły kod wysyłki musi jawnie wywołać `TryAcquire()` bezpośrednio przed wysłaniem każdej wiadomości i obsłużyć odmowę; obecnie nie ma takiej ścieżki wysyłki, więc sam limiter nie ogranicza innego kodu. Każda dopuszczona próba, także zakończona błędem, zajmuje miejsce w limicie. Licznik jest lokalny dla instancji i resetuje się po restarcie; jeśli obie ścieżki użyją tej samej skrzynki, nadal obowiązują ich wspólne limity dostawcy poczty.
 
 ## Obsługa błędów
 

@@ -14,7 +14,8 @@ public sealed class ContactController(
     [RequestSizeLimit(65536)]
     public async Task<IActionResult> Send([FromForm] ContactSubmission submission, CancellationToken cancellationToken)
     {
-        var address = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        var clientIp = HttpContext.Connection.RemoteIpAddress;
+        var address = (clientIp?.IsIPv4MappedToIPv6 == true ? clientIp.MapToIPv4() : clientIp)?.ToString() ?? "unknown";
         if (!limiter.TryAcquire(address))
         {
             return LocalRedirect("/contact?result=limited");

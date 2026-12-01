@@ -14,6 +14,7 @@ using MindColors.Features.Identity.Users;
 using QuestPDF.Infrastructure;
 using MindColors.Middleware;
 using MindColors.Features.Contact;
+using MindColors.Features.Mail;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddJsonFile("application.json", optional: false, reloadOnChange: true);
@@ -44,6 +45,7 @@ builder.Services.AddRadzenCookieThemeService(options =>
 builder.Services.AddHttpClient();
 builder.Services.AddLocalization();
 builder.Services.AddSingleton<ContactRateLimiter>();
+builder.Services.AddSingleton<InternalMailRateLimiter>();
 builder.Services.AddSingleton<IContactTokenProvider, ContactTokenProvider>();
 builder.Services.AddScoped<IContactSmtpTransport, ContactSmtpTransport>();
 builder.Services.AddScoped<IContactMailSender, ContactMailSender>();

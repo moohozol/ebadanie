@@ -76,6 +76,15 @@
             </div>
             <section class="survey-percentage-chart" aria-labelledby="survey-percentage-chart-title">
                 <h3 id="survey-percentage-chart-title">@L["SurveyPercentageChart"]</h3>
+                <div class="survey-chart-visual" aria-hidden="true">
+                    <RadzenChart Style="height: 260px; width: 100%">
+                        <RadzenBarSeries Data="@_chartScores" CategoryProperty="Label" ValueProperty="Percentage" Fills="@_chartFills">
+                            <RadzenSeriesDataLabels Visible="true" FormatString="{0:0}%" />
+                        </RadzenBarSeries>
+                        <RadzenValueAxis Min="0" Max="100" Step="25" FormatString="{0:0}%" />
+                        <RadzenLegend Visible="false" />
+                    </RadzenChart>
+                </div>
                 <ul class="survey-percentage-bars" aria-labelledby="survey-percentage-chart-title">
                     @foreach (var score in _result.Scores)
                     {
@@ -126,12 +135,16 @@
 @code {
     private SurveyResult _result = null!;
     private IReadOnlyList<SurveyRecommendation> _recommendations = [];
+    private ChartScore[] _chartScores = [];
+    private string[] _chartFills = [];
 
     protected override void OnInitialized()
     {
         _result = FlowState.Result;
         if (_result is not null)
         {
+            _chartScores = _result.Scores.Select(score => new ChartScore(GetColorName(score.Color), score.Percentage)).ToArray();
+            _chartFills = _result.Scores.Select(score => GetChartColor(score.Color)).ToArray();
             var directory = Path.Combine(HostEnvironment.ContentRootPath, "Features", "MindColors", "Data");
             var descriptions = SurveyRecommendations.LoadDescriptions(directory, FlowState.Definition);
             _recommendations = SurveyRecommendations.Create(FlowState, descriptions);
@@ -168,4 +181,15 @@
     {
         return percentage.ToString("0", CultureInfo.CurrentCulture);
     }
+
+    private static string GetChartColor(SurveyColor color) => color switch
+    {
+        SurveyColor.Red => "#e86b74",
+        SurveyColor.Blue => "#5d96e8",
+        SurveyColor.Yellow => "#e8b448",
+        SurveyColor.Green => "#67b58e",
+        _ => throw new ArgumentOutOfRangeException(nameof(color))
+    };
+
+    private sealed record ChartScore(string Label, double Percentage);
 }

@@ -9,43 +9,48 @@
         <div class="contact-hero-content">
             <h1>@L["ContactTitle"]</h1>
             <p>@L["ContactLead"]</p>
-            <div class="contact-actions">
-                <a class="app-link-button" href="tel:+480577120900">+480577120900</a>
-            </div>
+            <section class="contact-form-section app-glass-surface" aria-labelledby="contact-form-title">
+                <h2 id="contact-form-title">@L["ContactFormTitle"]</h2>
+                <p>@L["ContactPrivacyWarning"]</p>
+                @if (ResultMessage is not null)
+                {
+                    <p class="contact-result" role="status">@ResultMessage</p>
+                }
+                <form method="post" action="contact/send">
+                    <AntiforgeryToken />
+                    <div class="contact-field">
+                        <RadzenLabel Component="contact-name" Text="@L["ContactName"]" />
+                        <RadzenTextBox id="contact-name" Name="Name" @bind-Value="_name" required MaxLength="100" AutoCompleteType="AutoCompleteType.Name" />
+                    </div>
+                    <div class="contact-field">
+                        <RadzenLabel Component="contact-email" Text="@L["ContactEmail"]" />
+                        <RadzenTextBox id="contact-email" Name="Email" @bind-Value="_email" type="email" required MaxLength="254" AutoCompleteType="AutoCompleteType.Email" />
+                    </div>
+                    <div class="contact-field">
+                        <RadzenLabel Component="contact-message" Text="@L["ContactMessage"]" />
+                        <RadzenTextArea id="contact-message" Name="Message" @bind-Value="_message" required MaxLength="4000" Rows="7" />
+                    </div>
+                    <div class="contact-honeypot" aria-hidden="true">
+                        <label for="contact-website">Website</label>
+                        <input id="contact-website" name="Website" tabindex="-1" autocomplete="off" />
+                    </div>
+                    <RadzenButton ButtonType="ButtonType.Submit" Text="@L["ContactSend"]" />
+                </form>
+            </section>
         </div>
-        <img class="contact-hero-image" src="images/contact-hero.png" alt="" aria-hidden="true" />
+        <div class="contact-hero-aside">
+            <img class="contact-hero-image" src="images/contact-hero.png" alt="" aria-hidden="true" />
+            <p>@L["ContactPhoneLead"]</p>
+            <a class="app-link-button" href="tel:+480577120900">+480577120900</a>
+        </div>
     </header>
-    <section class="contact-form-section app-glass-surface" aria-labelledby="contact-form-title">
-        <h2 id="contact-form-title">@L["ContactFormTitle"]</h2>
-        <p>@L["ContactPrivacyWarning"]</p>
-        @if (ResultMessage is not null)
-        {
-            <p class="contact-result" role="status">@ResultMessage</p>
-        }
-        <form method="post" action="contact/send">
-            <AntiforgeryToken />
-            <div class="contact-field">
-                <label for="contact-name">@L["ContactName"]</label>
-                <input id="contact-name" name="Name" required maxlength="100" autocomplete="name" />
-            </div>
-            <div class="contact-field">
-                <label for="contact-email">@L["ContactEmail"]</label>
-                <input id="contact-email" name="Email" type="email" required maxlength="254" autocomplete="email" />
-            </div>
-            <div class="contact-field">
-                <label for="contact-message">@L["ContactMessage"]</label>
-                <textarea id="contact-message" name="Message" required maxlength="4000" rows="7"></textarea>
-            </div>
-            <div class="contact-honeypot" aria-hidden="true">
-                <label for="contact-website">Website</label>
-                <input id="contact-website" name="Website" tabindex="-1" autocomplete="off" />
-            </div>
-            <button type="submit" class="app-link-button">@L["ContactSend"]</button>
-        </form>
-    </section>
 </main>
 
 @code {
+    private string _name = "";
+    private string _email = "";
+    private string _message = "";
+
     [SupplyParameterFromQuery(Name = "result")]
     public string Result { get; set; }
 
