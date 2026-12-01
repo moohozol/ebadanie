@@ -52,7 +52,10 @@
                     <RadzenPanelMenuItem Text="@(L["SidebarColorDescription"])" Path="mindcolors/introduction" Icon="article" Match="NavLinkMatch.All" />
                     <RadzenPanelMenuItem Text="@(L["SidebarQuestionnaire"])" Path="mindcolors" Icon="assignment" Match="NavLinkMatch.All" />
                 </RadzenPanelMenuItem>
-                <RadzenPanelMenuItem Text="@(L["SidebarAbout"])" Path="about" Icon="people" Match="NavLinkMatch.All" />
+                <RadzenPanelMenuItem Text="@(L["SidebarAbout"])" Icon="people" Expanded="true">
+                    <RadzenPanelMenuItem Text="@(L["SidebarAboutPage"])" Path="about" Icon="people" Match="NavLinkMatch.All" />
+                    <RadzenPanelMenuItem Text="@(L["ContactTitle"])" Path="contact" Icon="mail_outline" Match="NavLinkMatch.All" />
+                </RadzenPanelMenuItem>
                 <RadzenPanelMenuItem Text="@(L["SidebarLicense"])" Path="license" Icon="description" Match="NavLinkMatch.All" />
             </RadzenPanelMenu>
             <RadzenStack AlignItems="Radzen.AlignItems.Center" Gap="0" class="sidebar-footer rz-py-4 rz-py-lg-6">

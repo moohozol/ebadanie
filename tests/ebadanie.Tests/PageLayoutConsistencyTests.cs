@@ -15,6 +15,7 @@ public sealed class PageLayoutConsistencyTests
         {
             Path.Combine(root, "Components", "Pages", "Index.razor"),
             Path.Combine(root, "Components", "Pages", "About.razor"),
+            Path.Combine(root, "Components", "Pages", "Contact.razor"),
             Path.Combine(root, "Components", "Pages", "License.razor"),
             Path.Combine(root, "Components", "Pages", "NotFound.razor"),
             Path.Combine(root, "Features", "MindColors", "SurveyIntroduction.razor"),

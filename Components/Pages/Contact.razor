@@ -1,0 +1,19 @@
+@page "/contact"
+@attribute [AllowAnonymous]
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
+
+<PageTitle>@L["ContactTitle"]</PageTitle>
+
+<main class="app-page contact-page">
+    <header class="app-page-hero contact-hero">
+        <div class="contact-hero-content">
+            <h1>@L["ContactTitle"]</h1>
+            <p>@L["ContactLead"]</p>
+            <div class="contact-actions">
+                <a class="app-link-button" href="mailto:pomoc@terapeutycznesos.pl">pomoc@terapeutycznesos.pl</a>
+                <a class="app-link-button" href="tel:+480577120900">+480577120900</a>
+            </div>
+        </div>
+        <img class="contact-hero-image" src="images/contact-hero.png" alt="" aria-hidden="true" />
+    </header>
+</main>

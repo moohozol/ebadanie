@@ -30,6 +30,9 @@
   <data name="LicenseScopeTitle" xml:space="preserve"><value>Обсяг ліцензії</value></data>
   <data name="LicenseOfficialLink" xml:space="preserve"><value>Повний текст ліцензії MIT</value></data>
   <data name="SidebarAbout" xml:space="preserve"><value>Познайоммося</value></data>
+  <data name="SidebarAboutPage" xml:space="preserve"><value>Про нас</value></data>
+  <data name="ContactTitle" xml:space="preserve"><value>Контакт</value></data>
+  <data name="ContactLead" xml:space="preserve"><value>Маєте запитання? Напишіть нам або зателефонуйте.</value></data>
   <data name="AboutTitle" xml:space="preserve"><value>Познайоммося — просто, по-людськи</value></data>
   <data name="AboutLead" xml:space="preserve"><value>Цей сайт виріс із багатьох років навчання та роботи з людьми. Ми не раз бачили, як часто люди шукають спосіб краще зрозуміти себе, іншу людину і те, що відбувається між ними. Ми хочемо ділитися інструментами, які допомагають відкритися цікавості, добрій розмові та трохи більшій доброзичливості.</value></data>
   <data name="AboutApproachTitle" xml:space="preserve"><value>Психологія, що допомагає будувати стосунки</value></data>

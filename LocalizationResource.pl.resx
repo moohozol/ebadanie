@@ -30,6 +30,9 @@
   <data name="LicenseScopeTitle" xml:space="preserve"><value>Zakres licencji</value></data>
   <data name="LicenseOfficialLink" xml:space="preserve"><value>Pełny tekst licencji MIT</value></data>
   <data name="SidebarAbout" xml:space="preserve"><value>Poznajmy się</value></data>
+  <data name="SidebarAboutPage" xml:space="preserve"><value>O nas</value></data>
+  <data name="ContactTitle" xml:space="preserve"><value>Kontakt</value></data>
+  <data name="ContactLead" xml:space="preserve"><value>Masz pytanie? Napisz do nas lub zadzwoń.</value></data>
   <data name="AboutTitle" xml:space="preserve"><value>Poznajmy się — po prostu, po ludzku</value></data>
   <data name="AboutLead" xml:space="preserve"><value>Ten serwis wyrósł z lat szkoleń i pracy z ludźmi. Wielokrotnie widzieliśmy, że ludzie szukają sposobu, by lepiej rozumieć siebie, drugą osobę i to, co dzieje się między nimi. Chcemy dzielić się narzędziami, które pomagają zrobić miejsce na ciekawość, dobrą rozmowę i odrobinę więcej życzliwości.</value></data>
   <data name="AboutApproachTitle" xml:space="preserve"><value>Psychologia, która służy relacjom</value></data>
