@@ -1,0 +1,71 @@
+name: Deploy ebadanie to Azure
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore ./ebadanie.slnx
+
+      - name: Run tests
+        run: dotnet test ./ebadanie.slnx --configuration Release --no-restore
+
+      - name: Publish web app
+        run: dotnet publish ./ebadanie.csproj --configuration Release --no-restore --output "${{ runner.temp }}/published"
+
+      - name: Create deployment package
+        run: |
+          cd "${{ runner.temp }}/published"
+          zip -q -r "${{ runner.temp }}/ebadanie.zip" .
+
+      - name: Upload deployment package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ebadanie-package
+          path: ${{ runner.temp }}/ebadanie.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download deployment package
+        uses: actions/download-artifact@v4
+        with:
+          name: ebadanie-package
+          path: ./artifact
+
+      - name: Sign in to Azure with OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy to Azure App Service
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ebadanie
+          package: ./artifact/ebadanie.zip
