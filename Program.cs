@@ -116,7 +116,9 @@ app.UseHttpsRedirection();
 app.Use(async (context, next) =>
 {
     if (context.Request.Path.Equals("/mindcolors/report", StringComparison.OrdinalIgnoreCase) ||
-        context.Request.Path.Equals("/survey/report", StringComparison.OrdinalIgnoreCase))
+        context.Request.Path.Equals("/survey/report", StringComparison.OrdinalIgnoreCase) ||
+        context.Request.Path.Equals("/mindcolors/report/open", StringComparison.OrdinalIgnoreCase) ||
+        context.Request.Path.Equals("/survey/report/open", StringComparison.OrdinalIgnoreCase))
     {
         context.Response.Headers.CacheControl = "no-store";
         context.Response.Headers["Referrer-Policy"] = "no-referrer";

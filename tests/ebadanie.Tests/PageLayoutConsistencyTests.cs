@@ -20,7 +20,8 @@ public sealed class PageLayoutConsistencyTests
             Path.Combine(root, "Components", "Pages", "NotFound.razor"),
             Path.Combine(root, "Features", "MindColors", "SurveyIntroduction.razor"),
             Path.Combine(root, "Features", "MindColors", "Survey.razor"),
-            Path.Combine(root, "Features", "MindColors", "SurveyReport.razor")
+            Path.Combine(root, "Features", "MindColors", "SurveyReport.razor"),
+            Path.Combine(root, "Features", "MindColors", "SurveyReportOpen.razor")
         };
 
         Assert.Contains("--app-page-max-width: 1080px", styles);

@@ -51,6 +51,29 @@
     overflow-wrap: anywhere;
 }
 
+.survey-report-entry {
+    padding-bottom: 0;
+}
+
+.survey-report-access-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.survey-report-access-content img {
+    display: block;
+    width: min(100%, 220px);
+    height: auto;
+}
+
+@media (min-width: 768px) {
+    .survey-report-access-content {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    }
+}
+
 .survey-report-incomplete form {
     display: flex;
     flex-wrap: wrap;
@@ -59,7 +82,7 @@
     margin-top: 1.5rem;
 }
 
-.survey-report-incomplete input {
+.survey-report-incomplete ::deep input {
     width: min(100%, 28rem);
     padding: 0.6rem;
 }

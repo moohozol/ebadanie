@@ -1,0 +1,73 @@
+@page "/mindcolors/report/open"
+@page "/survey/report/open"
+@attribute [AllowAnonymous]
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.Extensions.Localization
+@inject SurveyFlowState FlowState
+@inject IServiceProvider Services
+@inject NavigationManager Navigation
+@inject IStringLocalizer<LocalizationResource> L
+@inject ILogger<SurveyReportOpen> Logger
+
+<PageTitle>@L["SurveyReportOpenTitle"]</PageTitle>
+
+<main class="app-page survey-report-open">
+    <section class="app-page-hero survey-report-open-hero" aria-labelledby="report-open-title">
+        <div>
+            <h1 id="report-open-title">@L["SurveyReportOpenTitle"]</h1>
+            <p>@L["SurveyReportOpenLead"]</p>
+            <form @onsubmit="RestoreReport" @onsubmit:preventDefault>
+                <label for="report-open-code">@L["SurveyReportAccessLabel"]</label>
+                <RadzenTextBox id="report-open-code" autocomplete="off" spellcheck="false"
+                               MaxLength="43" @bind-Value="_inputCode" />
+                <button type="submit" class="app-link-button" disabled="@_loading">@L["SurveyReportRestore"]</button>
+            </form>
+            @if (_error is not null)
+            {
+                <p role="alert">@L[_error]</p>
+            }
+        </div>
+        <img class="survey-report-open-image" src="images/report-hero.png" alt="" aria-hidden="true" />
+    </section>
+</main>
+
+@code {
+    #nullable enable
+    private string _inputCode = "";
+    private string? _error;
+    private bool _loading;
+
+    private async Task RestoreReport()
+    {
+        if (_loading)
+        {
+            return;
+        }
+
+        _loading = true;
+        _error = null;
+        try
+        {
+            var code = _inputCode.Trim();
+            var snapshot = await Services.GetRequiredService<ReportStorage>().LoadAsync(code);
+            if (snapshot is null)
+            {
+                _error = "SurveyReportNotFound";
+                return;
+            }
+
+            FlowState.SetSavedReport(snapshot, code);
+            _inputCode = "";
+            Navigation.NavigateTo("/mindcolors/report");
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(exception, "Could not restore a survey report.");
+            _error = "SurveyReportRestoreError";
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

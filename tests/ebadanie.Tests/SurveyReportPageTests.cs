@@ -16,6 +16,17 @@ namespace MindColors.Tests;
 
 public sealed class SurveyReportPageTests
 {
+    [Fact]
+    public void SavedReportEntryIsAnonymousAndHasBothRoutes()
+    {
+        var type = typeof(SurveyReportOpen);
+        Assert.True(Attribute.IsDefined(type, typeof(Microsoft.AspNetCore.Authorization.AllowAnonymousAttribute)));
+        var routes = type.GetCustomAttributes(typeof(RouteAttribute), false).Cast<RouteAttribute>()
+            .Select(route => route.Template);
+        Assert.Contains("/mindcolors/report/open", routes);
+        Assert.Contains("/survey/report/open", routes);
+    }
+
     [Theory]
     [InlineData("pl", "Twoje wyniki z kwestionariusza „Kolory osobowości”", "Twoje wyniki", "Poznaj swój wynik i spójrz na siebie oraz innych ludzi z różnych perspektyw.", "Poziom: Niski", "Poziom: Średni", "Poziom: Wysoki", "Interpretacja wyników", "Cechy, które postrzegasz u siebie jako dominujące")]
     [InlineData("en", "Your results from the Personality Colors questionnaire", "Your results", "Explore your results and look at yourself and others from different perspectives.", "Level: Low", "Level: Medium", "Level: High", "Interpreting your results", "Traits you see as dominant in yourself")]
@@ -192,6 +203,44 @@ public sealed class SurveyReportPageTests
             Assert.Contains(title, html);
             Assert.Contains(message, html);
             Assert.Contains(returnLabel, html);
+            Assert.Contains("rz-textbox", html);
+            Assert.Contains("for=\"report-access-code\"", html);
+            Assert.Contains("src=\"images/report-hero.png\"", html);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previousCulture;
+        }
+    }
+
+    [Theory]
+    [InlineData("pl", "Otwórz zapisany raport", "Kod dostępu do raportu")]
+    [InlineData("en", "Open a saved report", "Report access code")]
+    [InlineData("uk", "Відкрити збережений звіт", "Код доступу до звіту")]
+    public async Task SavedReportEntryUsesLocalizedRadzenInputAndIllustration(string language, string title, string label)
+    {
+        var previousCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+            await using var services = new ServiceCollection()
+                .AddLogging()
+                .AddLocalization()
+                .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
+                .AddSingleton(new SurveyFlowState())
+                .AddSingleton<NavigationManager, TestNavigationManager>()
+                .BuildServiceProvider();
+            await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+            var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
+                (await renderer.RenderComponentAsync<SurveyReportOpen>()).ToHtmlString()));
+
+            Assert.Contains(title, html);
+            Assert.Contains(label, html);
+            Assert.Contains("for=\"report-open-code\"", html);
+            Assert.Contains("id=\"report-open-code\"", html);
+            Assert.Contains("rz-textbox", html);
+            Assert.Contains("maxlength=\"43\"", html);
+            Assert.Contains("src=\"images/report-hero.png\"", html);
         }
         finally
         {

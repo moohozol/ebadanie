@@ -172,6 +172,9 @@
   <data name="SurveyReportAccessNotice" xml:space="preserve"><value>Keep your code or QR code safe. Anyone who has it can view your report. The code works for one year after saving.</value></data>
   <data name="SurveyReportQrAlt" xml:space="preserve"><value>QR code opening the saved report</value></data>
   <data name="SurveyReportAccessLabel" xml:space="preserve"><value>Report access code</value></data>
+  <data name="SidebarSavedReport" xml:space="preserve"><value>Saved report</value></data>
+  <data name="SurveyReportOpenTitle" xml:space="preserve"><value>Open a saved report</value></data>
+  <data name="SurveyReportOpenLead" xml:space="preserve"><value>Enter the access code you received when you saved the report.</value></data>
   <data name="SurveyReportRestore" xml:space="preserve"><value>Open saved report</value></data>
   <data name="SurveyReportNotFound" xml:space="preserve"><value>The code is invalid or the report is no longer available.</value></data>
   <data name="SurveyReportRestoreError" xml:space="preserve"><value>Could not retrieve your report. Please try again later.</value></data>

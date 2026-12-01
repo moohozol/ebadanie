@@ -172,6 +172,9 @@
   <data name="SurveyReportAccessNotice" xml:space="preserve"><value>Zachowaj kod lub kod QR w bezpiecznym miejscu. Każdy, kto go posiada, może obejrzeć raport. Kod działa przez rok od zapisu.</value></data>
   <data name="SurveyReportQrAlt" xml:space="preserve"><value>Kod QR otwierający zapisany raport</value></data>
   <data name="SurveyReportAccessLabel" xml:space="preserve"><value>Kod dostępu do raportu</value></data>
+  <data name="SidebarSavedReport" xml:space="preserve"><value>Zapisany raport</value></data>
+  <data name="SurveyReportOpenTitle" xml:space="preserve"><value>Otwórz zapisany raport</value></data>
+  <data name="SurveyReportOpenLead" xml:space="preserve"><value>Wpisz kod dostępu otrzymany podczas zapisywania raportu.</value></data>
   <data name="SurveyReportRestore" xml:space="preserve"><value>Otwórz zapisany raport</value></data>
   <data name="SurveyReportNotFound" xml:space="preserve"><value>Kod jest nieprawidłowy lub raport nie jest już dostępny.</value></data>
   <data name="SurveyReportRestoreError" xml:space="preserve"><value>Nie udało się odczytać raportu. Spróbuj ponownie później.</value></data>
