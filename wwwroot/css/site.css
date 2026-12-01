@@ -651,6 +651,10 @@ textarea:focus-visible {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 2rem;
     }
+
+    .app-page-hero:not(.survey-hero) {
+        align-items: start;
+    }
 }
 
 .blazor-error-boundary {

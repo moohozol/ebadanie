@@ -48,7 +48,7 @@ public sealed class SurveyIntroductionPageTests
                 Assert.False(string.IsNullOrWhiteSpace(story));
                 Assert.Contains(story, html);
                 Assert.Contains($"id=\"portrait-{name}\"", html);
-                Assert.Contains($"src=\"images/survey-profile-{name}.svg\"", html);
+                Assert.Contains($"src=\"images/survey-profile-{name}.png\"", html);
             }
         }
         finally

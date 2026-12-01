@@ -178,6 +178,55 @@
     gap: 0.65rem;
 }
 
+.survey-percentage-chart {
+    margin-top: 1.5rem;
+}
+
+.survey-percentage-chart h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.05rem;
+}
+
+.survey-percentage-bars {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.survey-percentage-row {
+    display: grid;
+    grid-template-columns: minmax(5rem, 0.75fr) minmax(0, 4fr) 3rem;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.survey-percentage-label,
+.survey-percentage-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.survey-percentage-value {
+    text-align: end;
+}
+
+.survey-percentage-track {
+    height: 0.85rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: color-mix(in srgb, rgb(var(--blob-color)) 13%, var(--rz-body-background-color, #fff));
+}
+
+.survey-percentage-fill {
+    display: block;
+    height: 100%;
+    min-width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, rgb(var(--blob-color) / 0.62), rgb(var(--blob-color)));
+}
+
 .survey-score {
     padding: 0.5rem 0.85rem;
     text-align: center;

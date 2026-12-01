@@ -52,7 +52,7 @@
   <data name="AboutPurpose" xml:space="preserve"><value>Ми створювали цей сайт не заради комерційної вигоди. Хочемо передати далі щось добре: інструменти, які можуть допомогти зупинитися, краще почути себе й іншу людину або почати важливу розмову. Якщо тут знайдеться хоча б одна думка, що допоможе порозумітися, ми щиро раді.</value></data>
   <data name="AboutPetsTitle" xml:space="preserve"><value>Без них цього проєкту не було б</value></data>
   <data name="AboutPetsDescription" xml:space="preserve"><value>Вдома вони нагадують нам, що турбота, присутність і трохи гри здатні зробити звичайний день світлішим. Наша весела компанія:</value></data>
-  <data name="AboutPetsNames" xml:space="preserve"><value>Chrupka, Żelka, Delicja, Pina, Colada, Sofijka, Wafelek, Nutalla, Krotka, Carmela, Drops, Oreos, Tina і Truskawka.</value></data>
+  <data name="AboutPetsNames" xml:space="preserve"><value>Chrupka, Żelka, Delicja, Pina, Colada, Sofijka, Wafelek, Nutella, Krotka, Carmela, Drops, Oreos, Tina і Tuptuś.</value></data>
   <data name="AboutPetsImageAlt" xml:space="preserve"><value>Дві собаки, два коти й хом’як разом</value></data>
   <data name="AboutQuestionnaireLink" xml:space="preserve"><value>Дізнатися про Кольори розуму</value></data>
   <data name="WelcomeToYourNewApp" xml:space="preserve"><value>Вітаємо в новому застосунку</value></data>
@@ -178,6 +178,7 @@
   <data name="SurveyNoDominantColor" xml:space="preserve"><value>Найвищий результат однаковий для кількох кольорів — єдиного домінантного кольору немає.</value></data>
   <data name="SurveyPoints" xml:space="preserve"><value>балів</value></data>
   <data name="SurveyPercentage" xml:space="preserve"><value>результат</value></data>
+  <data name="SurveyPercentageChart" xml:space="preserve"><value>Відсотковий розподіл за кольорами</value></data>
   <data name="SurveyRecommendationsTitle" xml:space="preserve"><value>Інтерпретація результатів</value></data>
   <data name="SurveyRecommendationDominantTraits" xml:space="preserve"><value>Риси, які ви вважаєте домінантними у себе</value></data>
   <data name="SurveyRecommendationTraits" xml:space="preserve"><value>Риси, оцінені на {0} бали:</value></data>

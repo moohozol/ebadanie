@@ -34,7 +34,7 @@
                     @L["SurveyRestart"]
                 </button>
             </div>
-            <img class="survey-report-image" src="images/report-hero.svg" alt="" aria-hidden="true" />
+            <img class="survey-report-image" src="images/report-hero.png" alt="" aria-hidden="true" />
         </header>
 
         <section class="survey-results" aria-labelledby="survey-results-title" aria-live="polite">
@@ -60,7 +60,7 @@
                         <img class="@(_result.DominantColor == score.Color ? "survey-score-illustration survey-score-illustration-dominant" : "survey-score-illustration")" src="@GetProfileIllustration(score.Color)" alt="" aria-hidden="true" />
                         <h3>@GetColorName(score.Color)</h3>
                         <p><strong>@score.Points</strong> <span>@L["SurveyPoints"]</span></p>
-                        <p><strong>@score.Percentage.ToString("0.#", CultureInfo.CurrentCulture)%</strong> <span>@L["SurveyPercentage"]</span></p>
+                        <p><strong>@FormatPercentage(score.Percentage)%</strong> <span>@L["SurveyPercentage"]</span></p>
                         <p>
                             @if (level == SurveyScoreLevel.High)
                             {
@@ -74,6 +74,25 @@
                     </article>
                 }
             </div>
+            <section class="survey-percentage-chart" aria-labelledby="survey-percentage-chart-title">
+                <h3 id="survey-percentage-chart-title">@L["SurveyPercentageChart"]</h3>
+                <ul class="survey-percentage-bars" aria-labelledby="survey-percentage-chart-title">
+                    @foreach (var score in _result.Scores)
+                    {
+                        var colorName = score.Color.ToString().ToLowerInvariant();
+                        var labelId = $"survey-percentage-{colorName}-label";
+                        var percentageValue = score.Percentage.ToString(CultureInfo.InvariantCulture);
+                        var percentageLabel = FormatPercentage(score.Percentage);
+                        <li class="survey-percentage-row @GetColorClass(score.Color)">
+                            <span class="survey-percentage-label" id="@labelId">@GetColorName(score.Color)</span>
+                            <div class="survey-percentage-track" role="meter" aria-labelledby="@labelId" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@percentageValue" aria-valuetext="@($"{percentageLabel}%")">
+                                <span class="survey-percentage-fill" style="@($"width: {percentageValue}%")" aria-hidden="true"></span>
+                            </div>
+                            <span class="survey-percentage-value" aria-hidden="true">@percentageLabel%</span>
+                        </li>
+                    }
+                </ul>
+            </section>
         </section>
         <section class="survey-recommendations" aria-labelledby="survey-recommendations-title">
             <h2 id="survey-recommendations-title">@L["SurveyRecommendationsTitle"]</h2>
@@ -142,6 +161,11 @@
 
     private static string GetProfileIllustration(SurveyColor color)
     {
-        return $"images/survey-profile-{color.ToString().ToLowerInvariant()}.svg";
+        return $"images/survey-profile-{color.ToString().ToLowerInvariant()}.png";
+    }
+
+    private static string FormatPercentage(double percentage)
+    {
+        return percentage.ToString("0", CultureInfo.CurrentCulture);
     }
 }

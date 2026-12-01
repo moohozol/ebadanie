@@ -1,5 +1,7 @@
 using System.Globalization;
 using System.Net;
+using System.Resources;
+using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Hosting;
@@ -47,19 +49,22 @@ public sealed class SurveyReportPageTests
             Assert.Contains(title, html);
             Assert.Contains(resultsTitle, html);
             Assert.Contains(lead, html);
+            var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+            Assert.Contains(resources.GetString("SurveyPercentageChart", CultureInfo.GetCultureInfo(language))!, html);
             Assert.Contains(interpretation, html);
             Assert.Contains(dominantTraits, html);
             Assert.Contains("class=\"app-page survey-report-page\"", html);
             Assert.Contains("class=\"app-page-hero survey-report-header\"", html);
             Assert.Matches("class=\"survey-score-art survey-recommendation-mark color-red\" aria-hidden=\"true\"", html);
             Assert.Matches("class=\"survey-score-art survey-recommendation-mark color-blue\" aria-hidden=\"true\"", html);
-            Assert.Matches("class=\"survey-report-image\" src=\"images/report-hero.svg\" alt(?:=\"\")? aria-hidden=\"true\"", html);
+            Assert.Matches("class=\"survey-report-image\" src=\"images/report-hero.png\" alt(?:=\"\")? aria-hidden=\"true\"", html);
             Assert.Contains("class=\"survey-results\"", html);
             Assert.Equal(4, html.Split("class=\"survey-score color-", StringSplitOptions.None).Length - 1);
             foreach (var color in new[] { "red", "blue", "yellow", "green" })
             {
-                Assert.Matches($"class=\"survey-score color-{color}\"[^>]*>\\s*<img class=\"survey-score-illustration(?: survey-score-illustration-dominant)?\" src=\"images/survey-profile-{color}\\.svg\" alt(?:=\"\")? aria-hidden=\"true\"[^>]*>\\s*<h3", html);
+                Assert.Matches($"class=\"survey-score color-{color}\"[^>]*>\\s*<img class=\"survey-score-illustration(?: survey-score-illustration-dominant)?\" src=\"images/survey-profile-{color}\\.png\" alt(?:=\"\")? aria-hidden=\"true\"[^>]*>\\s*<h3", html);
             }
+            Assert.Equal(4, html.Split("class=\"survey-percentage-row color-", StringSplitOptions.None).Length - 1);
             Assert.Matches($"(?s)class=\"survey-score color-red\"(?:(?!</article>).)*?<strong[^>]*>{high}</strong>", html);
             Assert.Matches($"(?s)class=\"survey-score color-blue\"(?:(?!</article>).)*?<strong[^>]*>{high}</strong>", html);
             Assert.Matches($"(?s)class=\"survey-score color-yellow\"(?:(?!</article>).)*?<p[^>]*>\\s*{medium}\\s*</p>", html);
@@ -69,6 +74,77 @@ public sealed class SurveyReportPageTests
             Assert.Contains(definition.Rows[0].Traits.Single(trait => trait.Color == SurveyColor.Red).Text, html);
             Assert.Contains(descriptions["competing"]["4"], html);
             Assert.DoesNotContain(descriptions["competing"]["3"], html);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previousCulture;
+        }
+    }
+
+    [Fact]
+    public async Task PercentageCardsAndAccessibleBarsRoundOnlyTheirDisplayedValues()
+    {
+        var previousCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en");
+            var definition = SurveyDataLoader.Load(Path.Combine(AppContext.BaseDirectory, "SurveyData", "survey.en.json"));
+            var flow = new SurveyFlowState();
+            flow.StartOrResume("en", definition);
+            for (var index = 0; index < definition.Rows.Count; index++)
+            {
+                var row = definition.Rows[index];
+                var traitsByColor = row.Traits.ToDictionary(trait => trait.Color);
+                var ranking = index == 0
+                    ? new[] { SurveyColor.Blue, SurveyColor.Red, SurveyColor.Yellow, SurveyColor.Green }
+                    : new[] { SurveyColor.Red, SurveyColor.Blue, SurveyColor.Yellow, SurveyColor.Green };
+                flow.Session.SetRanking(row.Id, ranking.Select(color => traitsByColor[color].Id).ToArray());
+                flow.Session.ConfirmRow(row.Id);
+            }
+
+            await using var services = new ServiceCollection()
+                .AddLogging()
+                .AddLocalization()
+                .AddSingleton(flow)
+                .AddSingleton<IWebHostEnvironment>(new TestEnvironment())
+                .AddSingleton<NavigationManager, TestNavigationManager>()
+                .BuildServiceProvider();
+            await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+            var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
+                (await renderer.RenderComponentAsync<SurveyReport>()).ToHtmlString()));
+
+            foreach (var (color, roundedPercentage) in new[]
+            {
+                (SurveyColor.Red, 98),
+                (SurveyColor.Blue, 77),
+                (SurveyColor.Yellow, 50),
+                (SurveyColor.Green, 25)
+            })
+            {
+                var score = flow.Result!.Scores.Single(item => item.Color == color);
+                Assert.Equal(color is SurveyColor.Red or SurveyColor.Blue, score.Percentage != Math.Truncate(score.Percentage));
+                var scoreCard = Regex.Match(
+                    html,
+                    $"(?s)<article class=\"survey-score color-{color.ToString().ToLowerInvariant()}\"[^>]*>.*?</article>").Value;
+                Assert.NotEmpty(scoreCard);
+                var strongValues = Regex.Matches(scoreCard, "<strong[^>]*>.*?</strong>")
+                    .Select(match => match.Value)
+                    .ToArray();
+                Assert.Contains(strongValues, value => value.EndsWith($">{roundedPercentage}%</strong>", StringComparison.Ordinal));
+                Assert.Matches("<p[^>]*>\\s*<strong[^>]*>\\d+%</strong>\\s*<span[^>]*>[^<]+</span>\\s*</p>", scoreCard);
+
+                var percentage = score.Percentage.ToString(CultureInfo.InvariantCulture);
+                var colorName = color.ToString().ToLowerInvariant();
+                var chartRow = Regex.Match(
+                    html,
+                    $"(?s)<li class=\"survey-percentage-row color-{colorName}\"[^>]*>.*?</li>").Value;
+                Assert.NotEmpty(chartRow);
+                Assert.Contains($"aria-labelledby=\"survey-percentage-{colorName}-label\"", chartRow);
+                Assert.Contains($"aria-valuenow=\"{percentage}\"", chartRow);
+                Assert.Contains($"aria-valuetext=\"{roundedPercentage}%\"", chartRow);
+                Assert.Contains($"style=\"width: {percentage}%\"", chartRow);
+                Assert.Matches($"<span class=\"survey-percentage-value\"[^>]*aria-hidden=\"true\"[^>]*>{roundedPercentage}%</span>", chartRow);
+            }
         }
         finally
         {
@@ -148,7 +224,7 @@ public sealed class SurveyReportPageTests
             Assert.Contains(fallback, html);
             Assert.DoesNotContain(dominant, html);
             Assert.Contains("class=\"survey-score-art survey-recommendation-mark color-red\" aria-hidden=\"true\"", html);
-            Assert.Contains("src=\"images/survey-profile-red.svg\"", html);
+            Assert.Contains("src=\"images/survey-profile-red.png\"", html);
         }
         finally
         {
@@ -185,7 +261,7 @@ public sealed class SurveyReportPageTests
 
         Assert.Contains($"class=\"survey-recommendation color-{cssColor}\"", html);
         Assert.Contains($"class=\"survey-score-art survey-recommendation-mark color-{cssColor}\"", html);
-        Assert.Matches($"(?s)class=\"survey-recommendation-traits\"[^>]*>\\s*<img class=\"survey-recommendation-illustration\" src=\"images/survey-profile-{cssColor}\\.svg\" alt(?:=\"\")? aria-hidden=\"true\"[^>]*>\\s*<div[^>]*>\\s*<h4[^>]*>.*?</h4>\\s*<ul[^>]*>\\s*<li", html);
+        Assert.Matches($"(?s)class=\"survey-recommendation-traits\"[^>]*>\\s*<img class=\"survey-recommendation-illustration\" src=\"images/survey-profile-{cssColor}\\.png\" alt(?:=\"\")? aria-hidden=\"true\"[^>]*>\\s*<div[^>]*>\\s*<h4[^>]*>.*?</h4>\\s*<ul[^>]*>\\s*<li", html);
     }
 
     [Theory]

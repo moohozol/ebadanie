@@ -52,7 +52,7 @@
   <data name="AboutPurpose" xml:space="preserve"><value>Nie tworzymy tego serwisu z myślą o komercyjnym efekcie. Chcemy podać dalej coś dobrego: narzędzia, które mogą pomóc komuś zatrzymać się, lepiej usłyszeć siebie i drugą osobę albo rozpocząć ważną rozmowę. Jeśli znajdziesz tu jeden mały trop, który ułatwi porozumienie — bardzo się cieszymy.</value></data>
   <data name="AboutPetsTitle" xml:space="preserve"><value>Bez nas nie byłoby tego projektu</value></data>
   <data name="AboutPetsDescription" xml:space="preserve"><value>W domu przypominają nam, że czułość, obecność i odrobina zabawy potrafią rozjaśnić nawet zwyczajny dzień. Nasza wesoła ekipa to:</value></data>
-  <data name="AboutPetsNames" xml:space="preserve"><value>Chrupka, Żelka, Delicja, Pina, Colada, Sofijka, Wafelek, Nutalla, Krotka, Carmela, Drops, Oreos, Tina i Truskawka.</value></data>
+  <data name="AboutPetsNames" xml:space="preserve"><value>Chrupka, Żelka, Delicja, Pina, Colada, Sofijka, Wafelek, Nutella, Krotka, Carmela, Drops, Oreos, Tina i Tuptuś.</value></data>
   <data name="AboutPetsImageAlt" xml:space="preserve"><value>Dwa psy, dwa koty i chomik razem</value></data>
   <data name="AboutQuestionnaireLink" xml:space="preserve"><value>Poznaj Kolory umysłu</value></data>
   <data name="WelcomeToYourNewApp" xml:space="preserve"><value>Witamy w nowej aplikacji</value></data>
@@ -176,6 +176,7 @@
   <data name="SurveyNoDominantColor" xml:space="preserve"><value>Masz remis na najwyższym wyniku — nie ma jednego dominującego koloru.</value></data>
   <data name="SurveyPoints" xml:space="preserve"><value>punktów</value></data>
   <data name="SurveyPercentage" xml:space="preserve"><value>wynik</value></data>
+  <data name="SurveyPercentageChart" xml:space="preserve"><value>Rozkład procentowy kolorów</value></data>
   <data name="SurveyRecommendationsTitle" xml:space="preserve"><value>Interpretacja wyników</value></data>
   <data name="SurveyRecommendationDominantTraits" xml:space="preserve"><value>Cechy, które postrzegasz u siebie jako dominujące</value></data>
   <data name="SurveyRecommendationTraits" xml:space="preserve"><value>Cechy ocenione na {0} punkty:</value></data>
