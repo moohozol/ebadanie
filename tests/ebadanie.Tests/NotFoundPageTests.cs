@@ -52,8 +52,10 @@ public sealed class NotFoundPageTests
         Assert.True(Attribute.IsDefined(typeof(NotFoundPage), typeof(AllowAnonymousAttribute)));
     }
 
-    [Fact]
-    public async Task UnknownRouteReturnsLocalized404AndHomeIsAccessibleAnonymously()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task UnknownRouteReturnsLocalized404AndHomeIsAccessibleAnonymously(bool autoMigrate)
     {
         var listener = new TcpListener(IPAddress.Loopback, 0);
         listener.Start();
@@ -72,8 +74,9 @@ public sealed class NotFoundPageTests
         startInfo.ArgumentList.Add(typeof(NotFoundPage).Assembly.Location);
         startInfo.ArgumentList.Add("--urls");
         startInfo.ArgumentList.Add($"http://127.0.0.1:{port}");
-        startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = "Development";
+        startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = autoMigrate ? "Development" : "Production";
         startInfo.Environment["Database__Provider"] = "Sqlite";
+        startInfo.Environment["Database__AutoMigrate"] = autoMigrate.ToString();
         startInfo.Environment["ConnectionStrings__MindColorsConnection"] = $"Data Source={database}";
 
         using var server = Process.Start(startInfo)!;
@@ -102,6 +105,7 @@ public sealed class NotFoundPageTests
                 }
             }
 
+            Assert.Equal(autoMigrate, File.Exists(database));
             using var request = new HttpRequestMessage(HttpMethod.Get, "/missing-page?example=1");
             request.Headers.AcceptLanguage.ParseAdd("en");
             using var response = await client.SendAsync(request, timeout.Token);

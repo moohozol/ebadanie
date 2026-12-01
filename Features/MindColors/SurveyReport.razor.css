@@ -82,9 +82,8 @@
     margin-top: 1.5rem;
 }
 
-.survey-report-incomplete ::deep input {
+.survey-report-incomplete .report-code-field {
     width: min(100%, 28rem);
-    padding: 0.6rem;
 }
 
 .survey-report-incomplete h1 {

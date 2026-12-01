@@ -43,6 +43,7 @@ public sealed class ContactPageTests
             Assert.Contains("for=\"contact-name\"", html);
             Assert.Contains("for=\"contact-email\"", html);
             Assert.Contains("for=\"contact-message\"", html);
+            Assert.Equal(3, System.Text.RegularExpressions.Regex.Matches(html, "class=\"contact-field app-form-field\"").Count);
             Assert.Matches("<input[^>]*type=\"email\"[^>]*>", html);
             Assert.Contains("maxlength=\"100\"", html);
             Assert.Contains("maxlength=\"254\"", html);

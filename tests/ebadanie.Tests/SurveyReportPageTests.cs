@@ -205,6 +205,7 @@ public sealed class SurveyReportPageTests
             Assert.Contains(returnLabel, html);
             Assert.Contains("rz-textbox", html);
             Assert.Contains("for=\"report-access-code\"", html);
+            Assert.Contains("class=\"app-form-field report-code-field\"", html);
             Assert.Contains("src=\"images/report-hero.png\"", html);
         }
         finally
@@ -237,6 +238,7 @@ public sealed class SurveyReportPageTests
             Assert.Contains(title, html);
             Assert.Contains(label, html);
             Assert.Contains("for=\"report-open-code\"", html);
+            Assert.Contains("class=\"app-form-field report-code-field\"", html);
             Assert.Contains("id=\"report-open-code\"", html);
             Assert.Contains("rz-textbox", html);
             Assert.Contains("maxlength=\"43\"", html);

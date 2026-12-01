@@ -6,7 +6,7 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 
 - Logowanie, rejestracja, potwierdzanie adresu e-mail, weryfikacja kodem, reset hasła i profil użytkownika.
 - Zarządzanie użytkownikami i rolami z użyciem ASP.NET Core Identity i lokalnie SQL Server Express LocalDB.
-- Endpointy OData dla użytkowników i ról; migracje bazy danych są uruchamiane przy starcie aplikacji.
+- Endpointy OData dla użytkowników i ról; migracje są automatyczne lokalnie, a poza Development wykonywane osobno.
 - Interfejs po polsku (domyślnie), angielsku i ukraińsku, z przełącznikiem języka także na ekranie logowania. Tłumaczenia angielskie i ukraińskie są robocze.
 - Walidacja danych użytkownika i roli przez FluentValidation.
 - Logowanie Serilog do konsoli oraz ujednolicony format błędów API `Result<T>`.
@@ -61,7 +61,8 @@ Ustawienia aplikacji znajdują się w `appsettings.json`, `appsettings.Developme
 | Ustawienie | Zastosowanie |
 |---|---|
 | `Database:Provider`, `ConnectionStrings:MindColorsConnection` | W Development: `SqlServer` i osobna baza LocalDB dla Identity. Domyślna konfiguracja poza Development zachowuje dotychczasowe SQLite; na SQL Server ustaw `Database__Provider=SqlServer` i odpowiedni connection string. |
-| `ConnectionStrings:ReportStorage` | Osobna baza SQL Server na raporty; lokalnie `MindColorsReportsLocal` w LocalDB. |
+| `ConnectionStrings:ReportStorage` | Baza SQL Server na raporty; lokalnie osobna `MindColorsReportsLocal` w LocalDB, w Azure może być współdzielona z Identity. |
+| `Database:AutoMigrate` | `true` w Development: migracja Identity przy starcie i raportów przy użyciu. Poza Development domyślnie `false`: schemat należy przygotować osobno. Nie włączaj w Azure. |
 | `ReportStorage:EncryptionKey` | Stały, tajny klucz Base64 o długości 32 bajtów, skonfigurowany poza repozytorium. Jego utrata lub zastąpienie uniemożliwia odczyt zapisanych raportów. |
 | `ReportStorage:PublicBaseUrl` | Publiczny bazowy adres HTTPS zakończony `/`, wymagany poza Development do generowania QR; w Development domyślnie bieżący adres aplikacji. |
 | `Smtp:Host`, `Smtp:Port`, `Smtp:Ssl`, `Smtp:User`, `Smtp:Password` | Wysyłka potwierdzeń rejestracji i wiadomości do resetowania hasła. Wartości w repozytorium są przykładowe; skonfiguruj właściwe dane poza repozytorium, np. przez User Secrets lub zmienne środowiskowe (`Smtp__Password`). |
@@ -88,6 +89,55 @@ User Secrets nie szyfruje danych i służy wyłącznie do lokalnego programowani
 
 Na produkcji skonfiguruj osobną trwałą bazę SQL Server, stabilny klucz zabezpieczony np. odwołaniem do Azure Key Vault, bazowy adres HTTPS i kopie zapasowe. Ogranicz dostęp do bazy, klucza oraz kopii; przed wdrożeniem sprawdź migracje, uprawnienia, odzyskiwanie i koszty. Nie przechowuj SQLite w `/home` na Linux App Service: [Microsoft wskazuje brak obsługi wymaganych blokad](https://learn.microsoft.com/en-us/troubleshoot/azure/app-service/faqs-app-service-linux-new#can-i-use-a-file-based-database-like-sqlite-with-my-linux-web-app). Ta zmiana nie konfiguruje Azure ani nie przenosi istniejących danych Identity.
 
+### Przygotowanie Azure SQL i klucza raportów
+
+Poniższa procedura dotyczy **nowej, pustej bazy** `ebadanie`, współdzielonej przez Identity i raporty. Nie przenosi użytkowników ani ról z dotychczasowej bazy. Przed zastosowaniem na innej bazie sprawdź istniejący schemat, historię migracji i kopię zapasową. Ustawienia App Service mogą spowodować restart; nie zmieniaj ich ani nie wdrażaj przed uzgodnieniem terminu.
+
+1. Sprawdź, czy SQL Server ma administratora Microsoft Entra, system-assigned managed identity aplikacji ma użytkownika w bazie oraz App Service ma dostęp sieciowy do serwera SQL. Preferuj prywatne połączenie lub ograniczone reguły sieciowe zamiast szerokiego dostępu dla usług Azure. Zweryfikuj koszty i dostępność sieci przed zmianami.
+2. Na komputerze deweloperskim, z tej samej wersji kodu, wygeneruj skrypty SQL Server. Wymagane są .NET SDK i zgodne narzędzie `dotnet-ef` w wersji 11; skrypty nie łączą się z bazą. Uruchom poniższe polecenia w osobnym oknie PowerShell i zamknij je po wygenerowaniu skryptów, aby zmienne nie pozostały w późniejszych uruchomieniach. **Nie ustawiaj produkcyjnych danych połączenia w tym kroku.**
+
+   ```powershell
+   $env:ASPNETCORE_ENVIRONMENT = 'Development'
+   $env:Database__Provider = 'SqlServer'
+   $env:ConnectionStrings__MindColorsConnection = 'Server=(localdb)\MSSQLLocalDB;Database=MindColorsLocal;Integrated Security=true;TrustServerCertificate=true'
+   $env:ConnectionStrings__ReportStorage = 'Server=(localdb)\MSSQLLocalDB;Database=MindColorsReportsLocal;Integrated Security=true;TrustServerCertificate=true'
+   dotnet ef migrations script --configuration Release --context ApplicationIdentityDbContext --idempotent --output "$env:TEMP\ebadanie-identity.sql"
+   if ($LASTEXITCODE -ne 0) { throw 'Nie udało się wygenerować migracji Identity.' }
+   dotnet ef migrations script --configuration Release --context ReportStorageContext --idempotent --output "$env:TEMP\ebadanie-reports.sql"
+   if ($LASTEXITCODE -ne 0) { throw 'Nie udało się wygenerować migracji raportów.' }
+   ```
+
+3. Administrator bazy przegląda skrypty i wykonuje je kolejno: Identity, potem raporty, na właściwej bazie `ebadanie`, z domyślnym schematem `dbo`. Użyj narzędzia obsługującego `GO` (SSMS lub `sqlcmd -I -b`); `-I` włącza `QUOTED_IDENTIFIER`, wymagane dla indeksów filtrowanych. Oba konteksty używają `dbo.__EFMigrationsHistory` i różnych identyfikatorów migracji. Sprawdź, że zawiera `00000000000000_CreateIdentitySchema` i `20261201000000_CreateReportStorage`, oraz że utworzono `dbo.Reports` i siedem tabel `dbo.AspNet*`. Skrypty można ponownie wykonać, ale idempotentność nie naprawia ręcznie zmienionego lub niekompletnego schematu. Zmiany schematu wykonuje odrębna tożsamość administracyjna, nie aplikacja.
+4. Administrator nadaje istniejącemu użytkownikowi managed identity aplikacji jedynie poniższe uprawnienia w bazie `ebadanie`. Zastąp `[APP_IDENTITY]` dokładną nazwą utworzonego użytkownika bazy, nie nazwą serwera ani kluczem. Nie nadawaj aplikacji `db_owner`, `db_ddladmin` ani dostępu do całej bazy. Przy kolejnych migracjach przejrzyj nowe wymagane uprawnienia.
+
+   ```sql
+   GRANT SELECT, INSERT, DELETE ON OBJECT::dbo.Reports TO [APP_IDENTITY];
+   GRANT SELECT, INSERT, UPDATE, DELETE ON OBJECT::dbo.AspNetUsers TO [APP_IDENTITY];
+   GRANT SELECT, INSERT, UPDATE, DELETE ON OBJECT::dbo.AspNetRoles TO [APP_IDENTITY];
+   GRANT SELECT, INSERT, UPDATE, DELETE ON OBJECT::dbo.AspNetUserClaims TO [APP_IDENTITY];
+   GRANT SELECT, INSERT, UPDATE, DELETE ON OBJECT::dbo.AspNetUserLogins TO [APP_IDENTITY];
+   GRANT SELECT, INSERT, UPDATE, DELETE ON OBJECT::dbo.AspNetUserRoles TO [APP_IDENTITY];
+   GRANT SELECT, INSERT, UPDATE, DELETE ON OBJECT::dbo.AspNetUserTokens TO [APP_IDENTITY];
+   GRANT SELECT, INSERT, UPDATE, DELETE ON OBJECT::dbo.AspNetRoleClaims TO [APP_IDENTITY];
+   ```
+
+5. Utwórz **odrębny** trwały sekret w Azure Key Vault: 32 kryptograficznie losowe bajty zakodowane Base64. Wygeneruj go raz bez wysyłania do czatu, logów ani repozytorium. TDE szyfruje bazę w spoczynku, lecz nie zastępuje tego klucza aplikacyjnego. Zapewnij możliwość odtworzenia sekretu i ogranicz dostęp administratorów. Utrata lub zmiana klucza uniemożliwi odczyt starych raportów; aktualny kod nie obsługuje rotacji ani wielu kluczy. Nadaj managed identity dostęp do odczytu tego sekretu, np. `Key Vault Secrets User` na zakresie sekretu przy modelu RBAC, i zapewnij dostęp sieciowy. Referencję przypnij do konkretnej wersji sekretu, by przypadkowo nie przełączyć klucza. Rozważ osobne vaulty dla środowisk.
+6. Dopiero przy uzgodnionym wdrożeniu ustaw w App Service wartości poniżej. Przykład nie zawiera hasła; `User ID` pomiń dla system-assigned identity. Serwer zastąp rzeczywistą nazwą FQDN. Aplikacja używa SqlClient z rozszerzeniem Azure; poprawność managed identity i połączenia musi zostać sprawdzona w rzeczywistym środowisku Azure.
+
+   ```text
+   Database__Provider = SqlServer
+   Database__AutoMigrate = false
+   ConnectionStrings__MindColorsConnection = Server=tcp:<serwer>.database.windows.net,1433;Database=ebadanie;Authentication=Active Directory Managed Identity;Encrypt=True;TrustServerCertificate=False;
+   ConnectionStrings__ReportStorage = Server=tcp:<serwer>.database.windows.net,1433;Database=ebadanie;Authentication=Active Directory Managed Identity;Encrypt=True;TrustServerCertificate=False;
+   ReportStorage__EncryptionKey = @Microsoft.KeyVault(SecretUri=https://<vault>.vault.azure.net/secrets/<sekret>/<wersja>)
+   ReportStorage__PublicBaseUrl = https://<adres-aplikacji>/
+   ```
+
+   Wartości podane jako **App settings** stosują podwójne podkreślenie. Jeśli korzystasz z sekcji Connection strings portalu, użyj nazw `MindColorsConnection` i `ReportStorage` oraz typu SQLAzure, nie powyższych nazw App settings. W Key Vault reference App Service używa domyślnie system-assigned identity; sprawdź w portalu status rozwiązania referencji bez ujawniania jej wartości. Wydziel środowiska/sloty i klucze.
+7. Po wdrożeniu, przed dopuszczeniem użytkowników, sprawdź logowanie i role oraz zapis testowego raportu po zgodzie, odtworzenie kodem i QR po restarcie i błąd braku dostępu; potwierdź, że bez zgody nie powstaje rekord. Zweryfikuj kopie bazy i odtworzenie również z właściwą wersją sekretu. Wygasłe raporty nie są dostępne po roku, lecz fizyczne usunięcie następuje dopiero przy następnym zapisie; kopie wymagają osobnej polityki retencji.
+
+Dokumentacja: [migracje EF Core](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying), [managed identity i Azure SQL](https://learn.microsoft.com/en-us/azure/app-service/tutorial-connect-msi-azure-database), [uwierzytelnianie SqlClient](https://learn.microsoft.com/en-us/sql/connect/ado-net/sql/azure-active-directory-authentication), [referencje Key Vault](https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references).
+
 ### Formularz kontaktowy w Azure App Service
 
 Formularz korzysta z Exchange Online SMTP AUTH z OAuth app-only: `smtp.office365.com:587` i obowiązkowy STARTTLS. Aplikacja Entra uzyskuje token przy użyciu federacji z **user-assigned managed identity** przypisaną do App Service; nie jest używane hasło skrzynki. Konieczne są `SMTP.SendAsApp`, zgoda administratora, rejestracja service principal w Exchange i `FullAccess` do jednej wskazanej skrzynki. FullAccess jest szerszy niż sama wysyłka. Szczegóły: [Microsoft — SMTP OAuth](https://learn.microsoft.com/en-us/exchange/client-developer/legacy-protocols/how-to-authenticate-an-imap-pop-smtp-application-by-using-oauth) i [federacja tożsamości](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity).
@@ -112,7 +162,8 @@ Poniższa tabela obejmuje bezpośrednie zależności z `ebadanie.csproj`.
 
 | Biblioteka | Wersja zadeklarowana (rozwiązana obecnie) | Zastosowanie | Licencja upstream |
 |---|---|---|---|
-| `Azure.Identity` | `1.17.2` | Pobieranie tokenu aplikacji przez federowaną tożsamość zarządzaną. | [MIT](https://github.com/Azure/azure-sdk-for-net/blob/main/LICENSE.txt) |
+| `Azure.Identity` | `1.18.0` | Pobieranie tokenu aplikacji przez federowaną tożsamość zarządzaną. | [MIT](https://github.com/Azure/azure-sdk-for-net/blob/main/LICENSE.txt) |
+| `Microsoft.Data.SqlClient`, `Microsoft.Data.SqlClient.Extensions.Azure` | `7.1.1` | Połączenie SQL Server i uwierzytelnianie Microsoft Entra, w tym managed identity. | [MIT](https://github.com/dotnet/SqlClient/blob/main/LICENSE) |
 | `MailKit` | `5.0.0` | SMTP z STARTTLS i OAuth2; korzysta z MimeKit.Core. | [MIT](https://github.com/jstedfast/MailKit/blob/master/LICENSE) |
 | `Radzen.Blazor` | `*` (`13.3.0`) | Komponenty interfejsu i lokalizacja kontrolek Radzen. | [MIT](https://opensource.org/license/mit) |
 | `DocumentFormat.OpenXml` | `2.20.0` | Tworzenie eksportów Excel w `ExportController`. | [MIT](https://opensource.org/license/mit) |

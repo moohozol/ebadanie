@@ -29,9 +29,11 @@
                         @L["SurveyReturnToSurvey"]
                     </button>
                     <form @onsubmit="RestoreReport" @onsubmit:preventDefault>
-                        <label for="report-access-code">@L["SurveyReportAccessLabel"]</label>
-                        <RadzenTextBox id="report-access-code" autocomplete="off" spellcheck="false"
-                                       MaxLength="43" @bind-Value="_inputCode" />
+                        <div class="app-form-field report-code-field">
+                            <RadzenLabel Component="report-access-code" Text="@L["SurveyReportAccessLabel"]" />
+                            <RadzenTextBox id="report-access-code" autocomplete="off" spellcheck="false"
+                                           MaxLength="43" @bind-Value="_inputCode" />
+                        </div>
                         <button type="submit" class="survey-report-button" disabled="@_loading">@L["SurveyReportRestore"]</button>
                     </form>
                     @if (_restoreMessage is not null)
@@ -129,6 +131,7 @@
                         <RadzenBarSeries Data="@_chartScores" CategoryProperty="Label" ValueProperty="Percentage" Fills="@_chartFills">
                             <RadzenSeriesDataLabels Visible="true" FormatString="{0:0}%" />
                         </RadzenBarSeries>
+                        <RadzenBarOptions Radius="6" />
                         <RadzenValueAxis Min="0" Max="100" Step="25" FormatString="{0:0}%" />
                         <RadzenLegend Visible="false" />
                     </RadzenChart>

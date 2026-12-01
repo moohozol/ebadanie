@@ -48,31 +48,7 @@
 }
 
 .contact-field {
-    display: grid;
-    gap: 0.4rem;
     margin-bottom: 1rem;
-}
-
-.contact-field ::deep label {
-    font-weight: 600;
-}
-
-.contact-field ::deep input,
-.contact-field ::deep textarea {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 0.65rem;
-    border: 1px solid var(--rz-border-color, #999);
-    border-radius: var(--app-radius-medium, 8px);
-    color: var(--rz-text-color);
-    background: var(--rz-base-background-color);
-    font: inherit;
-}
-
-.contact-field ::deep input:focus-visible,
-.contact-field ::deep textarea:focus-visible {
-    outline: 3px solid var(--app-focus-ring, #0078d4);
-    outline-offset: 2px;
 }
 
 .contact-honeypot {

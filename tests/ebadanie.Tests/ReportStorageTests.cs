@@ -1,5 +1,6 @@
 using System.Text;
 using System.Security.Cryptography;
+using Microsoft.Data.SqlClient;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -11,12 +12,19 @@ namespace MindColors.Tests;
 public sealed class ReportStorageTests
 {
     [Fact]
+    public void ManagedIdentityAuthenticationProviderIsAvailable()
+    {
+        Assert.NotNull(SqlAuthenticationProvider.GetProvider(SqlAuthenticationMethod.ActiveDirectoryManagedIdentity));
+    }
+
+    [Fact]
     public async Task SavesEncryptedSnapshotAndRestoresItWithOnlyTheCorrectCode()
     {
         await using var connection = new SqliteConnection("Data Source=:memory:");
         await connection.OpenAsync();
         var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
             .UseSqlite(connection).Options);
+        await MigrateAsync(factory);
         var clock = new TestClock(new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero));
         var storage = CreateStorage(factory, clock);
         var snapshot = CreateSnapshot();
@@ -46,6 +54,7 @@ public sealed class ReportStorageTests
         await connection.OpenAsync();
         var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
             .UseSqlite(connection).Options);
+        await MigrateAsync(factory);
         var clock = new TestClock(new DateTimeOffset(2024, 2, 29, 12, 0, 0, TimeSpan.Zero));
         var storage = CreateStorage(factory, clock);
         var oldCode = await storage.SaveAsync(CreateSnapshot());
@@ -65,6 +74,7 @@ public sealed class ReportStorageTests
         await connection.OpenAsync();
         var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
             .UseSqlite(connection).Options);
+        await MigrateAsync(factory);
         var storage = CreateStorage(factory, TimeProvider.System);
         var firstCode = await storage.SaveAsync(CreateSnapshot());
         var secondCode = await storage.SaveAsync(CreateSnapshot());
@@ -81,11 +91,44 @@ public sealed class ReportStorageTests
         await Assert.ThrowsAsync<AuthenticationTagMismatchException>(() => storage.LoadAsync(firstCode));
     }
 
-    private static ReportStorage CreateStorage(IDbContextFactory<ReportStorageContext> factory, TimeProvider clock)
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task AutomaticMigrationRequiresExplicitOptIn(bool autoMigrate)
+    {
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
+            .UseSqlite(connection).Options);
+        var storage = CreateStorage(factory, TimeProvider.System, autoMigrate);
+
+        if (autoMigrate)
+        {
+            var code = await storage.SaveAsync(CreateSnapshot());
+            Assert.NotNull(await storage.LoadAsync(code));
+        }
+        else
+        {
+            await Assert.ThrowsAsync<SqliteException>(() => storage.SaveAsync(CreateSnapshot()));
+            await Assert.ThrowsAsync<SqliteException>(() => storage.LoadAsync(new string('A', 43)));
+            await using var command = connection.CreateCommand();
+            command.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name IN ('Reports', '__EFMigrationsHistory')";
+            Assert.Equal(0L, (long)(await command.ExecuteScalarAsync())!);
+        }
+    }
+
+    private static async Task MigrateAsync(IDbContextFactory<ReportStorageContext> factory)
+    {
+        await using var db = factory.CreateDbContext();
+        await db.Database.MigrateAsync();
+    }
+
+    private static ReportStorage CreateStorage(IDbContextFactory<ReportStorageContext> factory, TimeProvider clock, bool autoMigrate = false)
     {
         var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
-            ["ReportStorage:EncryptionKey"] = Convert.ToBase64String(Enumerable.Range(0, 32).Select(value => (byte)value).ToArray())
+            ["ReportStorage:EncryptionKey"] = Convert.ToBase64String(Enumerable.Range(0, 32).Select(value => (byte)value).ToArray()),
+            ["Database:AutoMigrate"] = autoMigrate.ToString()
         }).Build();
         return new ReportStorage(factory, config, clock);
     }

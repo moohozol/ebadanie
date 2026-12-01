@@ -16,7 +16,7 @@
     margin-top: 1.5rem;
 }
 
-.survey-report-open-hero ::deep input {
+.report-code-field {
     width: min(100%, 28rem);
 }
 

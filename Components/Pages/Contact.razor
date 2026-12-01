@@ -18,15 +18,15 @@
                 }
                 <form method="post" action="contact/send">
                     <AntiforgeryToken />
-                    <div class="contact-field">
+                    <div class="contact-field app-form-field">
                         <RadzenLabel Component="contact-name" Text="@L["ContactName"]" />
                         <RadzenTextBox id="contact-name" Name="Name" @bind-Value="_name" required MaxLength="100" AutoCompleteType="AutoCompleteType.Name" />
                     </div>
-                    <div class="contact-field">
+                    <div class="contact-field app-form-field">
                         <RadzenLabel Component="contact-email" Text="@L["ContactEmail"]" />
                         <RadzenTextBox id="contact-email" Name="Email" @bind-Value="_email" type="email" required MaxLength="254" AutoCompleteType="AutoCompleteType.Email" />
                     </div>
-                    <div class="contact-field">
+                    <div class="contact-field app-form-field">
                         <RadzenLabel Component="contact-message" Text="@L["ContactMessage"]" />
                         <RadzenTextArea id="contact-message" Name="Message" @bind-Value="_message" required MaxLength="4000" Rows="7" />
                     </div>

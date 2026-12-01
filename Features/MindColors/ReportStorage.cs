@@ -70,7 +70,10 @@ public sealed class ReportStorage(
         var payload = Encrypt(JsonSerializer.SerializeToUtf8Bytes(snapshot), key, hash);
         var now = clock.GetUtcNow();
         await using var db = await contexts.CreateDbContextAsync(cancellationToken);
-        await db.Database.MigrateAsync(cancellationToken);
+        if (configuration.GetValue<bool>("Database:AutoMigrate"))
+        {
+            await db.Database.MigrateAsync(cancellationToken);
+        }
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         await db.Reports.Where(report => report.ExpiresTicks <= now.UtcTicks).ExecuteDeleteAsync(cancellationToken);
         db.Reports.Add(new StoredSurveyReport
@@ -95,7 +98,10 @@ public sealed class ReportStorage(
 
         var key = GetEncryptionKey();
         await using var db = await contexts.CreateDbContextAsync(cancellationToken);
-        await db.Database.MigrateAsync(cancellationToken);
+        if (configuration.GetValue<bool>("Database:AutoMigrate"))
+        {
+            await db.Database.MigrateAsync(cancellationToken);
+        }
         var hash = Hash(token);
         var now = clock.GetUtcNow().UtcTicks;
         var payload = await db.Reports.AsNoTracking()

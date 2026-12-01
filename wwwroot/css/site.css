@@ -568,6 +568,33 @@ a:focus {
     transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
 }
 
+.app-form-field {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.app-form-field label {
+    font-weight: 600;
+}
+
+.app-form-field input,
+.app-form-field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.65rem;
+    border: 1px solid var(--rz-border-color, #999);
+    border-radius: var(--app-radius-medium, 8px);
+    color: var(--rz-text-color);
+    background: var(--rz-base-background-color);
+    font: inherit;
+}
+
+.app-form-field input:focus-visible,
+.app-form-field textarea:focus-visible {
+    outline: 3px solid var(--app-focus-ring, #0078d4);
+    outline-offset: 2px;
+}
+
 .rz-button:focus-visible,
 .rz-inputtext:focus-visible,
 .rz-dropdown:focus-visible,
