@@ -125,9 +125,9 @@ public sealed class AboutPageTests
     }
 
     [Theory]
-    [InlineData("pl", "Chrupka, Żelka, Delicja, Pina, Colada, Sofijka, Wafelek, Krotka, Carmela, Drops, Oreos, Tina i Truskawka.")]
-    [InlineData("en", "Chrupka, Żelka, Delicja, Pina, Colada, Sofijka, Wafelek, Krotka, Carmela, Drops, Oreos, Tina, and Truskawka.")]
-    [InlineData("uk", "Chrupka, Żelka, Delicja, Pina, Colada, Sofijka, Wafelek, Krotka, Carmela, Drops, Oreos, Tina і Truskawka.")]
+    [InlineData("pl", "Chrupka, Żelka, Delicja, Pina, Colada, Sofijka, Wafelek, Nutalla, Krotka, Carmela, Drops, Oreos, Tina i Truskawka.")]
+    [InlineData("en", "Chrupka, Żelka, Delicja, Pina, Colada, Sofijka, Wafelek, Nutalla, Krotka, Carmela, Drops, Oreos, Tina, and Truskawka.")]
+    [InlineData("uk", "Chrupka, Żelka, Delicja, Pina, Colada, Sofijka, Wafelek, Nutalla, Krotka, Carmela, Drops, Oreos, Tina і Truskawka.")]
     public void PetNamesRemainUnchangedAcrossLocales(string language, string expected)
     {
         var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
