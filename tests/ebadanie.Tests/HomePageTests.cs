@@ -124,7 +124,7 @@ public sealed class HomePageTests
             Assert.Contains(officialLink, html);
             Assert.Contains(codeExclusion, html);
             Assert.Contains("class=\"app-page-hero license-hero\"", html);
-            Assert.Contains("src=\"images/license-hero.svg\"", html);
+            Assert.Matches("class=\"license-hero-image\" src=\"images/license-hero.png\" alt(?:=\"\")? aria-hidden=\"true\"", html);
             Assert.Contains("class=\"app-link-button license-reference-button\"", html);
             Assert.Equal(3, html.Split("class=\"license-section-icon\"").Length - 1);
             Assert.Contains("class=\"license-conditions-icon\"", html);

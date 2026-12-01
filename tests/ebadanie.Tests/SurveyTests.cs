@@ -402,8 +402,9 @@ public sealed class SurveyTests
 
         Assert.Equal("Zestaw cech {0}", resources.GetString("SurveyRowLabel", CultureInfo.GetCultureInfo("pl")));
         Assert.Equal("Trait set {0}", resources.GetString("SurveyRowLabel", CultureInfo.GetCultureInfo("en")));
-        Assert.Equal("Uzupełnij wszystkie cechy", resources.GetString("SurveyCompleteAllTraits", CultureInfo.GetCultureInfo("pl")));
-        Assert.Equal("Complete all traits", resources.GetString("SurveyCompleteAllTraits", CultureInfo.GetCultureInfo("en")));
+        Assert.Equal("Potwierdź wszystkie zestawy", resources.GetString("SurveyCompleteAllTraits", CultureInfo.GetCultureInfo("pl")));
+        Assert.Equal("Confirm all sets to view your report", resources.GetString("SurveyCompleteAllTraits", CultureInfo.GetCultureInfo("en")));
+        Assert.Equal("Підтвердьте всі набори, щоб переглянути звіт", resources.GetString("SurveyCompleteAllTraits", CultureInfo.GetCultureInfo("uk")));
         Assert.Equal("Poznaj raport", resources.GetString("SurveyViewReport", CultureInfo.GetCultureInfo("pl")));
         Assert.Equal("Explore report", resources.GetString("SurveyViewReport", CultureInfo.GetCultureInfo("en")));
         Assert.Equal("Potwierdź wszystkie zestawy (tylko wersja deweloperska)",

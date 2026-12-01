@@ -15,10 +15,10 @@ namespace MindColors.Tests;
 public sealed class NotFoundPageTests
 {
     [Theory]
-    [InlineData("pl", "Ta strona jest niedostępna. Przepraszamy.", "Przejdź do strony głównej")]
-    [InlineData("en", "The page isn't available. Sorry about that.", "Go to homepage")]
-    [InlineData("uk", "Сторінка недоступна. Перепрошуємо.", "Перейти на головну")]
-    public async Task PageRendersLocalizedMessageAndHomeLink(string language, string message, string home)
+    [InlineData("pl", "Nie udało nam się znaleźć tej strony.", "Sprawdź adres lub wróć na stronę główną.", "Wróć na stronę główną")]
+    [InlineData("en", "We couldn't find this page.", "Check the address or head back to the homepage.", "Return to homepage")]
+    [InlineData("uk", "Не вдалося знайти цю сторінку.", "Перевірте адресу або поверніться на головну сторінку.", "Повернутися на головну")]
+    public async Task PageRendersLocalizedMessageAndHomeLink(string language, string title, string message, string home)
     {
         var previousCulture = CultureInfo.CurrentUICulture;
         try
@@ -31,6 +31,7 @@ public sealed class NotFoundPageTests
                 (await renderer.RenderComponentAsync<NotFoundPage>()).ToHtmlString());
             html = WebUtility.HtmlDecode(html);
 
+            Assert.Contains(title, html);
             Assert.Contains(message, html);
             Assert.Contains(home, html);
             Assert.Contains("href=\"/\"", html);
@@ -106,9 +107,9 @@ public sealed class NotFoundPageTests
             var html = WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync(timeout.Token));
 
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
-            Assert.Contains("The page isn't available. Sorry about that.", html);
+            Assert.Contains("We couldn't find this page.", html);
             Assert.Contains("href=\"/\"", html);
-            Assert.Contains("Go to homepage", html);
+            Assert.Contains("Return to homepage", html);
             Assert.Contains("class=\"app-link-button not-found-home\"", html);
 
             using var home = await client.GetAsync("/", timeout.Token);

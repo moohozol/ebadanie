@@ -37,6 +37,8 @@ public sealed class SurveyIntroductionPageTests
 
             Assert.Contains(resources.GetString("ColorIntroductionLead", culture)!, html);
             Assert.Contains("class=\"app-page color-introduction\"", html);
+            Assert.Contains("class=\"app-page-hero color-introduction-hero\"", html);
+            Assert.Matches("class=\"color-introduction-hero-image\" src=\"images/introduction-hero.png\" alt(?:=\"\")? aria-hidden=\"true\"", html);
             Assert.Contains("href=\"mindcolors\"", html);
             Assert.Contains("class=\"app-link-button color-introduction-link\"", html);
             foreach (var color in Enum.GetValues<SurveyColor>())

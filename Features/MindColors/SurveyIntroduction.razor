@@ -8,9 +8,12 @@
 <PageTitle>@L["ColorIntroductionTitle"]</PageTitle>
 
 <main class="app-page color-introduction">
-    <header class="color-introduction-header">
-        <h1>@L["ColorIntroductionTitle"]</h1>
-        <p>@L["ColorIntroductionLead"]</p>
+    <header class="app-page-hero color-introduction-hero">
+        <div class="color-introduction-hero-content">
+            <h1>@L["ColorIntroductionTitle"]</h1>
+            <p>@L["ColorIntroductionLead"]</p>
+        </div>
+        <img class="color-introduction-hero-image" src="images/introduction-hero.png" alt="" aria-hidden="true" />
     </header>
 
     @foreach (var color in Enum.GetValues<SurveyColor>())

@@ -14,10 +14,10 @@ namespace MindColors.Tests;
 public sealed class SurveyReportPageTests
 {
     [Theory]
-    [InlineData("pl", "Raport z badania kwestionariuszem Kolory osobowości", "Poznaj swój wynik i spójrz na siebie oraz innych ludzi z różnych perspektyw.", "Poziom: Niski", "Poziom: Średni", "Poziom: Wysoki", "Interpretacja wyników", "Cechy, które postrzegasz u siebie jako dominujące")]
-    [InlineData("en", "Personality colors questionnaire report", "Explore your results and look at yourself and others from different perspectives.", "Level: Low", "Level: Medium", "Level: High", "Interpreting your results", "Traits you see as dominant in yourself")]
-    [InlineData("uk", "Звіт за опитувальником Кольори особистості", "Ознайомтеся зі своїм результатом і погляньте на себе та інших людей з різних перспектив.", "Рівень: Низький", "Рівень: Середній", "Рівень: Високий", "Інтерпретація результатів", "Риси, які ви вважаєте домінантними у себе")]
-    public async Task CompletedReportRendersLocalizedHeroAndResults(string language, string title, string lead, string low, string medium, string high, string interpretation, string dominantTraits)
+    [InlineData("pl", "Twoje wyniki z kwestionariusza „Kolory osobowości”", "Twoje wyniki", "Poznaj swój wynik i spójrz na siebie oraz innych ludzi z różnych perspektyw.", "Poziom: Niski", "Poziom: Średni", "Poziom: Wysoki", "Interpretacja wyników", "Cechy, które postrzegasz u siebie jako dominujące")]
+    [InlineData("en", "Your results from the Personality Colors questionnaire", "Your results", "Explore your results and look at yourself and others from different perspectives.", "Level: Low", "Level: Medium", "Level: High", "Interpreting your results", "Traits you see as dominant in yourself")]
+    [InlineData("uk", "Ваші результати за опитувальником «Кольори особистості»", "Ваші результати", "Ознайомтеся зі своїм результатом і погляньте на себе та інших людей з різних перспектив.", "Рівень: Низький", "Рівень: Середній", "Рівень: Високий", "Інтерпретація результатів", "Риси, які ви вважаєте домінантними у себе")]
+    public async Task CompletedReportRendersLocalizedHeroAndResults(string language, string title, string resultsTitle, string lead, string low, string medium, string high, string interpretation, string dominantTraits)
     {
         var previousCulture = CultureInfo.CurrentUICulture;
         try
@@ -45,6 +45,7 @@ public sealed class SurveyReportPageTests
             html = WebUtility.HtmlDecode(html);
 
             Assert.Contains(title, html);
+            Assert.Contains(resultsTitle, html);
             Assert.Contains(lead, html);
             Assert.Contains(interpretation, html);
             Assert.Contains(dominantTraits, html);
@@ -68,6 +69,42 @@ public sealed class SurveyReportPageTests
             Assert.Contains(definition.Rows[0].Traits.Single(trait => trait.Color == SurveyColor.Red).Text, html);
             Assert.Contains(descriptions["competing"]["4"], html);
             Assert.DoesNotContain(descriptions["competing"]["3"], html);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previousCulture;
+        }
+    }
+
+    [Theory]
+    [InlineData("pl", "Nie wszystkie zestawy są jeszcze potwierdzone", "Wróć do kwestionariusza i potwierdź kolejność w każdym zestawie. Gdy wszystkie będą potwierdzone, raport będzie gotowy tutaj.", "Wróć do kwestionariusza")]
+    [InlineData("en", "Some trait sets still need your confirmation", "Return to the questionnaire and confirm the order in each set. Once all sets are confirmed, your report will be ready here.", "Return to questionnaire")]
+    [InlineData("uk", "Ще не всі набори підтверджено", "Поверніться до опитувальника й підтвердьте порядок у кожному наборі. Коли підтвердите всі набори, звіт буде доступний тут.", "Повернутися до опитувальника")]
+    public async Task IncompleteReportExplainsHowToContinueInEachLanguage(string language, string title, string message, string returnLabel)
+    {
+        var previousCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+            var definition = SurveyDataLoader.Load(Path.Combine(AppContext.BaseDirectory, "SurveyData", $"survey.{language}.json"));
+            var flow = new SurveyFlowState();
+            flow.StartOrResume(language, definition);
+
+            await using var services = new ServiceCollection()
+                .AddLogging()
+                .AddLocalization()
+                .AddSingleton(flow)
+                .AddSingleton<IWebHostEnvironment>(new TestEnvironment())
+                .AddSingleton<NavigationManager, TestNavigationManager>()
+                .BuildServiceProvider();
+            await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+            var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
+                (await renderer.RenderComponentAsync<SurveyReport>()).ToHtmlString()));
+
+            Assert.Contains("class=\"survey-report-incomplete\"", html);
+            Assert.Contains(title, html);
+            Assert.Contains(message, html);
+            Assert.Contains(returnLabel, html);
         }
         finally
         {

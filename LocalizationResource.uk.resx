@@ -44,16 +44,16 @@
   <data name="AboutDorotaDescription" xml:space="preserve"><value>Власниця компанії та координаторка команди, терапевтка, коуч і бізнес-консультантка. Вона допомагає втілювати ідеї в життя — і дбає, щоб у центрі завжди залишалися люди.</value></data>
   <data name="AboutJakubName" xml:space="preserve"><value>Jakub Wiśniewski</value></data>
   <data name="AboutJakubRole" xml:space="preserve"><value>Майстер із забезпечення якості (QA) та коучингу</value></data>
-  <data name="AboutJakubDescription" xml:space="preserve"><value>Тренер м’яких навичок і координатор організаційної роботи. Допомагає зробити інструменти продуманими, зрозумілими й корисними, а добрі запитання — частиною змістовної розмови.</value></data>
+  <data name="AboutJakubDescription" xml:space="preserve"><value>Тренер м’яких навичок і координатор організаційної роботи. Невдовзі стане психологом. Допомагає зробити інструменти продуманими, зрозумілими й корисними, а добрі запитання — частиною змістовної розмови.</value></data>
   <data name="AboutJoannaName" xml:space="preserve"><value>Joanna Jankowicz-Wiśniewska</value></data>
   <data name="AboutJoannaRole" xml:space="preserve"><value>Гуру діагностики та сенсорної терапії</value></data>
-  <data name="AboutJoannaDescription" xml:space="preserve"><value>Терапевтка сенсорної інтеграції та консультантка. Допомагає дітям і родинам краще розуміти сенсорні потреби через діагностику й терапію.</value></data>
+  <data name="AboutJoannaDescription" xml:space="preserve"><value>Терапевтка сенсорної інтеграції та консультантка. Невдовзі стане психологом. Допомагає дітям і родинам краще розуміти сенсорні потреби через діагностику й терапію.</value></data>
   <data name="AboutPurposeTitle" xml:space="preserve"><value>Чому це для нас важливо</value></data>
   <data name="AboutPurpose" xml:space="preserve"><value>Ми створювали цей сайт не заради комерційної вигоди. Хочемо передати далі щось добре: інструменти, які можуть допомогти зупинитися, краще почути себе й іншу людину або почати важливу розмову. Якщо тут знайдеться хоча б одна думка, що допоможе порозумітися, ми щиро раді.</value></data>
   <data name="AboutPetsTitle" xml:space="preserve"><value>Без них цього проєкту не було б</value></data>
   <data name="AboutPetsDescription" xml:space="preserve"><value>Вдома вони нагадують нам, що турбота, присутність і трохи гри здатні зробити звичайний день світлішим. Наша весела компанія:</value></data>
   <data name="AboutPetsNames" xml:space="preserve"><value>Chrupka, Żelka, Delicja, Pina, Colada, Sofijka, Wafelek, Nutalla, Krotka, Carmela, Drops, Oreos, Tina і Truskawka.</value></data>
-  <data name="AboutPetsImageAlt" xml:space="preserve"><value>Собаки, коти й хом’як разом</value></data>
+  <data name="AboutPetsImageAlt" xml:space="preserve"><value>Дві собаки, два коти й хом’як разом</value></data>
   <data name="AboutQuestionnaireLink" xml:space="preserve"><value>Дізнатися про Кольори розуму</value></data>
   <data name="WelcomeToYourNewApp" xml:space="preserve"><value>Вітаємо в новому застосунку</value></data>
   <data name="YourSuccessIsOurBiggestPriority" xml:space="preserve"><value>Ваш успіх — наш головний пріоритет</value></data>
@@ -111,9 +111,9 @@
   <data name="Unauthorized" xml:space="preserve"><value>Доступ заборонено</value></data>
   <data name="NotAuthorizedMessage" xml:space="preserve"><value>У вас немає дозволу на перегляд цієї сторінки.</value></data>
   <data name="NotFound" xml:space="preserve"><value>Не знайдено</value></data>
-  <data name="PageUnavailable" xml:space="preserve"><value>Сторінка недоступна. Перепрошуємо.</value></data>
-  <data name="PageNotFoundMessage" xml:space="preserve"><value>Не вдалося знайти сторінку за вказаною адресою.</value></data>
-  <data name="GoToHomepage" xml:space="preserve"><value>Перейти на головну</value></data>
+  <data name="PageUnavailable" xml:space="preserve"><value>Не вдалося знайти цю сторінку.</value></data>
+  <data name="PageNotFoundMessage" xml:space="preserve"><value>Перевірте адресу або поверніться на головну сторінку.</value></data>
+  <data name="GoToHomepage" xml:space="preserve"><value>Повернутися на головну</value></data>
   <data name="Profile" xml:space="preserve"><value>Профіль</value></data>
   <data name="ChangePassword" xml:space="preserve"><value>Змінити пароль</value></data>
   <data name="CannotChangePassword" xml:space="preserve"><value>Не вдалося змінити пароль</value></data>
@@ -126,21 +126,21 @@
   <data name="PasswordsShouldMatch" xml:space="preserve"><value>Паролі мають збігатися</value></data>
   <data name="Logout" xml:space="preserve"><value>Вийти</value></data>
   <data name="Welcome" xml:space="preserve"><value>Вітаємо!</value></data>
-  <data name="LoginInstruction" xml:space="preserve"><value>Введіть дані для входу, щоб продовжити.</value></data>
+  <data name="LoginInstruction" xml:space="preserve"><value>Увійдіть, вказавши свої дані.</value></data>
   <data name="ApplicationLogo" xml:space="preserve"><value>Логотип застосунку</value></data>
-  <data name="InvalidUserOrPassword" xml:space="preserve"><value>Неправильне ім'я користувача або пароль</value></data>
+  <data name="InvalidUserOrPassword" xml:space="preserve"><value>Не вдалося увійти з цими даними. Перевірте їх і спробуйте ще раз.</value></data>
   <data name="UserEmailNotConfirmed" xml:space="preserve"><value>Адресу електронної пошти користувача не підтверджено</value></data>
-  <data name="InvalidSecurityCode" xml:space="preserve"><value>Неправильний код безпеки</value></data>
-  <data name="RejoiningServer" xml:space="preserve"><value>Повторне підключення до сервера...</value></data>
-  <data name="RejoinFailedPrefix" xml:space="preserve"><value>Не вдалося підключитися. Наступна спроба через</value></data>
+  <data name="InvalidSecurityCode" xml:space="preserve"><value>Цей код не спрацював. Перевірте його та спробуйте ще раз.</value></data>
+  <data name="RejoiningServer" xml:space="preserve"><value>Відновлюємо з’єднання із сервером...</value></data>
+  <data name="RejoinFailedPrefix" xml:space="preserve"><value>Спробуємо ще раз за</value></data>
   <data name="Seconds" xml:space="preserve"><value>с.</value></data>
-  <data name="FailedToRejoin" xml:space="preserve"><value>Не вдалося повторно підключитися.</value></data>
-  <data name="RetryOrReload" xml:space="preserve"><value>Спробуйте ще раз або оновіть сторінку.</value></data>
+  <data name="FailedToRejoin" xml:space="preserve"><value>Не вдалося відновити з’єднання із сервером.</value></data>
+  <data name="RetryOrReload" xml:space="preserve"><value>Можете спробувати ще раз або оновити сторінку.</value></data>
   <data name="Retry" xml:space="preserve"><value>Спробувати ще раз</value></data>
   <data name="SessionPaused" xml:space="preserve"><value>Сервер призупинив сеанс.</value></data>
   <data name="Resume" xml:space="preserve"><value>Відновити</value></data>
   <data name="FailedToResumeSession" xml:space="preserve"><value>Не вдалося відновити сеанс.</value></data>
-  <data name="PleaseReloadPage" xml:space="preserve"><value>Оновіть сторінку.</value></data>
+  <data name="PleaseReloadPage" xml:space="preserve"><value>Оновіть сторінку, щоб спробувати ще раз.</value></data>
   <data name="SurveyNav" xml:space="preserve"><value>Опитувальник</value></data>
   <data name="SurveyTitle" xml:space="preserve"><value>Кольори особистості</value></data>
   <data name="SurveyLead" xml:space="preserve"><value>Погляньте на себе та інших людей з різних перспектив.</value></data>
@@ -162,18 +162,18 @@
   <data name="SurveyMoveDown" xml:space="preserve"><value>Перемістити рису «{0}» нижче</value></data>
   <data name="SurveyConfirmed" xml:space="preserve"><value>Підтверджено</value></data>
   <data name="SurveyNeedsConfirmation" xml:space="preserve"><value>Потребує підтвердження</value></data>
-  <data name="SurveyConfirmedNote" xml:space="preserve"><value>Зміна порядку потребує повторного підтвердження.</value></data>
+  <data name="SurveyConfirmedNote" xml:space="preserve"><value>Якщо зміните порядок, підтвердьте його ще раз.</value></data>
   <data name="SurveyConfirmButton" xml:space="preserve"><value>Підтвердити порядок</value></data>
-  <data name="SurveyCompleteAllTraits" xml:space="preserve"><value>Заповніть усі риси</value></data>
+  <data name="SurveyCompleteAllTraits" xml:space="preserve"><value>Підтвердьте всі набори, щоб переглянути звіт</value></data>
   <data name="SurveyViewReport" xml:space="preserve"><value>Переглянути звіт</value></data>
   <data name="SurveyConfirmAllRowsDevelopment" xml:space="preserve"><value>Підтвердити всі набори (лише для розробки)</value></data>
   <data name="SurveyReportTitle" xml:space="preserve"><value>Звіт опитувальника</value></data>
-  <data name="SurveyReportHeroTitle" xml:space="preserve"><value>Звіт за опитувальником Кольори особистості</value></data>
+  <data name="SurveyReportHeroTitle" xml:space="preserve"><value>Ваші результати за опитувальником «Кольори особистості»</value></data>
   <data name="SurveyReportHeroLead" xml:space="preserve"><value>Ознайомтеся зі своїм результатом і погляньте на себе та інших людей з різних перспектив.</value></data>
-  <data name="SurveyReportIncompleteTitle" xml:space="preserve"><value>Звіт буде доступний після підтвердження всіх наборів</value></data>
-  <data name="SurveyReportIncompleteMessage" xml:space="preserve"><value>Поверніться до опитувальника та підтвердьте порядок рис у кожному наборі.</value></data>
+  <data name="SurveyReportIncompleteTitle" xml:space="preserve"><value>Ще не всі набори підтверджено</value></data>
+  <data name="SurveyReportIncompleteMessage" xml:space="preserve"><value>Поверніться до опитувальника й підтвердьте порядок у кожному наборі. Коли підтвердите всі набори, звіт буде доступний тут.</value></data>
   <data name="SurveyReturnToSurvey" xml:space="preserve"><value>Повернутися до опитувальника</value></data>
-  <data name="SurveyResultsTitle" xml:space="preserve"><value>Ваш результат</value></data>
+  <data name="SurveyResultsTitle" xml:space="preserve"><value>Ваші результати</value></data>
   <data name="SurveyDominantColor" xml:space="preserve"><value>Найвищий результат: {0}</value></data>
   <data name="SurveyNoDominantColor" xml:space="preserve"><value>Найвищий результат однаковий для кількох кольорів — єдиного домінантного кольору немає.</value></data>
   <data name="SurveyPoints" xml:space="preserve"><value>балів</value></data>

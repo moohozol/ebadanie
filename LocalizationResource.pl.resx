@@ -44,16 +44,16 @@
   <data name="AboutDorotaDescription" xml:space="preserve"><value>Właścicielka firmy i koordynatorka zespołu, terapeutka, coachka i doradczyni biznesu. Dba, by pomysły spotykały się z codziennością — i by po drodze nie zgubił się człowiek.</value></data>
   <data name="AboutJakubName" xml:space="preserve"><value>Jakub Wiśniewski</value></data>
   <data name="AboutJakubRole" xml:space="preserve"><value>Mistrz QA i coachingu</value></data>
-  <data name="AboutJakubDescription" xml:space="preserve"><value>Trener umiejętności miękkich i koordynator organizacyjny. Dba, by nasze narzędzia były przemyślane, zrozumiałe i użyteczne — a dobre pytania trafiały do właściwych rozmów.</value></data>
+  <data name="AboutJakubDescription" xml:space="preserve"><value>Trener umiejętności miękkich i koordynator organizacyjny. Wkrótce psycholog. Dba, by nasze narzędzia były przemyślane, zrozumiałe i użyteczne — a dobre pytania trafiały do właściwych rozmów.</value></data>
   <data name="AboutJoannaName" xml:space="preserve"><value>Joanna Jankowicz-Wiśniewska</value></data>
   <data name="AboutJoannaRole" xml:space="preserve"><value>Guru diagnozy i terapii sensorycznej</value></data>
-  <data name="AboutJoannaDescription" xml:space="preserve"><value>Terapeutka integracji sensorycznej i doradczyni. Wspiera dzieci i rodziny w rozumieniu potrzeb sensorycznych, diagnozie i terapii.</value></data>
+  <data name="AboutJoannaDescription" xml:space="preserve"><value>Terapeutka integracji sensorycznej i doradczyni. Wkrótce psycholog. Wspiera dzieci i rodziny w rozumieniu potrzeb sensorycznych, diagnozie i terapii.</value></data>
   <data name="AboutPurposeTitle" xml:space="preserve"><value>Dlaczego nam na tym zależy</value></data>
   <data name="AboutPurpose" xml:space="preserve"><value>Nie tworzymy tego serwisu z myślą o komercyjnym efekcie. Chcemy podać dalej coś dobrego: narzędzia, które mogą pomóc komuś zatrzymać się, lepiej usłyszeć siebie i drugą osobę albo rozpocząć ważną rozmowę. Jeśli znajdziesz tu jeden mały trop, który ułatwi porozumienie — bardzo się cieszymy.</value></data>
   <data name="AboutPetsTitle" xml:space="preserve"><value>Bez nas nie byłoby tego projektu</value></data>
   <data name="AboutPetsDescription" xml:space="preserve"><value>W domu przypominają nam, że czułość, obecność i odrobina zabawy potrafią rozjaśnić nawet zwyczajny dzień. Nasza wesoła ekipa to:</value></data>
   <data name="AboutPetsNames" xml:space="preserve"><value>Chrupka, Żelka, Delicja, Pina, Colada, Sofijka, Wafelek, Nutalla, Krotka, Carmela, Drops, Oreos, Tina i Truskawka.</value></data>
-  <data name="AboutPetsImageAlt" xml:space="preserve"><value>Dwa psy, trzy koty i chomik razem</value></data>
+  <data name="AboutPetsImageAlt" xml:space="preserve"><value>Dwa psy, dwa koty i chomik razem</value></data>
   <data name="AboutQuestionnaireLink" xml:space="preserve"><value>Poznaj Kolory umysłu</value></data>
   <data name="WelcomeToYourNewApp" xml:space="preserve"><value>Witamy w nowej aplikacji</value></data>
   <data name="YourSuccessIsOurBiggestPriority" xml:space="preserve"><value>Twój sukces jest dla nas najważniejszy</value></data>
@@ -87,11 +87,11 @@
   <data name="Add" xml:space="preserve"><value>Dodaj</value></data>
   <data name="Users" xml:space="preserve"><value>Użytkownicy</value></data>
   <data name="Roles" xml:space="preserve"><value>Role</value></data>
-  <data name="CannotDeleteUser" xml:space="preserve"><value>Nie można usunąć użytkownika</value></data>
-  <data name="CannotDeleteRole" xml:space="preserve"><value>Nie można usunąć roli</value></data>
-  <data name="CannotCreateUser" xml:space="preserve"><value>Nie można utworzyć użytkownika</value></data>
-  <data name="CannotCreateRole" xml:space="preserve"><value>Nie można utworzyć roli</value></data>
-  <data name="CannotUpdateUser" xml:space="preserve"><value>Nie można zaktualizować użytkownika</value></data>
+  <data name="CannotDeleteUser" xml:space="preserve"><value>Nie udało się usunąć użytkownika.</value></data>
+  <data name="CannotDeleteRole" xml:space="preserve"><value>Nie udało się usunąć roli.</value></data>
+  <data name="CannotCreateUser" xml:space="preserve"><value>Nie udało się utworzyć użytkownika.</value></data>
+  <data name="CannotCreateRole" xml:space="preserve"><value>Nie udało się utworzyć roli.</value></data>
+  <data name="CannotUpdateUser" xml:space="preserve"><value>Nie udało się zaktualizować użytkownika.</value></data>
   <data name="Name" xml:space="preserve"><value>Nazwa</value></data>
   <data name="NameRequired" xml:space="preserve"><value>Nazwa jest wymagana</value></data>
   <data name="AddApplicationUser" xml:space="preserve"><value>Dodaj użytkownika aplikacji</value></data>
@@ -109,12 +109,12 @@
   <data name="Unauthorized" xml:space="preserve"><value>Brak autoryzacji</value></data>
   <data name="NotAuthorizedMessage" xml:space="preserve"><value>Nie masz uprawnień do wyświetlenia tej strony.</value></data>
   <data name="NotFound" xml:space="preserve"><value>Nie znaleziono</value></data>
-  <data name="PageUnavailable" xml:space="preserve"><value>Ta strona jest niedostępna. Przepraszamy.</value></data>
-  <data name="PageNotFoundMessage" xml:space="preserve"><value>Nie możemy znaleźć strony o podanym adresie URL.</value></data>
-  <data name="GoToHomepage" xml:space="preserve"><value>Przejdź do strony głównej</value></data>
+  <data name="PageUnavailable" xml:space="preserve"><value>Nie udało nam się znaleźć tej strony.</value></data>
+  <data name="PageNotFoundMessage" xml:space="preserve"><value>Sprawdź adres lub wróć na stronę główną.</value></data>
+  <data name="GoToHomepage" xml:space="preserve"><value>Wróć na stronę główną</value></data>
   <data name="Profile" xml:space="preserve"><value>Profil</value></data>
   <data name="ChangePassword" xml:space="preserve"><value>Zmień hasło</value></data>
-  <data name="CannotChangePassword" xml:space="preserve"><value>Nie można zmienić hasła</value></data>
+  <data name="CannotChangePassword" xml:space="preserve"><value>Nie udało się zmienić hasła.</value></data>
   <data name="PasswordChanged" xml:space="preserve"><value>Hasło zostało zmienione.</value></data>
   <data name="OldPassword" xml:space="preserve"><value>Obecne hasło</value></data>
   <data name="EnterCurrentPassword" xml:space="preserve"><value>Wpisz obecne hasło</value></data>
@@ -124,21 +124,21 @@
   <data name="PasswordsShouldMatch" xml:space="preserve"><value>Hasła muszą być takie same</value></data>
   <data name="Logout" xml:space="preserve"><value>Wyloguj</value></data>
   <data name="Welcome" xml:space="preserve"><value>Witaj!</value></data>
-  <data name="LoginInstruction" xml:space="preserve"><value>Wpisz dane logowania, aby kontynuować.</value></data>
+  <data name="LoginInstruction" xml:space="preserve"><value>Zaloguj się, wpisując swoje dane.</value></data>
   <data name="ApplicationLogo" xml:space="preserve"><value>Logo aplikacji</value></data>
-  <data name="InvalidUserOrPassword" xml:space="preserve"><value>Nieprawidłowa nazwa użytkownika lub hasło</value></data>
+  <data name="InvalidUserOrPassword" xml:space="preserve"><value>Nie udało się zalogować. Sprawdź dane i spróbuj ponownie.</value></data>
   <data name="UserEmailNotConfirmed" xml:space="preserve"><value>Adres e-mail użytkownika nie został potwierdzony</value></data>
-  <data name="InvalidSecurityCode" xml:space="preserve"><value>Nieprawidłowy kod zabezpieczający</value></data>
-  <data name="RejoiningServer" xml:space="preserve"><value>Ponowne łączenie z serwerem...</value></data>
-  <data name="RejoinFailedPrefix" xml:space="preserve"><value>Nie udało się połączyć. Ponawianie za</value></data>
+  <data name="InvalidSecurityCode" xml:space="preserve"><value>Ten kod jest nieprawidłowy. Sprawdź go i spróbuj ponownie.</value></data>
+  <data name="RejoiningServer" xml:space="preserve"><value>Przywracamy połączenie z serwerem...</value></data>
+  <data name="RejoinFailedPrefix" xml:space="preserve"><value>Spróbujemy ponownie za</value></data>
   <data name="Seconds" xml:space="preserve"><value>sek.</value></data>
-  <data name="FailedToRejoin" xml:space="preserve"><value>Nie udało się ponownie połączyć.</value></data>
-  <data name="RetryOrReload" xml:space="preserve"><value>Spróbuj ponownie lub odśwież stronę.</value></data>
+  <data name="FailedToRejoin" xml:space="preserve"><value>Nie udało się przywrócić połączenia.</value></data>
+  <data name="RetryOrReload" xml:space="preserve"><value>Możesz spróbować ponownie lub odświeżyć stronę.</value></data>
   <data name="Retry" xml:space="preserve"><value>Ponów próbę</value></data>
   <data name="SessionPaused" xml:space="preserve"><value>Serwer wstrzymał sesję.</value></data>
   <data name="Resume" xml:space="preserve"><value>Wznów</value></data>
   <data name="FailedToResumeSession" xml:space="preserve"><value>Nie udało się wznowić sesji.</value></data>
-  <data name="PleaseReloadPage" xml:space="preserve"><value>Odśwież stronę.</value></data>
+  <data name="PleaseReloadPage" xml:space="preserve"><value>Odśwież stronę, aby spróbować ponownie.</value></data>
   <data name="SurveyNav" xml:space="preserve"><value>Kwestionariusz</value></data>
   <data name="SurveyTitle" xml:space="preserve"><value>Kolory osobowości</value></data>
   <data name="SurveyLead" xml:space="preserve"><value>Spójrz na siebie i innych ludzi z różnych perspektyw.</value></data>
@@ -160,18 +160,18 @@
   <data name="SurveyMoveDown" xml:space="preserve"><value>Przesuń cechę „{0}” niżej</value></data>
   <data name="SurveyConfirmed" xml:space="preserve"><value>Potwierdzono</value></data>
   <data name="SurveyNeedsConfirmation" xml:space="preserve"><value>Wymaga potwierdzenia</value></data>
-  <data name="SurveyConfirmedNote" xml:space="preserve"><value>Zmiana kolejności wymaga ponownego potwierdzenia.</value></data>
+  <data name="SurveyConfirmedNote" xml:space="preserve"><value>Jeśli zmienisz kolejność, potwierdź ją ponownie.</value></data>
   <data name="SurveyConfirmButton" xml:space="preserve"><value>Potwierdź kolejność</value></data>
-  <data name="SurveyCompleteAllTraits" xml:space="preserve"><value>Uzupełnij wszystkie cechy</value></data>
+  <data name="SurveyCompleteAllTraits" xml:space="preserve"><value>Potwierdź wszystkie zestawy</value></data>
   <data name="SurveyViewReport" xml:space="preserve"><value>Poznaj raport</value></data>
   <data name="SurveyConfirmAllRowsDevelopment" xml:space="preserve"><value>Potwierdź wszystkie zestawy (tylko wersja deweloperska)</value></data>
   <data name="SurveyReportTitle" xml:space="preserve"><value>Raport kwestionariusza</value></data>
-  <data name="SurveyReportHeroTitle" xml:space="preserve"><value>Raport z badania kwestionariuszem Kolory osobowości</value></data>
+  <data name="SurveyReportHeroTitle" xml:space="preserve"><value>Twoje wyniki z kwestionariusza „Kolory osobowości”</value></data>
   <data name="SurveyReportHeroLead" xml:space="preserve"><value>Poznaj swój wynik i spójrz na siebie oraz innych ludzi z różnych perspektyw.</value></data>
-  <data name="SurveyReportIncompleteTitle" xml:space="preserve"><value>Raport będzie dostępny po potwierdzeniu wszystkich zestawów</value></data>
-  <data name="SurveyReportIncompleteMessage" xml:space="preserve"><value>Wróć do kwestionariusza i potwierdź kolejność cech w każdym zestawie.</value></data>
+  <data name="SurveyReportIncompleteTitle" xml:space="preserve"><value>Nie wszystkie zestawy są jeszcze potwierdzone</value></data>
+  <data name="SurveyReportIncompleteMessage" xml:space="preserve"><value>Wróć do kwestionariusza i potwierdź kolejność w każdym zestawie. Gdy wszystkie będą potwierdzone, raport będzie gotowy tutaj.</value></data>
   <data name="SurveyReturnToSurvey" xml:space="preserve"><value>Wróć do kwestionariusza</value></data>
-  <data name="SurveyResultsTitle" xml:space="preserve"><value>Twój wynik</value></data>
+  <data name="SurveyResultsTitle" xml:space="preserve"><value>Twoje wyniki</value></data>
   <data name="SurveyDominantColor" xml:space="preserve"><value>Najwyższy wynik: {0}</value></data>
   <data name="SurveyNoDominantColor" xml:space="preserve"><value>Masz remis na najwyższym wyniku — nie ma jednego dominującego koloru.</value></data>
   <data name="SurveyPoints" xml:space="preserve"><value>punktów</value></data>

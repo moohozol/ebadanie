@@ -45,12 +45,12 @@ public sealed class AboutPageTests
             Assert.Contains(callToAction, html);
             Assert.Contains("class=\"app-page about-page\"", html);
             Assert.Contains("class=\"app-page-hero about-hero\"", html);
-            Assert.Matches("class=\"about-hero-image\" src=\"images/about-hero.svg\" alt(?:=\"\")? aria-hidden=\"true\"", html);
+            Assert.Matches("class=\"about-hero-image\" src=\"images/about-hero.png\" alt(?:=\"\")? aria-hidden=\"true\"", html);
             Assert.Equal(4, html.Split("class=\"about-person-card").Length - 1);
             Assert.Equal(4, html.Split("class=\"about-person-icon-svg\"").Length - 1);
             Assert.Contains("class=\"app-link-button about-action-button\"", html);
             Assert.Contains("href=\"mindcolors/introduction\"", html);
-            Assert.Matches("class=\"about-pets-image\" src=\"images/about-pets.svg\" alt=\"[^\"]+\" loading=\"lazy\"", html);
+            Assert.Matches("class=\"about-pets-image\" src=\"images/about-pets.png\" alt=\"[^\"]+\" loading=\"lazy\"", html);
             var teamEnd = html.IndexOf("</section>", html.IndexOf("class=\"about-team\"", StringComparison.Ordinal), StringComparison.Ordinal);
             var petsStart = html.IndexOf("class=\"about-pets", StringComparison.Ordinal);
             var purposeStart = html.IndexOf("class=\"about-purpose", StringComparison.Ordinal);
@@ -95,6 +95,24 @@ public sealed class AboutPageTests
     }
 
     [Theory]
+    [InlineData("pl", "Wkrótce psycholog.")]
+    [InlineData("en", "Soon to be a psychologist.")]
+    [InlineData("uk", "Невдовзі стане психологом.")]
+    public void JakubAndJoannaDescriptionsIncludeLocalizedSecondSentence(string language, string expectedSentence)
+    {
+        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+        foreach (var key in new[] { "AboutJakubDescription", "AboutJoannaDescription" })
+        {
+            var description = resources.GetString(key, CultureInfo.GetCultureInfo(language));
+            Assert.False(string.IsNullOrWhiteSpace(description), $"Missing translation for {key} ({language}).");
+
+            var sentences = description!.Split(". ", StringSplitOptions.None);
+            Assert.True(sentences.Length >= 3, $"Expected at least three sentences for {key} ({language}).");
+            Assert.Equal(expectedSentence, sentences[1] + ".");
+        }
+    }
+
+    [Theory]
     [InlineData("pl", "Poznajmy się")]
     [InlineData("en", "Meet the team")]
     [InlineData("uk", "Познайоммося")]
@@ -132,6 +150,16 @@ public sealed class AboutPageTests
     {
         var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
         Assert.Equal(expected, resources.GetString("AboutPetsNames", CultureInfo.GetCultureInfo(language)));
+    }
+
+    [Theory]
+    [InlineData("pl", "Dwa psy, dwa koty i chomik razem")]
+    [InlineData("en", "Two dogs, two cats, and a hamster together")]
+    [InlineData("uk", "Дві собаки, два коти й хом’як разом")]
+    public void PetsImageAltAccuratelyDescribesTheIllustration(string language, string expected)
+    {
+        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+        Assert.Equal(expected, resources.GetString("AboutPetsImageAlt", CultureInfo.GetCultureInfo(language)));
     }
 
     [Fact]
