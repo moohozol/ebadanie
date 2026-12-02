@@ -41,7 +41,10 @@ internal static class ReportAccessInput
         var matchesCurrent = MatchesReportUri(uri, current);
         var matchesConfigured = !matchesCurrent && !string.IsNullOrWhiteSpace(configuredBaseUrl) &&
             MatchesReportUri(uri, new Uri(GetPublicBaseUri(configuredBaseUrl, navigationBaseUri, environment), "mindcolors/report"));
-        if (!matchesCurrent && !matchesConfigured)
+        var matchesWwwAlias = !matchesCurrent && !matchesConfigured &&
+            MatchesReportUri(current, new Uri("https://ebadanie.com/mindcolors/report")) &&
+            MatchesReportUri(uri, new Uri("https://www.ebadanie.com/mindcolors/report"));
+        if (!matchesCurrent && !matchesConfigured && !matchesWwwAlias)
             return false;
 
         code = candidate;

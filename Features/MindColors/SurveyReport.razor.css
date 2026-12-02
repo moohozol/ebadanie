@@ -26,6 +26,20 @@
     line-height: 1.5;
 }
 
+.survey-report-intro .survey-example-notice {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border-inline-start: 4px solid var(--rz-primary, #0969da);
+    border-radius: var(--app-radius-medium, 8px);
+    background: var(--app-neutral-background-2, var(--rz-base-100, #f6f8fa));
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.survey-report-intro p.survey-report-export-error {
+    margin-top: 0.75rem;
+}
+
 .survey-report-image {
     display: block;
     width: min(100%, 25rem);
@@ -160,10 +174,15 @@
     flex-wrap: wrap;
 }
 
+.survey-dominant,
+.survey-percentage-chart h3 {
+    font-family: var(--app-heading-font-family);
+    font-size: 1.05rem;
+    font-weight: 300;
+}
+
 .survey-dominant {
     margin: 0.75rem 0;
-    font-size: 1.05rem;
-    font-weight: 700;
 }
 
 .survey-recommendations {
@@ -249,7 +268,6 @@
 
 .survey-percentage-chart h3 {
     margin: 0 0 0.75rem;
-    font-size: 1.05rem;
 }
 
 .survey-percentage-bars {

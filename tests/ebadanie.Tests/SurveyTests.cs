@@ -170,6 +170,54 @@ public sealed class SurveyTests
         Assert.NotNull(session.CalculateResult());
     }
 
+    [Theory]
+    [InlineData(SurveyColor.Red)]
+    [InlineData(SurveyColor.Blue)]
+    [InlineData(SurveyColor.Yellow)]
+    [InlineData(SurveyColor.Green)]
+    public void ExampleReportsGiveTheSelectedColorFourAndRandomizeOtherRanks(SurveyColor featuredColor)
+    {
+        var content = LoadPage("en");
+        var existingFlow = new SurveyFlowState();
+        existingFlow.StartOrResume("en", content);
+        var partialRow = content.Definition.Rows[0];
+        var partialRanking = partialRow.Traits.Reverse().Select(trait => trait.Id).ToArray();
+        existingFlow.Session.SetRanking(partialRow.Id, partialRanking);
+
+        var example = SurveyExampleReport.CreateFlow(content, featuredColor, new Random(42));
+
+        Assert.NotSame(existingFlow, example);
+        Assert.Null(existingFlow.Result);
+        Assert.Equal(partialRanking, existingFlow.Session.GetAnswer(partialRow.Id).RankedTraitIds);
+        Assert.False(existingFlow.Session.GetAnswer(partialRow.Id).IsConfirmed);
+        Assert.Equal(60, example.Result!.Scores.Single(score => score.Color == featuredColor).Points);
+        Assert.All(example.Result.Scores.Where(score => score.Color != featuredColor),
+            score => Assert.InRange(score.Points, 15, 45));
+
+        var rankOrders = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var row in content.Definition.Rows)
+        {
+            var answer = example.Session.GetAnswer(row.Id);
+            Assert.True(answer.IsConfirmed);
+            Assert.True(SurveyAnswerRules.IsValidRanking(row, answer.RankedTraitIds));
+            var rankedColors = answer.RankedTraitIds.Select(id => row.Traits.Single(trait => trait.Id == id).Color).ToArray();
+            Assert.Equal(featuredColor, rankedColors[0]);
+            Assert.Equal(Enum.GetValues<SurveyColor>().Order(), rankedColors.Order());
+            var rankPoints = answer.RankedTraitIds
+                .Select((_, index) => SurveyAnswerRules.GetPointsForRank(index))
+                .ToArray();
+            Assert.Equal(4, rankPoints[0]);
+            Assert.Equal(new[] { 1, 2, 3 }, rankPoints.Skip(1).Order());
+            rankOrders.Add(string.Join(",", rankedColors.Skip(1)));
+        }
+
+        Assert.True(rankOrders.Count > 1);
+        var recommendations = SurveyRecommendationSelector.Select(example);
+        Assert.Equal(4, recommendations.Single(selection => selection.Color == featuredColor).Weight);
+        Assert.All(recommendations.Where(selection => selection.Color != featuredColor),
+            selection => Assert.Equal(3, selection.Weight));
+    }
+
     [Fact]
     public void EditingARankingAfterConfirmationRequiresConfirmationAgain()
     {

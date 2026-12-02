@@ -6,6 +6,7 @@
 @using Microsoft.AspNetCore.Hosting
 @using Microsoft.JSInterop
 @using QRCoder
+@using Microsoft.AspNetCore.Components
 @inject SurveyFlowState FlowState
 @inject MindColorsPageContentProvider DefinitionProvider
 @inject NavigationManager Navigation
@@ -50,23 +51,30 @@
     {
         <header class="app-page-hero survey-report-header">
             <div class="survey-report-intro">
-                <h1>@L["SurveyReportHeroTitle"] <span class="survey-report-name">@L["SurveyReportHeroName"]</span></h1>
-                <p>@L["SurveyReportHeroLead"]</p>
-                <button type="button" class="survey-secondary-button" @onclick="ExportPdf" disabled="@_exporting">
-                    @L["SurveyReportDownloadPdf"]
-                </button>
-                <button type="button" class="survey-secondary-button" @onclick="RestartSurvey">
-                    @L["SurveyRestart"]
-                </button>
+                <h1>@L[_isExample ? "SurveyExampleReportHeroTitle" : "SurveyReportHeroTitle"] <span class="survey-report-name">@L["SurveyReportHeroName"]</span></h1>
+                <p>@L[_isExample ? "SurveyExampleReportHeroLead" : "SurveyReportHeroLead"]</p>
+                @if (_isExample)
+                {
+                    <p class="survey-example-notice" role="note">@L["SurveyExampleReportNotice"]</p>
+                }
+                else
+                {
+                    <button type="button" class="survey-secondary-button" @onclick="ExportPdf" disabled="@_exporting">
+                        @L["SurveyReportDownloadPdf"]
+                    </button>
+                    <button type="button" class="survey-secondary-button" @onclick="RestartSurvey">
+                        @L["SurveyRestart"]
+                    </button>
+                }
                 @if (_exportError is not null)
                 {
-                    <p role="alert">@L[_exportError]</p>
+                    <p class="survey-report-export-error" role="alert">@L[_exportError]</p>
                 }
             </div>
             <img class="survey-report-image" src="images/report-hero.png" alt="" aria-hidden="true" />
         </header>
 
-        @if (_accessCode is null && FlowState.Result is not null)
+        @if (!_isExample && _accessCode is null && FlowState.Result is not null)
         {
             <section class="survey-report-access" aria-labelledby="report-save-title">
                 <h2 id="report-save-title">@L["SurveyReportSaveTitle"]</h2>
@@ -98,7 +106,7 @@
 
         <section class="survey-results" aria-labelledby="survey-results-title" aria-live="polite">
             <div class="survey-results-heading">
-                <h2 id="survey-results-title">@L["SurveyResultsTitle"]</h2>
+                <h2 id="survey-results-title">@L[_isExample ? "SurveyExampleReportResultsTitle" : "SurveyResultsTitle"]</h2>
             </div>
             <p class="survey-dominant">
                 @if (_result.DominantColor is SurveyColor dominantColor)
@@ -137,7 +145,7 @@
                 <h3 id="survey-percentage-chart-title">@L["SurveyPercentageChart"]</h3>
                 <div class="survey-chart-visual" aria-hidden="true">
                     <RadzenChart Style="height: 260px; width: 100%">
-                        <RadzenBarSeries Data="@_chartScores" CategoryProperty="Label" ValueProperty="Percentage" Fills="@_chartFills" Stroke="var(--app-chart-outline)" StrokeWidth="1">
+                        <RadzenBarSeries Data="@_chartScores" CategoryProperty="Label" ValueProperty="Percentage" Fills="@_chartFills">
                             <RadzenSeriesDataLabels Visible="true" FormatString="{0:0}%" />
                         </RadzenBarSeries>
                         <RadzenBarOptions Radius="6" />
@@ -164,7 +172,7 @@
             </section>
         </section>
         <section class="survey-recommendations" aria-labelledby="survey-recommendations-title">
-            <h2 id="survey-recommendations-title">@L["SurveyRecommendationsTitle"]</h2>
+            <h2 id="survey-recommendations-title">@L[_isExample ? "SurveyExampleReportRecommendationsTitle" : "SurveyRecommendationsTitle"]</h2>
             @foreach (var recommendation in _recommendations)
             {
                 <article class="survey-recommendation @GetColorClass(recommendation.Color)">
@@ -172,7 +180,20 @@
                     <div class="survey-recommendation-traits">
                         <img class="survey-recommendation-illustration" src="@GetProfileIllustration(recommendation.Color)" alt="" aria-hidden="true" />
                         <div>
-                            <h4>@(recommendation.Weight == 4 ? L["SurveyRecommendationDominantTraits"] : L["SurveyRecommendationTraits", recommendation.Weight])</h4>
+                            <h4>
+                                @if (_isExample)
+                                {
+                                    @(recommendation.Weight == 4
+                                        ? L["SurveyExampleRecommendationDominantTraits"]
+                                        : L["SurveyExampleRecommendationTraits", recommendation.Weight])
+                                }
+                                else
+                                {
+                                    @(recommendation.Weight == 4
+                                        ? L["SurveyRecommendationDominantTraits"]
+                                        : L["SurveyRecommendationTraits", recommendation.Weight])
+                                }
+                            </h4>
                             <ul>
                                 @foreach (var trait in recommendation.Traits)
                                 {
@@ -212,9 +233,45 @@
     private MindColorsPageContent? _content;
     private CultureInfo? _reportCulture;
     private SurveyJsonLocalizer L = null!;
+    private SurveyFlowState _reportFlow = null!;
+    private bool _isExample;
 
-    protected override async Task OnInitializedAsync()
+    [Parameter, SupplyParameterFromQuery(Name = "example")]
+    public string? ExampleColor { get; set; }
+
+    protected override async Task OnParametersSetAsync()
     {
+        _isExample = ExampleColor is not null;
+        _result = null!;
+        _recommendations = [];
+        _colorNames = new Dictionary<SurveyColor, string>();
+        _chartScores = [];
+        _chartFills = [];
+        _levels = null;
+        _accessCode = null;
+        _qrImage = null;
+        _reportUrl = null;
+        _snapshot = null;
+
+        if (ExampleColor is not null)
+        {
+            if (!Enum.TryParse<SurveyColor>(ExampleColor, ignoreCase: false, out var featuredColor) ||
+                !Enum.IsDefined(featuredColor))
+            {
+                Navigation.NavigateTo("/mindcolors/introduction", replace: true);
+                return;
+            }
+
+            var culture = CultureInfo.CurrentUICulture;
+            _content = await DefinitionProvider.LoadAsync(culture.Name);
+            _reportCulture = culture;
+            L = new SurveyJsonLocalizer(_content.PageTexts, culture);
+            _reportFlow = SurveyExampleReport.CreateFlow(_content, featuredColor, Random.Shared);
+            SetCurrentReport(_reportFlow);
+            return;
+        }
+
+        _reportFlow = FlowState;
         var snapshot = FlowState.SavedReport;
         var language = snapshot?.Language
             ?? (FlowState.HasStarted ? FlowState.PageContent.Language : CultureInfo.CurrentUICulture.Name);
@@ -231,14 +288,7 @@
 
         if (FlowState.Result is { } result)
         {
-            _result = result;
-            _colorNames = FlowState.PageContent.ColorNames;
-            _chartScores = _result.Scores.Select(score => new ChartScore(GetColorName(score.Color), score.Percentage)).ToArray();
-            _chartFills = _result.Scores.Select(score => GetChartColor(score.Color)).ToArray();
-            _recommendations = SurveyRecommendations.Localize(
-                SurveyRecommendationSelector.Select(FlowState),
-                FlowState.Definition,
-                FlowState.PageContent);
+            SetCurrentReport(FlowState);
         }
     }
 
@@ -337,7 +387,7 @@
         try
         {
             var report = _snapshot is null
-                ? SurveyReportPdfModelFactory.FromCurrent(FlowState)
+                ? SurveyReportPdfModelFactory.FromCurrent(_reportFlow)
                 : SurveyReportPdfModelFactory.FromSnapshot(_snapshot, _content
                     ?? throw new InvalidOperationException("The report language content has not been loaded."));
             await using var stream = new MemoryStream(PdfService.Generate(report));
@@ -353,6 +403,19 @@
         {
             _exporting = false;
         }
+    }
+
+    private void SetCurrentReport(SurveyFlowState flow)
+    {
+        _result = flow.Result
+            ?? throw new InvalidOperationException("The survey must be completed before displaying its report.");
+        _colorNames = flow.PageContent.ColorNames;
+        _chartScores = _result.Scores.Select(score => new ChartScore(GetColorName(score.Color), score.Percentage)).ToArray();
+        _chartFills = _result.Scores.Select(score => GetChartColor(score.Color)).ToArray();
+        _recommendations = SurveyRecommendations.Localize(
+            SurveyRecommendationSelector.Select(flow),
+            flow.Definition,
+            flow.PageContent);
     }
 
     private void ShowSnapshot(SurveyReportSnapshot snapshot, string? code)

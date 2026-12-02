@@ -38,9 +38,9 @@ Użytkownik wskazał następujące nazwy ustawień dla `ebadanie`; poniżej nie 
 
 ### Logowanie użytkowników Entra
 
-Począwszy od wersji 1.0.5 logowanie wymaga **osobnej** rejestracji webowej w Entra, niezwiązanej z rejestracją GitHub Actions ani poczty. Procedura, URI przekierowania (w tym planowane `https://ebadanie.com/signin-oidc`), wymagany claim `acct` i ograniczenia sesji znajdują się w [README](../../README.md#logowanie-microsoft-entra). Docelowa domena wymaga osobnego potwierdzenia DNS, bindingu i certyfikatu App Service.
+Począwszy od wersji 1.0.5 logowanie wymaga **osobnej** rejestracji webowej w Entra, niezwiązanej z rejestracją GitHub Actions ani poczty. Procedura, URI przekierowania, wymagany claim `acct`, ograniczenia sesji i przekierowanie `www` od wersji 1.0.9 znajdują się w [README](../../README.md#logowanie-microsoft-entra). Użytkownik potwierdził logowanie na domenie kanonicznej i na `www` po dodaniu URI w Entra.
 
-Przed wdrożeniem administrator ustawia `AzureAd__TenantId`, `AzureAd__ClientId` i `AzureAd__ClientSecret`; sekret powinien być referencją do Key Vault. Bez konfiguracji Entra logowanie jest niedostępne, ale strony pozostają publiczne, o ile spełniono wymagania Data Protection opisane poniżej. Po osobno uzgodnionym wdrożeniu sprawdź logowanie członka, odmowę gościa, role, wylogowanie i działanie po restarcie. Logowanie na rzeczywistym tenancie nie zostało jeszcze zweryfikowane.
+Przed wdrożeniem administrator ustawia `AzureAd__TenantId`, `AzureAd__ClientId` i `AzureAd__ClientSecret`; sekret powinien być referencją do Key Vault. Bez konfiguracji Entra logowanie jest niedostępne, ale strony pozostają publiczne, o ile spełniono wymagania Data Protection opisane poniżej. Po osobno uzgodnionym wdrożeniu sprawdź przekierowanie obu domen, wybrany język, logowanie członka, odmowę gościa, role, wylogowanie i działanie po restarcie.
 
 ### Klucze Data Protection
 

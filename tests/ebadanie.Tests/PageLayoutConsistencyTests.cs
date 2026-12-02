@@ -61,7 +61,16 @@ public sealed class PageLayoutConsistencyTests
         var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
 
         Assert.Contains("ebadanie.com v{ApplicationVersion.Current}", layout);
-        Assert.Equal("1.0.11", Ebadanie.ApplicationVersion.Current);
+        Assert.Equal("1.0.13", Ebadanie.ApplicationVersion.Current);
+    }
+
+    [Fact]
+    public void ReportScriptUsesFingerprintedAssetUrl()
+    {
+        var root = FindRepositoryRoot();
+        var app = File.ReadAllText(Path.Combine(root, "Components", "App.razor"));
+
+        Assert.Contains("<script src=\"@Assets[\"js/report-access.js\"]\"></script>", app);
     }
 
     [Fact]
@@ -69,9 +78,13 @@ public sealed class PageLayoutConsistencyTests
     {
         var root = FindRepositoryRoot();
         var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
+        var app = File.ReadAllText(Path.Combine(root, "Components", "App.razor"));
         var styles = File.ReadAllText(Path.Combine(root, "wwwroot", "css", "site.css"));
 
         Assert.Matches("(?s)<a class=\"sidebar-brand\" href=\"/\" aria-label=\"@L\\[\"Home\"\\]\">.*?sidebar-brand-icon.*?sidebar-brand-name.*?</a>", layout);
+        Assert.Contains("href=\"@Assets[\"css/site.css\"]\"", app);
+        Assert.Matches(@"(?s)\.sidebar-brand\s*\{[^}]*text-decoration:\s*none;", styles);
+        Assert.Matches(@"(?s)\.sidebar-brand:hover,\s*\.sidebar-brand:focus\s*\{[^}]*text-decoration:\s*none;", styles);
         Assert.Contains(".sidebar-brand:focus-visible", styles);
     }
 

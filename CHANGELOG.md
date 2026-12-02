@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.13 - 2026-12-02
+
+- Dodano przykładowe raporty czterech kolorów z pełnymi odpowiedziami, losowymi pozostałymi rankingami i bez wpływu na bieżącą ankietę.
+- Przekierowano anonimowy ruch z `www.ebadanie.com` na `ebadanie.com`, zachowując istniejące sesje, rozpoczęte logowania i obsługę starszych linków raportów.
+- Zastosowano fingerprintowane adresy zasobów CSS i skryptu raportu, poprawiono odstęp komunikatu błędu PDF, dopracowano typografię raportu i usunięto obramowania wykresu.
+- Dodano eksploracyjną analizę zakresu i ograniczeń MindColors w dokumentacji projektu.
+
 ## 1.0.11 - 2026-12-02
 
 - Dopasowano podstawowy akcent i wykres raportu do palety słupków PDF, udostępniając cztery kolory w zmiennych CSS szablonu.
@@ -11,6 +18,12 @@
 - Zastosowano układ A4 pionowo z marginesami 2 cm i osadzoną czcionką Noto Sans obsługującą polskie i ukraińskie znaki.
 - Dopasowano wygląd raportu PDF do strony: ilustracje obok tekstu, czytelniejsze odstępy i wykres w kolorach grafiki.
 - Zastąpiono nieużywaną zależność QuestPDF biblioteką PDFsharp/MigraDoc na licencji MIT.
+
+## 1.0.9 - 2026-12-02
+
+- Wprowadzono kanoniczny adres `ebadanie.com` z przejściową obsługą istniejących sesji i rozpoczętych logowań na `www`.
+- Zapewniono pobieranie aktualnego arkusza stylów, aby link w nagłówku menu nie był podkreślony przez starszy CSS w pamięci przeglądarki.
+- Zachowano obsługę starszych linków raportów z adresem `www` w formularzu kodu.
 
 ## 1.0.8 - 2026-12-02
 

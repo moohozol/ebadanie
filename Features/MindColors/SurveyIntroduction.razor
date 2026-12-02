@@ -27,6 +27,11 @@
                     <div>
                         <h2 id="@($"portrait-{colorName}")">@_content.ColorNames[color]</h2>
                         <p>@_content.ColorIntroductionStories[color]</p>
+                        <a class="app-link-button color-introduction-example-link"
+                           href="@($"mindcolors/report?example={color}")"
+                           aria-label="@L["ColorIntroductionExampleReportFor", _content.ColorNames[color]]">
+                            @L["ColorIntroductionExampleReport"]
+                        </a>
                     </div>
                 </div>
             </article>

@@ -60,6 +60,11 @@
     line-height: 1.7;
 }
 
+.color-introduction-example-link {
+    display: inline-flex;
+    margin-top: 1rem;
+}
+
 .color-red { --portrait-color: 232 107 116; }
 .color-blue { --portrait-color: 93 150 232; }
 .color-yellow { --portrait-color: 232 180 72; }

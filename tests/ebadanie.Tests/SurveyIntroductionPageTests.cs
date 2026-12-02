@@ -54,13 +54,20 @@ public sealed class SurveyIntroductionPageTests
             Assert.Matches("class=\"color-introduction-hero-image\" src=\"images/introduction-hero.png\" alt(?:=\"\")? aria-hidden=\"true\"", html);
             Assert.Contains("href=\"mindcolors\"", html);
             Assert.Contains("class=\"app-link-button color-introduction-link\"", html);
+            Assert.Equal(Enum.GetValues<SurveyColor>().Length,
+                html.Split("class=\"app-link-button color-introduction-example-link\"", StringSplitOptions.None).Length - 1);
             foreach (var color in Enum.GetValues<SurveyColor>())
             {
                 var name = color.ToString().ToLowerInvariant();
+                var exampleReportLabel = definition.PageTexts["ColorIntroductionExampleReportFor"]
+                    .Replace("{0}", definition.ColorNames[color], StringComparison.Ordinal);
                 Assert.Contains(definition.ColorNames[color], html);
                 Assert.Contains(definition.ColorIntroductionStories[color], html);
                 Assert.Contains($"id=\"portrait-{name}\"", html);
                 Assert.Contains($"src=\"images/survey-profile-{name}.png\"", html);
+                Assert.Contains($"href=\"mindcolors/report?example={color}\"", html);
+                Assert.Contains(exampleReportLabel, html);
+                Assert.Contains($"aria-label=\"{exampleReportLabel}\"", html);
             }
             Assert.NotNull(definition.BookReference);
             Assert.Contains(definition.BookReference.Title, html);
