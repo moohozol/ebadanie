@@ -57,8 +57,8 @@ builder.Services.AddScoped<MindColors.Features.MindColors.SurveyFlowState>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddDbContextFactory<ReportStorageContext>(options =>
 {
-    var connection = builder.Configuration.GetConnectionString("ReportStorage")
-        ?? throw new InvalidOperationException("The ReportStorage connection string must be configured.");
+    var connection = builder.Configuration.GetConnectionString("MindColorsReports")
+        ?? throw new InvalidOperationException("The MindColorsReports connection string must be configured.");
     options.UseSqlServer(connection);
 });
 builder.Services.AddScoped<ReportStorage>();
