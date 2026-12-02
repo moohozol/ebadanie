@@ -174,10 +174,15 @@
     flex-wrap: wrap;
 }
 
+.survey-dominant,
+.survey-percentage-chart h3 {
+    font-family: var(--app-heading-font-family);
+    font-size: 1.05rem;
+    font-weight: 300;
+}
+
 .survey-dominant {
     margin: 0.75rem 0;
-    font-size: 1.05rem;
-    font-weight: 700;
 }
 
 .survey-recommendations {
@@ -263,7 +268,6 @@
 
 .survey-percentage-chart h3 {
     margin: 0 0 0.75rem;
-    font-size: 1.05rem;
 }
 
 .survey-percentage-bars {

@@ -145,7 +145,7 @@
                 <h3 id="survey-percentage-chart-title">@L["SurveyPercentageChart"]</h3>
                 <div class="survey-chart-visual" aria-hidden="true">
                     <RadzenChart Style="height: 260px; width: 100%">
-                        <RadzenBarSeries Data="@_chartScores" CategoryProperty="Label" ValueProperty="Percentage" Fills="@_chartFills" Stroke="var(--app-chart-outline)" StrokeWidth="1">
+                        <RadzenBarSeries Data="@_chartScores" CategoryProperty="Label" ValueProperty="Percentage" Fills="@_chartFills">
                             <RadzenSeriesDataLabels Visible="true" FormatString="{0:0}%" />
                         </RadzenBarSeries>
                         <RadzenBarOptions Radius="6" />
