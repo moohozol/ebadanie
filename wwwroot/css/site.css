@@ -397,6 +397,11 @@ a:focus {
     outline-offset: 3px;
 }
 
+.sidebar-brand:hover,
+.sidebar-brand:focus {
+    text-decoration: none;
+}
+
 .sidebar-brand-icon {
     flex: 0 0 2.9rem;
     width: 2.9rem;

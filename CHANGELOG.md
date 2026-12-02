@@ -16,6 +16,12 @@
 - Dopasowano wygląd raportu PDF do strony: ilustracje obok tekstu, czytelniejsze odstępy i wykres w kolorach grafiki.
 - Zastąpiono nieużywaną zależność QuestPDF biblioteką PDFsharp/MigraDoc na licencji MIT.
 
+## 1.0.9 - 2026-12-02
+
+- Wprowadzono kanoniczny adres `ebadanie.com` z przejściową obsługą istniejących sesji i rozpoczętych logowań na `www`.
+- Zapewniono pobieranie aktualnego arkusza stylów, aby link w nagłówku menu nie był podkreślony przez starszy CSS w pamięci przeglądarki.
+- Zachowano obsługę starszych linków raportów z adresem `www` w formularzu kodu.
+
 ## 1.0.8 - 2026-12-02
 
 - Formularze otwierania raportu przyjmują kod dostępu lub skopiowany link do raportu z tej witryny.
