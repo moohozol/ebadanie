@@ -32,7 +32,6 @@
   <data name="SidebarAbout" xml:space="preserve"><value>Познайоммося</value></data>
   <data name="SidebarAboutPage" xml:space="preserve"><value>Люди та улюбленці</value></data>
   <data name="ContactTitle" xml:space="preserve"><value>Контакт</value></data>
-  <data name="ContactLead" xml:space="preserve"><value>Маєте запитання? Напишіть нам.</value></data>
   <data name="ContactPhoneLead" xml:space="preserve"><value>Бажаєте поговорити? Зателефонуйте за номером:</value></data>
   <data name="ContactFormTitle" xml:space="preserve"><value>Напишіть нам</value></data>
   <data name="ContactPrivacyWarning" xml:space="preserve"><value>Не надсилайте через цю форму конфіденційну інформацію чи дані про здоров’я.</value></data>
@@ -165,7 +164,21 @@
   <data name="SurveyStory5" xml:space="preserve"><value>Незалежно від особистості, досвіду та поглядів на світ усі люди рівні й заслуговують на повагу.</value></data>
   <data name="SurveyStory6" xml:space="preserve"><value>Зацікавленість собою та іншими допомагає помітити як наші відмінності, так і те, що нас об'єднує.</value></data>
   <data name="SurveyIntro" xml:space="preserve"><value>У кожному наборі розташуйте чотири риси від найбільш до найменш відповідної вам. Ви можете перетягувати блоки з рисами або змінювати їхній порядок за допомогою стрілок. Підтвердьте порядок у кожному наборі.</value></data>
-  <data name="SurveyPrivacyNotice" xml:space="preserve"><value>Опитувальник анонімний. Відповіді залишаються лише в цьому сеансі й не зберігаються.</value></data>
+  <data name="SurveyPrivacyNotice" xml:space="preserve"><value>Опитувальник анонімний. Відповіді не зберігаються, якщо ви не вирішите зберегти звіт після перегляду.</value></data>
+  <data name="SurveyReportSaveTitle" xml:space="preserve"><value>Зберегти звіт</value></data>
+  <data name="SurveyReportSaveNotice" xml:space="preserve"><value>Бажаєте зберегти результати й відповіді, щоб переглядати звіт протягом року? Старі записи видаляються під час наступного збереження звіту і до того часу можуть залишатися в базі.</value></data>
+  <data name="SurveyReportSaveChoice" xml:space="preserve"><value>Так, зберегти мій звіт</value></data>
+  <data name="SurveyReportSaveError" xml:space="preserve"><value>Не вдалося зберегти звіт. Спробуйте пізніше.</value></data>
+  <data name="SurveyReportAccessTitle" xml:space="preserve"><value>Доступ до збереженого звіту</value></data>
+  <data name="SurveyReportAccessNotice" xml:space="preserve"><value>Зберігайте код або QR-код у безпечному місці. Кожен, хто має код, може переглянути звіт. Код діє протягом року після збереження.</value></data>
+  <data name="SurveyReportQrAlt" xml:space="preserve"><value>QR-код для відкриття збереженого звіту</value></data>
+  <data name="SurveyReportAccessLabel" xml:space="preserve"><value>Код доступу до звіту</value></data>
+  <data name="SidebarSavedReport" xml:space="preserve"><value>Збережений звіт</value></data>
+  <data name="SurveyReportOpenTitle" xml:space="preserve"><value>Відкрити збережений звіт</value></data>
+  <data name="SurveyReportOpenLead" xml:space="preserve"><value>Введіть код доступу, отриманий під час збереження звіту.</value></data>
+  <data name="SurveyReportRestore" xml:space="preserve"><value>Відкрити збережений звіт</value></data>
+  <data name="SurveyReportNotFound" xml:space="preserve"><value>Код неправильний або звіт більше недоступний.</value></data>
+  <data name="SurveyReportRestoreError" xml:space="preserve"><value>Не вдалося отримати звіт. Спробуйте пізніше.</value></data>
   <data name="SurveyRule" xml:space="preserve"><value>Перше місце отримує 4 бали, а четверте — 1 бал.</value></data>
   <data name="SurveyProgress" xml:space="preserve"><value>Підтверджено наборів: {0} з {1}</value></data>
   <data name="SurveyProgressLabel" xml:space="preserve"><value>Поступ опитувальника</value></data>

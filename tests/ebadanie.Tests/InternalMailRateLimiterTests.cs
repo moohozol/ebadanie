@@ -1,8 +1,8 @@
-using MindColors.Features.Contact;
-using MindColors.Features.Mail;
+using Ebadanie.Features.Contact;
+using Ebadanie.Features.Mail;
 using Xunit;
 
-namespace MindColors.Tests;
+namespace Ebadanie.Tests;
 
 public sealed class InternalMailRateLimiterTests
 {

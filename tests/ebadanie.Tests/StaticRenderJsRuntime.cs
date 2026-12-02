@@ -1,6 +1,6 @@
 using Microsoft.JSInterop;
 
-namespace MindColors.Tests;
+namespace Ebadanie.Tests;
 
 internal sealed class StaticRenderJsRuntime : IJSRuntime
 {

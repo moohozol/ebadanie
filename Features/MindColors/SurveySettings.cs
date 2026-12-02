@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Options;
 
-namespace MindColors.Features.MindColors;
+namespace Ebadanie.Features.MindColors;
 
 public sealed class SurveySettings
 {

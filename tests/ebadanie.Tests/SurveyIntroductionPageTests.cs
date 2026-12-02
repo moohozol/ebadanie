@@ -11,10 +11,10 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Logging;
 using Microsoft.JSInterop;
-using MindColors.Features.MindColors;
+using Ebadanie.Features.MindColors;
 using Xunit;
 
-namespace MindColors.Tests;
+namespace Ebadanie.Tests;
 
 public sealed class SurveyIntroductionPageTests
 {
@@ -29,7 +29,7 @@ public sealed class SurveyIntroductionPageTests
         {
             var culture = CultureInfo.GetCultureInfo(language);
             CultureInfo.CurrentUICulture = culture;
-            var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+            var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
             await using var services = new ServiceCollection().AddLogging().AddLocalization().BuildServiceProvider();
             await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
             var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
@@ -60,7 +60,7 @@ public sealed class SurveyIntroductionPageTests
     [Fact]
     public void PolishPortraitsHaveTheRequestedLengthAndIntroduction()
     {
-        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
         var culture = CultureInfo.GetCultureInfo("pl");
         Assert.StartsWith("Wyobraź sobie człowieka, który mówi o tym, jak myśli i działa…",
             resources.GetString("ColorIntroductionLead", culture));
@@ -86,7 +86,7 @@ public sealed class SurveyIntroductionPageTests
     [InlineData("uk", "Вступ")]
     public void IntroductionMenuLabelIsLocalized(string language, string label)
     {
-        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
         Assert.Equal(label, resources.GetString("SidebarColorDescription", CultureInfo.GetCultureInfo(language)));
     }
 
@@ -204,7 +204,7 @@ public sealed class SurveyIntroductionPageTests
     {
         public TestEnvironment(string environmentName = "Development") => EnvironmentName = environmentName;
 
-        public string ApplicationName { get; set; } = "MindColors";
+        public string ApplicationName { get; set; } = "ebadanie";
         public IFileProvider WebRootFileProvider { get; set; } = new NullFileProvider();
         public string WebRootPath { get; set; } = "";
         public string EnvironmentName { get; set; }

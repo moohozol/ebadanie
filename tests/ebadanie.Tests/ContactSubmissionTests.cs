@@ -6,11 +6,11 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using MindColors.Features.Contact;
+using Ebadanie.Features.Contact;
 using MimeKit;
 using Xunit;
 
-namespace MindColors.Tests;
+namespace Ebadanie.Tests;
 
 public sealed class ContactSubmissionTests
 {

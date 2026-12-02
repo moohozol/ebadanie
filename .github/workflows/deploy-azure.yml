@@ -12,6 +12,15 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_PID: Developer
+          MSSQL_SA_PASSWORD: "Ebadanie_Test_Only_42!"
+        ports:
+          - 1433:1433
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -26,6 +35,8 @@ jobs:
 
       - name: Run tests
         run: dotnet test ./ebadanie.slnx --configuration Release --no-restore
+        env:
+          EBADANIE_TEST_SQLSERVER: "Server=localhost,1433;User ID=sa;Password=Ebadanie_Test_Only_42!;Encrypt=False;TrustServerCertificate=True"
 
       - name: Publish web app
         run: dotnet publish ./ebadanie.csproj --configuration Release --no-restore --output "${{ runner.temp }}/published"

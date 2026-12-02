@@ -4,14 +4,14 @@ using System.Resources;
 using System.Text.RegularExpressions;
 using Xunit;
 
-namespace MindColors.Tests;
+namespace Ebadanie.Tests;
 
 public sealed class UkrainianLocalizationTests
 {
     [Fact]
     public void UkrainianResourcesCoverAllDefaultKeysAndFormatArguments()
     {
-        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
         using var defaults = resources.GetResourceSet(CultureInfo.InvariantCulture, true, false)!;
         using var ukrainian = resources.GetResourceSet(CultureInfo.GetCultureInfo("uk"), true, false)!;
 

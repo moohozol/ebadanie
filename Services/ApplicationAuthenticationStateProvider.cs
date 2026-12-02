@@ -8,13 +8,13 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.Authorization;
 
-using MindColors.Models;
+using Ebadanie.Models;
 
-namespace MindColors
+namespace Ebadanie
 {
     public class ApplicationAuthenticationStateProvider : AuthenticationStateProvider
     {
-        private const string AuthenticationStateKey = "MindColors.AuthenticationState";
+        private const string AuthenticationStateKey = "Ebadanie.AuthenticationState";
         private readonly SecurityService securityService;
         private readonly PersistentComponentState persistentComponentState;
         private readonly ILogger<ApplicationAuthenticationStateProvider> logger;

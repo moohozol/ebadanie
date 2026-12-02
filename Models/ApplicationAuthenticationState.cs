@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace MindColors.Models
+namespace Ebadanie.Models
 {
     public class ApplicationClaim
     {

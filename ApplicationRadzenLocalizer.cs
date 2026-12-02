@@ -1,7 +1,7 @@
 using System.Globalization;
 using Radzen;
 
-namespace MindColors;
+namespace Ebadanie;
 
 public sealed class ApplicationRadzenLocalizer : ILocalizer
 {

@@ -1,4 +1,4 @@
-namespace MindColors.Features.Mail;
+namespace Ebadanie.Features.Mail;
 
 internal sealed class InternalMailRateLimiter
 {

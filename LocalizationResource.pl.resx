@@ -32,7 +32,6 @@
   <data name="SidebarAbout" xml:space="preserve"><value>Poznajmy się</value></data>
   <data name="SidebarAboutPage" xml:space="preserve"><value>Ludzie i zwierzaki</value></data>
   <data name="ContactTitle" xml:space="preserve"><value>Kontakt</value></data>
-  <data name="ContactLead" xml:space="preserve"><value>Masz pytanie? Napisz do nas.</value></data>
   <data name="ContactPhoneLead" xml:space="preserve"><value>Wolisz porozmawiać? Zadzwoń pod numer:</value></data>
   <data name="ContactFormTitle" xml:space="preserve"><value>Napisz do nas</value></data>
   <data name="ContactPrivacyWarning" xml:space="preserve"><value>Nie przesyłaj w formularzu informacji poufnych ani danych dotyczących zdrowia.</value></data>
@@ -163,7 +162,21 @@
   <data name="SurveyStory5" xml:space="preserve"><value>Niezależnie od osobowości, doświadczeń i sposobu patrzenia na świat wszyscy ludzie są równi i zasługują na szacunek.</value></data>
   <data name="SurveyStory6" xml:space="preserve"><value>Ciekawość wobec siebie i innych pomaga dostrzec to, co nas różni, oraz to, co nas łączy.</value></data>
   <data name="SurveyIntro" xml:space="preserve"><value>W każdym zestawie ułóż cztery cechy od najbardziej do najmniej pasującej do Ciebie. Możesz przeciągać bloki z cechami lub zmieniać ich kolejność za pomocą strzałek. Potwierdź kolejność w każdym zestawie.</value></data>
-  <data name="SurveyPrivacyNotice" xml:space="preserve"><value>Kwestionariusz jest anonimowy. Odpowiedzi pozostają tylko w tej sesji i nie są zapisywane.</value></data>
+  <data name="SurveyPrivacyNotice" xml:space="preserve"><value>Kwestionariusz jest anonimowy. Odpowiedzi nie są zapisywane, chyba że wybierzesz zapisanie raportu po jego wyświetleniu.</value></data>
+  <data name="SurveyReportSaveTitle" xml:space="preserve"><value>Zachowaj raport</value></data>
+  <data name="SurveyReportSaveNotice" xml:space="preserve"><value>Czy chcesz zachować wynik i odpowiedzi, aby móc ponownie obejrzeć raport przez rok? Starsze wpisy są usuwane przy następnym zapisie raportu; do tego czasu mogą pozostawać w bazie.</value></data>
+  <data name="SurveyReportSaveChoice" xml:space="preserve"><value>Tak, zapisz mój raport</value></data>
+  <data name="SurveyReportSaveError" xml:space="preserve"><value>Nie udało się zapisać raportu. Spróbuj ponownie później.</value></data>
+  <data name="SurveyReportAccessTitle" xml:space="preserve"><value>Dostęp do zapisanego raportu</value></data>
+  <data name="SurveyReportAccessNotice" xml:space="preserve"><value>Zachowaj kod lub kod QR w bezpiecznym miejscu. Każdy, kto go posiada, może obejrzeć raport. Kod działa przez rok od zapisu.</value></data>
+  <data name="SurveyReportQrAlt" xml:space="preserve"><value>Kod QR otwierający zapisany raport</value></data>
+  <data name="SurveyReportAccessLabel" xml:space="preserve"><value>Kod dostępu do raportu</value></data>
+  <data name="SidebarSavedReport" xml:space="preserve"><value>Zapisany raport</value></data>
+  <data name="SurveyReportOpenTitle" xml:space="preserve"><value>Otwórz zapisany raport</value></data>
+  <data name="SurveyReportOpenLead" xml:space="preserve"><value>Wpisz kod dostępu otrzymany podczas zapisywania raportu.</value></data>
+  <data name="SurveyReportRestore" xml:space="preserve"><value>Otwórz zapisany raport</value></data>
+  <data name="SurveyReportNotFound" xml:space="preserve"><value>Kod jest nieprawidłowy lub raport nie jest już dostępny.</value></data>
+  <data name="SurveyReportRestoreError" xml:space="preserve"><value>Nie udało się odczytać raportu. Spróbuj ponownie później.</value></data>
   <data name="SurveyRule" xml:space="preserve"><value>Pierwsze miejsce otrzymuje 4 punkty, a czwarte 1 punkt.</value></data>
   <data name="SurveyProgress" xml:space="preserve"><value>Potwierdzone zestawy: {0} z {1}</value></data>
   <data name="SurveyProgressLabel" xml:space="preserve"><value>Postęp kwestionariusza</value></data>

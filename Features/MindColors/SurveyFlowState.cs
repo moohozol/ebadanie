@@ -1,12 +1,16 @@
 #nullable enable
 
-namespace MindColors.Features.MindColors;
+namespace Ebadanie.Features.MindColors;
 
 public sealed class SurveyFlowState
 {
     private string? _cultureName;
     private SurveyDefinition? _definition;
     private SurveySession? _session;
+
+    public SurveyReportSnapshot? SavedReport { get; private set; }
+    public string? ReportAccessCode { get; private set; }
+    public bool HasStarted => _definition is not null;
 
     public SurveyDefinition Definition =>
         _definition ?? throw new InvalidOperationException("The survey has not been started.");
@@ -43,10 +47,25 @@ public sealed class SurveyFlowState
         _cultureName = cultureName;
         _definition = definition;
         _session = new SurveySession(definition);
+        SavedReport = null;
+        ReportAccessCode = null;
+    }
+
+    public void SetSavedReport(SurveyReportSnapshot report, string accessCode)
+    {
+        SavedReport = report;
+        ReportAccessCode = accessCode;
+    }
+
+    public void ForgetSavedReport()
+    {
+        SavedReport = null;
+        ReportAccessCode = null;
     }
 
     public void Restart()
     {
         _session = new SurveySession(Definition);
+        ForgetSavedReport();
     }
 }

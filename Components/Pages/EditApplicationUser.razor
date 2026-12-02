@@ -5,7 +5,7 @@
 <PageTitle>@L["EditApplicationUser"]</PageTitle>
 <RadzenRow>
     <RadzenColumn SizeMD="12">
-        <RadzenTemplateForm TItem="MindColors.Models.ApplicationUser" Data="@user" Visible="@(user != null)" Submit="@FormSubmit">
+        <RadzenTemplateForm TItem="Ebadanie.Models.ApplicationUser" Data="@user" Visible="@(user != null)" Submit="@FormSubmit">
             <RadzenAlert Title="@(L["CannotUpdateUser"])" Shade="Shade.Lighter" Variant="Variant.Flat" Size="AlertSize.Small" AlertStyle="AlertStyle.Danger" Visible="@errorVisible">@error</RadzenAlert>
 
             <RadzenRow style="margin-bottom: 1rem">

@@ -9,7 +9,7 @@ using Microsoft.Extensions.Localization;
 using Radzen;
 using Radzen.Blazor;
 
-namespace MindColors.Components.Pages
+namespace Ebadanie.Components.Pages
 {
     public partial class Login
     {

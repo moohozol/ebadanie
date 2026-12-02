@@ -32,7 +32,6 @@
   <data name="SidebarAbout" xml:space="preserve"><value>Meet the team</value></data>
   <data name="SidebarAboutPage" xml:space="preserve"><value>People and pets</value></data>
   <data name="ContactTitle" xml:space="preserve"><value>Contact</value></data>
-  <data name="ContactLead" xml:space="preserve"><value>Have a question? Write to us.</value></data>
   <data name="ContactPhoneLead" xml:space="preserve"><value>Prefer to talk? Call us on:</value></data>
   <data name="ContactFormTitle" xml:space="preserve"><value>Write to us</value></data>
   <data name="ContactPrivacyWarning" xml:space="preserve"><value>Please do not send confidential information or health information through this form.</value></data>
@@ -163,7 +162,21 @@
   <data name="SurveyStory5" xml:space="preserve"><value>Whatever our personalities, experiences, or ways of seeing the world, all people are equal and deserve respect.</value></data>
   <data name="SurveyStory6" xml:space="preserve"><value>Curiosity about ourselves and others helps us notice both what makes us different and what connects us.</value></data>
   <data name="SurveyIntro" xml:space="preserve"><value>In each set, order the four traits from most to least like you. You can drag the trait blocks or use the arrows to change their order. Confirm the order in each set.</value></data>
-  <data name="SurveyPrivacyNotice" xml:space="preserve"><value>This questionnaire is anonymous. Your answers stay in this session and are not saved.</value></data>
+  <data name="SurveyPrivacyNotice" xml:space="preserve"><value>This questionnaire is anonymous. Your answers are not saved unless you choose to save the report after viewing it.</value></data>
+  <data name="SurveyReportSaveTitle" xml:space="preserve"><value>Save your report</value></data>
+  <data name="SurveyReportSaveNotice" xml:space="preserve"><value>Would you like to save your results and answers so you can view the report again for one year? Older records are deleted when another report is saved and may remain in the database until then.</value></data>
+  <data name="SurveyReportSaveChoice" xml:space="preserve"><value>Yes, save my report</value></data>
+  <data name="SurveyReportSaveError" xml:space="preserve"><value>Could not save your report. Please try again later.</value></data>
+  <data name="SurveyReportAccessTitle" xml:space="preserve"><value>Access your saved report</value></data>
+  <data name="SurveyReportAccessNotice" xml:space="preserve"><value>Keep your code or QR code safe. Anyone who has it can view your report. The code works for one year after saving.</value></data>
+  <data name="SurveyReportQrAlt" xml:space="preserve"><value>QR code opening the saved report</value></data>
+  <data name="SurveyReportAccessLabel" xml:space="preserve"><value>Report access code</value></data>
+  <data name="SidebarSavedReport" xml:space="preserve"><value>Saved report</value></data>
+  <data name="SurveyReportOpenTitle" xml:space="preserve"><value>Open a saved report</value></data>
+  <data name="SurveyReportOpenLead" xml:space="preserve"><value>Enter the access code you received when you saved the report.</value></data>
+  <data name="SurveyReportRestore" xml:space="preserve"><value>Open saved report</value></data>
+  <data name="SurveyReportNotFound" xml:space="preserve"><value>The code is invalid or the report is no longer available.</value></data>
+  <data name="SurveyReportRestoreError" xml:space="preserve"><value>Could not retrieve your report. Please try again later.</value></data>
   <data name="SurveyRule" xml:space="preserve"><value>Your top-ranked trait earns 4 points and the fourth-ranked trait earns 1 point.</value></data>
   <data name="SurveyProgress" xml:space="preserve"><value>Trait sets confirmed: {0} of {1}</value></data>
   <data name="SurveyProgressLabel" xml:space="preserve"><value>Questionnaire progress</value></data>

@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace MindColors.Features.Culture
+namespace Ebadanie.Features.Culture
 {
     [Route("Culture/[action]")]
     public partial class CultureController : Controller

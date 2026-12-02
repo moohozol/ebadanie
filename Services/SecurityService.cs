@@ -14,13 +14,13 @@ using Microsoft.AspNetCore.Components.Authorization;
 
 using Radzen;
 
-using MindColors.Models;
+using Ebadanie.Models;
 
-namespace MindColors
+namespace Ebadanie
 {
     public partial class SecurityService
     {
-        private const string UserStateKey = "MindColors.ApplicationUser";
+        private const string UserStateKey = "Ebadanie.ApplicationUser";
         private readonly HttpClient httpClient;
         private readonly Uri baseUri;
         private readonly NavigationManager navigationManager;
@@ -32,7 +32,7 @@ namespace MindColors
         public SecurityService(NavigationManager navigationManager, IHttpClientFactory factory, PersistentComponentState persistentComponentState)
         {
             this.baseUri = new Uri($"{navigationManager.BaseUri}odata/Identity/");
-            this.httpClient = factory.CreateClient("MindColors");
+            this.httpClient = factory.CreateClient("Ebadanie");
             this.navigationManager = navigationManager;
             this.persistentComponentState = persistentComponentState;
         }

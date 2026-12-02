@@ -9,13 +9,13 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.EntityFrameworkCore;
 using Radzen;
 
-using MindColors.Data;
+using Ebadanie.Data;
 
-namespace MindColors
+namespace Ebadanie
 {
-    public partial class MindColorsService
+    public partial class EbadanieService
     {
-        MindColorsContext Context
+        EbadanieContext Context
         {
            get
            {
@@ -23,10 +23,10 @@ namespace MindColors
            }
         }
 
-        private readonly MindColorsContext context;
+        private readonly EbadanieContext context;
         private readonly NavigationManager navigationManager;
 
-        public MindColorsService(MindColorsContext context, NavigationManager navigationManager)
+        public EbadanieService(EbadanieContext context, NavigationManager navigationManager)
         {
             this.context = context;
             this.navigationManager = navigationManager;

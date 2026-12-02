@@ -1,8 +1,9 @@
-using MindColors.Features.MindColors;
+using Ebadanie.Features.MindColors;
 using System.Text.RegularExpressions;
+using System.Text.Json;
 using Xunit;
 
-namespace MindColors.Tests;
+namespace Ebadanie.Tests;
 
 public sealed class SurveyRecommendationTests
 {
@@ -99,6 +100,38 @@ public sealed class SurveyRecommendationTests
         flow.StartOrResume("pl", definition);
         var descriptions = SurveyRecommendations.LoadDescriptions(DataDirectory, definition);
         Assert.Throws<InvalidOperationException>(() => SurveyRecommendations.Create(flow, descriptions));
+    }
+
+    [Theory]
+    [InlineData("pl")]
+    [InlineData("en")]
+    [InlineData("uk")]
+    public void ReportSnapshotRoundTripsAnswersScoresAndRecommendations(string language)
+    {
+        var definition = Load(language);
+        var flow = new SurveyFlowState();
+        flow.StartOrResume(language, definition);
+        foreach (var row in definition.Rows)
+        {
+            flow.Session.SetRanking(row.Id, row.Traits.OrderBy(trait => trait.Color).Select(trait => trait.Id).ToArray());
+            flow.Session.ConfirmRow(row.Id);
+        }
+
+        var descriptions = SurveyRecommendations.LoadDescriptions(DataDirectory, definition);
+        var snapshot = SurveyReportSnapshot.Create(flow, descriptions);
+        var restored = JsonSerializer.Deserialize<SurveyReportSnapshot>(JsonSerializer.Serialize(snapshot))!;
+        flow.Restart();
+
+        Assert.Equal(language, restored.Language);
+        Assert.Equal(definition.Rows.Count, restored.Answers.Count);
+        Assert.All(restored.Answers, answer => Assert.True(answer.IsConfirmed));
+        Assert.Equal(snapshot.Answers.SelectMany(answer => answer.RankedTraitIds),
+            restored.Answers.SelectMany(answer => answer.RankedTraitIds));
+        Assert.Equal(snapshot.Result.Scores, restored.Result.Scores);
+        Assert.Equal(snapshot.Result.DominantColor, restored.Result.DominantColor);
+        Assert.Equal(snapshot.Levels, restored.Levels);
+        Assert.Equal(snapshot.Recommendations.SelectMany(item => item.Traits),
+            restored.Recommendations.SelectMany(item => item.Traits));
     }
 
     private static string DataDirectory => Path.Combine(AppContext.BaseDirectory, "Features", "MindColors", "Data");

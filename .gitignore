@@ -19,6 +19,3 @@ obj/
 .env
 .env.*
 !.env.example
-
-## Local database
-/DataBase

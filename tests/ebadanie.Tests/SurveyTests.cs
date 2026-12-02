@@ -4,10 +4,10 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
-using MindColors.Features.MindColors;
+using Ebadanie.Features.MindColors;
 using Xunit;
 
-namespace MindColors.Tests;
+namespace Ebadanie.Tests;
 
 public sealed class SurveyTests
 {
@@ -398,7 +398,7 @@ public sealed class SurveyTests
     [Fact]
     public void ReportLabelsAreLocalizedInPolishAndEnglish()
     {
-        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
 
         Assert.Equal("Zestaw cech {0}", resources.GetString("SurveyRowLabel", CultureInfo.GetCultureInfo("pl")));
         Assert.Equal("Trait set {0}", resources.GetString("SurveyRowLabel", CultureInfo.GetCultureInfo("en")));
@@ -433,11 +433,11 @@ public sealed class SurveyTests
     [Fact]
     public void HomeAndColorSurveyAreAnonymousWhileIdentityManagementRemainsProtected()
     {
-        Assert.NotNull(typeof(MindColors.Components.Pages.Index).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
-        Assert.NotNull(typeof(MindColors.Features.MindColors.Survey).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
-        Assert.NotNull(typeof(MindColors.Features.MindColors.SurveyReport).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
-        Assert.NotNull(typeof(MindColors.Components.Pages.ApplicationUsers).GetCustomAttributes(typeof(AuthorizeAttribute), true).SingleOrDefault());
-        Assert.NotNull(typeof(MindColors.Components.Pages.ApplicationRoles).GetCustomAttributes(typeof(AuthorizeAttribute), true).SingleOrDefault());
+        Assert.NotNull(typeof(Ebadanie.Components.Pages.Index).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
+        Assert.NotNull(typeof(Ebadanie.Features.MindColors.Survey).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
+        Assert.NotNull(typeof(Ebadanie.Features.MindColors.SurveyReport).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
+        Assert.NotNull(typeof(Ebadanie.Components.Pages.ApplicationUsers).GetCustomAttributes(typeof(AuthorizeAttribute), true).SingleOrDefault());
+        Assert.NotNull(typeof(Ebadanie.Components.Pages.ApplicationRoles).GetCustomAttributes(typeof(AuthorizeAttribute), true).SingleOrDefault());
     }
 
     private static SurveyDefinition Load(string language)

@@ -4,16 +4,16 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Threading.Tasks;
 
-using MindColors.Data;
+using Ebadanie.Data;
 
-namespace MindColors.Features.Exports
+namespace Ebadanie.Features.Exports
 {
     public partial class ExportMindColorsController : ExportController
     {
-        private readonly MindColorsContext context;
-        private readonly MindColorsService service;
+        private readonly EbadanieContext context;
+        private readonly EbadanieService service;
 
-        public ExportMindColorsController(MindColorsContext context, MindColorsService service)
+        public ExportMindColorsController(EbadanieContext context, EbadanieService service)
         {
             this.service = service;
             this.context = context;

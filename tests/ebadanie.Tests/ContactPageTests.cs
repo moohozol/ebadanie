@@ -8,9 +8,9 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.JSInterop;
 using Xunit;
-using ContactPage = MindColors.Components.Pages.Contact;
+using ContactPage = Ebadanie.Components.Pages.Contact;
 
-namespace MindColors.Tests;
+namespace Ebadanie.Tests;
 
 public sealed class ContactPageTests
 {
@@ -31,7 +31,7 @@ public sealed class ContactPageTests
                 (await renderer.RenderComponentAsync<ContactPage>()).ToHtmlString()));
 
             Assert.Contains(title, html);
-            Assert.Contains(lead, html);
+            Assert.DoesNotContain(lead, html);
             Assert.Contains(phoneLead, html);
             Assert.DoesNotContain("mailto:", html);
             Assert.Matches("(?s)<header class=\"app-page-hero contact-hero\"[^>]*>.*<form method=\"post\" action=\"contact/send\"[^>]*>.*</form>.*src=\"images/contact-hero.png\".*tel:\\+480577120900.*</header>", html);
@@ -43,6 +43,7 @@ public sealed class ContactPageTests
             Assert.Contains("for=\"contact-name\"", html);
             Assert.Contains("for=\"contact-email\"", html);
             Assert.Contains("for=\"contact-message\"", html);
+            Assert.Equal(3, System.Text.RegularExpressions.Regex.Matches(html, "class=\"contact-field app-form-field\"").Count);
             Assert.Matches("<input[^>]*type=\"email\"[^>]*>", html);
             Assert.Contains("maxlength=\"100\"", html);
             Assert.Contains("maxlength=\"254\"", html);
@@ -52,7 +53,7 @@ public sealed class ContactPageTests
             Assert.Matches("<a class=\"app-link-button\" href=\"tel:\\+480577120900\"[^>]*>\\+480577120900</a>", html);
             Assert.Contains("src=\"images/contact-hero.png\"", html);
 
-            var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+            var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
             Assert.Equal(aboutLabel, resources.GetString("SidebarAboutPage", CultureInfo.GetCultureInfo(language)));
         }
         finally

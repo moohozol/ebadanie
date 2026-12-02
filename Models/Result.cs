@@ -1,4 +1,4 @@
-namespace MindColors.Models;
+namespace Ebadanie.Models;
 
 public sealed class Result<T>
 {

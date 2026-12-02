@@ -1,20 +1,21 @@
 using Radzen;
-using MindColors.Components;
+using Ebadanie.Components;
 using Microsoft.EntityFrameworkCore;
-using MindColors.Data;
+using Ebadanie.Data;
 using Microsoft.AspNetCore.Identity;
-using MindColors.Models;
+using Ebadanie.Models;
 using Microsoft.AspNetCore.OData;
 using Microsoft.OData.ModelBuilder;
 using Microsoft.AspNetCore.Components.Authorization;
-using MindColors;
+using Ebadanie;
 using Serilog;
 using FluentValidation;
-using MindColors.Features.Identity.Users;
+using Ebadanie.Features.Identity.Users;
 using QuestPDF.Infrastructure;
-using MindColors.Middleware;
-using MindColors.Features.Contact;
-using MindColors.Features.Mail;
+using Ebadanie.Middleware;
+using Ebadanie.Features.Contact;
+using Ebadanie.Features.Mail;
+using Ebadanie.Features.MindColors;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddJsonFile("application.json", optional: false, reloadOnChange: true);
@@ -49,25 +50,33 @@ builder.Services.AddSingleton<InternalMailRateLimiter>();
 builder.Services.AddSingleton<IContactTokenProvider, ContactTokenProvider>();
 builder.Services.AddScoped<IContactSmtpTransport, ContactSmtpTransport>();
 builder.Services.AddScoped<IContactMailSender, ContactMailSender>();
-builder.Services.Configure<MindColors.Features.MindColors.SurveySettings>(
+builder.Services.Configure<Ebadanie.Features.MindColors.SurveySettings>(
     builder.Configuration.GetSection("Survey"));
-builder.Services.AddScoped<MindColors.Features.MindColors.SurveyDefinitionProvider>();
-builder.Services.AddScoped<MindColors.Features.MindColors.SurveyFlowState>();
-builder.Services.AddScoped<MindColors.MindColorsService>();
-builder.Services.AddDbContext<MindColors.Data.MindColorsContext>(options =>
+builder.Services.AddScoped<Ebadanie.Features.MindColors.SurveyDefinitionProvider>();
+builder.Services.AddScoped<Ebadanie.Features.MindColors.SurveyFlowState>();
+builder.Services.AddSingleton(TimeProvider.System);
+var databaseProvider = builder.Configuration["Database:Provider"] ?? "SqlServer";
+if (databaseProvider is not "SqlServer")
 {
-    options.UseSqlite(builder.Configuration.GetConnectionString("MindColorsConnection"));
-});
-builder.Services.AddHttpClient("MindColors").ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { UseCookies = false }).AddHeaderPropagation(o => o.Headers.Add("Cookie"));
+    throw new InvalidOperationException("Database:Provider must be SqlServer.");
+}
+var databaseConnection = builder.Configuration.GetConnectionString("Ebadanie")
+    ?? throw new InvalidOperationException("The Ebadanie connection string must be configured.");
+builder.Services.AddDbContextFactory<ReportStorageContext>(options =>
+    options.UseSqlServer(databaseConnection));
+builder.Services.AddScoped<ReportStorage>();
+builder.Services.AddScoped<Ebadanie.EbadanieService>();
+void ConfigureApplicationDatabase(DbContextOptionsBuilder options) =>
+    options.UseSqlServer(databaseConnection);
+builder.Services.AddDbContext<Ebadanie.Data.EbadanieContext>(ConfigureApplicationDatabase);
+builder.Services.AddHttpClient("Ebadanie").ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { UseCookies = false }).AddHeaderPropagation(o => o.Headers.Add("Cookie"));
 builder.Services.AddHeaderPropagation(o => o.Headers.Add("Cookie"));
 builder.Services.AddAuthentication();
 builder.Services.AddAuthorization();
-builder.Services.AddScoped<MindColors.SecurityService>();
-builder.Services.AddDbContext<ApplicationIdentityDbContext>(options =>
-{
-    options.UseSqlite(builder.Configuration.GetConnectionString("MindColorsConnection"));
-});
+builder.Services.AddScoped<Ebadanie.SecurityService>();
+builder.Services.AddDbContext<ApplicationIdentityDbContext>(ConfigureApplicationDatabase);
 builder.Services.AddIdentity<ApplicationUser, ApplicationRole>().AddEntityFrameworkStores<ApplicationIdentityDbContext>().AddDefaultTokenProviders();
+builder.Services.AddHostedService<ApplicationDatabaseStartupService>();
 builder.Services.AddControllers().AddOData(o =>
 {
     var oDataBuilder = new ODataConventionModelBuilder();
@@ -78,7 +87,7 @@ builder.Services.AddControllers().AddOData(o =>
     oDataBuilder.EntitySet<ApplicationRole>("ApplicationRoles");
     o.AddRouteComponents("odata/Identity", oDataBuilder.GetEdmModel()).Count().Filter().OrderBy().Expand().Select().SetMaxTop(null).TimeZone = TimeZoneInfo.Utc;
 });
-builder.Services.AddScoped<AuthenticationStateProvider, MindColors.ApplicationAuthenticationStateProvider>();
+builder.Services.AddScoped<AuthenticationStateProvider, Ebadanie.ApplicationAuthenticationStateProvider>();
 var app = builder.Build();
 var forwardingOptions = new ForwardedHeadersOptions()
 {
@@ -98,6 +107,19 @@ if (!app.Environment.IsDevelopment())
 
 app.UseStatusCodePagesWithReExecute("/not-found");
 app.UseHttpsRedirection();
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path.Equals("/mindcolors/report", StringComparison.OrdinalIgnoreCase) ||
+        context.Request.Path.Equals("/survey/report", StringComparison.OrdinalIgnoreCase) ||
+        context.Request.Path.Equals("/mindcolors/report/open", StringComparison.OrdinalIgnoreCase) ||
+        context.Request.Path.Equals("/survey/report/open", StringComparison.OrdinalIgnoreCase))
+    {
+        context.Response.Headers.CacheControl = "no-store";
+        context.Response.Headers["Referrer-Policy"] = "no-referrer";
+        context.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
+    }
+    await next();
+});
 app.UseSerilogRequestLogging();
 app.MapControllers();
 app.UseRequestLocalization(options => options.AddSupportedCultures("pl", "en", "uk").AddSupportedUICultures("pl", "en", "uk").SetDefaultCulture("pl"));
@@ -107,5 +129,4 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseAntiforgery();
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
-app.Services.CreateScope().ServiceProvider.GetRequiredService<ApplicationIdentityDbContext>().Database.Migrate();
 app.Run();

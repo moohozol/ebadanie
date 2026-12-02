@@ -9,10 +9,10 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.JSInterop;
 using Xunit;
-using HomePage = MindColors.Components.Pages.Index;
-using LicensePage = MindColors.Components.Pages.License;
+using HomePage = Ebadanie.Components.Pages.Index;
+using LicensePage = Ebadanie.Components.Pages.License;
 
-namespace MindColors.Tests;
+namespace Ebadanie.Tests;
 
 public sealed class HomePageTests
 {
@@ -55,7 +55,7 @@ public sealed class HomePageTests
     [Fact]
     public void PolishUserFacingResourcesUseQuestionnaireTerminology()
     {
-        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
         var polish = resources.GetResourceSet(CultureInfo.GetCultureInfo("pl"), true, false);
         Assert.NotNull(polish);
         foreach (DictionaryEntry entry in polish)
@@ -74,7 +74,7 @@ public sealed class HomePageTests
     [InlineData("uk", "Пізнавай себе. Розвивай стосунки.")]
     public void SidebarDescriptionIsLocalized(string language, string expected)
     {
-        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
         Assert.Equal(expected, resources.GetString("SidebarDescription", CultureInfo.GetCultureInfo(language)));
     }
 
@@ -84,7 +84,7 @@ public sealed class HomePageTests
     [InlineData("uk", "Технічну реалізацію цього проєкту та інформаційні матеріали створено за допомогою ШІ.")]
     public void SidebarAiAttributionIsLocalized(string language, string expected)
     {
-        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
         Assert.Equal(expected, resources.GetString("SidebarAiAttribution", CultureInfo.GetCultureInfo(language)));
     }
 
@@ -94,7 +94,7 @@ public sealed class HomePageTests
     [InlineData("uk", "Вміст за ліцензією MIT можна безкоштовно використовувати для особистих і комерційних цілей; під час поширення зберігайте повідомлення про ліцензію.")]
     public void SidebarMitNoticeIsLocalized(string language, string expected)
     {
-        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
         Assert.Equal(expected, resources.GetString("SidebarMitNotice", CultureInfo.GetCultureInfo(language)));
     }
 
@@ -132,7 +132,7 @@ public sealed class HomePageTests
             Assert.Contains("aria-hidden=\"true\"", html);
             Assert.Contains("https://opensource.org/license/mit", html);
 
-            var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+            var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
             foreach (var key in new[]
             {
                 "LicensePermissionUse",

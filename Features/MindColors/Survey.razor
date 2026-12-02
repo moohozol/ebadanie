@@ -163,6 +163,7 @@
         (entry.Traits[traitIndex], entry.Traits[targetIndex]) =
             (entry.Traits[targetIndex], entry.Traits[traitIndex]);
 
+        FlowState.ForgetSavedReport();
         _session.SetRanking(entry.Definition.Id, entry.Traits.Select(trait => trait.Id).ToArray());
         entry.IsConfirmed = _session.GetAnswer(entry.Definition.Id).IsConfirmed;
         UpdateResult();
@@ -185,6 +186,7 @@
         entry.Traits.RemoveAt(sourceIndex);
         entry.Traits.Insert(entry.Traits.IndexOf(args.ToItem), args.Item);
 
+        FlowState.ForgetSavedReport();
         _session.SetRanking(entry.Definition.Id, entry.Traits.Select(trait => trait.Id).ToArray());
         entry.IsConfirmed = _session.GetAnswer(entry.Definition.Id).IsConfirmed;
         UpdateResult();
@@ -192,6 +194,7 @@
 
     private void ConfirmRow(SurveyRowState entry)
     {
+        FlowState.ForgetSavedReport();
         _session.SetRanking(entry.Definition.Id, entry.Traits.Select(trait => trait.Id).ToArray());
         _session.ConfirmRow(entry.Definition.Id);
         entry.IsConfirmed = true;

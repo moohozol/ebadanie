@@ -13,10 +13,10 @@ using Microsoft.AspNetCore.OData.Deltas;
 using System.ComponentModel.DataAnnotations.Schema;
 using FluentValidation;
 
-using MindColors.Data;
-using MindColors.Models;
+using Ebadanie.Data;
+using Ebadanie.Models;
 
-namespace MindColors.Features.Identity.Users
+namespace Ebadanie.Features.Identity.Users
 {
     [Authorize]
     [Route("odata/Identity/ApplicationUsers")]

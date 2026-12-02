@@ -5,7 +5,7 @@
 <PageTitle>@L["AddApplicationRole"]</PageTitle>
 <RadzenRow>
     <RadzenColumn SizeMD="12">
-        <RadzenTemplateForm TItem="MindColors.Models.ApplicationRole" Data="@role" Visible="@(role != null)" Submit="@FormSubmit">
+        <RadzenTemplateForm TItem="Ebadanie.Models.ApplicationRole" Data="@role" Visible="@(role != null)" Submit="@FormSubmit">
             <RadzenAlert Title="@(L["CannotCreateRole"])" Shade="Shade.Lighter" Variant="Variant.Flat" Size="AlertSize.Small" AlertStyle="AlertStyle.Danger" Visible="@errorVisible">@error</RadzenAlert>
 
             <RadzenRow style="margin-bottom: 1rem">
