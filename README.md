@@ -64,6 +64,8 @@ dotnet run --project .\ebadanie.csproj
 
 Testy: `dotnet test .\tests\ebadanie.Tests\ebadanie.Tests.csproj` oraz, dla obsługi schowka, `node --test .\tests\ebadanie.Tests\report-access.test.cjs` (wymaga Node.js).
 
+W środowisku Development przycisk „Wygeneruj dane losowe” w ankiecie losuje i zatwierdza wszystkie odpowiedzi, a następnie otwiera raport bez automatycznego zapisu.
+
 ## Konfiguracja
 
 Ustawienia aplikacji znajdują się w `appsettings.json`, `appsettings.Development.json` oraz `application.json`. Treści i ustawienia stron MindColors są przechowywane w plikach JSON.

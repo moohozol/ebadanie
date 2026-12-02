@@ -30,4 +30,30 @@ public static class SurveyDevelopmentActions
 
         return true;
     }
+
+    public static bool GenerateRandomAnswers(IHostEnvironment environment, SurveyFlowState flow, Random random)
+    {
+        ArgumentNullException.ThrowIfNull(flow);
+        ArgumentNullException.ThrowIfNull(random);
+        if (!IsAvailable(environment))
+        {
+            return false;
+        }
+
+        var randomized = SurveyRandomizer.Apply(flow.Definition, enabled: true, random);
+        var rankings = randomized.Rows.Select(row =>
+            (RowId: row.Id, TraitIds: row.Traits.Select(trait => trait.Id).ToArray())).ToArray();
+
+        // Avoid repeating the entire previous survey if the shuffle happens to match it.
+        if (rankings.All(ranking =>
+                flow.Session.GetAnswer(ranking.RowId).RankedTraitIds.SequenceEqual(ranking.TraitIds)))
+        {
+            var traits = rankings[0].TraitIds;
+            (traits[0], traits[1]) = (traits[1], traits[0]);
+        }
+
+        flow.ForgetSavedReport();
+        return ConfirmAllRows(environment, flow.Session,
+            rankings.Select(ranking => (ranking.RowId, (IReadOnlyList<string>)ranking.TraitIds)));
+    }
 }

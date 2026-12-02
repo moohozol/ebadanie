@@ -129,6 +129,11 @@
                     @onclick="ConfirmAllRowsForDevelopment">
                 @L["SurveyConfirmAllRowsDevelopment"]
             </button>
+            <button type="button"
+                    class="survey-dev-button"
+                    @onclick="GenerateRandomAnswersForDevelopment">
+                @L["SurveyGenerateRandomDevelopment"]
+            </button>
         }
     </div>
 </main>
@@ -223,6 +228,24 @@
     private void UpdateResult()
     {
         _confirmedCount = _rows.Count(row => row.IsConfirmed);
+    }
+
+    private void GenerateRandomAnswersForDevelopment()
+    {
+        if (!SurveyDevelopmentActions.GenerateRandomAnswers(HostEnvironment, FlowState, Random.Shared))
+        {
+            return;
+        }
+
+        foreach (var entry in _rows)
+        {
+            var traitsById = entry.Traits.ToDictionary(trait => trait.Id, StringComparer.Ordinal);
+            var answer = _session.GetAnswer(entry.Definition.Id);
+            entry.Traits = answer.RankedTraitIds.Select(id => traitsById[id]).ToList();
+            entry.IsConfirmed = answer.IsConfirmed;
+        }
+        UpdateResult();
+        GoToReport();
     }
 
     private void GoToReport()

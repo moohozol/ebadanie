@@ -187,6 +187,11 @@ public sealed class SurveyIntroductionPageTests
                 (await renderer.RenderComponentAsync<Survey>()).ToHtmlString());
 
             Assert.Equal(isVisible, html.Contains("class=\"survey-dev-button\"", StringComparison.Ordinal));
+            Assert.Equal(isVisible, html.Contains("Generate random data", StringComparison.Ordinal));
+            if (isVisible)
+            {
+                Assert.Equal(2, html.Split("class=\"survey-dev-button\"", StringSplitOptions.None).Length - 1);
+            }
         }
 
         finally

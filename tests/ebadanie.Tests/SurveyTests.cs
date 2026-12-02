@@ -433,6 +433,53 @@ public sealed class SurveyTests
         Assert.NotNull(state.Result);
     }
 
+    [Theory]
+    [InlineData("Production")]
+    [InlineData("Staging")]
+    [InlineData("Test")]
+    public void RandomAnswersAreUnavailableOutsideDevelopment(string environmentName)
+    {
+        var state = new SurveyFlowState();
+        state.StartOrResume("pl", LoadPage("pl"));
+        var firstRow = state.Definition.Rows[0];
+        var ranking = firstRow.Traits.Select(trait => trait.Id).ToArray();
+        state.Session.SetRanking(firstRow.Id, ranking);
+        state.Session.ConfirmRow(firstRow.Id);
+
+        Assert.False(SurveyDevelopmentActions.GenerateRandomAnswers(
+            new TestHostEnvironment(environmentName), state, new Random(42)));
+        Assert.Equal(ranking, state.Session.GetAnswer(firstRow.Id).RankedTraitIds);
+        Assert.True(state.Session.GetAnswer(firstRow.Id).IsConfirmed);
+        Assert.Null(state.Result);
+    }
+
+    [Fact]
+    public void RandomAnswersConfirmValidRankingsAndReplacePreviouslySavedState()
+    {
+        var state = new SurveyFlowState();
+        state.StartOrResume("pl", LoadPage("pl"));
+        var environment = new TestHostEnvironment("Development");
+
+        Assert.True(SurveyDevelopmentActions.GenerateRandomAnswers(environment, state, new Random(42)));
+        Assert.NotNull(state.Result);
+        var firstRankings = state.Definition.Rows.ToDictionary(
+            row => row.Id, row => state.Session.GetAnswer(row.Id).RankedTraitIds.ToArray());
+        state.SetSavedReport(SurveyReportSnapshot.Create(state), "old-access-code");
+
+        Assert.True(SurveyDevelopmentActions.GenerateRandomAnswers(environment, state, new Random(42)));
+        Assert.NotNull(state.Result);
+        Assert.Null(state.SavedReport);
+        Assert.Null(state.ReportAccessCode);
+        Assert.Contains(state.Definition.Rows, row =>
+            !firstRankings[row.Id].SequenceEqual(state.Session.GetAnswer(row.Id).RankedTraitIds));
+        Assert.All(state.Definition.Rows, row =>
+        {
+            var answer = state.Session.GetAnswer(row.Id);
+            Assert.True(answer.IsConfirmed);
+            Assert.True(SurveyAnswerRules.IsValidRanking(row, answer.RankedTraitIds));
+        });
+    }
+
     [Fact]
     public void ReportLabelsAreLocalizedInPolishAndEnglish()
     {
@@ -451,6 +498,9 @@ public sealed class SurveyTests
             polish["SurveyConfirmAllRowsDevelopment"]);
         Assert.Equal("Confirm all sets (development only)",
             english["SurveyConfirmAllRowsDevelopment"]);
+        Assert.Equal("Wygeneruj dane losowe", polish["SurveyGenerateRandomDevelopment"]);
+        Assert.Equal("Generate random data", english["SurveyGenerateRandomDevelopment"]);
+        Assert.Equal("Згенерувати випадкові дані", ukrainian["SurveyGenerateRandomDevelopment"]);
     }
 
     [Fact]

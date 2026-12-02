@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 - 2026-12-02
+
+- Dodano developerskie generowanie losowych odpowiedzi i przejście do raportu.
+
 ## 1.0.2 - 2026-12-02
 
 - Dodano wspólny, bezpieczny widok nieoczekiwanych błędów bez menu oraz ochronę odpowiedzi HTTP i interakcji Blazor.
