@@ -1,7 +1,8 @@
+using System.Data;
 using Ebadanie.Features.MindColors;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.Data.SqlClient;
 
 namespace Ebadanie.Data;
 
@@ -10,19 +11,6 @@ public sealed class ApplicationDatabaseStartupService(
     IHostEnvironment environment,
     IServiceScopeFactory scopeFactory) : IHostedService
 {
-    private const string ResetTablesCommand = """
-        IF OBJECT_ID(N'[dbo].[AspNetUserTokens]', N'U') IS NOT NULL DROP TABLE [dbo].[AspNetUserTokens];
-        IF OBJECT_ID(N'[dbo].[AspNetUserLogins]', N'U') IS NOT NULL DROP TABLE [dbo].[AspNetUserLogins];
-        IF OBJECT_ID(N'[dbo].[AspNetUserClaims]', N'U') IS NOT NULL DROP TABLE [dbo].[AspNetUserClaims];
-        IF OBJECT_ID(N'[dbo].[AspNetUserRoles]', N'U') IS NOT NULL DROP TABLE [dbo].[AspNetUserRoles];
-        IF OBJECT_ID(N'[dbo].[AspNetRoleClaims]', N'U') IS NOT NULL DROP TABLE [dbo].[AspNetRoleClaims];
-        IF OBJECT_ID(N'[dbo].[AspNetUsers]', N'U') IS NOT NULL DROP TABLE [dbo].[AspNetUsers];
-        IF OBJECT_ID(N'[dbo].[AspNetRoles]', N'U') IS NOT NULL DROP TABLE [dbo].[AspNetRoles];
-        IF OBJECT_ID(N'[dbo].[Reports]', N'U') IS NOT NULL DROP TABLE [dbo].[Reports];
-        IF OBJECT_ID(N'[MindColors].[Reports]', N'U') IS NOT NULL DROP TABLE [MindColors].[Reports];
-        IF OBJECT_ID(N'[dbo].[__EFMigrationsHistory]', N'U') IS NOT NULL DROP TABLE [dbo].[__EFMigrationsHistory];
-        """;
-
     public async Task StartAsync(CancellationToken cancellationToken)
     {
         var reset = configuration.GetValue<bool>("Database:ResetOnStartup");
@@ -47,7 +35,7 @@ public sealed class ApplicationDatabaseStartupService(
 
             foreach (var target in targets)
             {
-                await ResetTablesAsync(target, cancellationToken);
+                await RecreateDatabaseAsync(target, cancellationToken);
             }
         }
 
@@ -68,12 +56,37 @@ public sealed class ApplicationDatabaseStartupService(
 
     public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
 
-    private static async Task ResetTablesAsync(string connectionString, CancellationToken cancellationToken)
+    internal static async Task RecreateDatabaseAsync(string connectionString, CancellationToken cancellationToken)
     {
-        await using var connection = new SqlConnection(connectionString);
+        var target = new SqlConnectionStringBuilder(connectionString);
+        var databaseName = target.InitialCatalog;
+        if (string.IsNullOrWhiteSpace(databaseName) ||
+            databaseName.Equals("master", StringComparison.OrdinalIgnoreCase) ||
+            databaseName.Equals("model", StringComparison.OrdinalIgnoreCase) ||
+            databaseName.Equals("msdb", StringComparison.OrdinalIgnoreCase) ||
+            databaseName.Equals("tempdb", StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidOperationException("System databases cannot be recreated by the startup reset.");
+        }
+
+        var masterConnectionString = new SqlConnectionStringBuilder(target.ConnectionString)
+        {
+            InitialCatalog = "master"
+        };
+        var quotedDatabaseName = new SqlCommandBuilder().QuoteIdentifier(databaseName);
+
+        await using var connection = new SqlConnection(masterConnectionString.ConnectionString);
         await connection.OpenAsync(cancellationToken);
         await using var command = connection.CreateCommand();
-        command.CommandText = ResetTablesCommand;
+        command.CommandText = $"IF DB_ID(@databaseName) IS NOT NULL DROP DATABASE {quotedDatabaseName};";
+        command.Parameters.Add(new SqlParameter("@databaseName", SqlDbType.NVarChar, 128)
+        {
+            Value = databaseName
+        });
+        await command.ExecuteNonQueryAsync(cancellationToken);
+
+        command.Parameters.Clear();
+        command.CommandText = $"CREATE DATABASE {quotedDatabaseName};";
         await command.ExecuteNonQueryAsync(cancellationToken);
     }
 }

@@ -1,4 +1,3 @@
-using System.Reflection;
 using System.Text;
 using System.Security.Cryptography;
 using Microsoft.Data.SqlClient;
@@ -7,7 +6,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
-using Ebadanie.Data;
 using Ebadanie.Features.MindColors;
 using Xunit;
 
@@ -45,7 +43,7 @@ public sealed class ReportStorageTests
     }
 
     [Fact]
-    public async Task StartupResetHandlesLegacyDefaultSchemaReportsTable()
+    public async Task LegacyDefaultSchemaReportsTableBlocksInitialMigrationUntilRemoved()
     {
         await using var connection = new SqliteConnection("Data Source=:memory:");
         await connection.OpenAsync();
@@ -59,14 +57,6 @@ public sealed class ReportStorageTests
         var migrationError = await Assert.ThrowsAsync<SqliteException>(() => MigrateAsync(factory));
         Assert.Contains("already exists", migrationError.Message, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("Reports", migrationError.Message, StringComparison.Ordinal);
-
-        var resetCommand = (string)typeof(ApplicationDatabaseStartupService)
-            .GetField("ResetTablesCommand", BindingFlags.NonPublic | BindingFlags.Static)!
-            .GetRawConstantValue()!;
-        Assert.Contains(
-            "IF OBJECT_ID(N'[dbo].[Reports]', N'U') IS NOT NULL DROP TABLE [dbo].[Reports];",
-            resetCommand,
-            StringComparison.Ordinal);
 
         await using (var db = factory.CreateDbContext())
         {
