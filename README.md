@@ -65,6 +65,8 @@ Testy: `dotnet test .\tests\ebadanie.Tests\ebadanie.Tests.csproj` oraz, dla obs�
 
 W środowisku Development oraz dla zalogowanych użytkowników w pozostałych środowiskach dostępne są skróty do potwierdzenia wszystkich zestawów i wygenerowania losowych odpowiedzi. Generator zatwierdza odpowiedzi i otwiera raport bez automatycznego zapisu. Skróty nie wymagają roli aplikacji.
 
+Zapisany raport można otworzyć kodem dostępu, skopiowanym linkiem z tej witryny lub kodem QR. Kod, link i QR zapewniają dostęp do raportu każdemu, kto je posiada, dlatego należy przechowywać je bezpiecznie.
+
 ## Konfiguracja
 
 Ustawienia aplikacji znajdują się w `appsettings.json`, `appsettings.Development.json` oraz `application.json`. Treści i ustawienia stron MindColors są przechowywane w plikach JSON.

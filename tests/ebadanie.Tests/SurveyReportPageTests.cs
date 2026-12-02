@@ -273,9 +273,9 @@ public sealed class SurveyReportPageTests
     }
 
     [Theory]
-    [InlineData("pl", "Otwórz zapisany raport", "Kod dostępu do raportu")]
-    [InlineData("en", "Open a saved report", "Report access code")]
-    [InlineData("uk", "Відкрити збережений звіт", "Код доступу до звіту")]
+    [InlineData("pl", "Otwórz zapisany raport", "Kod dostępu lub link do raportu")]
+    [InlineData("en", "Open a saved report", "Report access code or link")]
+    [InlineData("uk", "Відкрити збережений звіт", "Код доступу або посилання на звіт")]
     public async Task SavedReportEntryUsesLocalizedRadzenInputAndIllustration(string language, string title, string label)
     {
         var previousCulture = CultureInfo.CurrentUICulture;
@@ -289,6 +289,7 @@ public sealed class SurveyReportPageTests
                 .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
                 .AddSingleton(new SurveyFlowState())
                 .AddSingleton<NavigationManager, TestNavigationManager>()
+                .AddSingleton<IWebHostEnvironment>(new TestEnvironment())
                 .BuildServiceProvider();
             await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
             var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
@@ -300,7 +301,7 @@ public sealed class SurveyReportPageTests
             Assert.Contains("class=\"app-form-field report-code-field\"", html);
             Assert.Contains("id=\"report-open-code\"", html);
             Assert.Contains("rz-textbox", html);
-            Assert.Contains("maxlength=\"43\"", html);
+            Assert.Contains("maxlength=\"2048\"", html);
             Assert.Contains("src=\"images/report-hero.png\"", html);
         }
         finally

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.8 - 2026-12-02
+
+- Formularze otwierania raportu przyjmują kod dostępu lub skopiowany link do raportu z tej witryny.
+- Spłaszczono przycisk wylogowania, dopasowano wysokość przycisków logowania do wyboru języka i zwiększono odstęp od prawej krawędzi.
+
 ## 1.0.7 - 2026-12-02
 
 - Udostępniono skróty ankiety zalogowanym użytkownikom także poza Development, z kontrolą aktywnej sesji przy wykonaniu.

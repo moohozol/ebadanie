@@ -297,6 +297,7 @@ a:focus {
 
 .header-actions {
     min-width: 0;
+    padding-inline: 1rem;
 }
 
 .header-user-name {
@@ -307,15 +308,32 @@ a:focus {
     white-space: nowrap;
 }
 
-.header-actions form {
+.header-auth-form {
+    display: flex;
     flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
 }
 
 .header-auth-button {
+    position: relative;
     flex-shrink: 0;
+    min-height: var(--rz-input-height, 2.25rem);
+    height: var(--rz-input-height, 2.25rem);
     padding: 0.35rem 0.65rem;
+    border: 0;
+    box-shadow: none;
     font-size: 0.875rem;
     white-space: nowrap;
+}
+
+.header-auth-button::after {
+    content: "";
+    position: absolute;
+    inset: -0.25rem 0;
 }
 
 .rz-layout {
@@ -692,6 +710,10 @@ textarea:focus-visible {
 }
 
 @media (max-width: 640px) {
+    .header-actions {
+        padding-inline: 0.75rem;
+    }
+
     .sidebar-brand {
         margin: 0.55rem;
         padding: 0.75rem;
@@ -699,6 +721,26 @@ textarea:focus-visible {
 
     .rz-panel-menu .rz-navigation-item-link {
         margin-inline: 0.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-actions {
+        flex-wrap: wrap !important;
+        row-gap: 0 !important;
+        padding-block: 0.25rem;
+    }
+
+    .header-actions .rz-dropdown {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .header-user-name {
+        order: 1;
+        flex-basis: 100%;
+        max-width: 100%;
+        text-align: right;
     }
 }
 

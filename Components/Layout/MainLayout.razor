@@ -10,13 +10,13 @@
                 <RadzenSidebarToggle Click="@SidebarToggleClick"></RadzenSidebarToggle>
             </RadzenColumn>
             <RadzenColumn Size="10" SizeMD="7">
-                <RadzenStack AlignItems="AlignItems.Center" Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem" class="rz-px-2 header-actions">
+                <RadzenStack AlignItems="AlignItems.Center" Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem" class="header-actions">
                     <CulturePicker />
                     <RadzenAppearanceToggle />
                     <AuthorizeView>
                         <Authorized Context="authState">
                             <span class="header-user-name" title="@authState.User.Identity?.Name">@authState.User.Identity?.Name</span>
-                            <form method="post" action="Account/Logout">
+                            <form method="post" action="Account/Logout" class="header-auth-form">
                                 <AntiforgeryToken />
                                 <button type="submit" class="app-link-button header-auth-button">@L["Logout"]</button>
                             </form>
