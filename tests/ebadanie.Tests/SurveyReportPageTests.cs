@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Configuration;
 using Microsoft.JSInterop;
 using Ebadanie.Features.MindColors;
 using Xunit;
@@ -75,6 +76,9 @@ public sealed class SurveyReportPageTests
             Assert.Matches("class=\"survey-report-image\" src=\"images/report-hero.png\" alt(?:=\"\")? aria-hidden=\"true\"", html);
             Assert.Contains("class=\"survey-results\"", html);
             Assert.Contains("report-save-choice", html);
+            Assert.Contains("class=\"survey-save-choice\"", html);
+            Assert.Contains("rz-switch", html);
+            Assert.Contains("for=\"report-save-choice-input\"", html);
             Assert.DoesNotContain("report-access-title", html);
             Assert.Contains("rz-chart", html);
             Assert.Contains("class=\"survey-chart-visual\" aria-hidden=\"true\"", html);
@@ -92,6 +96,58 @@ public sealed class SurveyReportPageTests
             Assert.Contains(definition.TraitTexts[redTrait.Id], html);
             Assert.Contains(definition.RecommendationDescriptions["competing"]["4"], html);
             Assert.DoesNotContain(definition.RecommendationDescriptions["competing"]["3"], html);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previousCulture;
+        }
+    }
+
+    [Theory]
+    [InlineData("pl", "Skopiuj link do raportu")]
+    [InlineData("en", "Copy link to the report")]
+    [InlineData("uk", "Скопіювати посилання на звіт")]
+    public async Task SavedReportOffersLocalizedPrivateLinkCopy(string language, string buttonText)
+    {
+        var previousCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+            var content = await ContentProvider.LoadAsync(language);
+            var flow = new SurveyFlowState();
+            flow.StartOrResume(language, content);
+            foreach (var row in content.Definition.Rows)
+            {
+                flow.Session.SetRanking(row.Id, row.Traits.Select(trait => trait.Id).ToArray());
+                flow.Session.ConfirmRow(row.Id);
+            }
+            const string code = "abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG";
+            flow.SetSavedReport(SurveyReportSnapshot.Create(flow), code);
+            var configuration = new ConfigurationBuilder().AddInMemoryCollection(
+                new Dictionary<string, string?> { ["ReportStorage:PublicBaseUrl"] = "https://example.test/app/" })
+                .Build();
+            await using var services = new ServiceCollection()
+                .AddLogging()
+                .AddLocalization()
+                .AddSingleton(ContentProvider)
+                .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
+                .AddSingleton<Radzen.TooltipService>()
+                .AddSingleton(flow)
+                .AddSingleton<IConfiguration>(configuration)
+                .AddSingleton<IWebHostEnvironment>(new TestEnvironment())
+                .AddSingleton<NavigationManager, TestNavigationManager>()
+                .BuildServiceProvider();
+            await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+            var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
+                (await renderer.RenderComponentAsync<SurveyReport>()).ToHtmlString()));
+
+            Assert.Contains(buttonText, html);
+            Assert.Contains($"data-report-url=\"https://example.test/app/mindcolors/report#report={code}\"", html);
+            Assert.Contains("onclick=\"mindColorsReport.copyLink(this)\"", html);
+            Assert.Contains(content.PageTexts["SurveyReportCopySuccess"], html);
+            Assert.Contains(content.PageTexts["SurveyReportCopyError"], html);
+            Assert.Matches("id=\"report-copy-success\" role=\"status\" hidden", html);
+            Assert.Matches("id=\"report-copy-error\" role=\"alert\" hidden", html);
         }
         finally
         {

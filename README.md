@@ -43,6 +43,7 @@ Kod backendu jest organizowany według **Vertical Slice Architecture**: każdy o
 - Pozostałe obszary to `Account`, `Culture`, `Exports`, `Reports` i `Uploads`.
 - Nowe funkcjonalności biznesowe dodawaj jako osobne podfoldery w `Features/` zamiast rozbudowywać generyczne warstwy serwisów/repozytoriów.
 - Dostęp do stron jest określany per komponent: strona główna i kwestionariusz kolorów są anonimowe, a strony zarządzania użytkownikami i rolami zachowują `[Authorize]`. `Components/Routes.razor` egzekwuje te metadane przez `AuthorizeRouteView`.
+- Nieoczekiwane błędy interfejsu i żądań HTTP są logowane, a użytkownik widzi ogólny komunikat bez danych technicznych; nieoczekiwane błędy interakcji Blazor zastępują menu ekranem błędu. Błąd startu bazy przed uruchomieniem serwera jest dostępny wyłącznie w logach procesu, ponieważ aplikacja nie nasłuchuje jeszcze żądań. Błędy po rozpoczęciu odpowiedzi HTTP nie mogą zmienić jej statusu.
 - Modele, konteksty EF Core, lokalizacja i infrastruktura pozostają współdzielonymi elementami aplikacji. Trasy HTTP/OData i kontrakty API pozostają bez zmian.
 
 ## Wymagania
@@ -60,6 +61,8 @@ dotnet restore
 dotnet build
 dotnet run --project .\ebadanie.csproj
 ```
+
+Testy: `dotnet test .\tests\ebadanie.Tests\ebadanie.Tests.csproj` oraz, dla obsługi schowka, `node --test .\tests\ebadanie.Tests\report-access.test.cjs` (wymaga Node.js).
 
 ## Konfiguracja
 

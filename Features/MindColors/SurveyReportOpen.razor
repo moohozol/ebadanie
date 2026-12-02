@@ -7,7 +7,6 @@
 @inject MindColorsPageContentProvider DefinitionProvider
 @inject IServiceProvider Services
 @inject NavigationManager Navigation
-@inject ILogger<SurveyReportOpen> Logger
 
 <PageTitle>@L["SurveyReportOpenTitle"]</PageTitle>
 
@@ -69,11 +68,6 @@
             FlowState.SetSavedReport(snapshot, code);
             _inputCode = "";
             Navigation.NavigateTo("/mindcolors/report");
-        }
-        catch (Exception exception)
-        {
-            Logger.LogError(exception, "Could not restore a survey report.");
-            _error = "SurveyReportRestoreError";
         }
         finally
         {

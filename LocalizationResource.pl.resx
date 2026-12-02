@@ -156,4 +156,7 @@
   <data name="SidebarMindColors" xml:space="preserve"><value>Kolory umysłu</value></data>
   <data name="SidebarColorDescription" xml:space="preserve"><value>Wprowadzenie</value></data>
   <data name="SidebarQuestionnaire" xml:space="preserve"><value>Kwestionariusz</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Coś poszło nie tak</value></data>
+  <data name="ErrorMessage" xml:space="preserve"><value>Nie udało się wykonać tej operacji. Spróbuj ponownie później. Niezapisane zmiany mogą zostać utracone.</value></data>
+  <data name="RequestRejected" xml:space="preserve"><value>Operacja została odrzucona. Sprawdź podane informacje i spróbuj ponownie.</value></data>
 </root>

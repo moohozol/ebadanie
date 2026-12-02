@@ -32,6 +32,7 @@ namespace Ebadanie.Features.Account
             this.roleManager = roleManager;
             this.env = env;
             this.configuration = configuration;
+            this.logger = logger;
         }
 
         private IActionResult RedirectWithError(string error, string redirectUrl = null)
@@ -208,7 +209,7 @@ If you didn't request this registration, you can safely ignore this email. Someo
                 catch (Exception ex)
                 {
                     logger.LogError(ex, "Failed to send registration confirmation email.");
-                    return BadRequest(Result<object>.FromException(ex));
+                    return StatusCode(500, Result<object>.FromException(ex));
                 }
             }
 
@@ -255,7 +256,7 @@ If you didn't request this registration, you can safely ignore this email. Someo
             catch (Exception ex)
             {
                 logger.LogError(ex, "Failed to send password reset email.");
-                return BadRequest(Result<object>.FromException(ex));
+                return StatusCode(500, Result<object>.FromException(ex));
             }
         }
 

@@ -55,10 +55,10 @@ namespace Ebadanie.Components.Pages
                 await Security.CreateUser(user);
                 DialogService.Close(null);
             }
-            catch (Exception ex)
+            catch (HttpRequestException ex) when (ex.StatusCode is >= System.Net.HttpStatusCode.BadRequest and < System.Net.HttpStatusCode.InternalServerError)
             {
                 errorVisible = true;
-                error = Result<object>.FromException(ex).Error;
+                error = L["RequestRejected"];
             }
         }
 

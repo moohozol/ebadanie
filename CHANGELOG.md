@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 - 2026-12-02
+
+- Dodano wspólny, bezpieczny widok nieoczekiwanych błędów bez menu oraz ochronę odpowiedzi HTTP i interakcji Blazor.
+- Uporządkowano wygląd przełącznika zapisu raportu oraz dodano kopiowanie prywatnego linku do raportu.
+
 ## 1.0.1 - 2026-12-02
 
 - Rozdzielono definicję domenową ankiety od lokalizowanych treści stron i opisów rekomendacji.

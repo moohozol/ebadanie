@@ -63,12 +63,10 @@
             <section class="survey-report-access" aria-labelledby="report-save-title">
                 <h2 id="report-save-title">@L["SurveyReportSaveTitle"]</h2>
                 <p>@L["SurveyReportSaveNotice"]</p>
-                <label for="report-save-choice-input">@L["SurveyReportSaveChoice"]</label>
-                <RadzenSwitch id="report-save-choice" Value="false" Change="@SaveReport" Disabled="@_loading" />
-                @if (_saveFailed)
-                {
-                    <p role="alert">@L["SurveyReportSaveError"]</p>
-                }
+                <div class="survey-save-choice">
+                    <label for="report-save-choice-input">@L["SurveyReportSaveChoice"]</label>
+                    <RadzenSwitch id="report-save-choice" Value="false" Change="@SaveReport" Disabled="@_loading" />
+                </div>
             </section>
         }
 
@@ -80,6 +78,10 @@
                         <h2 id="report-access-title">@L["SurveyReportAccessTitle"]</h2>
                         <p>@L["SurveyReportAccessNotice"]</p>
                         <p><code>@_accessCode</code></p>
+                        <button type="button" class="survey-secondary-button" data-report-url="@_reportUrl"
+                                onclick="mindColorsReport.copyLink(this)">@L["SurveyReportCopyLink"]</button>
+                        <p id="report-copy-success" role="status" hidden>@L["SurveyReportCopySuccess"]</p>
+                        <p id="report-copy-error" role="alert" hidden>@L["SurveyReportCopyError"]</p>
                     </div>
                     <img src="@_qrImage" alt="@L["SurveyReportQrAlt"]" width="220" height="220" />
                 </div>
@@ -192,10 +194,10 @@
     private IReadOnlyDictionary<SurveyColor, SurveyScoreLevel>? _levels;
     private string? _accessCode;
     private string? _qrImage;
+    private string? _reportUrl;
     private string _inputCode = "";
     private string? _restoreMessage;
     private bool _loading;
-    private bool _saveFailed;
     private CultureInfo? _reportCulture;
     private SurveyJsonLocalizer L = null!;
 
@@ -275,11 +277,6 @@
             ShowSnapshot(snapshot, _inputCode.Trim());
             _inputCode = "";
         }
-        catch (Exception exception)
-        {
-            Logger.LogError(exception, "Could not restore a survey report.");
-            _restoreMessage = "SurveyReportRestoreError";
-        }
         finally
         {
             _loading = false;
@@ -293,7 +290,6 @@
             return;
         }
         _loading = true;
-        _saveFailed = false;
         try
         {
             GetPublicBaseUri();
@@ -302,11 +298,6 @@
             var code = await Services.GetRequiredService<ReportStorage>().SaveAsync(snapshot);
             FlowState.SetSavedReport(snapshot, code);
             ShowSnapshot(snapshot, code);
-        }
-        catch (Exception exception)
-        {
-            Logger.LogError(exception, "Could not save the survey report.");
-            _saveFailed = true;
         }
         finally
         {
@@ -333,9 +324,9 @@
         if (code is not null)
         {
             var reportUri = new Uri(GetPublicBaseUri(), "mindcolors/report");
-            var url = $"{reportUri}#report={code}";
+            _reportUrl = $"{reportUri}#report={code}";
             using var generator = new QRCodeGenerator();
-            using var data = generator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q);
+            using var data = generator.CreateQrCode(_reportUrl, QRCodeGenerator.ECCLevel.Q);
             var svg = new SvgQRCode(data).GetGraphic(4);
             _qrImage = $"data:image/svg+xml;base64,{Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(svg))}";
         }

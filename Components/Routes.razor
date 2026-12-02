@@ -1,4 +1,6 @@
 @using Ebadanie.Components.Pages
+<ApplicationErrorBoundary>
+    <ChildContent>
 <CascadingAuthenticationState>
 <Router AppAssembly="@typeof(Program).Assembly">
     <Found Context="routeData">
@@ -14,3 +16,8 @@
     </NotFound>
 </Router>
 </CascadingAuthenticationState>
+    </ChildContent>
+    <ErrorContent Context="exception">
+        <ErrorView />
+    </ErrorContent>
+</ApplicationErrorBoundary>

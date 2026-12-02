@@ -156,4 +156,7 @@
   <data name="SidebarMindColors" xml:space="preserve"><value>Colors of the mind</value></data>
   <data name="SidebarColorDescription" xml:space="preserve"><value>Introduction</value></data>
   <data name="SidebarQuestionnaire" xml:space="preserve"><value>Questionnaire</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Something went wrong</value></data>
+  <data name="ErrorMessage" xml:space="preserve"><value>We couldn't complete your request. Please try again later. Unsaved changes may be lost.</value></data>
+  <data name="RequestRejected" xml:space="preserve"><value>The request was rejected. Check the information provided and try again.</value></data>
 </root>

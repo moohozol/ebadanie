@@ -47,6 +47,22 @@
     margin: 1.25rem 0;
 }
 
+.survey-save-choice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.survey-save-choice ::deep .rz-switch,
+.survey-save-choice ::deep .rz-switch-circle {
+    border-radius: 999px;
+}
+
+.survey-save-choice ::deep .rz-switch-circle::before {
+    border-radius: 50%;
+}
+
 .survey-report-access code {
     overflow-wrap: anywhere;
 }

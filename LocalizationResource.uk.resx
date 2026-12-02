@@ -158,4 +158,7 @@
   <data name="SidebarMindColors" xml:space="preserve"><value>Кольори розуму</value></data>
   <data name="SidebarColorDescription" xml:space="preserve"><value>Вступ</value></data>
   <data name="SidebarQuestionnaire" xml:space="preserve"><value>Опитувальник</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Щось пішло не так</value></data>
+  <data name="ErrorMessage" xml:space="preserve"><value>Не вдалося виконати цю дію. Спробуйте пізніше. Незбережені зміни можуть бути втрачені.</value></data>
+  <data name="RequestRejected" xml:space="preserve"><value>Запит відхилено. Перевірте введені дані та спробуйте ще раз.</value></data>
 </root>

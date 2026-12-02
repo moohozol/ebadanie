@@ -5,5 +5,20 @@ window.mindColorsReport = {
         const code = window.location.hash.substring(prefix.length);
         history.replaceState(history.state, "", window.location.pathname + window.location.search);
         return code;
+    },
+    copyLink: async function (button) {
+        const success = document.getElementById("report-copy-success");
+        const error = document.getElementById("report-copy-error");
+        success.hidden = true;
+        error.hidden = true;
+        try {
+            if (!navigator.clipboard || !button.dataset.reportUrl) {
+                throw new Error("Clipboard unavailable");
+            }
+            await navigator.clipboard.writeText(button.dataset.reportUrl);
+            success.hidden = false;
+        } catch {
+            error.hidden = false;
+        }
     }
 };

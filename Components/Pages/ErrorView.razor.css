@@ -1,0 +1,57 @@
+.error-page {
+    box-sizing: border-box;
+    display: grid;
+    min-height: 100vh;
+    min-height: 100dvh;
+    place-items: center;
+    padding: 1.5rem;
+}
+
+.error-card {
+    box-sizing: border-box;
+    display: grid;
+    align-items: center;
+    width: min(100%, var(--app-page-max-width, 67.5rem));
+    gap: 1rem;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    border: 1px solid var(--app-glass-border, #d1d1d1);
+}
+
+.error-image {
+    display: block;
+    width: min(100%, 27rem);
+    height: auto;
+    margin: 0 auto;
+}
+
+.error-content {
+    min-width: 0;
+}
+
+.error-code {
+    margin: 0 0 0.5rem;
+    color: var(--app-brand-foreground, #005a9e);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.error-content h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+}
+
+.error-message {
+    margin: 0 0 1.5rem;
+    color: var(--app-neutral-foreground-2, #424242);
+    font-size: 1.1rem;
+    line-height: 1.55;
+}
+
+@media (min-width: 768px) {
+    .error-card {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 2rem;
+    }
+}

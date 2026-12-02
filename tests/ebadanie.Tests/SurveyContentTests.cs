@@ -35,7 +35,9 @@ public sealed class SurveyContentTests
         Assert.Equal(Enum.GetValues<SurveyColor>().Length, content.ColorNames.Count);
         Assert.Equal(Enum.GetValues<SurveyColor>().Length, content.ColorIntroductionStories.Count);
         Assert.Equal(60, content.RecommendationDescriptions.Count);
-        Assert.Equal(64, content.PageTexts.Count);
+        var english = await MindColorsTestContent.Provider.LoadAsync("en");
+        Assert.Equal(english.PageTexts.Keys.Order(StringComparer.Ordinal),
+            content.PageTexts.Keys.Order(StringComparer.Ordinal));
         Assert.All(content.PageTexts.Keys, key => Assert.Null(resources.GetString(key, culture)));
         Assert.Null(resources.GetString("ColorRed", culture));
         Assert.Null(resources.GetString("ColorIntroductionBookTitle", culture));
