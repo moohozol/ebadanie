@@ -52,6 +52,7 @@ public sealed class SurveyReportPageTests
                 .AddLogging()
                 .AddLocalization()
                 .AddSingleton(ContentProvider)
+                .AddSingleton<SurveyReportPdfService>()
                 .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
                 .AddSingleton<Radzen.TooltipService>()
                 .AddSingleton(flow)
@@ -66,6 +67,7 @@ public sealed class SurveyReportPageTests
             Assert.Contains(title, html);
             Assert.Contains(resultsTitle, html);
             Assert.Contains(lead, html);
+            Assert.Contains(definition.PageTexts["SurveyReportDownloadPdf"], html);
             Assert.Contains(definition.PageTexts["SurveyPercentageChart"], html);
             Assert.Contains(interpretation, html);
             Assert.Contains(dominantTraits, html);
@@ -130,6 +132,7 @@ public sealed class SurveyReportPageTests
                 .AddLogging()
                 .AddLocalization()
                 .AddSingleton(ContentProvider)
+                .AddSingleton<SurveyReportPdfService>()
                 .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
                 .AddSingleton<Radzen.TooltipService>()
                 .AddSingleton(flow)
@@ -180,6 +183,7 @@ public sealed class SurveyReportPageTests
                 .AddLogging()
                 .AddLocalization()
                 .AddSingleton(ContentProvider)
+                .AddSingleton<SurveyReportPdfService>()
                 .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
                 .AddSingleton<Radzen.TooltipService>()
                 .AddSingleton(flow)
@@ -247,6 +251,7 @@ public sealed class SurveyReportPageTests
                 .AddLogging()
                 .AddLocalization()
                 .AddSingleton(ContentProvider)
+                .AddSingleton<SurveyReportPdfService>()
                 .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
                 .AddSingleton<Radzen.TooltipService>()
                 .AddSingleton(flow)
@@ -286,6 +291,7 @@ public sealed class SurveyReportPageTests
                 .AddLogging()
                 .AddLocalization()
                 .AddSingleton(ContentProvider)
+                .AddSingleton<SurveyReportPdfService>()
                 .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
                 .AddSingleton(new SurveyFlowState())
                 .AddSingleton<NavigationManager, TestNavigationManager>()
@@ -337,6 +343,7 @@ public sealed class SurveyReportPageTests
                 .AddLogging()
                 .AddLocalization()
                 .AddSingleton(ContentProvider)
+                .AddSingleton<SurveyReportPdfService>()
                 .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
                 .AddSingleton<Radzen.TooltipService>()
                 .AddSingleton(flow)
@@ -377,6 +384,7 @@ public sealed class SurveyReportPageTests
             .AddLogging()
             .AddLocalization()
             .AddSingleton(ContentProvider)
+            .AddSingleton<SurveyReportPdfService>()
             .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
             .AddSingleton<Radzen.TooltipService>()
             .AddSingleton(flow)
@@ -418,6 +426,7 @@ public sealed class SurveyReportPageTests
             .AddLogging()
             .AddLocalization()
             .AddSingleton(ContentProvider)
+            .AddSingleton<SurveyReportPdfService>()
             .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
             .AddSingleton<Radzen.TooltipService>()
             .AddSingleton(flow)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.9 - 2026-12-02
+
+- Dodano eksport bieżącego i odtworzonego raportu MindColors do PDF w języku ankiety, z wykresem, rekomendacjami, klikalnym odnośnikiem i kodem QR do kwestionariusza.
+- Zastosowano układ A4 pionowo z marginesami 2 cm i osadzoną czcionką Noto Sans obsługującą polskie i ukraińskie znaki.
+- Zastąpiono nieużywaną zależność QuestPDF biblioteką PDFsharp/MigraDoc na licencji MIT.
+
 ## 1.0.8 - 2026-12-02
 
 - Formularze otwierania raportu przyjmują kod dostępu lub skopiowany link do raportu z tej witryny.
