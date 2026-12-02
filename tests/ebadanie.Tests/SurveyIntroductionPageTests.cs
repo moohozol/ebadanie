@@ -18,6 +18,8 @@ namespace Ebadanie.Tests;
 
 public sealed class SurveyIntroductionPageTests
 {
+    private static SurveyDefinitionProvider ContentProvider => MindColorsTestContent.Provider;
+
     [Theory]
     [InlineData("pl")]
     [InlineData("en")]
@@ -29,13 +31,13 @@ public sealed class SurveyIntroductionPageTests
         {
             var culture = CultureInfo.GetCultureInfo(language);
             CultureInfo.CurrentUICulture = culture;
-            var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
-            await using var services = new ServiceCollection().AddLogging().AddLocalization().BuildServiceProvider();
+            var definition = await ContentProvider.LoadAsync(language);
+            await using var services = CreateServices();
             await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
             var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
                 (await renderer.RenderComponentAsync<SurveyIntroduction>()).ToHtmlString()));
 
-            Assert.Contains(resources.GetString("ColorIntroductionLead", culture)!, html);
+            Assert.Contains(definition.PageTexts["ColorIntroductionLead"], html);
             Assert.Contains("class=\"app-page color-introduction\"", html);
             Assert.Contains("class=\"app-page-hero color-introduction-hero\"", html);
             Assert.Matches("class=\"color-introduction-hero-image\" src=\"images/introduction-hero.png\" alt(?:=\"\")? aria-hidden=\"true\"", html);
@@ -44,12 +46,13 @@ public sealed class SurveyIntroductionPageTests
             foreach (var color in Enum.GetValues<SurveyColor>())
             {
                 var name = color.ToString().ToLowerInvariant();
-                var story = resources.GetString($"ColorIntroduction{color}Story", culture);
-                Assert.False(string.IsNullOrWhiteSpace(story));
-                Assert.Contains(story, html);
+                Assert.Contains(definition.ColorNames[color], html);
+                Assert.Contains(definition.ColorIntroductionStories[color], html);
                 Assert.Contains($"id=\"portrait-{name}\"", html);
                 Assert.Contains($"src=\"images/survey-profile-{name}.png\"", html);
             }
+            Assert.NotNull(definition.BookReference);
+            Assert.Contains(definition.BookReference.Title, html);
         }
         finally
         {
@@ -58,15 +61,14 @@ public sealed class SurveyIntroductionPageTests
     }
 
     [Fact]
-    public void PolishPortraitsHaveTheRequestedLengthAndIntroduction()
+    public async Task PolishPortraitsHaveTheRequestedLengthAndIntroduction()
     {
-        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
-        var culture = CultureInfo.GetCultureInfo("pl");
+        var definition = await ContentProvider.LoadAsync("pl");
         Assert.StartsWith("Wyobraź sobie człowieka, który mówi o tym, jak myśli i działa…",
-            resources.GetString("ColorIntroductionLead", culture));
+            definition.PageTexts["ColorIntroductionLead"]);
         foreach (var color in Enum.GetValues<SurveyColor>())
         {
-            var story = resources.GetString($"ColorIntroduction{color}Story", culture);
+            var story = definition.ColorIntroductionStories[color];
             Assert.NotNull(story);
             Assert.InRange(story.Length, 500, 1000);
         }
@@ -103,13 +105,19 @@ public sealed class SurveyIntroductionPageTests
         try
         {
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
-            await using var services = new ServiceCollection().AddLogging().AddLocalization().BuildServiceProvider();
+            await using var services = CreateServices();
             await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
             var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
                 (await renderer.RenderComponentAsync<SurveyIntroduction>()).ToHtmlString()));
+            var reference = (await ContentProvider.LoadAsync(language)).BookReference!;
 
             var url = $"https://books.google.com/books?id={editionId}";
             var href = $"href=\"{url}\"";
+            Assert.Equal(attribution, reference.Inspiration);
+            Assert.Equal(authorYear, reference.AuthorYear);
+            Assert.Equal(title, reference.Title);
+            Assert.Equal(publication, reference.Publication);
+            Assert.Equal(url, reference.Url);
             Assert.Contains(attribution, html);
             Assert.Matches($@"{Regex.Escape(authorYear)} <cite\b[^>]*>{Regex.Escape(title)}</cite>{Regex.Escape(publication)}</p>\s*<a class=""app-link-button color-introduction-book-link"" {Regex.Escape(href)}[^>]*>{Regex.Escape(url)}</a>", html);
             Assert.True(html.IndexOf("href=\"mindcolors\"", StringComparison.Ordinal) < html.IndexOf(href, StringComparison.Ordinal));
@@ -137,7 +145,7 @@ public sealed class SurveyIntroductionPageTests
                 .AddSingleton<IWebHostEnvironment>(new TestEnvironment())
                 .AddSingleton<NavigationManager, TestNavigationManager>()
                 .AddSingleton<IJSRuntime, TestJSRuntime>()
-                .AddSingleton<SurveyDefinitionProvider>()
+                .AddSingleton(ContentProvider)
                 .AddSingleton<SurveyFlowState>()
                 .BuildServiceProvider();
             await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
@@ -171,7 +179,7 @@ public sealed class SurveyIntroductionPageTests
                 .AddSingleton<IWebHostEnvironment>(new TestEnvironment(environmentName))
                 .AddSingleton<NavigationManager, TestNavigationManager>()
                 .AddSingleton<IJSRuntime, TestJSRuntime>()
-                .AddSingleton<SurveyDefinitionProvider>()
+                .AddSingleton(ContentProvider)
                 .AddSingleton<SurveyFlowState>()
                 .BuildServiceProvider();
             await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
@@ -180,11 +188,19 @@ public sealed class SurveyIntroductionPageTests
 
             Assert.Equal(isVisible, html.Contains("class=\"survey-dev-button\"", StringComparison.Ordinal));
         }
+
         finally
         {
             CultureInfo.CurrentUICulture = previousCulture;
         }
     }
+
+    private ServiceProvider CreateServices() => new ServiceCollection()
+        .AddLogging()
+        .AddLocalization()
+        .AddOptions()
+        .AddSingleton(ContentProvider)
+        .BuildServiceProvider();
 
     private sealed class TestNavigationManager : NavigationManager
     {

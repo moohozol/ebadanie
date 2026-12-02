@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text.Json;
 
 namespace Ebadanie.Features.MindColors;
 
@@ -12,33 +11,8 @@ public sealed record SurveyRecommendation(
 
 public static class SurveyRecommendations
 {
-    public static IReadOnlyDictionary<string, Dictionary<string, string>> LoadDescriptions(
-        string directory, SurveyDefinition definition)
-    {
-        var language = CultureInfo.GetCultureInfo(definition.Language).TwoLetterISOLanguageName;
-        if (language is not ("pl" or "en" or "uk"))
-        {
-            throw new NotSupportedException($"Survey descriptions are not available for '{language}'.");
-        }
-
-        var path = Path.Combine(directory, $"descriptions.{language}.json");
-        using var stream = File.OpenRead(path);
-        var descriptions = JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, string>>>(stream)
-            ?? throw new InvalidDataException($"Survey descriptions in '{path}' are empty.");
-        var traitIds = definition.Rows.SelectMany(row => row.Traits).Select(trait => trait.Id).ToHashSet(StringComparer.Ordinal);
-        if (!traitIds.SetEquals(descriptions.Keys) ||
-            descriptions.Values.Any(values => values is null ||
-                !values.TryGetValue("3", out var three) || string.IsNullOrWhiteSpace(three) ||
-                !values.TryGetValue("4", out var four) || string.IsNullOrWhiteSpace(four)))
-        {
-            throw new InvalidDataException($"Survey descriptions in '{path}' do not cover every trait and weight.");
-        }
-
-        return descriptions;
-    }
-
     public static IReadOnlyList<SurveyRecommendation> Create(
-        SurveyFlowState flow, IReadOnlyDictionary<string, Dictionary<string, string>> descriptions)
+        SurveyFlowState flow, IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> descriptions)
     {
         ArgumentNullException.ThrowIfNull(flow);
         ArgumentNullException.ThrowIfNull(descriptions);

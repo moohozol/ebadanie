@@ -14,7 +14,7 @@ public sealed class SurveyRecommendationTests
     public void EveryTraitHasBothDescriptionsInEachLanguage(string language)
     {
         var definition = Load(language);
-        var descriptions = SurveyRecommendations.LoadDescriptions(DataDirectory, definition);
+        var descriptions = definition.RecommendationDescriptions;
         Assert.Equal(60, descriptions.Count);
         Assert.All(descriptions.Values, value =>
         {
@@ -69,7 +69,7 @@ public sealed class SurveyRecommendationTests
             flow.Session.ConfirmRow(row.Id);
         }
 
-        var descriptions = SurveyRecommendations.LoadDescriptions(DataDirectory, definition);
+        var descriptions = definition.RecommendationDescriptions;
         var recommendations = SurveyRecommendations.Create(flow, descriptions);
         Assert.Equal(scenario is "high" or "fallback",
             flow.Result!.Scores.Any(score => SurveyScoring.GetLevel(score.Percentage) == SurveyScoreLevel.High));
@@ -98,7 +98,7 @@ public sealed class SurveyRecommendationTests
         var definition = Load("pl");
         var flow = new SurveyFlowState();
         flow.StartOrResume("pl", definition);
-        var descriptions = SurveyRecommendations.LoadDescriptions(DataDirectory, definition);
+        var descriptions = definition.RecommendationDescriptions;
         Assert.Throws<InvalidOperationException>(() => SurveyRecommendations.Create(flow, descriptions));
     }
 
@@ -117,7 +117,7 @@ public sealed class SurveyRecommendationTests
             flow.Session.ConfirmRow(row.Id);
         }
 
-        var descriptions = SurveyRecommendations.LoadDescriptions(DataDirectory, definition);
+        var descriptions = definition.RecommendationDescriptions;
         var snapshot = SurveyReportSnapshot.Create(flow, descriptions);
         var restored = JsonSerializer.Deserialize<SurveyReportSnapshot>(JsonSerializer.Serialize(snapshot))!;
         flow.Restart();
@@ -136,5 +136,5 @@ public sealed class SurveyRecommendationTests
 
     private static string DataDirectory => Path.Combine(AppContext.BaseDirectory, "Features", "MindColors", "Data");
     private static SurveyDefinition Load(string language) =>
-        SurveyDataLoader.Load(Path.Combine(AppContext.BaseDirectory, "SurveyData", $"survey.{language}.json"));
+        SurveyDataLoader.Load(Path.Combine(DataDirectory, $"mindcolors.{language}.json"));
 }

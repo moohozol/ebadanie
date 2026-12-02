@@ -123,11 +123,9 @@ public sealed class SurveyTests
     }
 
     [Fact]
-    public void ApplicationConfigurationKeepsShufflingDisabledByDefault()
+    public void SurveySeedKeepsShufflingDisabledByDefault()
     {
-        using var configuration = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "application.json")));
-
-        Assert.False(configuration.RootElement.GetProperty("Survey").GetProperty("ShuffleOrder").GetBoolean());
+        Assert.False(Load("pl").ShuffleOrder);
     }
 
     [Fact]
@@ -398,32 +396,35 @@ public sealed class SurveyTests
     [Fact]
     public void ReportLabelsAreLocalizedInPolishAndEnglish()
     {
-        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var polish = Load("pl").PageTexts;
+        var english = Load("en").PageTexts;
+        var ukrainian = Load("uk").PageTexts;
 
-        Assert.Equal("Zestaw cech {0}", resources.GetString("SurveyRowLabel", CultureInfo.GetCultureInfo("pl")));
-        Assert.Equal("Trait set {0}", resources.GetString("SurveyRowLabel", CultureInfo.GetCultureInfo("en")));
-        Assert.Equal("Potwierdź wszystkie zestawy", resources.GetString("SurveyCompleteAllTraits", CultureInfo.GetCultureInfo("pl")));
-        Assert.Equal("Confirm all sets to view your report", resources.GetString("SurveyCompleteAllTraits", CultureInfo.GetCultureInfo("en")));
-        Assert.Equal("Підтвердьте всі набори, щоб переглянути звіт", resources.GetString("SurveyCompleteAllTraits", CultureInfo.GetCultureInfo("uk")));
-        Assert.Equal("Poznaj raport", resources.GetString("SurveyViewReport", CultureInfo.GetCultureInfo("pl")));
-        Assert.Equal("Explore report", resources.GetString("SurveyViewReport", CultureInfo.GetCultureInfo("en")));
+        Assert.Equal("Zestaw cech {0}", polish["SurveyRowLabel"]);
+        Assert.Equal("Trait set {0}", english["SurveyRowLabel"]);
+        Assert.Equal("Potwierdź wszystkie zestawy", polish["SurveyCompleteAllTraits"]);
+        Assert.Equal("Confirm all sets to view your report", english["SurveyCompleteAllTraits"]);
+        Assert.Equal("Підтвердьте всі набори, щоб переглянути звіт", ukrainian["SurveyCompleteAllTraits"]);
+        Assert.Equal("Poznaj raport", polish["SurveyViewReport"]);
+        Assert.Equal("Explore report", english["SurveyViewReport"]);
         Assert.Equal("Potwierdź wszystkie zestawy (tylko wersja deweloperska)",
-            resources.GetString("SurveyConfirmAllRowsDevelopment", CultureInfo.GetCultureInfo("pl")));
+            polish["SurveyConfirmAllRowsDevelopment"]);
         Assert.Equal("Confirm all sets (development only)",
-            resources.GetString("SurveyConfirmAllRowsDevelopment", CultureInfo.GetCultureInfo("en")));
+            english["SurveyConfirmAllRowsDevelopment"]);
     }
 
     [Fact]
-    public void UnknownCulturesAreNotSilentlyMappedToAnotherTranslation()
+    public void NewLanguageCulturesUseAnExtensiblePageJsonFileName()
     {
-        Assert.Throws<NotSupportedException>(() =>
-            SurveyDataLoader.GetDataFilePath("SurveyData", "fr-FR"));
+        Assert.Equal(Path.Combine("Features", "MindColors", "Data", "mindcolors.fr.json"),
+            SurveyDataLoader.GetDataFilePath(Path.Combine("Features", "MindColors", "Data"), "fr-FR"));
     }
 
     [Fact]
-    public void UkrainianRegionalCultureUsesUkrainianSurveyData()
+    public void UkrainianRegionalCultureUsesUkrainianPageJson()
     {
-        var path = SurveyDataLoader.GetDataFilePath(Path.Combine(AppContext.BaseDirectory, "SurveyData"), "uk-UA");
+        var path = SurveyDataLoader.GetDataFilePath(
+            Path.Combine(AppContext.BaseDirectory, "Features", "MindColors", "Data"), "uk-UA");
         var definition = SurveyDataLoader.Load(path);
 
         Assert.Equal("uk", definition.Language);
@@ -444,8 +445,10 @@ public sealed class SurveyTests
     {
         return SurveyDataLoader.Load(Path.Combine(
             AppContext.BaseDirectory,
-            "SurveyData",
-            $"survey.{language}.json"));
+            "Features",
+            "MindColors",
+            "Data",
+            $"mindcolors.{language}.json"));
     }
 
     private static SurveyResult CalculateRedFirst(SurveyDefinition definition)

@@ -1,9 +1,9 @@
 @page "/survey/introduction"
 @page "/mindcolors/introduction"
 @attribute [AllowAnonymous]
+@using System.Globalization
 @using Microsoft.AspNetCore.Authorization
-@using Microsoft.Extensions.Localization
-@inject IStringLocalizer<LocalizationResource> L
+@inject SurveyDefinitionProvider DefinitionProvider
 
 <PageTitle>@L["ColorIntroductionTitle"]</PageTitle>
 
@@ -16,24 +16,41 @@
         <img class="color-introduction-hero-image" src="images/introduction-hero.png" alt="" aria-hidden="true" />
     </header>
 
-    @foreach (var color in Enum.GetValues<SurveyColor>())
+    @if (_definition is not null)
     {
-        var colorName = color.ToString().ToLowerInvariant();
-        <article class="color-portrait color-@colorName" aria-labelledby="@($"portrait-{colorName}")">
-            <div class="color-portrait-content">
-                <img src="@($"images/survey-profile-{colorName}.png")" alt="" aria-hidden="true" loading="lazy" />
-                <div>
-                    <h2 id="@($"portrait-{colorName}")">@L[$"Color{color}"]</h2>
-                    <p>@L[$"ColorIntroduction{color}Story"]</p>
+        @foreach (var color in Enum.GetValues<SurveyColor>())
+        {
+            var colorName = color.ToString().ToLowerInvariant();
+            <article class="color-portrait color-@colorName" aria-labelledby="@($"portrait-{colorName}")">
+                <div class="color-portrait-content">
+                    <img src="@($"images/survey-profile-{colorName}.png")" alt="" aria-hidden="true" loading="lazy" />
+                    <div>
+                        <h2 id="@($"portrait-{colorName}")">@_definition.ColorNames[color]</h2>
+                        <p>@_definition.ColorIntroductionStories[color]</p>
+                    </div>
                 </div>
-            </div>
-        </article>
-    }
+            </article>
+        }
 
-    <a class="app-link-button color-introduction-link" href="mindcolors">@L["ColorIntroductionQuestionnaireLink"] <span aria-hidden="true">→</span></a>
-    <div class="color-introduction-source">
-        <p>@L["ColorIntroductionBookInspiration"]</p>
-        <p class="color-introduction-citation">@L["ColorIntroductionBookAuthorYear"] <cite>@L["ColorIntroductionBookTitle"]</cite>@L["ColorIntroductionBookPublication"]</p>
-        <a class="app-link-button color-introduction-book-link" href="@L["ColorIntroductionBookUrl"]" target="_blank" rel="noopener noreferrer">@L["ColorIntroductionBookUrl"]</a>
-    </div>
+        <a class="app-link-button color-introduction-link" href="mindcolors">@L["ColorIntroductionQuestionnaireLink"] <span aria-hidden="true">→</span></a>
+        <div class="color-introduction-source">
+            <p>@_definition.BookReference!.Inspiration</p>
+            <p class="color-introduction-citation">@_definition.BookReference.AuthorYear <cite>@_definition.BookReference.Title</cite>@_definition.BookReference.Publication</p>
+            <a class="app-link-button color-introduction-book-link" href="@_definition.BookReference.Url" target="_blank" rel="noopener noreferrer">@_definition.BookReference.Url</a>
+        </div>
+    }
 </main>
+
+@code {
+    #nullable enable
+
+    private SurveyDefinition? _definition;
+    private SurveyJsonLocalizer L = null!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var culture = CultureInfo.CurrentUICulture;
+        _definition = await DefinitionProvider.LoadAsync(culture.Name);
+        L = new SurveyJsonLocalizer(_definition.PageTexts, culture);
+    }
+}

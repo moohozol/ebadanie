@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Net;
-using System.Resources;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
@@ -16,6 +15,8 @@ namespace Ebadanie.Tests;
 
 public sealed class SurveyReportPageTests
 {
+    private static SurveyDefinitionProvider ContentProvider => MindColorsTestContent.Provider;
+
     [Fact]
     public void SavedReportEntryIsAnonymousAndHasBothRoutes()
     {
@@ -37,7 +38,7 @@ public sealed class SurveyReportPageTests
         try
         {
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
-            var definition = SurveyDataLoader.Load(Path.Combine(AppContext.BaseDirectory, "SurveyData", $"survey.{language}.json"));
+            var definition = await ContentProvider.LoadAsync(language);
             var flow = new SurveyFlowState();
             flow.StartOrResume(language, definition);
             foreach (var row in definition.Rows)
@@ -49,6 +50,7 @@ public sealed class SurveyReportPageTests
             await using var services = new ServiceCollection()
                 .AddLogging()
                 .AddLocalization()
+                .AddSingleton(ContentProvider)
                 .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
                 .AddSingleton<Radzen.TooltipService>()
                 .AddSingleton(flow)
@@ -63,8 +65,7 @@ public sealed class SurveyReportPageTests
             Assert.Contains(title, html);
             Assert.Contains(resultsTitle, html);
             Assert.Contains(lead, html);
-            var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
-            Assert.Contains(resources.GetString("SurveyPercentageChart", CultureInfo.GetCultureInfo(language))!, html);
+            Assert.Contains(definition.PageTexts["SurveyPercentageChart"], html);
             Assert.Contains(interpretation, html);
             Assert.Contains(dominantTraits, html);
             Assert.Contains("class=\"app-page survey-report-page\"", html);
@@ -87,11 +88,9 @@ public sealed class SurveyReportPageTests
             Assert.Matches($"(?s)class=\"survey-score color-blue\"(?:(?!</article>).)*?<strong[^>]*>{high}</strong>", html);
             Assert.Matches($"(?s)class=\"survey-score color-yellow\"(?:(?!</article>).)*?<p[^>]*>\\s*{medium}\\s*</p>", html);
             Assert.Matches($"(?s)class=\"survey-score color-green\"(?:(?!</article>).)*?<p[^>]*>\\s*{low}\\s*</p>", html);
-            var descriptions = SurveyRecommendations.LoadDescriptions(
-                Path.Combine(AppContext.BaseDirectory, "Features", "MindColors", "Data"), definition);
             Assert.Contains(definition.Rows[0].Traits.Single(trait => trait.Color == SurveyColor.Red).Text, html);
-            Assert.Contains(descriptions["competing"]["4"], html);
-            Assert.DoesNotContain(descriptions["competing"]["3"], html);
+            Assert.Contains(definition.RecommendationDescriptions["competing"]["4"], html);
+            Assert.DoesNotContain(definition.RecommendationDescriptions["competing"]["3"], html);
         }
         finally
         {
@@ -106,7 +105,7 @@ public sealed class SurveyReportPageTests
         try
         {
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en");
-            var definition = SurveyDataLoader.Load(Path.Combine(AppContext.BaseDirectory, "SurveyData", "survey.en.json"));
+            var definition = await ContentProvider.LoadAsync("en");
             var flow = new SurveyFlowState();
             flow.StartOrResume("en", definition);
             for (var index = 0; index < definition.Rows.Count; index++)
@@ -123,6 +122,7 @@ public sealed class SurveyReportPageTests
             await using var services = new ServiceCollection()
                 .AddLogging()
                 .AddLocalization()
+                .AddSingleton(ContentProvider)
                 .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
                 .AddSingleton<Radzen.TooltipService>()
                 .AddSingleton(flow)
@@ -182,13 +182,14 @@ public sealed class SurveyReportPageTests
         try
         {
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
-            var definition = SurveyDataLoader.Load(Path.Combine(AppContext.BaseDirectory, "SurveyData", $"survey.{language}.json"));
+            var definition = await ContentProvider.LoadAsync(language);
             var flow = new SurveyFlowState();
             flow.StartOrResume(language, definition);
 
             await using var services = new ServiceCollection()
                 .AddLogging()
                 .AddLocalization()
+                .AddSingleton(ContentProvider)
                 .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
                 .AddSingleton<Radzen.TooltipService>()
                 .AddSingleton(flow)
@@ -227,6 +228,7 @@ public sealed class SurveyReportPageTests
             await using var services = new ServiceCollection()
                 .AddLogging()
                 .AddLocalization()
+                .AddSingleton(ContentProvider)
                 .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
                 .AddSingleton(new SurveyFlowState())
                 .AddSingleton<NavigationManager, TestNavigationManager>()
@@ -260,7 +262,7 @@ public sealed class SurveyReportPageTests
         try
         {
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
-            var definition = SurveyDataLoader.Load(Path.Combine(AppContext.BaseDirectory, "SurveyData", $"survey.{language}.json"));
+            var definition = await ContentProvider.LoadAsync(language);
             var flow = new SurveyFlowState();
             flow.StartOrResume(language, definition);
             for (var index = 0; index < definition.Rows.Count; index++)
@@ -276,6 +278,7 @@ public sealed class SurveyReportPageTests
             await using var services = new ServiceCollection()
                 .AddLogging()
                 .AddLocalization()
+                .AddSingleton(ContentProvider)
                 .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
                 .AddSingleton<Radzen.TooltipService>()
                 .AddSingleton(flow)
@@ -303,7 +306,7 @@ public sealed class SurveyReportPageTests
     [InlineData(SurveyColor.Green, "green")]
     public async Task RecommendationBlockUsesItsColor(SurveyColor color, string cssColor)
     {
-        var definition = SurveyDataLoader.Load(Path.Combine(AppContext.BaseDirectory, "SurveyData", "survey.pl.json"));
+        var definition = await ContentProvider.LoadAsync("pl");
         var flow = new SurveyFlowState();
         flow.StartOrResume("pl", definition);
         foreach (var row in definition.Rows)
@@ -315,6 +318,7 @@ public sealed class SurveyReportPageTests
         await using var services = new ServiceCollection()
             .AddLogging()
             .AddLocalization()
+            .AddSingleton(ContentProvider)
             .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
             .AddSingleton<Radzen.TooltipService>()
             .AddSingleton(flow)
@@ -335,7 +339,7 @@ public sealed class SurveyReportPageTests
     [InlineData(true)]
     public async Task OnlyAnUnambiguousLeaderHasAnEnlargedShape(bool tie)
     {
-        var definition = SurveyDataLoader.Load(Path.Combine(AppContext.BaseDirectory, "SurveyData", "survey.pl.json"));
+        var definition = await ContentProvider.LoadAsync("pl");
         var flow = new SurveyFlowState();
         flow.StartOrResume("pl", definition);
         for (var index = 0; index < definition.Rows.Count; index++)
@@ -355,6 +359,7 @@ public sealed class SurveyReportPageTests
         await using var services = new ServiceCollection()
             .AddLogging()
             .AddLocalization()
+            .AddSingleton(ContentProvider)
             .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
             .AddSingleton<Radzen.TooltipService>()
             .AddSingleton(flow)

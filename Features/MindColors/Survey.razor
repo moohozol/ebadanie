@@ -4,13 +4,11 @@
 @using System.Globalization
 @using Microsoft.AspNetCore.Hosting
 @using Microsoft.AspNetCore.Authorization
-@using Microsoft.Extensions.Localization
 @using Radzen.Blazor
 @inject SurveyDefinitionProvider DefinitionProvider
 @inject SurveyFlowState FlowState
 @inject IWebHostEnvironment HostEnvironment
 @inject NavigationManager Navigation
-@inject IStringLocalizer<LocalizationResource> L
 
 <PageTitle>@L["SurveyTitle"]</PageTitle>
 
@@ -137,14 +135,17 @@
 
 @code {
     private readonly List<SurveyRowState> _rows = [];
+    private SurveyJsonLocalizer L = null!;
     private SurveySession _session = null!;
     private int _confirmedCount;
     private bool IsReportAvailable => FlowState.Result is not null;
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
         var cultureName = CultureInfo.CurrentUICulture.Name;
-        FlowState.StartOrResume(cultureName, DefinitionProvider.Load(cultureName));
+        var definition = await DefinitionProvider.LoadAsync(cultureName);
+        L = new SurveyJsonLocalizer(definition.PageTexts, CultureInfo.CurrentUICulture);
+        FlowState.StartOrResume(cultureName, definition);
         _session = FlowState.Session;
         _rows.AddRange(FlowState.Definition.Rows.Select(row => new SurveyRowState(row, _session.GetAnswer(row.Id))));
         UpdateResult();

@@ -1,12 +1,12 @@
 @page "/mindcolors/report/open"
 @page "/survey/report/open"
 @attribute [AllowAnonymous]
+@using System.Globalization
 @using Microsoft.AspNetCore.Authorization
-@using Microsoft.Extensions.Localization
 @inject SurveyFlowState FlowState
+@inject SurveyDefinitionProvider DefinitionProvider
 @inject IServiceProvider Services
 @inject NavigationManager Navigation
-@inject IStringLocalizer<LocalizationResource> L
 @inject ILogger<SurveyReportOpen> Logger
 
 <PageTitle>@L["SurveyReportOpenTitle"]</PageTitle>
@@ -38,6 +38,14 @@
     private string _inputCode = "";
     private string? _error;
     private bool _loading;
+    private SurveyJsonLocalizer L = null!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var culture = CultureInfo.CurrentUICulture;
+        var definition = await DefinitionProvider.LoadAsync(culture.Name);
+        L = new SurveyJsonLocalizer(definition.PageTexts, culture);
+    }
 
     private async Task RestoreReport()
     {
