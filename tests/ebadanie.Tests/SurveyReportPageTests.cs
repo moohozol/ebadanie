@@ -106,6 +106,18 @@ public sealed class SurveyReportPageTests
     }
 
     [Theory]
+    [InlineData(SurveyColor.Red, "#fc9e8b")]
+    [InlineData(SurveyColor.Blue, "#92b2fb")]
+    [InlineData(SurveyColor.Yellow, "#fdd37d")]
+    [InlineData(SurveyColor.Green, "#8cc8b2")]
+    public void ChartColorsMatchPdfBarColors(SurveyColor color, string expected)
+    {
+        var (red, green, blue) = SurveyColorPalette.GetBarColor(color);
+        Assert.Equal(expected, SurveyColorPalette.GetBarColorHex(color));
+        Assert.Equal(expected, $"#{red:x2}{green:x2}{blue:x2}");
+    }
+
+    [Theory]
     [InlineData("pl", "Skopiuj link do raportu")]
     [InlineData("en", "Copy link to the report")]
     [InlineData("uk", "Скопіювати посилання на звіт")]

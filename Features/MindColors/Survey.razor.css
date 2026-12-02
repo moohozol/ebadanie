@@ -271,7 +271,7 @@
 
 .survey-move-button:focus-visible,
 .survey-confirm-button:focus-visible {
-    outline: 3px solid var(--rz-primary, #0969da);
+    outline: 3px solid var(--app-focus-ring, #4d68a2);
     outline-offset: 2px;
 }
 

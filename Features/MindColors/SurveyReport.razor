@@ -137,7 +137,7 @@
                 <h3 id="survey-percentage-chart-title">@L["SurveyPercentageChart"]</h3>
                 <div class="survey-chart-visual" aria-hidden="true">
                     <RadzenChart Style="height: 260px; width: 100%">
-                        <RadzenBarSeries Data="@_chartScores" CategoryProperty="Label" ValueProperty="Percentage" Fills="@_chartFills">
+                        <RadzenBarSeries Data="@_chartScores" CategoryProperty="Label" ValueProperty="Percentage" Fills="@_chartFills" Stroke="var(--app-chart-outline)" StrokeWidth="1">
                             <RadzenSeriesDataLabels Visible="true" FormatString="{0:0}%" />
                         </RadzenBarSeries>
                         <RadzenBarOptions Radius="6" />
@@ -421,14 +421,7 @@
         return percentage.ToString("0", _reportCulture ?? CultureInfo.CurrentCulture);
     }
 
-    private static string GetChartColor(SurveyColor color) => color switch
-    {
-        SurveyColor.Red => "#e86b74",
-        SurveyColor.Blue => "#5d96e8",
-        SurveyColor.Yellow => "#e8b448",
-        SurveyColor.Green => "#67b58e",
-        _ => throw new ArgumentOutOfRangeException(nameof(color))
-    };
+    private static string GetChartColor(SurveyColor color) => SurveyColorPalette.GetBarColorHex(color);
 
     private sealed record ChartScore(string Label, double Percentage);
 

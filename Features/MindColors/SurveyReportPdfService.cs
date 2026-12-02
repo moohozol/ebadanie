@@ -476,14 +476,11 @@ public sealed class SurveyReportPdfService
     }
 
     // Median colors sampled from the centers of the four dots in report-hero.png.
-    private static DocColor GetColor(SurveyColor color) => color switch
+    private static DocColor GetColor(SurveyColor color)
     {
-        SurveyColor.Red => DocColor.FromRgb(252, 158, 139),
-        SurveyColor.Blue => DocColor.FromRgb(146, 178, 251),
-        SurveyColor.Yellow => DocColor.FromRgb(253, 211, 125),
-        SurveyColor.Green => DocColor.FromRgb(140, 200, 178),
-        _ => throw new ArgumentOutOfRangeException(nameof(color))
-    };
+        var (red, green, blue) = SurveyColorPalette.GetBarColor(color);
+        return DocColor.FromRgb(red, green, blue);
+    }
 
     private static DocColor GetHeadingColor(SurveyColor color) => color switch
     {

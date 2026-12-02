@@ -80,7 +80,7 @@
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 50%;
-    color: var(--rz-primary, #0969da);
+    color: var(--app-brand-foreground, #34528c);
     background: var(--app-brand-subtle, #eaf3fc);
 }
 
@@ -106,7 +106,7 @@
 }
 
 .about-person-card .about-person-role {
-    color: var(--app-brand-background, var(--rz-primary, #0078d4));
+    color: var(--app-brand-foreground, #34528c);
     font-weight: 650;
 }
 
@@ -151,7 +151,7 @@
 
 .about-pets-copy .about-pets-names {
     margin-top: 0.75rem;
-    color: var(--app-brand-background, var(--rz-primary, #0078d4));
+    color: var(--app-brand-foreground, #34528c);
     font-weight: 650;
     overflow-wrap: anywhere;
 }

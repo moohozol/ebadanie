@@ -38,7 +38,7 @@
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 50%;
-    color: var(--rz-primary, #0969da);
+    color: var(--app-brand-foreground, #34528c);
     background: var(--app-brand-subtle, #eaf3fc);
     font-size: 1.15rem;
 }
