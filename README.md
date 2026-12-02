@@ -4,11 +4,9 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 
 ## Funkcje
 
-- Logowanie, rejestracja, potwierdzanie adresu e-mail, weryfikacja kodem, reset hasła i profil użytkownika.
-- Zarządzanie użytkownikami i rolami z użyciem ASP.NET Core Identity i lokalnie SQL Server Express LocalDB.
-- Endpointy OData dla użytkowników i ról; migracje są automatyczne lokalnie, a poza Development wykonywane osobno.
-- Interfejs po polsku (domyślnie), angielsku i ukraińsku, z przełącznikiem języka także na ekranie logowania. Tłumaczenia angielskie i ukraińskie są robocze.
-- Walidacja danych użytkownika i roli przez FluentValidation.
+- Opcjonalne logowanie członków jednej organizacji przez Microsoft Entra ID; role aplikacji pochodzą z tokenu. Dotychczasowe formularze kont lokalnych oraz zarządzanie lokalnymi użytkownikami i rolami są wyłączone.
+- Istniejące tabele Identity pozostają w SQL Server; migracje są automatyczne lokalnie, a poza Development wykonywane osobno.
+- Interfejs po polsku (domyślnie), angielsku i ukraińsku. Tłumaczenia angielskie i ukraińskie są robocze.
 - Logowanie Serilog do konsoli oraz ujednolicony format błędów API `Result<T>`.
 - Eksport arkuszy Excel przez Open XML SDK. MiniExcel i QuestPDF są dodane jako zależności, ale ich funkcje eksportu nie są jeszcze podłączone do aplikacji.
 - Anonimowy kwestionariusz kolorów osobowości: raport pozostaje w sesji, chyba że użytkownik zdecyduje się go zapisać. Zapisany raport można otworzyć kodem dostępu lub kodem QR przez rok.
@@ -27,7 +25,7 @@ Aktualne instrukcje dodatkowe, w tym wdrażanie Azure i konfiguracja poczty, zna
 
 1. Utwórz nowe repozytorium na bazie `ebadanie` (*Use this template* na GitHubie lub klon bez historii poprzednich zmian i podpięcie nowego `origin`).
 2. Zmień nazwę solucji, pliku `.csproj` oraz głównej przestrzeni nazw (`Ebadanie` $\rightarrow$ nazwa nowego projektu). Nazwy w `Features/MindColors` dotyczą odrębnego modułu i zmieniaj je tylko wtedy, gdy zmieniasz nazwę tego modułu.
-3. Zaktualizuj konfigurację wspólnego połączenia SQL Server (`ConnectionStrings:Ebadanie`, ustawiane poza repozytorium) oraz skonfiguruj sekrety (`Smtp__Password`).
+3. Zaktualizuj konfigurację wspólnego połączenia SQL Server (`ConnectionStrings:Ebadanie`, ustawiane poza repozytorium) oraz wymagane sekrety raportów i Entra.
 4. Jeśli zmieniasz schemat bazy danych, wygeneruj nową migrację EF Core.
 5. Dodaj pierwszy dedykowany pion funkcjonalny w `Features/[NazwaModulu]/` oraz opisz domenę nowego projektu w tym pliku `README.md` (i opcjonalnie w `.github/copilot-instructions.md`).
 
@@ -43,9 +41,9 @@ Kod backendu jest organizowany według **Vertical Slice Architecture**: każdy o
 - Polskie opisy cech dla ocen 4 i 3 pochodzą z arkusza „Opis”; tłumaczenia angielskie i ukraińskie są robocze. Dane i tłumaczenia stron MindColors są ładowane wyłącznie z JSON, bez tabel ani zapytań do bazy treści. `.resx` pozostaje źródłem tekstów pozostałej części aplikacji.
 - Pozostałe obszary to `Account`, `Culture`, `Exports`, `Reports` i `Uploads`.
 - Nowe funkcjonalności biznesowe dodawaj jako osobne podfoldery w `Features/` zamiast rozbudowywać generyczne warstwy serwisów/repozytoriów.
-- Dostęp do stron jest określany per komponent: strona główna i kwestionariusz kolorów są anonimowe, a strony zarządzania użytkownikami i rolami zachowują `[Authorize]`. `Components/Routes.razor` egzekwuje te metadane przez `AuthorizeRouteView`.
+- Obecne strony i kwestionariusz są dostępne anonimowo. Zasoby wymagające logowania oraz konkretne role zostaną ustalone później; `Components/Routes.razor` obsługuje metadane autoryzacji przyszłych komponentów.
 - Nieoczekiwane błędy interfejsu i żądań HTTP są logowane, a użytkownik widzi ogólny komunikat bez danych technicznych; nieoczekiwane błędy interakcji Blazor zastępują menu ekranem błędu. Błąd startu bazy przed uruchomieniem serwera jest dostępny wyłącznie w logach procesu, ponieważ aplikacja nie nasłuchuje jeszcze żądań. Błędy po rozpoczęciu odpowiedzi HTTP nie mogą zmienić jej statusu.
-- Modele, konteksty EF Core, lokalizacja i infrastruktura pozostają współdzielonymi elementami aplikacji. Trasy HTTP/OData i kontrakty API pozostają bez zmian.
+- Modele, konteksty EF Core, lokalizacja i infrastruktura pozostają współdzielonymi elementami aplikacji. Lokalne endpointy kont i OData użytkowników oraz ról nie są dostępne.
 
 ## Wymagania
 
@@ -78,12 +76,31 @@ Ustawienia aplikacji znajdują się w `appsettings.json`, `appsettings.Developme
 | `Database:ResetOnStartup`, `Database:ResetTarget` | W Development dropuje i tworzy od nowa tylko dwie jawnie dozwolone bazy LocalDB; poza Development tylko w `Test`, po jawnym włączeniu i potwierdzeniu dokładnego celu `ebadanie`. Tworzy bazę przez `master`; produkcja odrzuca reset, a inne bazy na serwerze pozostają nietknięte. |
 | `EbadanieStorage:EncryptionKey` | Stały, tajny klucz Base64 o długości 32 bajtów, skonfigurowany poza repozytorium. Obsługiwana jest też starsza nazwa `ReportStorage:EncryptionKey`. Jego utrata lub zastąpienie uniemożliwia odczyt zapisanych raportów. |
 | `ReportStorage:PublicBaseUrl` | Publiczny bazowy adres HTTPS zakończony `/`, wymagany poza Development przed zapisem raportu oraz do tworzenia linku i QR; w Development domyślnie bieżący adres aplikacji. |
-| `Smtp:Host`, `Smtp:Port`, `Smtp:Ssl`, `Smtp:User`, `Smtp:Password` | Wysyłka potwierdzeń rejestracji i wiadomości do resetowania hasła. Wartości w repozytorium są przykładowe; skonfiguruj właściwe dane poza repozytorium, np. przez User Secrets lub zmienne środowiskowe (`Smtp__Password`). |
+| `AzureAd:TenantId`, `AzureAd:ClientId`, `AzureAd:ClientSecret` | Identyfikatory jednej dzierżawy i osobnej rejestracji logowania oraz jej sekret, przechowywany poza repozytorium. Bez kompletnej konfiguracji strony publiczne działają, a próba logowania zwraca 503. |
 | `ContactSmtp:TenantId`, `ContactSmtp:ClientId`, `ContactSmtp:ManagedIdentityClientId`, `ContactSmtp:Mailbox` | Formularz kontaktowy: identyfikatory dzierżawy, aplikacji Entra i przypisanej tożsamości zarządzanej oraz główny adres skrzynki nadawczej Exchange Online. Brak lub błąd konfiguracji uniemożliwia wysyłkę. |
 | `Serilog` | Poziomy logowania, wzbogacanie kontekstem i wyjście do konsoli. |
 | `QuestPDF:License` | Typ licencji ustawiany przy starcie aplikacji; obecnie `Community`. |
 
 Nowe klucze tłumaczeń interfejsu pozostałych części aplikacji dodawaj do `LocalizationResource.resx` (angielski), `LocalizationResource.pl.resx` (polski) i `LocalizationResource.uk.resx` (ukraiński). Cała treść stron MindColors należy do ich JSON. Teksty wbudowanych kontrolek Radzen znajdują się w `ApplicationRadzenLocalizer.cs`.
+
+### Logowanie Microsoft Entra
+
+Utwórz **oddzielną** rejestrację aplikacji webowej w jednej dzierżawie organizacji, inną niż rejestracje dla GitHub Actions i poczty. W ustawieniach tokenów dodaj opcjonalne żądanie `acct` do **ID token**: tylko `acct=0` oraz `tid` zgodne ze skonfigurowaną dzierżawą pozwalają na logowanie; goście (`acct=1`) i tokeny bez tego żądania są odrzucane. Single tenant sam w sobie nie wyklucza gości B2B. Role aplikacji i ich przypisania definiuje administrator Entra po ustaleniu uprawnień; nie są potrzebne uprawnienia Microsoft Graph. Aplikacja używa kodu autoryzacji i PKCE, weryfikuje podpis, wystawcę oraz odbiorcę, a tokenów nie zapisuje w cookie.
+
+Dodaj jako **Web redirect URI** dokładne adresy używanych profili:
+
+- `https://localhost:5001/signin-oidc` (profil projektu);
+- `https://localhost:44395/signin-oidc` (IIS Express, jeśli używany);
+- `https://ebadanie-gmhzbhdkambfg5a9.polandcentral-01.azurewebsites.net/signin-oidc` (tymczasowy App Service);
+- `https://ebadanie.com/signin-oidc` (po potwierdzeniu DNS, przypisania domeny i certyfikatu HTTPS w App Service).
+
+W tej samej platformie Web dodaj także odpowiadający każdemu używanemu adresowi URI wylogowania `/signout-callback-oidc` (np. `https://localhost:5001/signout-callback-oidc` i `https://ebadanie.com/signout-callback-oidc`); Entra wymaga zarejestrowania adresu powrotu po wylogowaniu.
+
+Lokalnie ustaw `AzureAd:TenantId`, `AzureAd:ClientId` i `AzureAd:ClientSecret` w User Secrets; w Azure odpowiednio `AzureAd__TenantId`, `AzureAd__ClientId` i `AzureAd__ClientSecret`, najlepiej jako referencję Key Vault dla sekretu. Nie wklejaj sekretu do repozytorium, logów ani czatu; zarządzaj jego wygaśnięciem i wymianą. Sama rejestracja lub zakup domeny nie oznacza, że binding domeny i certyfikat są skonfigurowane. Żadne ustawienia Azure ani Entra nie zostały zmienione.
+
+Sesja cookie trwa maksymalnie godzinę bez automatycznego przedłużania; aktywne obwody Blazor sprawdzają jej wygaśnięcie co minutę. Zmiana roli lub członkostwa w Entra nie unieważnia sesji natychmiast. Wylogowanie usuwa cookie w przeglądarce; przechwycone wcześniej cookie może działać do końca ważności. Klucze ASP.NET Core Data Protection chronią cookie i stan logowania; aplikacja nie konfiguruje ich trwałego współdzielenia. Według dokumentacji Microsoft domyślny magazyn App Service jest współdzielony w slocie, ale klucze nie są szyfrowane w spoczynku. Przed wdrożeniem sprawdź faktyczną trwałość i zabezpieczenie kluczy oraz tę samą nazwę aplikacji przy wielu instancjach. Utrata lub rozbieżność kluczy może wylogować użytkowników albo przerwać logowanie po restarcie/przełączeniu instancji. Nie używaj klucza raportów do Data Protection. Syntetyczne testy nie zastępują logowania na rzeczywistym tenancie po konfiguracji.
+
+[Opcjonalne żądania tokenu](https://learn.microsoft.com/en-us/entra/identity-platform/optional-claims-reference) · [Role aplikacji](https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-app-roles-in-apps) · [Data Protection w Azure](https://learn.microsoft.com/en-us/aspnet/core/security/data-protection/configuration/overview).
 
 ### Treść stron MindColors
 
@@ -151,6 +168,8 @@ User Secrets nie szyfruje danych i służy wyłącznie do lokalnego programowani
 W Azure skonfiguruj wspólne połączenie do trwałej bazy SQL Server i stabilny klucz raportów zabezpieczony np. odwołaniem do Azure Key Vault. Ogranicz dostęp do bazy, klucza oraz kopii; przed wdrożeniem sprawdź migracje, uprawnienia, odzyskiwanie i koszty. Ustawienia App Service nie są zmieniane przez workflow wdrożeniowy.
 
 ### Przygotowanie Azure SQL i klucza raportów
+
+Poniższa procedura opisuje również historyczne uprawnienia lokalnego Identity. Od wersji 1.0.5 lokalne logowanie i zarządzanie kontami są wyłączone; przed nadaniem lub usunięciem jakichkolwiek uprawnień zweryfikuj aktualne użycie oraz uzgodnij osobną procedurę. Nie zmieniaj uprawnień istniejącej bazy automatycznie.
 
 Poniższa procedura dotyczy nowej bazy `ebadanie`, współdzielonej przez Identity i raporty, także jeśli wykonano już w niej pierwsze migracje i istnieje `dbo.Reports`. Nie przenosi użytkowników ani ról z dotychczasowej bazy. Przed migracją sprawdź istniejący schemat, historię migracji i kopię zapasową. Przeniesienie tabeli wymaga skoordynowania z wdrożeniem: stara wersja aplikacji korzysta z `dbo.Reports`, nowa z `MindColors.Reports`, więc w czasie przejścia zapis i odczyt raportów mogą być niedostępne. Ustawienia App Service mogą spowodować restart; nie zmieniaj ich ani nie wdrażaj przed uzgodnieniem terminu.
 
@@ -232,14 +251,15 @@ Poniższa tabela obejmuje bezpośrednie zależności z `ebadanie.csproj`.
 | Biblioteka | Wersja zadeklarowana (rozwiązana obecnie) | Zastosowanie | Licencja upstream |
 |---|---|---|---|
 | `Azure.Identity` | `1.18.0` | Pobieranie tokenu aplikacji przez federowaną tożsamość zarządzaną. | [MIT](https://github.com/Azure/azure-sdk-for-net/blob/main/LICENSE.txt) |
+| `Microsoft.Identity.Web` | `4.18.0` | Logowanie OpenID Connect przez Microsoft Entra ID. | [MIT](https://github.com/AzureAD/microsoft-identity-web/blob/master/LICENSE) |
 | `Microsoft.Data.SqlClient`, `Microsoft.Data.SqlClient.Extensions.Azure` | `7.1.1` | Połączenie SQL Server i uwierzytelnianie Microsoft Entra, w tym managed identity. | [MIT](https://github.com/dotnet/SqlClient/blob/main/LICENSE) |
 | `MailKit` | `5.0.0` | SMTP z STARTTLS i OAuth2; korzysta z MimeKit.Core. | [MIT](https://github.com/jstedfast/MailKit/blob/master/LICENSE) |
 | `Radzen.Blazor` | `*` (`13.3.0`) | Komponenty interfejsu i lokalizacja kontrolek Radzen. | [MIT](https://opensource.org/license/mit) |
 | `DocumentFormat.OpenXml` | `2.20.0` | Tworzenie eksportów Excel w `ExportController`. | [MIT](https://opensource.org/license/mit) |
 | `Microsoft.EntityFrameworkCore`, `Microsoft.EntityFrameworkCore.SqlServer`, `Microsoft.EntityFrameworkCore.Design` | `11.*-*` (`11.0.0`) | ORM, SQL Server i narzędzia projektowe/migracje. | [MIT](https://opensource.org/license/mit) |
 | `QRCoder` | `1.7.0` | Lokalne generowanie kodów QR. | [MIT](https://github.com/codebude/QRCoder/blob/master/LICENSE.txt) |
-| `Microsoft.AspNetCore.Identity.EntityFrameworkCore`, `Microsoft.AspNetCore.HeaderPropagation` | `11.*-*` (`11.0.0`) | Tożsamość użytkowników i przekazywanie nagłówka cookie. | [MIT](https://opensource.org/license/mit) |
-| `Microsoft.AspNetCore.OData` | `9.*-*` (`9.5.0`) | Endpointy OData dla użytkowników i ról. | [MIT](https://opensource.org/license/mit) |
+| `Microsoft.AspNetCore.Identity.EntityFrameworkCore`, `Microsoft.AspNetCore.HeaderPropagation` | `11.*-*` (`11.0.0`) | Zachowany schemat Identity i przekazywanie nagłówka cookie. | [MIT](https://opensource.org/license/mit) |
+| `Microsoft.AspNetCore.OData` | `9.*-*` (`9.5.0`) | Zachowana infrastruktura OData; endpointy lokalnych użytkowników i ról są wyłączone. | [MIT](https://opensource.org/license/mit) |
 | `FluentValidation`, `FluentValidation.DependencyInjectionExtensions` | `12.2.0` | Reguły walidacji oraz rejestracja walidatorów w DI. | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | `Serilog.AspNetCore` | `11.0.0` | Integracja Serilog z hostem ASP.NET Core. | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | `Serilog.Sinks.Console` | `6.1.1` | Zapis logów Serilog do konsoli. | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |

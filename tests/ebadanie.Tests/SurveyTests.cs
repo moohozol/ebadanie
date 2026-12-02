@@ -524,13 +524,15 @@ public sealed class SurveyTests
     }
 
     [Fact]
-    public void HomeAndColorSurveyAreAnonymousWhileIdentityManagementRemainsProtected()
+    public void HomeAndColorSurveyAreAnonymousWhileLocalIdentityManagementIsNotRoutable()
     {
         Assert.NotNull(typeof(Ebadanie.Components.Pages.Index).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
         Assert.NotNull(typeof(Ebadanie.Features.MindColors.Survey).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
         Assert.NotNull(typeof(Ebadanie.Features.MindColors.SurveyReport).GetCustomAttributes(typeof(AllowAnonymousAttribute), true).SingleOrDefault());
-        Assert.NotNull(typeof(Ebadanie.Components.Pages.ApplicationUsers).GetCustomAttributes(typeof(AuthorizeAttribute), true).SingleOrDefault());
-        Assert.NotNull(typeof(Ebadanie.Components.Pages.ApplicationRoles).GetCustomAttributes(typeof(AuthorizeAttribute), true).SingleOrDefault());
+        Assert.Empty(typeof(Ebadanie.Components.Pages.ApplicationUsers).GetCustomAttributes(typeof(Microsoft.AspNetCore.Components.RouteAttribute), true));
+        Assert.Empty(typeof(Ebadanie.Components.Pages.ApplicationRoles).GetCustomAttributes(typeof(Microsoft.AspNetCore.Components.RouteAttribute), true));
+        Assert.True(Attribute.IsDefined(typeof(Ebadanie.Features.Identity.Users.ApplicationUsersController), typeof(Microsoft.AspNetCore.Mvc.NonControllerAttribute)));
+        Assert.True(Attribute.IsDefined(typeof(Ebadanie.Features.Identity.Roles.ApplicationRolesController), typeof(Microsoft.AspNetCore.Mvc.NonControllerAttribute)));
     }
 
     private static MindColorsPageContent LoadPage(string language)

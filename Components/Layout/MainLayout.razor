@@ -13,19 +13,18 @@
                 <RadzenStack AlignItems="AlignItems.Center" Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem" class="rz-px-2">
                     <CulturePicker />
                     <RadzenAppearanceToggle />
-                    <RadzenProfileMenu Visible="@Security.IsAuthenticated()" Click="@ProfileMenuClick">
-                        <ChildContent>
-
-                            <RadzenProfileMenuItem Path="profile" Icon="settings" Text="@(L["Profile"])" />
-                            <RadzenProfileMenuItem Path="application-users" Icon="person" Text="@(L["Users"])" />
-                            <RadzenProfileMenuItem Path="application-roles" Icon="security" Text="@(L["Roles"])" />
-                            <RadzenProfileMenuItem Text="@(L["Logout"])" Value="Logout" Icon="power_settings_new" />
-                        </ChildContent>
-                        <Template>
-                            @Security.User?.Name
-                            <RadzenGravatar Email="@Security.User?.Name" />
-                        </Template>
-                    </RadzenProfileMenu>
+                    <AuthorizeView>
+                        <Authorized Context="authState">
+                            <span>@authState.User.Identity?.Name</span>
+                            <form method="post" action="Account/Logout">
+                                <AntiforgeryToken />
+                                <button type="submit" class="app-link-button">@L["Logout"]</button>
+                            </form>
+                        </Authorized>
+                        <NotAuthorized>
+                            <a class="app-link-button" href="Account/Login">@L["SignIn"]</a>
+                        </NotAuthorized>
+                    </AuthorizeView>
                 </RadzenStack>
             </RadzenColumn>
         </RadzenRow>

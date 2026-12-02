@@ -16,6 +16,7 @@ using Ebadanie.Middleware;
 using Ebadanie.Features.Contact;
 using Ebadanie.Features.Mail;
 using Ebadanie.Features.MindColors;
+using Ebadanie.Features.Account;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddJsonFile("application.json", optional: false, reloadOnChange: true);
@@ -70,11 +71,11 @@ void ConfigureApplicationDatabase(DbContextOptionsBuilder options) =>
 builder.Services.AddDbContext<Ebadanie.Data.EbadanieContext>(ConfigureApplicationDatabase);
 builder.Services.AddHttpClient("Ebadanie").ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { UseCookies = false }).AddHeaderPropagation(o => o.Headers.Add("Cookie"));
 builder.Services.AddHeaderPropagation(o => o.Headers.Add("Cookie"));
-builder.Services.AddAuthentication();
+builder.Services.AddEntraAuthentication(builder.Configuration);
 builder.Services.AddAuthorization();
+builder.Services.AddScoped<AuthenticationStateProvider, EntraAuthenticationStateProvider>();
 builder.Services.AddScoped<Ebadanie.SecurityService>();
 builder.Services.AddDbContext<ApplicationIdentityDbContext>(ConfigureApplicationDatabase);
-builder.Services.AddIdentity<ApplicationUser, ApplicationRole>().AddEntityFrameworkStores<ApplicationIdentityDbContext>().AddDefaultTokenProviders();
 builder.Services.AddHostedService<ApplicationDatabaseStartupService>();
 builder.Services.AddControllers().AddOData(o =>
 {
@@ -86,7 +87,6 @@ builder.Services.AddControllers().AddOData(o =>
     oDataBuilder.EntitySet<ApplicationRole>("ApplicationRoles");
     o.AddRouteComponents("odata/Identity", oDataBuilder.GetEdmModel()).Count().Filter().OrderBy().Expand().Select().SetMaxTop(null).TimeZone = TimeZoneInfo.Utc;
 });
-builder.Services.AddScoped<AuthenticationStateProvider, Ebadanie.ApplicationAuthenticationStateProvider>();
 await using var app = builder.Build();
 var forwardingOptions = new ForwardedHeadersOptions()
 {

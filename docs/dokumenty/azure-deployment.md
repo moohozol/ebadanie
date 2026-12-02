@@ -36,6 +36,12 @@ Użytkownik wskazał następujące nazwy ustawień dla `ebadanie`; poniżej nie 
 
 `ReportStorage__EncryptionKey` jest nadal obsługiwaną starszą nazwą klucza i pozostaje obecnie bez zmian. Przy następnym dużym refaktorze zaplanowano ujednolicenie nazwy na `EbadanieStorage__EncryptionKey` w kodzie, konfiguracji i dokumentacji. Zmiana wymaga zachowania tej samej referencji Key Vault i wartości sekretu, bez generowania nowego klucza ani jego rotacji. Jeżeli skonfigurowano obie nazwy, ich wartości muszą być identyczne. Nie zmieniaj ustawień Azure bez osobnej procedury.
 
+### Logowanie użytkowników Entra
+
+Począwszy od wersji 1.0.5 logowanie wymaga **osobnej** rejestracji webowej w Entra, niezwiązanej z rejestracją GitHub Actions ani poczty. Procedura, URI przekierowania (w tym planowane `https://ebadanie.com/signin-oidc`), wymagany claim `acct` i ograniczenia sesji znajdują się w [README](../../README.md#logowanie-microsoft-entra). Docelowa domena wymaga osobnego potwierdzenia DNS, bindingu i certyfikatu App Service.
+
+Przed wdrożeniem administrator ustawia `AzureAd__TenantId`, `AzureAd__ClientId` i `AzureAd__ClientSecret`; sekret powinien być referencją do Key Vault. Sprawdź bezpieczną trwałość oraz współdzielenie i szyfrowanie kluczy Data Protection odpowiednio do liczby instancji. Bez konfiguracji logowanie jest niedostępne, ale obecne strony pozostają publiczne. Po osobno uzgodnionym wdrożeniu sprawdź logowanie członka, odmowę gościa, role, wylogowanie i działanie po restarcie. Rzeczywista rejestracja, ustawienia Azure i działanie na tenancie nie zostały zweryfikowane.
+
 ## 1. Sprawdź aplikację w Azure Portal
 
 1. Otwórz [Portal Azure (Azure Portal)](https://portal.azure.com). W wyszukiwarce portalu wpisz `ebadanie`; otwórz zasób typu **App Service** (polska nazwa listy **App Services** może być wyświetlana jako **Usługi App Service** — to przybliżony odpowiednik).

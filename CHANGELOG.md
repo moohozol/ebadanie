@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.5 - 2026-12-02
+
+- Zastąpiono lokalne logowanie formularzowe logowaniem członków jednej organizacji przez Microsoft Entra ID i odczytem ról aplikacji z tokenu.
+- Wyłączono lokalne formularze kont oraz endpointy i ekrany zarządzania użytkownikami i rolami; dane Identity w bazie pozostają bez zmian.
+- Pozostawiono strony i ankietę publiczne; zasoby chronione zostaną określone później.
+
 ## 1.0.4 - 2026-12-02
 
 - Skrócono etykietę developerskiego przycisku potwierdzania zestawów.
