@@ -295,6 +295,47 @@ a:focus {
     outline-offset: 3px;
 }
 
+.header-actions {
+    min-width: 0;
+    padding-inline: 1rem;
+}
+
+.header-user-name {
+    min-width: 0;
+    max-width: 12rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.header-auth-form {
+    display: flex;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.header-auth-button {
+    position: relative;
+    flex-shrink: 0;
+    min-height: var(--rz-input-height, 2.25rem);
+    height: var(--rz-input-height, 2.25rem);
+    padding: 0.35rem 0.65rem;
+    border: 0;
+    box-shadow: none;
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+.header-auth-button::after {
+    content: "";
+    position: absolute;
+    inset: -0.25rem 0;
+}
+
 .rz-layout {
     background-color: transparent;
 }
@@ -342,6 +383,12 @@ a:focus {
     border-radius: var(--app-radius-card);
     background: linear-gradient(135deg, var(--app-brand-subtle), var(--app-neutral-background-1));
     box-shadow: 0 6px 18px rgb(15 23 42 / 5%);
+    text-decoration: none;
+}
+
+.sidebar-brand:focus-visible {
+    outline: 3px solid var(--app-focus-ring, #0078d4);
+    outline-offset: 3px;
 }
 
 .sidebar-brand-icon {
@@ -663,6 +710,10 @@ textarea:focus-visible {
 }
 
 @media (max-width: 640px) {
+    .header-actions {
+        padding-inline: 0.75rem;
+    }
+
     .sidebar-brand {
         margin: 0.55rem;
         padding: 0.75rem;
@@ -670,6 +721,26 @@ textarea:focus-visible {
 
     .rz-panel-menu .rz-navigation-item-link {
         margin-inline: 0.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-actions {
+        flex-wrap: wrap !important;
+        row-gap: 0 !important;
+        padding-block: 0.25rem;
+    }
+
+    .header-actions .rz-dropdown {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .header-user-name {
+        order: 1;
+        flex-basis: 100%;
+        max-width: 100%;
+        text-align: right;
     }
 }
 

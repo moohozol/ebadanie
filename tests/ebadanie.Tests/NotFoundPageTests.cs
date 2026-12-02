@@ -52,6 +52,41 @@ public sealed class NotFoundPageTests
         Assert.True(Attribute.IsDefined(typeof(NotFoundPage), typeof(AllowAnonymousAttribute)));
     }
 
+    [Fact]
+    public async Task ProductionWithoutKeyVaultConfigurationFailsBeforeServingRequests()
+    {
+        var startInfo = new ProcessStartInfo("dotnet")
+        {
+            WorkingDirectory = AppContext.BaseDirectory,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        };
+        startInfo.ArgumentList.Add(typeof(NotFoundPage).Assembly.Location);
+        startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = "Production";
+        startInfo.Environment["DataProtection__KeyVaultKeyUri"] = "";
+        startInfo.Environment["Database__ResetOnStartup"] = "false";
+        startInfo.Environment["Database__AutoMigrate"] = "false";
+        using var process = Process.Start(startInfo)!;
+        var output = process.StandardOutput.ReadToEndAsync();
+        var errors = process.StandardError.ReadToEndAsync();
+        try
+        {
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+            await process.WaitForExitAsync(timeout.Token);
+            Assert.NotEqual(0, process.ExitCode);
+            Assert.Contains("DataProtection:KeyVaultKeyUri", await errors);
+        }
+        finally
+        {
+            if (!process.HasExited)
+                process.Kill(entireProcessTree: true);
+            await process.WaitForExitAsync();
+            await Task.WhenAll(output, errors);
+        }
+    }
+
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
@@ -74,11 +109,14 @@ public sealed class NotFoundPageTests
         startInfo.ArgumentList.Add(typeof(NotFoundPage).Assembly.Location);
         startInfo.ArgumentList.Add("--urls");
         startInfo.ArgumentList.Add($"http://127.0.0.1:{port}");
-        startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = autoMigrate ? "Development" : "Production";
+        startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = "Development";
         startInfo.Environment["Database__Provider"] = "SqlServer";
         startInfo.Environment["Database__AutoMigrate"] = autoMigrate.ToString();
         startInfo.Environment["Database__ResetOnStartup"] = "false";
         startInfo.Environment["ConnectionStrings__Ebadanie"] = database.ConnectionString;
+        startInfo.Environment["AzureAd__TenantId"] = "";
+        startInfo.Environment["AzureAd__ClientId"] = "";
+        startInfo.Environment["AzureAd__ClientSecret"] = "";
 
         using var server = Process.Start(startInfo)!;
         var output = server.StandardOutput.ReadToEndAsync();
@@ -127,34 +165,25 @@ public sealed class NotFoundPageTests
             Assert.Equal(HttpStatusCode.InternalServerError, error.StatusCode);
             Assert.Contains("class=\"app-page error-page\"", errorHtml);
             Assert.DoesNotContain("sidebar-navigation", errorHtml);
-            if (!autoMigrate)
+            using (var loginRequest = new HttpRequestMessage(HttpMethod.Post, "/Account/Login")
             {
-                using var form = new FormUrlEncodedContent(new Dictionary<string, string>
-                {
-                    ["userName"] = "test-user"
-                });
-                using var failure = await client.PostAsync("/Account/ResetPassword", form, timeout.Token);
-                var failureBody = await failure.Content.ReadAsStringAsync(timeout.Token);
-                Assert.Equal(HttpStatusCode.InternalServerError, failure.StatusCode);
-                Assert.Contains("An unexpected error occurred.", failureBody);
-                Assert.DoesNotContain("AspNetUsers", failureBody);
-                Assert.DoesNotContain("SqlException", failureBody);
-                using var loginRequest = new HttpRequestMessage(HttpMethod.Post, "/Account/Login")
-                {
-                    Content = new FormUrlEncodedContent(new Dictionary<string, string>
-                    {
-                        ["userName"] = "test-user",
-                        ["password"] = "not-a-real-password"
-                    })
-                };
-                loginRequest.Headers.Accept.ParseAdd("text/html");
-                using var loginFailure = await client.SendAsync(loginRequest, timeout.Token);
-                var loginHtml = WebUtility.HtmlDecode(await loginFailure.Content.ReadAsStringAsync(timeout.Token));
-                Assert.Equal(HttpStatusCode.InternalServerError, loginFailure.StatusCode);
-                Assert.Contains("class=\"app-page error-page\"", loginHtml);
-                Assert.DoesNotContain("sidebar-navigation", loginHtml);
-                Assert.DoesNotContain("AspNetUsers", loginHtml);
+                Content = new StringContent("{\"userName\":\"admin\",\"password\":\"admin\"}", System.Text.Encoding.UTF8, "application/json")
+            })
+            {
+                using var rejected = await client.SendAsync(loginRequest, timeout.Token);
+                Assert.Contains(rejected.StatusCode, new[] { HttpStatusCode.BadRequest, HttpStatusCode.NotFound, HttpStatusCode.MethodNotAllowed });
+                Assert.DoesNotContain(rejected.Headers, header => header.Key.Equals("Set-Cookie", StringComparison.OrdinalIgnoreCase) && header.Value.Any(value => value.StartsWith(".AspNetCore.Cookies=", StringComparison.Ordinal)));
             }
+
+            foreach (var path in new[] { "/Account/Register", "/Account/VerifySecurityCode", "/Account/ResetPassword", "/Account/ConfirmPasswordReset", "/Account/ChangePassword", "/Account/CurrentUser", "/odata/Identity/ApplicationUsers", "/odata/Identity/ApplicationRoles" })
+            {
+                using var form = new StringContent("{}", System.Text.Encoding.UTF8, "application/json");
+                using var rejected = await client.PostAsync(path, form, timeout.Token);
+                Assert.Contains(rejected.StatusCode, new[] { HttpStatusCode.BadRequest, HttpStatusCode.NotFound, HttpStatusCode.MethodNotAllowed });
+            }
+
+            using (var login = await client.GetAsync("/Account/Login", timeout.Token))
+                Assert.Equal(HttpStatusCode.ServiceUnavailable, login.StatusCode);
 
             foreach (var language in new[] { "pl", "en", "uk" })
             {
@@ -171,8 +200,11 @@ public sealed class NotFoundPageTests
                 }
             }
 
-            using var admin = await client.GetAsync("/application-users", timeout.Token);
-            Assert.Equal(HttpStatusCode.Redirect, admin.StatusCode);
+            foreach (var path in new[] { "/application-users", "/application-roles", "/add-application-user", "/add-application-role", "/profile", "/securitycode" })
+            {
+                using var legacyPage = await client.GetAsync(path, timeout.Token);
+                Assert.Equal(HttpStatusCode.NotFound, legacyPage.StatusCode);
+            }
         }
         finally
         {

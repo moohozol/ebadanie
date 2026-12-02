@@ -1,8 +1,31 @@
 # Changelog
 
+## 1.0.8 - 2026-12-02
+
+- Formularze otwierania raportu przyjmują kod dostępu lub skopiowany link do raportu z tej witryny.
+- Spłaszczono przycisk wylogowania, dopasowano wysokość przycisków logowania do wyboru języka i zwiększono odstęp od prawej krawędzi.
+
+## 1.0.7 - 2026-12-02
+
+- Udostępniono skróty ankiety zalogowanym użytkownikom także poza Development, z kontrolą aktywnej sesji przy wykonaniu.
+- Zmniejszono przyciski logowania i wylogowania w nagłówku.
+- Dodano odnośnik do strony głównej w nagłówku lewego menu.
+
+## 1.0.6 - 2026-12-02
+
+- Skonfigurowano katalog kluczy Data Protection poza wdrożeniem i ich szyfrowanie osobnym kluczem Azure Key Vault przez systemową managed identity; poza Development brak poprawnej konfiguracji blokuje start.
+- Zaktualizowano `Azure.Identity` do 1.21.0 dla zgodności z biblioteką Key Vault.
+
+## 1.0.5 - 2026-12-02
+
+- Zastąpiono lokalne logowanie formularzowe logowaniem członków jednej organizacji przez Microsoft Entra ID i odczytem ról aplikacji z tokenu.
+- Wyłączono lokalne formularze kont oraz endpointy i ekrany zarządzania użytkownikami i rolami; dane Identity w bazie pozostają bez zmian.
+- Pozostawiono strony i ankietę publiczne; zasoby chronione zostaną określone później.
+
 ## 1.0.4 - 2026-12-02
 
 - Skrócono etykietę developerskiego przycisku potwierdzania zestawów.
+- Skorygowano konfigurację Azure: dodano `ReportStorage__PublicBaseUrl`; użytkownik potwierdził działanie zapisu raportu.
 
 ## 1.0.3 - 2026-12-02
 

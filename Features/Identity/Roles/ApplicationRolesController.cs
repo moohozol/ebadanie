@@ -11,6 +11,7 @@ using Ebadanie.Models;
 
 namespace Ebadanie.Features.Identity.Roles
 {
+    [NonController]
     [Authorize]
     [Route("odata/Identity/ApplicationRoles")]
     public partial class ApplicationRolesController : ODataController

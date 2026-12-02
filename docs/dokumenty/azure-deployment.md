@@ -12,11 +12,45 @@ Artykuły Microsoft o GitHub Actions podają ścieżki GitHub po angielsku. Pols
 
 Według przekazanego zrzutu z Azure Portal aplikacja `ebadanie` ma system Linux, stos .NET 11.0 ze stanem „W dobrej kondycji”, model publikacji „Kod” i plan Free F1. Centrum wdrażania pokazuje dostawcę `None`. Workflow wdraża pliki opublikowane przez `dotnet publish`; nie zmienia konfiguracji stosu ani ustawień aplikacji w Azure.
 
-> Aplikacja używa wyłącznie SQL Server; Identity, dane aplikacji i raporty korzystają z jednego `ConnectionStrings:Ebadanie`. Workflow wdraża bezpośrednio na domyślny slot `ebadanie` i nie modyfikuje App Settings. Przed wdrożeniem sprawdź, że tożsamość, serwer i baza należą do izolowanego środowiska testowego, a ustawienia `ConnectionStrings__Ebadanie`, `EbadanieStorage__EncryptionKey` i `ReportStorage__PublicBaseUrl` są gotowe. Nie ujawniaj ani nie generuj ponownie istniejącego klucza szyfrującego.
+> Aplikacja używa wyłącznie SQL Server; Identity, dane aplikacji i raporty korzystają z jednego `ConnectionStrings:Ebadanie`. Workflow wdraża bezpośrednio na domyślny slot `ebadanie` i nie modyfikuje App Settings. Przed wdrożeniem sprawdź tożsamość, serwer, bazę oraz ustawienia `ConnectionStrings__Ebadanie`, klucza szyfrowania i `ReportStorage__PublicBaseUrl`; testy wymagające zmian danych wykonuj wyłącznie w izolowanym środowisku testowym. Nie ujawniaj ani nie generuj ponownie istniejącego klucza szyfrującego.
 >
 > Jeśli `ASPNETCORE_ENVIRONMENT=Test` i `Database__ResetOnStartup=true`, uruchomienie aplikacji usuwa i odtwarza całą bazę `ebadanie`. `Database__ResetTarget` musi dokładnie odpowiadać serwerowi i bazie we wspólnym connection string; tożsamość musi mieć `dbmanager` w `master` oraz być tą samą tożsamością, która utworzy bazę. Przed deployem zatrzymaj inne instancje aplikacji i sprawdź domyślny tier, pulę, redundancję, TDE oraz koszt utworzenia bazy. Jeśli któregokolwiek warunku nie potwierdzono, nie wdrażaj resetującej konfiguracji.
 
 Wdrożenie z `main` trafia bezpośrednio na działającą aplikację. Plan F1 nie zapewnia slotów wdrożeniowych do testowego wdrożenia i zamiany (swap), więc najpierw uruchamiane są testy, ale samo wdrożenie może zrestartować aplikację. Ręczne uruchomienie z gałęzi innej niż `main` zakończy część budującą, lecz wdrożenie zostanie pominięte.
+
+### Ustawienia aplikacji przekazane 2 grudnia 2026
+
+Użytkownik wskazał następujące nazwy ustawień dla `ebadanie`; poniżej nie zapisujemy ich wartości:
+
+| Nazwa | Wskazane miejsce |
+| --- | --- |
+| `ConnectionStrings__Ebadanie` | App Service |
+| `ContactSmtp__ClientId` | App Service |
+| `ContactSmtp__Mailbox` | App Service |
+| `ContactSmtp__ManagedIdentityClientId` | App Service |
+| `ContactSmtp__TenantId` | App Service |
+| `ReportStorage__EncryptionKey` | Referencja do Key Vault |
+| `ReportStorage__PublicBaseUrl` | App Service |
+
+`ReportStorage__PublicBaseUrl` jest wymagany poza Development już przy zapisie raportu: musi być bezwzględnym publicznym adresem HTTPS zakończonym `/`, bez danych uwierzytelniających w adresie, parametrów zapytania i fragmentu. Służy również do linku i QR. Po dodaniu ustawienia użytkownik potwierdził działanie zapisu raportu.
+
+`ReportStorage__EncryptionKey` jest nadal obsługiwaną starszą nazwą klucza i pozostaje obecnie bez zmian. Przy następnym dużym refaktorze zaplanowano ujednolicenie nazwy na `EbadanieStorage__EncryptionKey` w kodzie, konfiguracji i dokumentacji. Zmiana wymaga zachowania tej samej referencji Key Vault i wartości sekretu, bez generowania nowego klucza ani jego rotacji. Jeżeli skonfigurowano obie nazwy, ich wartości muszą być identyczne. Nie zmieniaj ustawień Azure bez osobnej procedury.
+
+### Logowanie użytkowników Entra
+
+Począwszy od wersji 1.0.5 logowanie wymaga **osobnej** rejestracji webowej w Entra, niezwiązanej z rejestracją GitHub Actions ani poczty. Procedura, URI przekierowania (w tym planowane `https://ebadanie.com/signin-oidc`), wymagany claim `acct` i ograniczenia sesji znajdują się w [README](../../README.md#logowanie-microsoft-entra). Docelowa domena wymaga osobnego potwierdzenia DNS, bindingu i certyfikatu App Service.
+
+Przed wdrożeniem administrator ustawia `AzureAd__TenantId`, `AzureAd__ClientId` i `AzureAd__ClientSecret`; sekret powinien być referencją do Key Vault. Bez konfiguracji Entra logowanie jest niedostępne, ale strony pozostają publiczne, o ile spełniono wymagania Data Protection opisane poniżej. Po osobno uzgodnionym wdrożeniu sprawdź logowanie członka, odmowę gościa, role, wylogowanie i działanie po restarcie. Logowanie na rzeczywistym tenancie nie zostało jeszcze zweryfikowane.
+
+### Klucze Data Protection
+
+Od 1.0.6 każda instancja poza Development wymaga ustawienia App Service `DataProtection__KeyVaultKeyUri` z bezwersyjnym adresem `https://<vault>.vault.azure.net/keys/ebadanie-dataprotection`. To URI klucza, nie wartość sekretu ani referencja do sekretu; nie dodawaj wersji, parametrów lub fragmentu. Systemowej managed identity App Service przyznano według informacji użytkownika rolę **Key Vault Crypto User** na zakres tego klucza. Aplikacja używa jej bezpośrednio, niezależnie od tożsamości pocztowej; przy starcie sprawdza zapis w `/home/ASP.NET/ebadanie-auth-keys`, szyfrowanie i odszyfrowanie key ring. Brak spełnienia warunków blokuje uruchomienie całej aplikacji. Katalog i jego kopie muszą być zabezpieczone przed nieuprawnionym zapisem.
+
+To rozwiązanie nie wymaga nowego Storage Account, ale operacje Key Vault są płatne zgodnie z bieżącym cennikiem. `HOME=/home` i test zapisu z powłoki root nie dowodzą ani prawa zapisu procesu .NET, ani trwałości po restarcie. Dla własnych kontenerów Linux dokumentacja App Service wymaga osobnego sprawdzenia `WEBSITES_ENABLE_APP_SERVICE_STORAGE`; nie należy zakładać tych samych ustawień domyślnych dla wbudowanego stosu. Przed wdrożeniem potwierdź zachowanie dla rzeczywistego stosu i planu w izolowanym środowisku.
+
+Po osobno uzgodnionym wdrożeniu, bez ujawniania app settings, zawartości XML lub tokenów, sprawdź uruchomienie i liczbę plików `key-*.xml` w katalogu, zaloguj się i po uzgodnionym restarcie potwierdź utrzymanie plików oraz sesji. Sam licznik nie dowodzi poprawności szyfrowania ani trwałości; kontrolę szyfrowania wykonuje kod przy starcie. Restart może powodować przerwę. Dla skalowania wszystkie instancje muszą widzieć ten sam trwały katalog, mieć dostęp do klucza i tę samą nazwę aplikacji. Zapewnij bezpieczne kopie key ring oraz zachowaj stare wersje klucza Key Vault przy rotacji; nie zmieniaj klucza raportów. Nowy katalog unieważni poprzednie cookies, stan OIDC i tokeny formularzy, ale nie zapisane raporty.
+
+Liczbę plików można sprawdzić w powłoce głównego kontenera bez wyświetlania ich zawartości: `find /home/ASP.NET/ebadanie-auth-keys -maxdepth 1 -type f -name 'key-*.xml' | wc -l`. Nie udostępniaj plików ani logów zawierających tokeny.
 
 ## 1. Sprawdź aplikację w Azure Portal
 
@@ -115,5 +149,7 @@ Nie należy mylić user-assigned identity z system-assigned identity aplikacji �
 - [Przypisywanie ról platformy Azure przy użyciu Azure Portal (PL)](https://learn.microsoft.com/pl-pl/azure/role-based-access-control/role-assignments-portal)
 - [Wbudowane role Azure dla integracji (EN)](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/integration)
 - [Wdrażanie plików — Azure App Service (PL)](https://learn.microsoft.com/pl-pl/azure/app-service/deploy-zip)
+- [Data Protection w Azure](https://learn.microsoft.com/en-us/aspnet/core/security/data-protection/configuration/overview)
+- [Trwały magazyn niestandardowego kontenera App Service](https://learn.microsoft.com/en-us/azure/app-service/configure-custom-container#use-persistent-shared-storage)
 - [Configuring OpenID Connect in Azure — GitHub Docs (EN)](https://docs.github.com/en/actions/how-tos/secure-your-work/security-hardening-your-deployments/oidc-in-azure)
 - [OpenID Connect reference: immutable subject claims — GitHub Docs (EN)](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims)

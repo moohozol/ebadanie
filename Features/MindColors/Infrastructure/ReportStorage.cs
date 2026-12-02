@@ -47,8 +47,7 @@ public sealed class ReportStorage(
 
     public async Task<SurveyReportSnapshot?> LoadAsync(string token, CancellationToken cancellationToken = default)
     {
-        if (token.Length != 43 || token.Any(character =>
-                !(char.IsAsciiLetterOrDigit(character) || character is '-' or '_')))
+        if (!ReportAccessInput.IsCode(token))
         {
             return null;
         }

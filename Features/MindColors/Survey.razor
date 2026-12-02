@@ -4,11 +4,15 @@
 @using System.Globalization
 @using Microsoft.AspNetCore.Hosting
 @using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.Authorization
 @using Radzen.Blazor
 @inject MindColorsPageContentProvider DefinitionProvider
 @inject SurveyFlowState FlowState
 @inject IWebHostEnvironment HostEnvironment
 @inject NavigationManager Navigation
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject IConfiguration Configuration
+@inject TimeProvider TimeProvider
 
 <PageTitle>@L["SurveyTitle"]</PageTitle>
 
@@ -121,7 +125,7 @@
                 @onclick="GoToReport">
             @L[IsReportAvailable ? "SurveyViewReport" : "SurveyCompleteAllTraits"]
         </button>
-        @if (SurveyDevelopmentActions.IsAvailable(HostEnvironment))
+        @if (_shortcutsAvailable)
         {
             <button type="button"
                     class="survey-dev-button"
@@ -143,7 +147,16 @@
     private SurveyJsonLocalizer L = null!;
     private SurveySession _session = null!;
     private int _confirmedCount;
+    private bool _shortcutsAvailable;
+    [CascadingParameter] private Task<AuthenticationState> AuthenticationStateTask { get; set; } = null!;
     private bool IsReportAvailable => FlowState.Result is not null;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var state = await AuthenticationStateTask;
+        _shortcutsAvailable = SurveyDevelopmentActions.IsAvailable(
+            HostEnvironment, state.User, Configuration, TimeProvider.GetUtcNow());
+    }
 
     protected override async Task OnInitializedAsync()
     {
@@ -208,11 +221,15 @@
         UpdateResult();
     }
 
-    private void ConfirmAllRowsForDevelopment()
+    private async Task ConfirmAllRowsForDevelopment()
     {
+#pragma warning disable BL0013 // The cascading authentication state updates the UI; actions re-read the provider.
+        var user = (await AuthenticationStateProvider.GetAuthenticationStateAsync()).User;
+#pragma warning restore BL0013
         var rowRankings = _rows.Select(entry =>
             (entry.Definition.Id, (IReadOnlyList<string>)entry.Traits.Select(trait => trait.Id).ToArray()));
-        if (!SurveyDevelopmentActions.ConfirmAllRows(HostEnvironment, _session, rowRankings))
+        if (!SurveyDevelopmentActions.ConfirmAllRows(
+            HostEnvironment, user, Configuration, TimeProvider.GetUtcNow(), _session, rowRankings))
         {
             return;
         }
@@ -230,9 +247,13 @@
         _confirmedCount = _rows.Count(row => row.IsConfirmed);
     }
 
-    private void GenerateRandomAnswersForDevelopment()
+    private async Task GenerateRandomAnswersForDevelopment()
     {
-        if (!SurveyDevelopmentActions.GenerateRandomAnswers(HostEnvironment, FlowState, Random.Shared))
+#pragma warning disable BL0013
+        var user = (await AuthenticationStateProvider.GetAuthenticationStateAsync()).User;
+#pragma warning restore BL0013
+        if (!SurveyDevelopmentActions.GenerateRandomAnswers(
+            HostEnvironment, user, Configuration, TimeProvider.GetUtcNow(), FlowState, Random.Shared))
         {
             return;
         }

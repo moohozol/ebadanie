@@ -18,6 +18,7 @@ using Ebadanie.Models;
 
 namespace Ebadanie.Features.Identity.Users
 {
+    [NonController]
     [Authorize]
     [Route("odata/Identity/ApplicationUsers")]
     public partial class ApplicationUsersController : ODataController

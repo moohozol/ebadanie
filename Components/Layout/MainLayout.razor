@@ -6,26 +6,25 @@
 <RadzenLayout>
     <RadzenHeader>
         <RadzenRow JustifyContent="JustifyContent.Start" AlignItems="AlignItems.Center" Gap="0">
-            <RadzenColumn Size="5">
+            <RadzenColumn Size="2" SizeMD="5">
                 <RadzenSidebarToggle Click="@SidebarToggleClick"></RadzenSidebarToggle>
             </RadzenColumn>
-            <RadzenColumn Size="7">
-                <RadzenStack AlignItems="AlignItems.Center" Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem" class="rz-px-2">
+            <RadzenColumn Size="10" SizeMD="7">
+                <RadzenStack AlignItems="AlignItems.Center" Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem" class="header-actions">
                     <CulturePicker />
                     <RadzenAppearanceToggle />
-                    <RadzenProfileMenu Visible="@Security.IsAuthenticated()" Click="@ProfileMenuClick">
-                        <ChildContent>
-
-                            <RadzenProfileMenuItem Path="profile" Icon="settings" Text="@(L["Profile"])" />
-                            <RadzenProfileMenuItem Path="application-users" Icon="person" Text="@(L["Users"])" />
-                            <RadzenProfileMenuItem Path="application-roles" Icon="security" Text="@(L["Roles"])" />
-                            <RadzenProfileMenuItem Text="@(L["Logout"])" Value="Logout" Icon="power_settings_new" />
-                        </ChildContent>
-                        <Template>
-                            @Security.User?.Name
-                            <RadzenGravatar Email="@Security.User?.Name" />
-                        </Template>
-                    </RadzenProfileMenu>
+                    <AuthorizeView>
+                        <Authorized Context="authState">
+                            <span class="header-user-name" title="@authState.User.Identity?.Name">@authState.User.Identity?.Name</span>
+                            <form method="post" action="Account/Logout" class="header-auth-form">
+                                <AntiforgeryToken />
+                                <button type="submit" class="app-link-button header-auth-button">@L["Logout"]</button>
+                            </form>
+                        </Authorized>
+                        <NotAuthorized>
+                            <a class="app-link-button header-auth-button" href="Account/Login">@L["SignIn"]</a>
+                        </NotAuthorized>
+                    </AuthorizeView>
                 </RadzenStack>
             </RadzenColumn>
         </RadzenRow>
@@ -39,13 +38,13 @@
     </RadzenBody>
     <RadzenSidebar @bind-Expanded="@sidebarExpanded">
         <div class="sidebar-layout">
-            <div class="sidebar-brand">
+            <a class="sidebar-brand" href="/" aria-label="@L["Home"]">
                 <img class="sidebar-brand-icon" src="images/mindcolors-assessment.svg" alt="" aria-hidden="true" />
                 <div class="sidebar-brand-copy">
                     <span class="sidebar-brand-name">ebadanie.com</span>
                     <span class="sidebar-brand-description">@L["SidebarDescription"]</span>
                 </div>
-            </div>
+            </a>
             <RadzenPanelMenu class="sidebar-navigation">
                 <RadzenPanelMenuItem Text="@(L["Home"])" Path="/" Icon="home" Match="NavLinkMatch.All" />
                 <RadzenPanelMenuItem Text="@(L["SidebarMindColors"])" Icon="palette" Expanded="true">

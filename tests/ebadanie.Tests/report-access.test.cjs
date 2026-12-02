@@ -36,3 +36,20 @@ test("shows an error when clipboard access is rejected or unavailable", async ()
         assert.equal(error.hidden, false);
     }
 });
+
+test("direct report links retrieve the fragment and remove it from browser history", () => {
+    let replaced;
+    const context = {
+        window: { location: { hash: "#report=private-code", pathname: "/mindcolors/report", search: "" } },
+        history: { state: null, replaceState: (state, title, url) => { replaced = url; } }
+    };
+    vm.runInNewContext(
+        fs.readFileSync(path.join(__dirname, "..", "..", "wwwroot", "js", "report-access.js"), "utf8"),
+        context);
+    assert.equal(context.window.mindColorsReport.takeCode(), "private-code");
+    assert.equal(replaced, "/mindcolors/report");
+    context.window.location.hash = "#other=private-code";
+    replaced = undefined;
+    assert.equal(context.window.mindColorsReport.takeCode(), null);
+    assert.equal(replaced, undefined);
+});

@@ -61,7 +61,31 @@ public sealed class PageLayoutConsistencyTests
         var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
 
         Assert.Contains("ebadanie.com v{ApplicationVersion.Current}", layout);
-        Assert.Equal("1.0.4", Ebadanie.ApplicationVersion.Current);
+        Assert.Equal("1.0.8", Ebadanie.ApplicationVersion.Current);
+    }
+
+    [Fact]
+    public void SidebarBrandIsAnAccessibleHomeLink()
+    {
+        var root = FindRepositoryRoot();
+        var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
+        var styles = File.ReadAllText(Path.Combine(root, "wwwroot", "css", "site.css"));
+
+        Assert.Matches("(?s)<a class=\"sidebar-brand\" href=\"/\" aria-label=\"@L\\[\"Home\"\\]\">.*?sidebar-brand-icon.*?sidebar-brand-name.*?</a>", layout);
+        Assert.Contains(".sidebar-brand:focus-visible", styles);
+    }
+
+    [Fact]
+    public void HeaderKeepsLogoutProtectionAndVisibleKeyboardFocus()
+    {
+        var root = FindRepositoryRoot();
+        var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
+        var styles = File.ReadAllText(Path.Combine(root, "wwwroot", "css", "site.css"));
+
+        Assert.Contains("<form method=\"post\" action=\"Account/Logout\" class=\"header-auth-form\">", layout);
+        Assert.Contains("<AntiforgeryToken />", layout);
+        Assert.Contains(".app-link-button:focus-visible", styles);
+        Assert.Contains(".header-auth-button::after", styles);
     }
 
     private static string FindRepositoryRoot()

@@ -3,10 +3,12 @@
 @attribute [AllowAnonymous]
 @using System.Globalization
 @using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Hosting
 @inject SurveyFlowState FlowState
 @inject MindColorsPageContentProvider DefinitionProvider
 @inject IServiceProvider Services
 @inject NavigationManager Navigation
+@inject IWebHostEnvironment HostEnvironment
 
 <PageTitle>@L["SurveyReportOpenTitle"]</PageTitle>
 
@@ -19,7 +21,7 @@
                 <div class="app-form-field report-code-field">
                     <RadzenLabel Component="report-open-code" Text="@L["SurveyReportAccessLabel"]" />
                     <RadzenTextBox id="report-open-code" autocomplete="off" spellcheck="false"
-                                   MaxLength="43" @bind-Value="_inputCode" />
+                                   MaxLength="@ReportAccessInput.MaximumLength" @bind-Value="_inputCode" />
                 </div>
                 <button type="submit" class="app-link-button" disabled="@_loading">@L["SurveyReportRestore"]</button>
             </form>
@@ -57,7 +59,12 @@
         _error = null;
         try
         {
-            var code = _inputCode.Trim();
+            if (!ReportAccessInput.TryGetCode(_inputCode, new Uri(Navigation.BaseUri),
+                Services.GetService<IConfiguration>()?["ReportStorage:PublicBaseUrl"], HostEnvironment, out var code))
+            {
+                _error = "SurveyReportInvalidInput";
+                return;
+            }
             var snapshot = await Services.GetRequiredService<ReportStorage>().LoadAsync(code);
             if (snapshot is null)
             {
