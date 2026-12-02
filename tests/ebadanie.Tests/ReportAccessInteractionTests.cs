@@ -1,3 +1,4 @@
+using System.Globalization;
 using Ebadanie.Features.MindColors;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.RenderTree;
@@ -67,17 +68,26 @@ public sealed class ReportAccessInteractionTests
             await using var renderer = new EventRenderer(services, services.GetRequiredService<ILoggerFactory>());
             await renderer.Dispatcher.InvokeAsync(async () =>
             {
-                var root = await renderer.RenderPage(dedicatedPage ? typeof(SurveyReportOpen) : typeof(SurveyReport));
-                if (!direct)
-                    await renderer.Submit(root, input);
-                else
-                    for (var attempt = 0; attempt < 100 && !renderer.HasAttribute(root, "class", "survey-results"); attempt++)
-                        await Task.Delay(50);
-                var accepted = direct || input == code || input.StartsWith("https://example.test/", StringComparison.Ordinal);
-                if (!accepted)
-                    Assert.True(renderer.HasAttribute(root, "role", "alert"));
-                else if (!dedicatedPage)
-                    Assert.True(renderer.HasAttribute(root, "class", "survey-results"));
+                var previousCulture = CultureInfo.CurrentUICulture;
+                try
+                {
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en");
+                    var root = await renderer.RenderPage(dedicatedPage ? typeof(SurveyReportOpen) : typeof(SurveyReport));
+                    if (!direct)
+                        await renderer.Submit(root, input);
+                    else
+                        for (var attempt = 0; attempt < 100 && !renderer.HasAttribute(root, "class", "survey-results"); attempt++)
+                            await Task.Delay(50);
+                    var accepted = direct || input == code || input.StartsWith("https://example.test/", StringComparison.Ordinal);
+                    if (!accepted)
+                        Assert.True(renderer.HasAttribute(root, "role", "alert"));
+                    else if (!dedicatedPage)
+                        Assert.True(renderer.HasAttribute(root, "class", "survey-results"));
+                }
+                finally
+                {
+                    CultureInfo.CurrentUICulture = previousCulture;
+                }
             });
             var valid = direct || input == code || input.StartsWith("https://example.test/", StringComparison.Ordinal);
             if (dedicatedPage && valid)

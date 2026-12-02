@@ -260,15 +260,24 @@ public sealed class SurveyIntroductionPageTests
         await using var renderer = new EventTestRenderer(services, services.GetRequiredService<ILoggerFactory>());
         await renderer.Dispatcher.InvokeAsync(async () =>
         {
-            var eventIds = await renderer.RenderSurveyAndGetShortcutEvents(principal);
-            Assert.Equal(2, eventIds.Count);
-            if (session == "anonymous")
-                auth.Principal = new ClaimsPrincipal();
-            if (session == "expired")
-                clock.Now = now.AddMinutes(10);
+            var previousCulture = CultureInfo.CurrentUICulture;
+            try
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en");
+                var eventIds = await renderer.RenderSurveyAndGetShortcutEvents(principal);
+                Assert.Equal(2, eventIds.Count);
+                if (session == "anonymous")
+                    auth.Principal = new ClaimsPrincipal();
+                if (session == "expired")
+                    clock.Now = now.AddMinutes(10);
 #pragma warning disable BL0006
-            await renderer.DispatchEventAsync(eventIds[buttonIndex], null, new Microsoft.AspNetCore.Components.Web.MouseEventArgs());
+                await renderer.DispatchEventAsync(eventIds[buttonIndex], null, new Microsoft.AspNetCore.Components.Web.MouseEventArgs());
 #pragma warning restore BL0006
+            }
+            finally
+            {
+                CultureInfo.CurrentUICulture = previousCulture;
+            }
         });
         Assert.All(flow.Definition.Rows, row => Assert.Equal(allowed, flow.Session.GetAnswer(row.Id).IsConfirmed));
         if (allowed)
