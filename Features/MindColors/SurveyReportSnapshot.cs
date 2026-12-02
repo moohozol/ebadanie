@@ -7,12 +7,13 @@ public sealed record SurveyReportSnapshot(
     IReadOnlyDictionary<SurveyColor, SurveyScoreLevel> Levels,
     IReadOnlyList<SurveyRecommendation> Recommendations)
 {
+    public IReadOnlyDictionary<SurveyColor, string> ColorNames { get; init; } =
+        new Dictionary<SurveyColor, string>();
+
     public static SurveyReportSnapshot Create(
-        SurveyFlowState flow,
-        IReadOnlyDictionary<string, Dictionary<string, string>> descriptions)
+        SurveyFlowState flow)
     {
         ArgumentNullException.ThrowIfNull(flow);
-        ArgumentNullException.ThrowIfNull(descriptions);
 
         var result = flow.Result
             ?? throw new InvalidOperationException("The survey must be completed before creating a report.");
@@ -23,10 +24,16 @@ public sealed record SurveyReportSnapshot(
         }).ToArray();
 
         return new SurveyReportSnapshot(
-            flow.Definition.Language,
+            flow.PageContent.Language,
             answers,
             new SurveyResult(result.Scores.ToArray(), result.DominantColor),
             result.Scores.ToDictionary(score => score.Color, score => SurveyScoring.GetLevel(score.Percentage)),
-            SurveyRecommendations.Create(flow, descriptions).ToArray());
+            SurveyRecommendations.Localize(
+                SurveyRecommendationSelector.Select(flow),
+                flow.Definition,
+                flow.PageContent).ToArray())
+        {
+            ColorNames = new Dictionary<SurveyColor, string>(flow.PageContent.ColorNames)
+        };
     }
 }

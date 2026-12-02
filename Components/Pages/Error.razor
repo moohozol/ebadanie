@@ -1,0 +1,19 @@
+@page "/error"
+@layout NotFoundLayout
+@attribute [AllowAnonymous]
+
+<ErrorView />
+
+@code {
+    #nullable enable
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    protected override void OnInitialized()
+    {
+        if (HttpContext is { Response.HasStarted: false })
+        {
+            HttpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
+        }
+    }
+}

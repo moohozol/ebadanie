@@ -50,9 +50,8 @@ builder.Services.AddSingleton<InternalMailRateLimiter>();
 builder.Services.AddSingleton<IContactTokenProvider, ContactTokenProvider>();
 builder.Services.AddScoped<IContactSmtpTransport, ContactSmtpTransport>();
 builder.Services.AddScoped<IContactMailSender, ContactMailSender>();
-builder.Services.Configure<Ebadanie.Features.MindColors.SurveySettings>(
-    builder.Configuration.GetSection("Survey"));
-builder.Services.AddScoped<Ebadanie.Features.MindColors.SurveyDefinitionProvider>();
+builder.Services.AddSingleton(new MindColorsPageContentProvider(
+    Path.Combine(builder.Environment.ContentRootPath, "Features", "MindColors", "Data")));
 builder.Services.AddScoped<Ebadanie.Features.MindColors.SurveyFlowState>();
 builder.Services.AddSingleton(TimeProvider.System);
 var databaseProvider = builder.Configuration["Database:Provider"] ?? "SqlServer";
@@ -88,7 +87,7 @@ builder.Services.AddControllers().AddOData(o =>
     o.AddRouteComponents("odata/Identity", oDataBuilder.GetEdmModel()).Count().Filter().OrderBy().Expand().Select().SetMaxTop(null).TimeZone = TimeZoneInfo.Utc;
 });
 builder.Services.AddScoped<AuthenticationStateProvider, Ebadanie.ApplicationAuthenticationStateProvider>();
-var app = builder.Build();
+await using var app = builder.Build();
 var forwardingOptions = new ForwardedHeadersOptions()
 {
     ForwardedHeaders = Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedFor | Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedProto
@@ -96,11 +95,11 @@ var forwardingOptions = new ForwardedHeadersOptions()
 forwardingOptions.KnownIPNetworks.Clear();
 forwardingOptions.KnownProxies.Clear();
 app.UseForwardedHeaders(forwardingOptions);
+app.UseExceptionHandler("/error", createScopeForErrors: true);
 app.UseMiddleware<ResultExceptionMiddleware>();
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Error", createScopeForErrors: true);
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }

@@ -33,13 +33,15 @@ public sealed class SurveyTests
     [Fact]
     public void PolishSourceMatchesTheCompleteWorkbookMatrix()
     {
-        var definition = Load("pl");
+        var content = LoadPage("pl");
+        var definition = content.Definition;
 
         Assert.Equal(15, definition.Rows.Count);
         Assert.Equal(ExpectedPolishRows.Length, definition.Rows.Count);
         for (var rowIndex = 0; rowIndex < ExpectedPolishRows.Length; rowIndex++)
         {
-            Assert.Equal(ExpectedPolishRows[rowIndex], definition.Rows[rowIndex].Traits.Select(trait => trait.Text));
+            Assert.Equal(ExpectedPolishRows[rowIndex],
+                definition.Rows[rowIndex].Traits.Select(trait => content.TraitTexts[trait.Id]));
             Assert.Equal(
                 new[] { SurveyColor.Red, SurveyColor.Blue, SurveyColor.Yellow, SurveyColor.Green },
                 definition.Rows[rowIndex].Traits.Select(trait => trait.Color));
@@ -49,18 +51,19 @@ public sealed class SurveyTests
     [Fact]
     public void TranslationsUseTheSameStableTraitIdsAndColors()
     {
-        var polish = Load("pl");
+        var polish = LoadPage("pl");
         foreach (var language in new[] { "en", "uk" })
         {
-            var translation = Load(language);
+            var translation = LoadPage(language);
             Assert.Equal(language, translation.Language);
-            Assert.Equal(polish.Rows.Select(row => row.Id), translation.Rows.Select(row => row.Id));
-            for (var rowIndex = 0; rowIndex < polish.Rows.Count; rowIndex++)
+            Assert.Equal(polish.Definition.Rows.Select(row => row.Id), translation.Definition.Rows.Select(row => row.Id));
+            for (var rowIndex = 0; rowIndex < polish.Definition.Rows.Count; rowIndex++)
             {
                 Assert.Equal(
-                    polish.Rows[rowIndex].Traits.Select(trait => (trait.Id, trait.Color)),
-                    translation.Rows[rowIndex].Traits.Select(trait => (trait.Id, trait.Color)));
-                Assert.All(translation.Rows[rowIndex].Traits, trait => Assert.False(string.IsNullOrWhiteSpace(trait.Text)));
+                    polish.Definition.Rows[rowIndex].Traits.Select(trait => (trait.Id, trait.Color)),
+                    translation.Definition.Rows[rowIndex].Traits.Select(trait => (trait.Id, trait.Color)));
+                Assert.All(translation.Definition.Rows[rowIndex].Traits,
+                    trait => Assert.False(string.IsNullOrWhiteSpace(translation.TraitTexts[trait.Id])));
             }
         }
     }
@@ -70,9 +73,10 @@ public sealed class SurveyTests
     {
         foreach (var language in new[] { "pl", "en", "uk" })
         {
-            var definition = Load(language);
+            var content = LoadPage(language);
+            var definition = content.Definition;
             var originalTraitIds = definition.Rows.Select(row => row.Traits.Select(trait => trait.Id).ToArray()).ToArray();
-            var sorted = SurveyAlphabetizer.Apply(definition);
+            var sorted = SurveyAlphabetizer.Apply(definition, content.TraitTexts, language);
             var comparer = StringComparer.Create(CultureInfo.GetCultureInfo(language), ignoreCase: true);
 
             Assert.Equal(definition.Rows.Select(row => row.Id), sorted.Rows.Select(row => row.Id));
@@ -82,10 +86,10 @@ public sealed class SurveyTests
                 var sortedRow = sorted.Rows[rowIndex];
                 Assert.Equal(
                     originalRow.Traits
-                        .OrderBy(trait => trait.Text, comparer)
+                        .OrderBy(trait => content.TraitTexts[trait.Id], comparer)
                         .ThenBy(trait => trait.Id, StringComparer.Ordinal)
-                        .Select(trait => (trait.Id, trait.Color, trait.Text)),
-                    sortedRow.Traits.Select(trait => (trait.Id, trait.Color, trait.Text)));
+                        .Select(trait => (trait.Id, trait.Color, content.TraitTexts[trait.Id])),
+                    sortedRow.Traits.Select(trait => (trait.Id, trait.Color, content.TraitTexts[trait.Id])));
                 Assert.Equal(
                     originalRow.Traits.OrderBy(trait => trait.Id, StringComparer.Ordinal)
                         .Select(trait => (trait.Id, trait.Color)),
@@ -112,9 +116,10 @@ public sealed class SurveyTests
 
         foreach (var language in new[] { "pl", "en", "uk" })
         {
-            foreach (var trait in Load(language).Rows.SelectMany(row => row.Traits))
+            var content = LoadPage(language);
+            foreach (var trait in content.Definition.Rows.SelectMany(row => row.Traits))
             {
-                var words = trait.Text
+                var words = content.TraitTexts[trait.Id]
                     .ToLowerInvariant()
                     .Split([' ', '-', ',', '.', '\'', '’'], StringSplitOptions.RemoveEmptyEntries);
                 Assert.DoesNotContain(words, word => colorNames.Contains(word, StringComparer.Ordinal));
@@ -123,11 +128,9 @@ public sealed class SurveyTests
     }
 
     [Fact]
-    public void ApplicationConfigurationKeepsShufflingDisabledByDefault()
+    public void SurveySeedKeepsShufflingDisabledByDefault()
     {
-        using var configuration = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "application.json")));
-
-        Assert.False(configuration.RootElement.GetProperty("Survey").GetProperty("ShuffleOrder").GetBoolean());
+        Assert.False(LoadPage("pl").ShuffleOrder);
     }
 
     [Fact]
@@ -184,6 +187,38 @@ public sealed class SurveyTests
             row.Id,
             [row.Traits[0].Id, row.Traits[0].Id, row.Traits[2].Id, row.Traits[3].Id]));
         Assert.Throws<ArgumentException>(() => session.SetRanking(row.Id, [row.Traits[0].Id]));
+    }
+
+    [Fact]
+    public void StoredRankingsAreCopiedAndReadOnly()
+    {
+        var definition = Load("pl");
+        var session = new SurveySession(definition);
+        var row = definition.Rows[0];
+        var ranking = row.Traits.Select(trait => trait.Id).ToList();
+        var originalFirstId = ranking[0];
+
+        session.SetRanking(row.Id, ranking);
+        ranking[0] = ranking[1];
+
+        var stored = session.GetAnswer(row.Id).RankedTraitIds;
+        Assert.Equal(originalFirstId, stored[0]);
+        Assert.Throws<NotSupportedException>(() => ((IList<string>)stored).Add("unexpected"));
+    }
+
+    [Fact]
+    public void ScoringRejectsMalformedAnswersThatBypassTheSession()
+    {
+        var definition = Load("pl");
+        var validAnswers = definition.Rows.Select(row =>
+            new SurveyRowAnswer(row.Id, row.Traits.Select(trait => trait.Id).ToArray(), true)).ToArray();
+        var first = validAnswers[0];
+        validAnswers[0] = first with
+        {
+            RankedTraitIds = [first.RankedTraitIds[0], first.RankedTraitIds[0], first.RankedTraitIds[2], first.RankedTraitIds[3]]
+        };
+
+        Assert.Throws<InvalidOperationException>(() => SurveyScoring.Calculate(definition, validAnswers));
     }
 
     [Theory]
@@ -310,11 +345,12 @@ public sealed class SurveyTests
     [Fact]
     public void ReportIsUnavailableUntilEveryRowIsConfirmedAndStateSurvivesNavigation()
     {
-        var definition = Load("pl");
+        var content = LoadPage("pl");
+        var definition = content.Definition;
         var state = new SurveyFlowState();
 
         Assert.Null(state.Result);
-        state.StartOrResume("pl", definition);
+        state.StartOrResume("pl", content);
         var session = state.Session;
 
         for (var index = 0; index < definition.Rows.Count; index++)
@@ -331,7 +367,7 @@ public sealed class SurveyTests
         session.ConfirmRow(definition.Rows[^1].Id);
         Assert.NotNull(state.Result);
 
-        state.StartOrResume("pl", Load("pl"));
+        state.StartOrResume("pl", LoadPage("pl"));
 
         Assert.Same(session, state.Session);
         Assert.NotNull(state.Result);
@@ -351,14 +387,14 @@ public sealed class SurveyTests
     public void StartingTheSurveyInAnotherCultureStartsAnUnconfirmedSession()
     {
         var state = new SurveyFlowState();
-        var polish = Load("pl");
+        var polish = LoadPage("pl");
 
         state.StartOrResume("pl", polish);
-        var firstPolishRow = polish.Rows[0];
+        var firstPolishRow = polish.Definition.Rows[0];
         state.Session.SetRanking(firstPolishRow.Id, firstPolishRow.Traits.Select(trait => trait.Id).ToArray());
         state.Session.ConfirmRow(firstPolishRow.Id);
 
-        state.StartOrResume("en", Load("en"));
+        state.StartOrResume("en", LoadPage("en"));
 
         Assert.All(state.Definition.Rows, row => Assert.False(state.Session.GetAnswer(row.Id).IsConfirmed));
     }
@@ -366,9 +402,10 @@ public sealed class SurveyTests
     [Fact]
     public void DevelopmentShortcutIsUnavailableAndDoesNotConfirmRowsOutsideDevelopment()
     {
-        var definition = Load("pl");
+        var content = LoadPage("pl");
+        var definition = content.Definition;
         var state = new SurveyFlowState();
-        state.StartOrResume("pl", definition);
+        state.StartOrResume("pl", content);
         var environment = new TestHostEnvironment("Production");
         var rankings = definition.Rows.Select(row =>
             (row.Id, (IReadOnlyList<string>)row.Traits.Select(trait => trait.Id).ToArray()));
@@ -382,9 +419,10 @@ public sealed class SurveyTests
     [Fact]
     public void DevelopmentShortcutConfirmsEveryRowThroughTheStandardSessionRules()
     {
-        var definition = Load("pl");
+        var content = LoadPage("pl");
+        var definition = content.Definition;
         var state = new SurveyFlowState();
-        state.StartOrResume("pl", definition);
+        state.StartOrResume("pl", content);
         var environment = new TestHostEnvironment("Development");
         var rankings = definition.Rows.Select(row =>
             (row.Id, (IReadOnlyList<string>)row.Traits.Select(trait => trait.Id).ToArray()));
@@ -395,39 +433,94 @@ public sealed class SurveyTests
         Assert.NotNull(state.Result);
     }
 
+    [Theory]
+    [InlineData("Production")]
+    [InlineData("Staging")]
+    [InlineData("Test")]
+    public void RandomAnswersAreUnavailableOutsideDevelopment(string environmentName)
+    {
+        var state = new SurveyFlowState();
+        state.StartOrResume("pl", LoadPage("pl"));
+        var firstRow = state.Definition.Rows[0];
+        var ranking = firstRow.Traits.Select(trait => trait.Id).ToArray();
+        state.Session.SetRanking(firstRow.Id, ranking);
+        state.Session.ConfirmRow(firstRow.Id);
+
+        Assert.False(SurveyDevelopmentActions.GenerateRandomAnswers(
+            new TestHostEnvironment(environmentName), state, new Random(42)));
+        Assert.Equal(ranking, state.Session.GetAnswer(firstRow.Id).RankedTraitIds);
+        Assert.True(state.Session.GetAnswer(firstRow.Id).IsConfirmed);
+        Assert.Null(state.Result);
+    }
+
+    [Fact]
+    public void RandomAnswersConfirmValidRankingsAndReplacePreviouslySavedState()
+    {
+        var state = new SurveyFlowState();
+        state.StartOrResume("pl", LoadPage("pl"));
+        var environment = new TestHostEnvironment("Development");
+
+        Assert.True(SurveyDevelopmentActions.GenerateRandomAnswers(environment, state, new Random(42)));
+        Assert.NotNull(state.Result);
+        var firstRankings = state.Definition.Rows.ToDictionary(
+            row => row.Id, row => state.Session.GetAnswer(row.Id).RankedTraitIds.ToArray());
+        state.SetSavedReport(SurveyReportSnapshot.Create(state), "old-access-code");
+
+        Assert.True(SurveyDevelopmentActions.GenerateRandomAnswers(environment, state, new Random(42)));
+        Assert.NotNull(state.Result);
+        Assert.Null(state.SavedReport);
+        Assert.Null(state.ReportAccessCode);
+        Assert.Contains(state.Definition.Rows, row =>
+            !firstRankings[row.Id].SequenceEqual(state.Session.GetAnswer(row.Id).RankedTraitIds));
+        Assert.All(state.Definition.Rows, row =>
+        {
+            var answer = state.Session.GetAnswer(row.Id);
+            Assert.True(answer.IsConfirmed);
+            Assert.True(SurveyAnswerRules.IsValidRanking(row, answer.RankedTraitIds));
+        });
+    }
+
     [Fact]
     public void ReportLabelsAreLocalizedInPolishAndEnglish()
     {
-        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var polish = LoadPage("pl").PageTexts;
+        var english = LoadPage("en").PageTexts;
+        var ukrainian = LoadPage("uk").PageTexts;
 
-        Assert.Equal("Zestaw cech {0}", resources.GetString("SurveyRowLabel", CultureInfo.GetCultureInfo("pl")));
-        Assert.Equal("Trait set {0}", resources.GetString("SurveyRowLabel", CultureInfo.GetCultureInfo("en")));
-        Assert.Equal("Potwierdź wszystkie zestawy", resources.GetString("SurveyCompleteAllTraits", CultureInfo.GetCultureInfo("pl")));
-        Assert.Equal("Confirm all sets to view your report", resources.GetString("SurveyCompleteAllTraits", CultureInfo.GetCultureInfo("en")));
-        Assert.Equal("Підтвердьте всі набори, щоб переглянути звіт", resources.GetString("SurveyCompleteAllTraits", CultureInfo.GetCultureInfo("uk")));
-        Assert.Equal("Poznaj raport", resources.GetString("SurveyViewReport", CultureInfo.GetCultureInfo("pl")));
-        Assert.Equal("Explore report", resources.GetString("SurveyViewReport", CultureInfo.GetCultureInfo("en")));
-        Assert.Equal("Potwierdź wszystkie zestawy (tylko wersja deweloperska)",
-            resources.GetString("SurveyConfirmAllRowsDevelopment", CultureInfo.GetCultureInfo("pl")));
-        Assert.Equal("Confirm all sets (development only)",
-            resources.GetString("SurveyConfirmAllRowsDevelopment", CultureInfo.GetCultureInfo("en")));
+        Assert.Equal("Zestaw cech {0}", polish["SurveyRowLabel"]);
+        Assert.Equal("Trait set {0}", english["SurveyRowLabel"]);
+        Assert.Equal("Potwierdź wszystkie zestawy", polish["SurveyCompleteAllTraits"]);
+        Assert.Equal("Confirm all sets to view your report", english["SurveyCompleteAllTraits"]);
+        Assert.Equal("Підтвердьте всі набори, щоб переглянути звіт", ukrainian["SurveyCompleteAllTraits"]);
+        Assert.Equal("Poznaj raport", polish["SurveyViewReport"]);
+        Assert.Equal("Explore report", english["SurveyViewReport"]);
+        Assert.Equal("Potwierdź wszystkie zestawy",
+            polish["SurveyConfirmAllRowsDevelopment"]);
+        Assert.Equal("Confirm all sets",
+            english["SurveyConfirmAllRowsDevelopment"]);
+        Assert.Equal("Підтвердити всі набори",
+            ukrainian["SurveyConfirmAllRowsDevelopment"]);
+        Assert.Equal("Wygeneruj dane losowe", polish["SurveyGenerateRandomDevelopment"]);
+        Assert.Equal("Generate random data", english["SurveyGenerateRandomDevelopment"]);
+        Assert.Equal("Згенерувати випадкові дані", ukrainian["SurveyGenerateRandomDevelopment"]);
     }
 
     [Fact]
-    public void UnknownCulturesAreNotSilentlyMappedToAnotherTranslation()
+    public void NewLanguageCulturesUseAnExtensiblePageJsonFileName()
     {
-        Assert.Throws<NotSupportedException>(() =>
-            SurveyDataLoader.GetDataFilePath("SurveyData", "fr-FR"));
+        Assert.Equal(Path.Combine("Features", "MindColors", "Data", "mindcolors.fr.json"),
+            SurveyDataLoader.GetDataFilePath(Path.Combine("Features", "MindColors", "Data"), "fr-FR"));
     }
 
     [Fact]
-    public void UkrainianRegionalCultureUsesUkrainianSurveyData()
+    public void UkrainianRegionalCultureUsesUkrainianPageJson()
     {
-        var path = SurveyDataLoader.GetDataFilePath(Path.Combine(AppContext.BaseDirectory, "SurveyData"), "uk-UA");
-        var definition = SurveyDataLoader.Load(path);
+        var path = SurveyDataLoader.GetDataFilePath(
+            Path.Combine(AppContext.BaseDirectory, "Features", "MindColors", "Data"), "uk-UA");
+        var content = SurveyDataLoader.Load(path);
 
-        Assert.Equal("uk", definition.Language);
-        Assert.Equal(15, definition.Rows.Count);
+        Assert.Equal("uk", content.Language);
+        Assert.Equal(15, content.Definition.Rows.Count);
     }
 
     [Fact]
@@ -440,13 +533,17 @@ public sealed class SurveyTests
         Assert.NotNull(typeof(Ebadanie.Components.Pages.ApplicationRoles).GetCustomAttributes(typeof(AuthorizeAttribute), true).SingleOrDefault());
     }
 
-    private static SurveyDefinition Load(string language)
+    private static MindColorsPageContent LoadPage(string language)
     {
         return SurveyDataLoader.Load(Path.Combine(
             AppContext.BaseDirectory,
-            "SurveyData",
-            $"survey.{language}.json"));
+            "Features",
+            "MindColors",
+            "Data",
+            $"mindcolors.{language}.json"));
     }
+
+    private static SurveyDefinition Load(string language) => LoadPage(language).Definition;
 
     private static SurveyResult CalculateRedFirst(SurveyDefinition definition)
     {

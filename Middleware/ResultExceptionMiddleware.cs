@@ -25,7 +25,7 @@ public sealed class ResultExceptionMiddleware
         }
         catch (Exception exception)
         {
-            if (!IsApiRequest(context.Request.Path))
+            if (!IsApiRequest(context.Request))
             {
                 throw;
             }
@@ -45,8 +45,15 @@ public sealed class ResultExceptionMiddleware
         }
     }
 
-    private static bool IsApiRequest(PathString path)
+    private static bool IsApiRequest(HttpRequest request)
     {
+        if (request.GetTypedHeaders().Accept?.Any(value =>
+                string.Equals(value.MediaType.Value, "text/html", StringComparison.OrdinalIgnoreCase)) == true)
+        {
+            return false;
+        }
+
+        var path = request.Path;
         return path.StartsWithSegments("/odata", StringComparison.OrdinalIgnoreCase)
             || path.StartsWithSegments("/Account", StringComparison.OrdinalIgnoreCase)
             || path.StartsWithSegments("/upload", StringComparison.OrdinalIgnoreCase)

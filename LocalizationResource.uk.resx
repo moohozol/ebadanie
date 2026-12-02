@@ -154,85 +154,11 @@
   <data name="Resume" xml:space="preserve"><value>Відновити</value></data>
   <data name="FailedToResumeSession" xml:space="preserve"><value>Не вдалося відновити сеанс.</value></data>
   <data name="PleaseReloadPage" xml:space="preserve"><value>Оновіть сторінку, щоб спробувати ще раз.</value></data>
-  <data name="SurveyNav" xml:space="preserve"><value>Опитувальник</value></data>
-  <data name="SurveyTitle" xml:space="preserve"><value>Кольори особистості</value></data>
-  <data name="SurveyLead" xml:space="preserve"><value>Погляньте на себе та інших людей з різних перспектив.</value></data>
-  <data name="SurveyStory1" xml:space="preserve"><value>Кожен із нас привносить у світ власний спосіб мислення, відчуття та дії.</value></data>
-  <data name="SurveyStory2" xml:space="preserve"><value>У тій самій ситуації одна людина шукає нові можливості, інша уважно слухає, а ще інша впорядковує деталі або ухвалює рішення.</value></data>
-  <data name="SurveyStory3" xml:space="preserve"><value>Ці відмінності не обмежують нас жорсткими категоріями: ми змінюємося, навчаємося та реагуємо залежно від обставин.</value></data>
-  <data name="SurveyStory4" xml:space="preserve"><value>Кольори можуть стати початком розмови про те, що нам близьке, а не ярликом чи мірилом цінності.</value></data>
-  <data name="SurveyStory5" xml:space="preserve"><value>Незалежно від особистості, досвіду та поглядів на світ усі люди рівні й заслуговують на повагу.</value></data>
-  <data name="SurveyStory6" xml:space="preserve"><value>Зацікавленість собою та іншими допомагає помітити як наші відмінності, так і те, що нас об'єднує.</value></data>
-  <data name="SurveyIntro" xml:space="preserve"><value>У кожному наборі розташуйте чотири риси від найбільш до найменш відповідної вам. Ви можете перетягувати блоки з рисами або змінювати їхній порядок за допомогою стрілок. Підтвердьте порядок у кожному наборі.</value></data>
-  <data name="SurveyPrivacyNotice" xml:space="preserve"><value>Опитувальник анонімний. Відповіді не зберігаються, якщо ви не вирішите зберегти звіт після перегляду.</value></data>
-  <data name="SurveyReportSaveTitle" xml:space="preserve"><value>Зберегти звіт</value></data>
-  <data name="SurveyReportSaveNotice" xml:space="preserve"><value>Бажаєте зберегти результати й відповіді, щоб переглядати звіт протягом року? Старі записи видаляються під час наступного збереження звіту і до того часу можуть залишатися в базі.</value></data>
-  <data name="SurveyReportSaveChoice" xml:space="preserve"><value>Так, зберегти мій звіт</value></data>
-  <data name="SurveyReportSaveError" xml:space="preserve"><value>Не вдалося зберегти звіт. Спробуйте пізніше.</value></data>
-  <data name="SurveyReportAccessTitle" xml:space="preserve"><value>Доступ до збереженого звіту</value></data>
-  <data name="SurveyReportAccessNotice" xml:space="preserve"><value>Зберігайте код або QR-код у безпечному місці. Кожен, хто має код, може переглянути звіт. Код діє протягом року після збереження.</value></data>
-  <data name="SurveyReportQrAlt" xml:space="preserve"><value>QR-код для відкриття збереженого звіту</value></data>
-  <data name="SurveyReportAccessLabel" xml:space="preserve"><value>Код доступу до звіту</value></data>
   <data name="SidebarSavedReport" xml:space="preserve"><value>Збережений звіт</value></data>
-  <data name="SurveyReportOpenTitle" xml:space="preserve"><value>Відкрити збережений звіт</value></data>
-  <data name="SurveyReportOpenLead" xml:space="preserve"><value>Введіть код доступу, отриманий під час збереження звіту.</value></data>
-  <data name="SurveyReportRestore" xml:space="preserve"><value>Відкрити збережений звіт</value></data>
-  <data name="SurveyReportNotFound" xml:space="preserve"><value>Код неправильний або звіт більше недоступний.</value></data>
-  <data name="SurveyReportRestoreError" xml:space="preserve"><value>Не вдалося отримати звіт. Спробуйте пізніше.</value></data>
-  <data name="SurveyRule" xml:space="preserve"><value>Перше місце отримує 4 бали, а четверте — 1 бал.</value></data>
-  <data name="SurveyProgress" xml:space="preserve"><value>Підтверджено наборів: {0} з {1}</value></data>
-  <data name="SurveyProgressLabel" xml:space="preserve"><value>Поступ опитувальника</value></data>
-  <data name="SurveyRowLabel" xml:space="preserve"><value>Набір рис {0}</value></data>
-  <data name="SurveyOrderInstruction" xml:space="preserve"><value>Перетягніть риси або скористайтеся стрілками, щоб розташувати їх від найбільш до найменш відповідної вам.</value></data>
-  <data name="SurveyRankLabel" xml:space="preserve"><value>Місце {0}</value></data>
-  <data name="SurveyMoveUp" xml:space="preserve"><value>Перемістити рису «{0}» вище</value></data>
-  <data name="SurveyMoveDown" xml:space="preserve"><value>Перемістити рису «{0}» нижче</value></data>
-  <data name="SurveyConfirmed" xml:space="preserve"><value>Підтверджено</value></data>
-  <data name="SurveyNeedsConfirmation" xml:space="preserve"><value>Потребує підтвердження</value></data>
-  <data name="SurveyConfirmedNote" xml:space="preserve"><value>Якщо зміните порядок, підтвердьте його ще раз.</value></data>
-  <data name="SurveyConfirmButton" xml:space="preserve"><value>Підтвердити порядок</value></data>
-  <data name="SurveyCompleteAllTraits" xml:space="preserve"><value>Підтвердьте всі набори, щоб переглянути звіт</value></data>
-  <data name="SurveyViewReport" xml:space="preserve"><value>Переглянути звіт</value></data>
-  <data name="SurveyConfirmAllRowsDevelopment" xml:space="preserve"><value>Підтвердити всі набори (лише для розробки)</value></data>
-  <data name="SurveyReportTitle" xml:space="preserve"><value>Звіт опитувальника</value></data>
-  <data name="SurveyReportHeroTitle" xml:space="preserve"><value>Ваші результати за опитувальником «Кольори особистості»</value></data>
-  <data name="SurveyReportHeroLead" xml:space="preserve"><value>Ознайомтеся зі своїм результатом і погляньте на себе та інших людей з різних перспектив.</value></data>
-  <data name="SurveyReportIncompleteTitle" xml:space="preserve"><value>Ще не всі набори підтверджено</value></data>
-  <data name="SurveyReportIncompleteMessage" xml:space="preserve"><value>Поверніться до опитувальника й підтвердьте порядок у кожному наборі. Коли підтвердите всі набори, звіт буде доступний тут.</value></data>
-  <data name="SurveyReturnToSurvey" xml:space="preserve"><value>Повернутися до опитувальника</value></data>
-  <data name="SurveyResultsTitle" xml:space="preserve"><value>Ваші результати</value></data>
-  <data name="SurveyDominantColor" xml:space="preserve"><value>Найвищий результат: {0}</value></data>
-  <data name="SurveyNoDominantColor" xml:space="preserve"><value>Найвищий результат однаковий для кількох кольорів — єдиного домінантного кольору немає.</value></data>
-  <data name="SurveyPoints" xml:space="preserve"><value>балів</value></data>
-  <data name="SurveyPercentage" xml:space="preserve"><value>результат</value></data>
-  <data name="SurveyPercentageChart" xml:space="preserve"><value>Відсотковий розподіл за кольорами</value></data>
-  <data name="SurveyRecommendationsTitle" xml:space="preserve"><value>Інтерпретація результатів</value></data>
-  <data name="SurveyRecommendationDominantTraits" xml:space="preserve"><value>Риси, які ви вважаєте домінантними у себе</value></data>
-  <data name="SurveyRecommendationTraits" xml:space="preserve"><value>Риси, оцінені на {0} бали:</value></data>
-  <data name="SurveyRecommendationDescriptions" xml:space="preserve"><value>Описи</value></data>
-  <data name="SurveyScoreLevel" xml:space="preserve"><value>Рівень: {0}</value></data>
-  <data name="SurveyScoreLevelLow" xml:space="preserve"><value>Низький</value></data>
-  <data name="SurveyScoreLevelMedium" xml:space="preserve"><value>Середній</value></data>
-  <data name="SurveyScoreLevelHigh" xml:space="preserve"><value>Високий</value></data>
-  <data name="SurveyRestart" xml:space="preserve"><value>Почати спочатку</value></data>
-  <data name="ColorRed" xml:space="preserve"><value>Червоний</value></data>
-  <data name="ColorBlue" xml:space="preserve"><value>Синій</value></data>
-  <data name="ColorYellow" xml:space="preserve"><value>Жовтий</value></data>
-  <data name="ColorGreen" xml:space="preserve"><value>Зелений</value></data>
-  <data name="ColorIntroductionTitle" xml:space="preserve"><value>Пізнайте кольори розуму</value></data>
-  <data name="ColorIntroductionLead" xml:space="preserve"><value>Уявіть людину, яка розповідає про те, як вона мислить і діє… Кожна історія показує один із можливих поглядів, а не ярлик чи повний образ людини.</value></data>
-  <data name="ColorIntroductionRedStory" xml:space="preserve"><value>«Коли з’являється виклик, я відчуваю приплив енергії. Мені подобається перемагати й змагатися з іншими, але ще більше тішить досягнута мета. Я думаю про результат і шукаю дієвий шлях, а коли виникає перешкода, волію розв’язати проблему, ніж довго її розглядати. Рішення ухвалюю швидко, іноді ризикую. Охоче беру кермо в руки й веду інших за собою, рішуче кажу, що потрібно зробити. Люблю діяти незалежно і тримати ситуацію під контролем; буває, перевіряю кожен етап. Амбіції допомагають мені рухатися вперед, хоча я вчуся зупинятися й давати іншим простір, перш ніж мій голос заповнить усю розмову».</value></data>
-  <data name="ColorIntroductionBlueStory" xml:space="preserve"><value>«Перш ніж почати, я впорядковую думки й поділяю завдання на кроки. Мені добре працюється наодинці, коли можу спокійно проаналізувати факти. Шукаю логічні зв’язки, конкретику та якомога об’єктивнішу картину; також запитую себе, що може піти не так. Буваю критичним і обережним, бо волію помітити помилку завчасно. Правила дають мені опору, а системність і послідовність допомагають дотримуватися слова. Намагаюся говорити правду, навіть коли це незручно. Я дбаю про точність, іноді настільки, що мені важко визнати роботу завершеною. Тоді нагадую собі: ретельність не вимагає досконалості».</value></data>
-  <data name="ColorIntroductionYellowStory" xml:space="preserve"><value>«У розмові ідеї спадають мені на думку одна за одною. Я люблю людей, охоче розповідаю, жартую і з ентузіазмом запрошую інших до спільної пригоди. Зазвичай бачу можливості й вірю, що вихід знайдеться. Іноді достатньо передчуття, щоб я спонтанно спробував щось нове. Відчиняю двері незнайомцям, а усмішкою і словом можу переконати їх підтримати ідею. Мене тішить, коли моя енергія когось надихає. Рутина швидко набридає, тож я залишаю по собі трохи хаосу й незавершених справ. Вчуся повертатися до них, не втрачаючи радості відкриття».</value></data>
-  <data name="ColorIntroductionGreenStory" xml:space="preserve"><value>«Спершу я слухаю. Хочу зрозуміти, що переживає інша людина, і знайти слова, які її не скривдять. Близькі друзі важливі для мене; мені подобається бути поруч, доброзичливо підтримувати й співпрацювати, зокрема у щоденних обов’язках. Спокій і відчуття безпеки допомагають мені діяти, тому до змін я звикаю поступово. Коли виникає напруга, шукаю порозуміння й іноді поступаюся, щоб уникнути конфлікту. Я можу зберігати самовладання і ставитися до інших із розумінням, хоча не завжди легко сказати, чого потребую сам. Вчуся поєднувати турботу про інших із увагою до власного голосу».</value></data>
-  <data name="ColorIntroductionQuestionnaireLink" xml:space="preserve"><value>Перейти до опитувальника</value></data>
-  <data name="ColorIntroductionBookInspiration" xml:space="preserve"><value>Натхненням для створення інструмента стала книга Томаса Еріксона:</value></data>
-  <data name="ColorIntroductionBookAuthorYear" xml:space="preserve"><value>Еріксон, Т. (2020).</value></data>
-  <data name="ColorIntroductionBookTitle" xml:space="preserve"><value>В оточенні ідіотів, або як зрозуміти тих, кого неможливо зрозуміти</value></data>
-  <data name="ColorIntroductionBookPublication" xml:space="preserve"><value>. Glagoslav Publications.</value></data>
-  <data name="ColorIntroductionBookUrl" xml:space="preserve"><value>https://books.google.com/books?id=JwDfDwAAQBAJ</value></data>
-  <data name="SurveyIntroductionLink" xml:space="preserve"><value>Ознайомитися з описами кольорів</value></data>
   <data name="SidebarMindColors" xml:space="preserve"><value>Кольори розуму</value></data>
   <data name="SidebarColorDescription" xml:space="preserve"><value>Вступ</value></data>
   <data name="SidebarQuestionnaire" xml:space="preserve"><value>Опитувальник</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Щось пішло не так</value></data>
+  <data name="ErrorMessage" xml:space="preserve"><value>Не вдалося виконати цю дію. Спробуйте пізніше. Незбережені зміни можуть бути втрачені.</value></data>
+  <data name="RequestRejected" xml:space="preserve"><value>Запит відхилено. Перевірте введені дані та спробуйте ще раз.</value></data>
 </root>

@@ -5,15 +5,18 @@ namespace Ebadanie.Features.MindColors;
 public sealed class SurveyFlowState
 {
     private string? _cultureName;
-    private SurveyDefinition? _definition;
+    private MindColorsPageContent? _pageContent;
     private SurveySession? _session;
 
     public SurveyReportSnapshot? SavedReport { get; private set; }
     public string? ReportAccessCode { get; private set; }
-    public bool HasStarted => _definition is not null;
+    public bool HasStarted => _pageContent is not null;
 
     public SurveyDefinition Definition =>
-        _definition ?? throw new InvalidOperationException("The survey has not been started.");
+        PageContent.Definition;
+
+    public MindColorsPageContent PageContent =>
+        _pageContent ?? throw new InvalidOperationException("The survey has not been started.");
 
     public SurveySession Session =>
         _session ?? throw new InvalidOperationException("The survey has not been started.");
@@ -22,7 +25,7 @@ public sealed class SurveyFlowState
     {
         get
         {
-            var definition = _definition;
+            var definition = _pageContent?.Definition;
             var session = _session;
             if (definition is null || session is null ||
                 definition.Rows.Any(row => !session.GetAnswer(row.Id).IsConfirmed))
@@ -34,10 +37,10 @@ public sealed class SurveyFlowState
         }
     }
 
-    public void StartOrResume(string cultureName, SurveyDefinition definition)
+    public void StartOrResume(string cultureName, MindColorsPageContent pageContent)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(cultureName);
-        ArgumentNullException.ThrowIfNull(definition);
+        ArgumentNullException.ThrowIfNull(pageContent);
 
         if (_session is not null && StringComparer.OrdinalIgnoreCase.Equals(_cultureName, cultureName))
         {
@@ -45,8 +48,8 @@ public sealed class SurveyFlowState
         }
 
         _cultureName = cultureName;
-        _definition = definition;
-        _session = new SurveySession(definition);
+        _pageContent = pageContent;
+        _session = new SurveySession(pageContent.Definition);
         SavedReport = null;
         ReportAccessCode = null;
     }

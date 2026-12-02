@@ -24,6 +24,6 @@ public sealed class Result<T>
     public static Result<T> FromException(Exception exception)
     {
         ArgumentNullException.ThrowIfNull(exception);
-        return Failure(string.IsNullOrWhiteSpace(exception.Message) ? exception.GetType().Name : exception.Message);
+        return Failure("An unexpected error occurred.");
     }
 }

@@ -1,0 +1,730 @@
+{
+  "language": "en",
+  "settings": {
+    "shuffleOrder": false
+  },
+  "definition": {
+    "rows": [
+      {
+        "id": "row-01",
+        "traits": [
+          {
+            "id": "competing",
+            "color": "Red"
+          },
+          {
+            "id": "organized",
+            "color": "Blue"
+          },
+          {
+            "id": "optimist",
+            "color": "Yellow"
+          },
+          {
+            "id": "sensitive-to-others",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-02",
+        "traits": [
+          {
+            "id": "effective",
+            "color": "Red"
+          },
+          {
+            "id": "follows-rules",
+            "color": "Blue"
+          },
+          {
+            "id": "likeable",
+            "color": "Yellow"
+          },
+          {
+            "id": "compliant",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-03",
+        "traits": [
+          {
+            "id": "dominant",
+            "color": "Red"
+          },
+          {
+            "id": "critical",
+            "color": "Blue"
+          },
+          {
+            "id": "inspiring",
+            "color": "Yellow"
+          },
+          {
+            "id": "good-listener",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-04",
+        "traits": [
+          {
+            "id": "assertive",
+            "color": "Red"
+          },
+          {
+            "id": "objective",
+            "color": "Blue"
+          },
+          {
+            "id": "spontaneous",
+            "color": "Yellow"
+          },
+          {
+            "id": "avoids-change",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-05",
+        "traits": [
+          {
+            "id": "ambitious",
+            "color": "Red"
+          },
+          {
+            "id": "systematic",
+            "color": "Blue"
+          },
+          {
+            "id": "persuasive",
+            "color": "Yellow"
+          },
+          {
+            "id": "understanding",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-06",
+        "traits": [
+          {
+            "id": "controlling",
+            "color": "Red"
+          },
+          {
+            "id": "cautious",
+            "color": "Blue"
+          },
+          {
+            "id": "open",
+            "color": "Yellow"
+          },
+          {
+            "id": "values-security",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-07",
+        "traits": [
+          {
+            "id": "results-oriented",
+            "color": "Red"
+          },
+          {
+            "id": "accurate",
+            "color": "Blue"
+          },
+          {
+            "id": "gets-bored-quickly",
+            "color": "Yellow"
+          },
+          {
+            "id": "supportive",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-08",
+        "traits": [
+          {
+            "id": "independent",
+            "color": "Red"
+          },
+          {
+            "id": "perfectionist",
+            "color": "Blue"
+          },
+          {
+            "id": "sociable",
+            "color": "Yellow"
+          },
+          {
+            "id": "tactful",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-09",
+        "traits": [
+          {
+            "id": "in-control",
+            "color": "Red"
+          },
+          {
+            "id": "works-alone",
+            "color": "Blue"
+          },
+          {
+            "id": "humorous",
+            "color": "Yellow"
+          },
+          {
+            "id": "cooperative",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-10",
+        "traits": [
+          {
+            "id": "problem-solver",
+            "color": "Red"
+          },
+          {
+            "id": "pessimistic",
+            "color": "Blue"
+          },
+          {
+            "id": "imaginative",
+            "color": "Yellow"
+          },
+          {
+            "id": "dutiful",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-11",
+        "traits": [
+          {
+            "id": "decisive",
+            "color": "Red"
+          },
+          {
+            "id": "logical",
+            "color": "Blue"
+          },
+          {
+            "id": "intuitive",
+            "color": "Yellow"
+          },
+          {
+            "id": "calm",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-12",
+        "traits": [
+          {
+            "id": "challenge-seeking",
+            "color": "Red"
+          },
+          {
+            "id": "truthful",
+            "color": "Blue"
+          },
+          {
+            "id": "enthusiastic",
+            "color": "Yellow"
+          },
+          {
+            "id": "accommodating",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-13",
+        "traits": [
+          {
+            "id": "leader",
+            "color": "Red"
+          },
+          {
+            "id": "analytical",
+            "color": "Blue"
+          },
+          {
+            "id": "charming",
+            "color": "Yellow"
+          },
+          {
+            "id": "kind",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-14",
+        "traits": [
+          {
+            "id": "likes-winning",
+            "color": "Red"
+          },
+          {
+            "id": "consistent",
+            "color": "Blue"
+          },
+          {
+            "id": "chaotic",
+            "color": "Yellow"
+          },
+          {
+            "id": "close-friends",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-15",
+        "traits": [
+          {
+            "id": "risk-taking",
+            "color": "Red"
+          },
+          {
+            "id": "specific",
+            "color": "Blue"
+          },
+          {
+            "id": "talkative",
+            "color": "Yellow"
+          },
+          {
+            "id": "avoids-conflict",
+            "color": "Green"
+          }
+        ]
+      }
+    ]
+  },
+  "content": {
+    "traitTexts": {
+      "competing": "competitive",
+      "organized": "organized",
+      "optimist": "optimistic",
+      "sensitive-to-others": "sensitive to others",
+      "effective": "effective",
+      "follows-rules": "follows rules",
+      "likeable": "likeable",
+      "compliant": "compliant",
+      "dominant": "dominant",
+      "critical": "critical",
+      "inspiring": "inspiring",
+      "good-listener": "a good listener",
+      "assertive": "assertive",
+      "objective": "objective",
+      "spontaneous": "spontaneous",
+      "avoids-change": "avoids change",
+      "ambitious": "ambitious",
+      "systematic": "systematic",
+      "persuasive": "persuasive",
+      "understanding": "understanding",
+      "controlling": "controlling",
+      "cautious": "cautious",
+      "open": "open",
+      "values-security": "values security",
+      "results-oriented": "results-oriented",
+      "accurate": "accurate",
+      "gets-bored-quickly": "gets bored quickly",
+      "supportive": "supportive",
+      "independent": "independent",
+      "perfectionist": "perfectionist",
+      "sociable": "sociable",
+      "tactful": "tactful",
+      "in-control": "in control",
+      "works-alone": "likes to work alone",
+      "humorous": "has a sense of humor",
+      "cooperative": "cooperative",
+      "problem-solver": "solves problems",
+      "pessimistic": "pessimistic",
+      "imaginative": "imaginative",
+      "dutiful": "dutiful",
+      "decisive": "makes decisions quickly",
+      "logical": "logical",
+      "intuitive": "intuitive",
+      "calm": "calm",
+      "challenge-seeking": "likes challenges",
+      "truthful": "truthful",
+      "enthusiastic": "enthusiastic",
+      "accommodating": "accommodating",
+      "leader": "leader",
+      "analytical": "analytical",
+      "charming": "charming",
+      "kind": "kind",
+      "likes-winning": "likes to win",
+      "consistent": "consistent",
+      "chaotic": "chaotic",
+      "close-friends": "has close friends",
+      "risk-taking": "likes risks",
+      "specific": "specific",
+      "talkative": "talkative",
+      "avoids-conflict": "avoids conflict"
+    },
+    "recommendationDescriptions": {
+      "leader": {
+        "4": "Leadership may feel like a natural role for you. You may readily bring people together around a direction. The way you lead can vary with the group and situation.",
+        "3": "Your answers may suggest an aptitude for leadership in some situations. You may be comfortable helping a group find a direction. At other times, you may prefer to contribute without leading."
+      },
+      "dominant": {
+        "4": "You may take a prominent role in a team. Your views and decisions can have a strong influence on its direction. The space available for other voices can vary with the situation.",
+        "3": "You may often take a leading position in a team. Your preferences can shape the way the group proceeds. This influence need not be equally strong in every setting."
+      },
+      "in-control": {
+        "4": "A clear grasp of a situation may be particularly reassuring to you. Taking charge can help you maintain a sense of control. Unexpected developments may still call for a different response.",
+        "3": "Staying in control of a situation may matter to you. Knowing what is happening may help you decide how to respond. Some circumstances may leave less room for control than others."
+      },
+      "controlling": {
+        "4": "You may strongly prefer to influence how events unfold. Taking an active role can give you a sense of direction. Not every part of an outcome will be within your control.",
+        "3": "In some situations, you may try to shape how events unfold. Having a say in the process may matter to you. The amount of influence you seek can depend on the circumstances."
+      },
+      "independent": {
+        "4": "Your answers may point to a strong inclination to act independently. Making your own choices may give you a sense of autonomy. Independence can still leave room for input from others.",
+        "3": "Acting independently may appeal to you when it is possible. Having room to make your own choices may feel valuable. Depending on the situation, you may also welcome others' input."
+      },
+      "competing": {
+        "4": "Competition can be especially appealing to you. Measuring your efforts against others may add energy to an activity. Its appeal can depend on the setting and the people involved.",
+        "3": "In some situations, competing with others may appeal to you. Comparing efforts may make an activity more engaging. You may not approach every situation as a contest."
+      },
+      "likes-winning": {
+        "4": "Winning can be a strong motivating force for you. A clear outcome may give your efforts a focus. The importance of winning can still differ from one situation to another.",
+        "3": "When a result matters to you, you may feel motivated to win. A goal can make a competition engaging. In other situations, the experience itself may also hold value."
+      },
+      "challenge-seeking": {
+        "4": "New challenges can be particularly motivating and inspiring for you. An unfamiliar task may invite you to test what is possible. Its appeal may lie in the challenge as much as the outcome.",
+        "3": "New challenges may be something you are willing to take on. An unfamiliar task may feel engaging rather than discouraging. Your interest can depend on what the challenge involves."
+      },
+      "ambitious": {
+        "4": "Ambitious goals may hold a strong appeal for you. A demanding aim may give your efforts a sense of direction. The scale of a goal can matter as much as the steps toward it.",
+        "3": "Setting ambitious goals may appeal to you. Having something meaningful to work toward may focus your attention. The level of ambition can vary across different areas of life."
+      },
+      "results-oriented": {
+        "4": "Achieving intended results may be a strong focus for you. A clear outcome may guide how you approach a task. Even with that focus, results can depend on circumstances beyond your control.",
+        "3": "Reaching an intended result may be a focus for you. Knowing what you are working toward may help guide your efforts. Outcomes can vary even when the goal remains clear."
+      },
+      "risk-taking": {
+        "4": "Taking risks may hold particular appeal for you. Uncertainty need not keep you from moving forward. The risks you accept can depend on what is at stake.",
+        "3": "You can feel comfortable in situations that involve risk. An uncertain outcome may not prevent you from considering an option. Your willingness may differ according to the circumstances."
+      },
+      "decisive": {
+        "4": "Making decisions quickly may feel particularly natural to you. Moving from consideration to action may bring a sense of momentum. The time available and importance of a choice can still affect your pace.",
+        "3": "You may be comfortable making decisions without lengthy delay. Considering the situation can help you choose a direction. Some choices may call for more time than others."
+      },
+      "effective": {
+        "4": "Acting effectively may be a strong focus for you. You may value actions that move a task toward its intended outcome. What works well can depend on the context.",
+        "3": "You may aim to act effectively in many situations. A practical approach may help you move a task forward. The effectiveness of an action can vary with the situation."
+      },
+      "problem-solver": {
+        "4": "Addressing problems as they arise may be a strong inclination for you. Finding a way forward may be an important focus. Some problems may take longer or require more perspectives than others.",
+        "3": "Faced with a problem, you may look for a way to resolve it. Identifying a possible next step may help you move forward. The approach can change with the nature of the problem."
+      },
+      "assertive": {
+        "4": "You may come across as a particularly decisive person. Expressing a position clearly can make your intentions visible to others. How your approach is received can vary with the setting.",
+        "3": "Others may sometimes see you as decisive. You can express a position when a situation calls for it. The way you do so may differ across settings."
+      },
+      "organized": {
+        "4": "Your answers may suggest a preference for organizing your work carefully. A clear structure may help you keep track of what needs to be done. The structure you choose can change with the task.",
+        "3": "You may find it useful to organize your work in a way that suits you. Some structure may help you keep tasks in view. Your approach may be more flexible in less demanding situations."
+      },
+      "works-alone": {
+        "4": "Working independently may be a strong preference for you. Having responsibility for your own work may feel comfortable. This preference need not rule out collaboration when a task calls for it.",
+        "3": "Working on your own may often be appealing. Having space to handle a task in your own way may matter to you. At other times, working with others may suit the situation."
+      },
+      "follows-rules": {
+        "4": "Following applicable rules and procedures may be especially important to you. Clear expectations may provide a reliable framework for your actions. Different situations may also require understanding how those rules apply.",
+        "3": "Applicable rules and procedures may guide your actions. They may help you understand what is expected. Your attention to them can vary with the situation."
+      },
+      "cautious": {
+        "4": "You may approach situations with considerable caution. Pausing to consider what could happen may be important to you. The degree of caution you bring can depend on what is at stake.",
+        "3": "You may be inclined to act cautiously in many situations. Considering the situation before moving ahead may feel helpful. How much time you take can depend on the circumstances."
+      },
+      "accurate": {
+        "4": "Accuracy in assigned duties may receive particularly close attention from you. Details may matter when you complete a task. The level of precision needed can differ from one duty to another.",
+        "3": "Accuracy in assigned duties may matter to you. You may check details as you work. The attention needed can vary with the task."
+      },
+      "systematic": {
+        "4": "A systematic way of working may strongly appeal to you. An ordered sequence may help you approach a task. Your method can still be adapted when circumstances change.",
+        "3": "A systematic approach may be useful to you in your work. A sequence of steps may make a task easier to follow. You may use a less structured approach when it suits the situation."
+      },
+      "consistent": {
+        "4": "Following through on commitments may be especially important to you. Continuing in the same direction may matter once you have made a commitment. Circumstances can still affect what is possible.",
+        "3": "You may aim to follow through on commitments. Keeping a steady course may help you carry out your intentions. Your approach may change when circumstances require it."
+      },
+      "perfectionist": {
+        "4": "Very high personal standards may be important to you. The quality of your work may receive close attention. Those standards can shape how satisfied you feel with an outcome.",
+        "3": "High personal standards may matter to you. Doing something well may be important as well. The standard you apply can depend on the task."
+      },
+      "logical": {
+        "4": "Logic may carry particular weight in your decisions. A clear connection between reasons and conclusions may matter to you. Other aspects of a situation can still influence a choice.",
+        "3": "You may draw on logic when making decisions. Considering how reasons support a conclusion may help you choose. The weight you give logic can vary with the situation."
+      },
+      "analytical": {
+        "4": "Detailed analysis of a situation may be a strong inclination for you. Looking closely at its parts may help you understand the whole. The depth of analysis can depend on the question at hand.",
+        "3": "Before drawing a conclusion, you may analyze the circumstances. Considering different parts of a situation may help you make sense of it. Some questions may invite more detail than others."
+      },
+      "objective": {
+        "4": "Assessing information from different points of view may be especially important to you. You may strive for objectivity rather than relying on a single perspective. Even a careful assessment can be shaped by the information available.",
+        "3": "You may consider more than one point of view when assessing information. Objectivity may matter to you in forming an assessment. The perspectives available to you can vary."
+      },
+      "specific": {
+        "4": "Facts may be a particularly important focus for you. Concrete information may provide a useful basis for understanding a situation. What can be established may differ from what remains uncertain.",
+        "3": "You may focus on facts when considering a situation. Concrete details may help you make sense of what is happening. Other aspects may also matter depending on the context."
+      },
+      "critical": {
+        "4": "Your answers may suggest a strong inclination to examine ideas critically. Questions about the basis of a claim may be important to you. This approach can leave room to consider both strengths and limitations.",
+        "3": "A critical approach to information may appeal to you. You may consider whether a claim is well supported. The depth of your examination can vary with the situation."
+      },
+      "pessimistic": {
+        "4": "Negative scenarios may often come to mind when you consider what lies ahead. Possible difficulties can stand out. Such scenarios are possibilities rather than certain outcomes.",
+        "3": "At times, you may take a pessimistic view of life. Potential difficulties may be easier to notice in those moments. Your outlook can change with the situation."
+      },
+      "truthful": {
+        "4": "Truthfulness may be especially important to you. You may place strong value on being open about what you believe to be true. The way truth is expressed can depend on the situation.",
+        "3": "You may value truthfulness in your interactions. Being clear about what you believe to be true may matter to you. How you express it can vary with the context."
+      },
+      "talkative": {
+        "4": "Talking with people may be especially enjoyable for you. Conversation may be an appealing way to engage with others. Your interest in talking can still vary with the company and setting.",
+        "3": "You may feel comfortable speaking up in conversation. Sharing your thoughts can be an enjoyable part of an exchange. In some settings, you may prefer to listen."
+      },
+      "charming": {
+        "4": "You may bring a strong sense of charm to conversation. Your manner can make an interaction feel engaging. People may respond differently depending on the situation.",
+        "3": "You can be charming in conversation. Your manner may help make an interaction enjoyable. How this comes across can vary from person to person."
+      },
+      "likeable": {
+        "4": "You may often make a positive impression on those around you. Your way of relating can invite warmth from others. People's responses will still vary across relationships and settings.",
+        "3": "You may be seen as likeable by people around you. Your manner can help create a pleasant connection. Different people may experience that connection in different ways."
+      },
+      "persuasive": {
+        "4": "You may be particularly effective at expressing a view persuasively. The way you present an idea can invite others to consider it. Whether they agree also depends on their own perspectives.",
+        "3": "You can present your views persuasively. Explaining an idea may help others understand your position. The effect can depend on the audience and the subject."
+      },
+      "inspiring": {
+        "4": "Your enthusiasm or example may strongly encourage others to act. Sharing a sense of possibility can give an idea momentum. Others will respond in their own ways and at their own pace.",
+        "3": "You may inspire others to act. An idea or example you share can encourage someone to take a step. Its effect can vary with the person and situation."
+      },
+      "open": {
+        "4": "New acquaintances and ideas may be particularly appealing to you. Meeting a different perspective may feel inviting. Openness can take different forms depending on the setting.",
+        "3": "Meeting new people and considering new ideas may appeal to you. An unfamiliar perspective may interest you. Your openness can vary with the circumstances."
+      },
+      "sociable": {
+        "4": "You may enjoy being at the center of social attention. Being among people can be a particularly appealing part of an occasion. Your preference may still depend on the company and setting.",
+        "3": "You may value the company of others. Spending time with people may be an enjoyable part of your life. You need not seek the center of attention to appreciate company."
+      },
+      "spontaneous": {
+        "4": "You may be especially spontaneous in your interactions with others. Responding in the moment can give a conversation a lively quality. The setting can influence how freely you act.",
+        "3": "In some situations, acting spontaneously may feel natural to you. Responding to what happens in the moment can shape your approach. Other situations may invite more planning."
+      },
+      "optimist": {
+        "4": "Your answers may point to a strongly positive outlook on life. Possibilities may stand out when you consider what lies ahead. This outlook can coexist with recognition of difficulties.",
+        "3": "You may approach life with a positive outlook. You may notice possibilities alongside difficulties. Your outlook can vary from one situation to another."
+      },
+      "enthusiastic": {
+        "4": "Your enthusiasm may bring energy to the people around you. Expressing excitement about an idea can invite others to engage with it. Their responses may differ according to the situation.",
+        "3": "Your enthusiasm can be contagious. Sharing your interest may encourage others to take notice. The effect can vary with the people and the subject."
+      },
+      "intuitive": {
+        "4": "Intuition may carry considerable weight in your choices. An immediate sense of what feels right may guide you. The role intuition plays can vary with the decision.",
+        "3": "When making choices, you may draw on intuition. An initial impression may help you find a direction. You may give it different weight in different situations."
+      },
+      "imaginative": {
+        "4": "Creative thinking may be a strong inclination for you. Imagining different possibilities may be an engaging way to approach an idea. Creativity can take many forms in different contexts.",
+        "3": "Creative thinking may appeal to you. Considering an alternative possibility may bring a fresh perspective. The way you use imagination can vary with the situation."
+      },
+      "gets-bored-quickly": {
+        "4": "Routine tasks may become boring for you quickly. Variety can be especially important in keeping your interest. How quickly monotony sets in may depend on the task.",
+        "3": "Routine tasks may often become tiring or boring. A change of pace can make an activity feel more engaging. Your response to repetition can vary with the task."
+      },
+      "chaotic": {
+        "4": "Your approach may sometimes bring a noticeable lack of order to your surroundings. Plans or materials may not always remain arranged in a predictable way. How this affects you or others can depend on the situation.",
+        "3": "Your surroundings may sometimes become less orderly as you work or act. A flexible approach can leave things less predictable. This may be more noticeable in some settings than others."
+      },
+      "humorous": {
+        "4": "Humor may be a particularly prominent part of how you relate to situations. Seeing or sharing something funny can bring lightness to an interaction. What feels funny can differ from person to person.",
+        "3": "Your answers may suggest an appreciation of humor. You may enjoy noticing or sharing the lighter side of a situation. The kind of humor that fits can depend on the company."
+      },
+      "cooperative": {
+        "4": "You may especially enjoy collaborating with a team. Working alongside others may be an appealing way to approach a shared task. Each collaboration can take a different shape.",
+        "3": "Teamwork may be an appealing choice when it is available. Sharing a task with others may suit your approach. In some circumstances, another way of working may fit better."
+      },
+      "dutiful": {
+        "4": "Carrying out duties conscientiously may be particularly important to you. Giving attention to what is expected may matter in this approach. The demands of a duty can vary with the situation.",
+        "3": "You may seek to fulfill your duties. Knowing what is expected may help you approach them. The way you carry them out can depend on the circumstances."
+      },
+      "close-friends": {
+        "4": "Deep relationships may be especially meaningful to you. You may be drawn to friendships that allow closeness over time. Each relationship develops in its own way.",
+        "3": "You may value forming close friendships. A sense of connection can matter in the relationships you build. Closeness can develop differently with different people."
+      },
+      "kind": {
+        "4": "Your answers may suggest a particularly kind approach to others. Consideration may shape the way you interact with people. Kindness can be expressed in different ways.",
+        "3": "You may be inclined to treat others kindly. A considerate approach may matter to you in everyday interactions. How you express it can depend on the situation."
+      },
+      "sensitive-to-others": {
+        "4": "Others' feelings and needs may receive particularly close attention from you. This sensitivity may shape how you respond to them. What another person needs is not always immediately apparent.",
+        "3": "Sensitivity to others' feelings and needs may be meaningful to you. You may notice how a situation affects another person. Your understanding can develop through interaction."
+      },
+      "supportive": {
+        "4": "Offering support and help to others may be especially important to you. Being available when someone needs assistance may matter. The form of support can depend on the person and situation.",
+        "3": "Offering help to others may feel natural to you. A supportive response can take different forms. What is helpful can differ from one person to another."
+      },
+      "good-listener": {
+        "4": "Giving a speaker your close attention may come naturally to you. Listening carefully may help you follow what they want to say. The other person can have space to express their perspective.",
+        "3": "You can focus on a person who is speaking. Listening carefully may help you understand what they want to say. Your attention may take different forms in different conversations."
+      },
+      "tactful": {
+        "4": "You may be particularly attentive to tact in your interactions. The way words or actions may affect others can matter to you. What feels tactful can depend on the people and context.",
+        "3": "Tact may play a part in how you approach interactions. You may consider how to express something in a given situation. Different circumstances can call for different approaches."
+      },
+      "calm": {
+        "4": "You may find it relatively natural to maintain composure when emotions arise. You may feel able to choose how you express what you feel. Composure does not mean that emotions are absent.",
+        "3": "When emotions arise, you may try to remain composed. You may pay attention to how you express what you feel. This can be easier in some situations than in others."
+      },
+      "understanding": {
+        "4": "An understanding approach to people may be especially important to you. Their circumstances and perspectives may matter as well. Understanding someone does not require agreeing with every choice they make.",
+        "3": "You may approach people with understanding. You may be willing to consider their perspective. How much you understand can depend on what they choose to share."
+      },
+      "avoids-conflict": {
+        "4": "Avoiding conflict may be a strong preference for you. Tension or confrontation may feel unappealing. Avoiding a disagreement can affect when and how it is addressed.",
+        "3": "You may prefer to avoid conflict in many situations. A less confrontational approach may feel more comfortable. Some disagreements may still need to be acknowledged."
+      },
+      "accommodating": {
+        "4": "When faced with confrontation, you may have a strong preference for compromise. A solution that makes room for different positions may appeal to you. The balance reached can depend on everyone involved.",
+        "3": "When faced with confrontation, you may look for a compromise. You may consider where different positions can meet. What is possible will depend on the situation and the people involved."
+      },
+      "compliant": {
+        "4": "In difficult situations, you may be strongly inclined to give way. Your own needs can be set aside in the process. This tendency may be more apparent when a disagreement feels hard to navigate.",
+        "3": "In difficult situations, you may sometimes give way. Your own needs might receive less attention at those times. How you respond can vary with the circumstances."
+      },
+      "avoids-change": {
+        "4": "You may have a strong preference for what is familiar over change. A stable situation can feel more comfortable than an unfamiliar one. Your response may depend on the kind of change involved.",
+        "3": "You may be reluctant to embrace change. Familiar ways of doing things can feel more comfortable. Some changes may be easier to accept than others."
+      },
+      "values-security": {
+        "4": "Security may be especially important to you. A sense of stability may influence how you view choices and circumstances. What feels secure can differ across areas of life.",
+        "3": "Security may be valuable to you. A sense of stability may matter when you consider a situation. The importance you give it can vary with the context."
+      }
+    },
+    "colors": [
+      {
+        "Id": "Red",
+        "Name": "Red",
+        "IntroductionStory": "“When a challenge appears, I feel a surge of energy. I like winning and competing with others, but reaching a goal gives me even more satisfaction. I focus on results and look for an effective path; when a problem arises, I would rather solve it than study it for too long. I make decisions quickly and sometimes take risks. I gladly take the helm and lead others, speaking firmly about what needs to be done. I like working independently and keeping the situation under control; I sometimes check every stage. Ambition helps me move forward, though I am learning to pause and give others space before my voice dominates the conversation.”"
+      },
+      {
+        "Id": "Blue",
+        "Name": "Blue",
+        "IntroductionStory": "“Before I begin, I organize my thoughts and break the task into steps. I like working alone, where I can analyze the facts in peace. I look for logical connections, specifics and as objective a picture as possible; I also ask what might go wrong. I can be critical and cautious because I would rather spot a mistake early. Rules give me something to rely on, while a systematic and consistent approach helps me keep my word. I try to tell the truth, even when it is uncomfortable. I care about accuracy, sometimes so much that I struggle to call the work finished. Then I remind myself that being thorough does not require perfection.”"
+      },
+      {
+        "Id": "Yellow",
+        "Name": "Yellow",
+        "IntroductionStory": "“In conversation, ideas come to me one after another. I enjoy people, love telling stories and joking, and enthusiastically invite others on a shared adventure. I usually see possibilities and trust that a way forward will emerge. Sometimes a hunch is enough for me to try something new on the spur of the moment. I open the door to strangers, and with a smile and a few words I can persuade them to embrace an idea. It makes me happy when my energy inspires someone. Routine bores me quickly, so I leave a little chaos and unfinished business behind. I am learning to return to them without losing the joy of discovery.”"
+      },
+      {
+        "Id": "Green",
+        "Name": "Green",
+        "IntroductionStory": "“First, I listen. I want to understand what the other person is going through and find words that will not hurt them. Close friends matter to me; I like being there, offering kindness and support, and working together, even on everyday duties. Calm and a sense of security help me act, so I approach change slowly. When tension arises, I look for common ground and sometimes give way to avoid conflict. I can remain composed and understanding, though it is not always easy to say what I need myself. I am learning that caring for others can go hand in hand with caring for my own voice.”"
+      }
+    ],
+    "bookReference": {
+      "Inspiration": "This tool was inspired by Thomas Erikson's book:",
+      "AuthorYear": "Erikson, T. (2019).",
+      "Title": "Surrounded by idiots: The four types of human behaviour (or, how to understand those who cannot be understood)",
+      "Publication": ". Vermilion.",
+      "Url": "https://books.google.com/books?id=qs__uwEACAAJ"
+    },
+    "pageTexts": {
+      "SurveyNav": "Questionnaire",
+      "SurveyTitle": "Personality colors",
+      "SurveyLead": "Look at yourself and others from different perspectives.",
+      "SurveyStory1": "Each of us brings a particular way of thinking, feeling, and acting to the world.",
+      "SurveyStory2": "In the same situation, one person may seek new possibilities, another listen carefully, and someone else organize the details or make a decision.",
+      "SurveyStory3": "These differences do not confine us to fixed categories: we change, learn, and respond to our circumstances.",
+      "SurveyStory4": "Colors can be a starting point for a conversation about what feels familiar, not a label or a measure of worth.",
+      "SurveyStory5": "Whatever our personalities, experiences, or ways of seeing the world, all people are equal and deserve respect.",
+      "SurveyStory6": "Curiosity about ourselves and others helps us notice both what makes us different and what connects us.",
+      "SurveyIntro": "In each set, order the four traits from most to least like you. You can drag the trait blocks or use the arrows to change their order. Confirm the order in each set.",
+      "SurveyPrivacyNotice": "This questionnaire is anonymous. Your answers are not saved unless you choose to save the report after viewing it.",
+      "SurveyReportSaveTitle": "Save your report",
+      "SurveyReportSaveNotice": "Would you like to save your results and answers so you can view the report again for one year? Older records are deleted when another report is saved and may remain in the database until then.",
+      "SurveyReportSaveChoice": "Yes, save my report",
+      "SurveyReportSaveError": "Could not save your report. Please try again later.",
+      "SurveyReportAccessTitle": "Access your saved report",
+      "SurveyReportAccessNotice": "Keep your code or QR code safe. Anyone who has it can view your report. The code works for one year after saving.",
+      "SurveyReportQrAlt": "QR code opening the saved report",
+      "SurveyReportCopyLink": "Copy link to the report",
+      "SurveyReportCopySuccess": "The report link has been copied. Keep it private: anyone with it can view the report.",
+      "SurveyReportCopyError": "Couldn't copy the link. Check clipboard permissions and try again.",
+      "SurveyReportAccessLabel": "Report access code",
+      "SurveyReportOpenTitle": "Open a saved report",
+      "SurveyReportOpenLead": "Enter the access code you received when you saved the report.",
+      "SurveyReportRestore": "Open saved report",
+      "SurveyReportNotFound": "The code is invalid or the report is no longer available.",
+      "SurveyReportRestoreError": "Could not retrieve your report. Please try again later.",
+      "SurveyRule": "Your top-ranked trait earns 4 points and the fourth-ranked trait earns 1 point.",
+      "SurveyProgress": "Trait sets confirmed: {0} of {1}",
+      "SurveyProgressLabel": "Questionnaire progress",
+      "SurveyRowLabel": "Trait set {0}",
+      "SurveyOrderInstruction": "Drag traits or use the arrows to order them from the best fit to the least like you.",
+      "SurveyRankLabel": "Position {0}",
+      "SurveyMoveUp": "Move “{0}” up",
+      "SurveyMoveDown": "Move “{0}” down",
+      "SurveyConfirmed": "Confirmed",
+      "SurveyNeedsConfirmation": "Needs confirmation",
+      "SurveyConfirmedNote": "If you change the order, please confirm it again.",
+      "SurveyConfirmButton": "Confirm order",
+      "SurveyCompleteAllTraits": "Confirm all sets to view your report",
+      "SurveyViewReport": "Explore report",
+      "SurveyConfirmAllRowsDevelopment": "Confirm all sets",
+      "SurveyGenerateRandomDevelopment": "Generate random data",
+      "SurveyReportTitle": "Questionnaire report",
+      "SurveyReportHeroTitle": "Your results from the Personality Colors questionnaire",
+      "SurveyReportHeroLead": "Explore your results and look at yourself and others from different perspectives.",
+      "SurveyReportIncompleteTitle": "Some trait sets still need your confirmation",
+      "SurveyReportIncompleteMessage": "Return to the questionnaire and confirm the order in each set. Once all sets are confirmed, your report will be ready here.",
+      "SurveyReturnToSurvey": "Return to questionnaire",
+      "SurveyResultsTitle": "Your results",
+      "SurveyDominantColor": "Highest score: {0}",
+      "SurveyNoDominantColor": "Your top score is tied — there is no single dominant color.",
+      "SurveyPoints": "points",
+      "SurveyPercentage": "score",
+      "SurveyPercentageChart": "Percentage by color",
+      "SurveyRecommendationsTitle": "Interpreting your results",
+      "SurveyRecommendationDominantTraits": "Traits you see as dominant in yourself",
+      "SurveyRecommendationTraits": "Traits ranked {0} points:",
+      "SurveyRecommendationDescriptions": "Descriptions",
+      "SurveyScoreLevel": "Level: {0}",
+      "SurveyScoreLevelLow": "Low",
+      "SurveyScoreLevelMedium": "Medium",
+      "SurveyScoreLevelHigh": "High",
+      "SurveyRestart": "Start over",
+      "ColorIntroductionTitle": "Discover the colors of the mind",
+      "ColorIntroductionLead": "Imagine someone talking about how they think and act… Each story offers one possible perspective, not a label or a complete picture of a person.",
+      "ColorIntroductionQuestionnaireLink": "Go to the questionnaire",
+      "SurveyIntroductionLink": "Explore the color descriptions"
+    }
+  }
+}

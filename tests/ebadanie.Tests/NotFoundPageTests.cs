@@ -122,6 +122,39 @@ public sealed class NotFoundPageTests
             Assert.Equal(HttpStatusCode.OK, home.StatusCode);
             using var page = await client.GetAsync("/not-found", timeout.Token);
             Assert.Equal(HttpStatusCode.OK, page.StatusCode);
+            using var error = await client.GetAsync("/error", timeout.Token);
+            var errorHtml = WebUtility.HtmlDecode(await error.Content.ReadAsStringAsync(timeout.Token));
+            Assert.Equal(HttpStatusCode.InternalServerError, error.StatusCode);
+            Assert.Contains("class=\"app-page error-page\"", errorHtml);
+            Assert.DoesNotContain("sidebar-navigation", errorHtml);
+            if (!autoMigrate)
+            {
+                using var form = new FormUrlEncodedContent(new Dictionary<string, string>
+                {
+                    ["userName"] = "test-user"
+                });
+                using var failure = await client.PostAsync("/Account/ResetPassword", form, timeout.Token);
+                var failureBody = await failure.Content.ReadAsStringAsync(timeout.Token);
+                Assert.Equal(HttpStatusCode.InternalServerError, failure.StatusCode);
+                Assert.Contains("An unexpected error occurred.", failureBody);
+                Assert.DoesNotContain("AspNetUsers", failureBody);
+                Assert.DoesNotContain("SqlException", failureBody);
+                using var loginRequest = new HttpRequestMessage(HttpMethod.Post, "/Account/Login")
+                {
+                    Content = new FormUrlEncodedContent(new Dictionary<string, string>
+                    {
+                        ["userName"] = "test-user",
+                        ["password"] = "not-a-real-password"
+                    })
+                };
+                loginRequest.Headers.Accept.ParseAdd("text/html");
+                using var loginFailure = await client.SendAsync(loginRequest, timeout.Token);
+                var loginHtml = WebUtility.HtmlDecode(await loginFailure.Content.ReadAsStringAsync(timeout.Token));
+                Assert.Equal(HttpStatusCode.InternalServerError, loginFailure.StatusCode);
+                Assert.Contains("class=\"app-page error-page\"", loginHtml);
+                Assert.DoesNotContain("sidebar-navigation", loginHtml);
+                Assert.DoesNotContain("AspNetUsers", loginHtml);
+            }
 
             foreach (var language in new[] { "pl", "en", "uk" })
             {

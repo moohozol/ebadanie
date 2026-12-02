@@ -54,10 +54,10 @@ namespace Ebadanie.Components.Pages
 
                 DialogService.Close(true);
             }
-            catch (Exception ex)
+            catch (HttpRequestException ex) when (ex.StatusCode is >= System.Net.HttpStatusCode.BadRequest and < System.Net.HttpStatusCode.InternalServerError)
             {
                 errorVisible = true;
-                error = Result<object>.FromException(ex).Error;
+                error = L["RequestRejected"];
             }
 
             isBusy = false;

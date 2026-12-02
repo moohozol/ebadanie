@@ -26,11 +26,8 @@ public sealed class SurveySession
     {
         ArgumentNullException.ThrowIfNull(rankedTraitIds);
         var row = GetRow(rowId);
-        var expectedIds = row.Traits.Select(trait => trait.Id).ToHashSet(StringComparer.Ordinal);
 
-        if (rankedTraitIds.Count != row.Traits.Count ||
-            rankedTraitIds.Distinct(StringComparer.Ordinal).Count() != rankedTraitIds.Count ||
-            !rankedTraitIds.ToHashSet(StringComparer.Ordinal).SetEquals(expectedIds))
+        if (!SurveyAnswerRules.IsValidRanking(row, rankedTraitIds))
         {
             throw new ArgumentException("A ranking must include every trait in the row exactly once.", nameof(rankedTraitIds));
         }
@@ -38,19 +35,19 @@ public sealed class SurveySession
         var current = _answers[rowId];
         if (!current.RankedTraitIds.SequenceEqual(rankedTraitIds, StringComparer.Ordinal))
         {
-            _answers[rowId] = new SurveyRowAnswer(rowId, rankedTraitIds.ToArray(), false);
+            _answers[rowId] = new SurveyRowAnswer(rowId, Array.AsReadOnly(rankedTraitIds.ToArray()), false);
         }
         else
         {
-            _answers[rowId] = current with { RankedTraitIds = rankedTraitIds.ToArray() };
+            _answers[rowId] = current with { RankedTraitIds = Array.AsReadOnly(rankedTraitIds.ToArray()) };
         }
     }
 
     public void ConfirmRow(string rowId)
     {
-        GetRow(rowId);
+        var row = GetRow(rowId);
         var answer = _answers[rowId];
-        if (answer.RankedTraitIds.Count != 4)
+        if (!SurveyAnswerRules.IsValidRanking(row, answer.RankedTraitIds))
         {
             throw new InvalidOperationException($"Survey row '{rowId}' must be ranked before it can be confirmed.");
         }

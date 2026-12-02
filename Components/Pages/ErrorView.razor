@@ -1,0 +1,14 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
+
+<PageTitle>@L["ErrorTitle"]</PageTitle>
+<main class="app-page error-page">
+    <div class="error-card app-glass-surface" role="alert">
+        <img class="error-image" src="images/not-found.svg" alt="" aria-hidden="true" />
+        <div class="error-content">
+            <p class="error-code">500</p>
+            <h1>@L["ErrorTitle"]</h1>
+            <p class="error-message">@L["ErrorMessage"]</p>
+            <a class="app-link-button" href="/" data-enhance-nav="false">@L["GoToHomepage"] <span aria-hidden="true">→</span></a>
+        </div>
+    </div>
+</main>

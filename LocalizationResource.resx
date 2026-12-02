@@ -152,85 +152,11 @@
   <data name="Resume" xml:space="preserve"><value>Resume</value></data>
   <data name="FailedToResumeSession" xml:space="preserve"><value>We couldn't resume your session.</value></data>
   <data name="PleaseReloadPage" xml:space="preserve"><value>Reload the page to try again.</value></data>
-  <data name="SurveyNav" xml:space="preserve"><value>Questionnaire</value></data>
-  <data name="SurveyTitle" xml:space="preserve"><value>Personality colors</value></data>
-  <data name="SurveyLead" xml:space="preserve"><value>Look at yourself and others from different perspectives.</value></data>
-  <data name="SurveyStory1" xml:space="preserve"><value>Each of us brings a particular way of thinking, feeling, and acting to the world.</value></data>
-  <data name="SurveyStory2" xml:space="preserve"><value>In the same situation, one person may seek new possibilities, another listen carefully, and someone else organize the details or make a decision.</value></data>
-  <data name="SurveyStory3" xml:space="preserve"><value>These differences do not confine us to fixed categories: we change, learn, and respond to our circumstances.</value></data>
-  <data name="SurveyStory4" xml:space="preserve"><value>Colors can be a starting point for a conversation about what feels familiar, not a label or a measure of worth.</value></data>
-  <data name="SurveyStory5" xml:space="preserve"><value>Whatever our personalities, experiences, or ways of seeing the world, all people are equal and deserve respect.</value></data>
-  <data name="SurveyStory6" xml:space="preserve"><value>Curiosity about ourselves and others helps us notice both what makes us different and what connects us.</value></data>
-  <data name="SurveyIntro" xml:space="preserve"><value>In each set, order the four traits from most to least like you. You can drag the trait blocks or use the arrows to change their order. Confirm the order in each set.</value></data>
-  <data name="SurveyPrivacyNotice" xml:space="preserve"><value>This questionnaire is anonymous. Your answers are not saved unless you choose to save the report after viewing it.</value></data>
-  <data name="SurveyReportSaveTitle" xml:space="preserve"><value>Save your report</value></data>
-  <data name="SurveyReportSaveNotice" xml:space="preserve"><value>Would you like to save your results and answers so you can view the report again for one year? Older records are deleted when another report is saved and may remain in the database until then.</value></data>
-  <data name="SurveyReportSaveChoice" xml:space="preserve"><value>Yes, save my report</value></data>
-  <data name="SurveyReportSaveError" xml:space="preserve"><value>Could not save your report. Please try again later.</value></data>
-  <data name="SurveyReportAccessTitle" xml:space="preserve"><value>Access your saved report</value></data>
-  <data name="SurveyReportAccessNotice" xml:space="preserve"><value>Keep your code or QR code safe. Anyone who has it can view your report. The code works for one year after saving.</value></data>
-  <data name="SurveyReportQrAlt" xml:space="preserve"><value>QR code opening the saved report</value></data>
-  <data name="SurveyReportAccessLabel" xml:space="preserve"><value>Report access code</value></data>
   <data name="SidebarSavedReport" xml:space="preserve"><value>Saved report</value></data>
-  <data name="SurveyReportOpenTitle" xml:space="preserve"><value>Open a saved report</value></data>
-  <data name="SurveyReportOpenLead" xml:space="preserve"><value>Enter the access code you received when you saved the report.</value></data>
-  <data name="SurveyReportRestore" xml:space="preserve"><value>Open saved report</value></data>
-  <data name="SurveyReportNotFound" xml:space="preserve"><value>The code is invalid or the report is no longer available.</value></data>
-  <data name="SurveyReportRestoreError" xml:space="preserve"><value>Could not retrieve your report. Please try again later.</value></data>
-  <data name="SurveyRule" xml:space="preserve"><value>Your top-ranked trait earns 4 points and the fourth-ranked trait earns 1 point.</value></data>
-  <data name="SurveyProgress" xml:space="preserve"><value>Trait sets confirmed: {0} of {1}</value></data>
-  <data name="SurveyProgressLabel" xml:space="preserve"><value>Questionnaire progress</value></data>
-  <data name="SurveyRowLabel" xml:space="preserve"><value>Trait set {0}</value></data>
-  <data name="SurveyOrderInstruction" xml:space="preserve"><value>Drag traits or use the arrows to order them from the best fit to the least like you.</value></data>
-  <data name="SurveyRankLabel" xml:space="preserve"><value>Position {0}</value></data>
-  <data name="SurveyMoveUp" xml:space="preserve"><value>Move “{0}” up</value></data>
-  <data name="SurveyMoveDown" xml:space="preserve"><value>Move “{0}” down</value></data>
-  <data name="SurveyConfirmed" xml:space="preserve"><value>Confirmed</value></data>
-  <data name="SurveyNeedsConfirmation" xml:space="preserve"><value>Needs confirmation</value></data>
-  <data name="SurveyConfirmedNote" xml:space="preserve"><value>If you change the order, please confirm it again.</value></data>
-  <data name="SurveyConfirmButton" xml:space="preserve"><value>Confirm order</value></data>
-  <data name="SurveyCompleteAllTraits" xml:space="preserve"><value>Confirm all sets to view your report</value></data>
-  <data name="SurveyViewReport" xml:space="preserve"><value>Explore report</value></data>
-  <data name="SurveyConfirmAllRowsDevelopment" xml:space="preserve"><value>Confirm all sets (development only)</value></data>
-  <data name="SurveyReportTitle" xml:space="preserve"><value>Questionnaire report</value></data>
-  <data name="SurveyReportHeroTitle" xml:space="preserve"><value>Your results from the Personality Colors questionnaire</value></data>
-  <data name="SurveyReportHeroLead" xml:space="preserve"><value>Explore your results and look at yourself and others from different perspectives.</value></data>
-  <data name="SurveyReportIncompleteTitle" xml:space="preserve"><value>Some trait sets still need your confirmation</value></data>
-  <data name="SurveyReportIncompleteMessage" xml:space="preserve"><value>Return to the questionnaire and confirm the order in each set. Once all sets are confirmed, your report will be ready here.</value></data>
-  <data name="SurveyReturnToSurvey" xml:space="preserve"><value>Return to questionnaire</value></data>
-  <data name="SurveyResultsTitle" xml:space="preserve"><value>Your results</value></data>
-  <data name="SurveyDominantColor" xml:space="preserve"><value>Highest score: {0}</value></data>
-  <data name="SurveyNoDominantColor" xml:space="preserve"><value>Your top score is tied — there is no single dominant color.</value></data>
-  <data name="SurveyPoints" xml:space="preserve"><value>points</value></data>
-  <data name="SurveyPercentage" xml:space="preserve"><value>score</value></data>
-  <data name="SurveyPercentageChart" xml:space="preserve"><value>Percentage by color</value></data>
-  <data name="SurveyRecommendationsTitle" xml:space="preserve"><value>Interpreting your results</value></data>
-  <data name="SurveyRecommendationDominantTraits" xml:space="preserve"><value>Traits you see as dominant in yourself</value></data>
-  <data name="SurveyRecommendationTraits" xml:space="preserve"><value>Traits ranked {0} points:</value></data>
-  <data name="SurveyRecommendationDescriptions" xml:space="preserve"><value>Descriptions</value></data>
-  <data name="SurveyScoreLevel" xml:space="preserve"><value>Level: {0}</value></data>
-  <data name="SurveyScoreLevelLow" xml:space="preserve"><value>Low</value></data>
-  <data name="SurveyScoreLevelMedium" xml:space="preserve"><value>Medium</value></data>
-  <data name="SurveyScoreLevelHigh" xml:space="preserve"><value>High</value></data>
-  <data name="SurveyRestart" xml:space="preserve"><value>Start over</value></data>
-  <data name="ColorRed" xml:space="preserve"><value>Red</value></data>
-  <data name="ColorBlue" xml:space="preserve"><value>Blue</value></data>
-  <data name="ColorYellow" xml:space="preserve"><value>Yellow</value></data>
-  <data name="ColorGreen" xml:space="preserve"><value>Green</value></data>
-  <data name="ColorIntroductionTitle" xml:space="preserve"><value>Discover the colors of the mind</value></data>
-  <data name="ColorIntroductionLead" xml:space="preserve"><value>Imagine someone talking about how they think and act… Each story offers one possible perspective, not a label or a complete picture of a person.</value></data>
-  <data name="ColorIntroductionRedStory" xml:space="preserve"><value>“When a challenge appears, I feel a surge of energy. I like winning and competing with others, but reaching a goal gives me even more satisfaction. I focus on results and look for an effective path; when a problem arises, I would rather solve it than study it for too long. I make decisions quickly and sometimes take risks. I gladly take the helm and lead others, speaking firmly about what needs to be done. I like working independently and keeping the situation under control; I sometimes check every stage. Ambition helps me move forward, though I am learning to pause and give others space before my voice dominates the conversation.”</value></data>
-  <data name="ColorIntroductionBlueStory" xml:space="preserve"><value>“Before I begin, I organize my thoughts and break the task into steps. I like working alone, where I can analyze the facts in peace. I look for logical connections, specifics and as objective a picture as possible; I also ask what might go wrong. I can be critical and cautious because I would rather spot a mistake early. Rules give me something to rely on, while a systematic and consistent approach helps me keep my word. I try to tell the truth, even when it is uncomfortable. I care about accuracy, sometimes so much that I struggle to call the work finished. Then I remind myself that being thorough does not require perfection.”</value></data>
-  <data name="ColorIntroductionYellowStory" xml:space="preserve"><value>“In conversation, ideas come to me one after another. I enjoy people, love telling stories and joking, and enthusiastically invite others on a shared adventure. I usually see possibilities and trust that a way forward will emerge. Sometimes a hunch is enough for me to try something new on the spur of the moment. I open the door to strangers, and with a smile and a few words I can persuade them to embrace an idea. It makes me happy when my energy inspires someone. Routine bores me quickly, so I leave a little chaos and unfinished business behind. I am learning to return to them without losing the joy of discovery.”</value></data>
-  <data name="ColorIntroductionGreenStory" xml:space="preserve"><value>“First, I listen. I want to understand what the other person is going through and find words that will not hurt them. Close friends matter to me; I like being there, offering kindness and support, and working together, even on everyday duties. Calm and a sense of security help me act, so I approach change slowly. When tension arises, I look for common ground and sometimes give way to avoid conflict. I can remain composed and understanding, though it is not always easy to say what I need myself. I am learning that caring for others can go hand in hand with caring for my own voice.”</value></data>
-  <data name="ColorIntroductionQuestionnaireLink" xml:space="preserve"><value>Go to the questionnaire</value></data>
-  <data name="ColorIntroductionBookInspiration" xml:space="preserve"><value>This tool was inspired by Thomas Erikson's book:</value></data>
-  <data name="ColorIntroductionBookAuthorYear" xml:space="preserve"><value>Erikson, T. (2019).</value></data>
-  <data name="ColorIntroductionBookTitle" xml:space="preserve"><value>Surrounded by idiots: The four types of human behaviour (or, how to understand those who cannot be understood)</value></data>
-  <data name="ColorIntroductionBookPublication" xml:space="preserve"><value>. Vermilion.</value></data>
-  <data name="ColorIntroductionBookUrl" xml:space="preserve"><value>https://books.google.com/books?id=qs__uwEACAAJ</value></data>
-  <data name="SurveyIntroductionLink" xml:space="preserve"><value>Explore the color descriptions</value></data>
   <data name="SidebarMindColors" xml:space="preserve"><value>Colors of the mind</value></data>
   <data name="SidebarColorDescription" xml:space="preserve"><value>Introduction</value></data>
   <data name="SidebarQuestionnaire" xml:space="preserve"><value>Questionnaire</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Something went wrong</value></data>
+  <data name="ErrorMessage" xml:space="preserve"><value>We couldn't complete your request. Please try again later. Unsaved changes may be lost.</value></data>
+  <data name="RequestRejected" xml:space="preserve"><value>The request was rejected. Check the information provided and try again.</value></data>
 </root>

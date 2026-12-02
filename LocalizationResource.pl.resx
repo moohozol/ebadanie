@@ -152,85 +152,11 @@
   <data name="Resume" xml:space="preserve"><value>Wznów</value></data>
   <data name="FailedToResumeSession" xml:space="preserve"><value>Nie udało się wznowić sesji.</value></data>
   <data name="PleaseReloadPage" xml:space="preserve"><value>Odśwież stronę, aby spróbować ponownie.</value></data>
-  <data name="SurveyNav" xml:space="preserve"><value>Kwestionariusz</value></data>
-  <data name="SurveyTitle" xml:space="preserve"><value>Kolory osobowości</value></data>
-  <data name="SurveyLead" xml:space="preserve"><value>Spójrz na siebie i innych ludzi z różnych perspektyw.</value></data>
-  <data name="SurveyStory1" xml:space="preserve"><value>Każdy z nas wnosi do świata własny sposób myślenia, odczuwania i działania.</value></data>
-  <data name="SurveyStory2" xml:space="preserve"><value>W tej samej sytuacji jedna osoba szuka nowych możliwości, inna uważnie słucha, a jeszcze inna porządkuje szczegóły lub podejmuje decyzję.</value></data>
-  <data name="SurveyStory3" xml:space="preserve"><value>Te różnice nie zamykają nas w sztywnych kategoriach: zmieniamy się, uczymy i reagujemy zależnie od okoliczności.</value></data>
-  <data name="SurveyStory4" xml:space="preserve"><value>Kolory mogą być punktem wyjścia do rozmowy o tym, co jest nam bliskie, a nie etykietą ani miarą wartości.</value></data>
-  <data name="SurveyStory5" xml:space="preserve"><value>Niezależnie od osobowości, doświadczeń i sposobu patrzenia na świat wszyscy ludzie są równi i zasługują na szacunek.</value></data>
-  <data name="SurveyStory6" xml:space="preserve"><value>Ciekawość wobec siebie i innych pomaga dostrzec to, co nas różni, oraz to, co nas łączy.</value></data>
-  <data name="SurveyIntro" xml:space="preserve"><value>W każdym zestawie ułóż cztery cechy od najbardziej do najmniej pasującej do Ciebie. Możesz przeciągać bloki z cechami lub zmieniać ich kolejność za pomocą strzałek. Potwierdź kolejność w każdym zestawie.</value></data>
-  <data name="SurveyPrivacyNotice" xml:space="preserve"><value>Kwestionariusz jest anonimowy. Odpowiedzi nie są zapisywane, chyba że wybierzesz zapisanie raportu po jego wyświetleniu.</value></data>
-  <data name="SurveyReportSaveTitle" xml:space="preserve"><value>Zachowaj raport</value></data>
-  <data name="SurveyReportSaveNotice" xml:space="preserve"><value>Czy chcesz zachować wynik i odpowiedzi, aby móc ponownie obejrzeć raport przez rok? Starsze wpisy są usuwane przy następnym zapisie raportu; do tego czasu mogą pozostawać w bazie.</value></data>
-  <data name="SurveyReportSaveChoice" xml:space="preserve"><value>Tak, zapisz mój raport</value></data>
-  <data name="SurveyReportSaveError" xml:space="preserve"><value>Nie udało się zapisać raportu. Spróbuj ponownie później.</value></data>
-  <data name="SurveyReportAccessTitle" xml:space="preserve"><value>Dostęp do zapisanego raportu</value></data>
-  <data name="SurveyReportAccessNotice" xml:space="preserve"><value>Zachowaj kod lub kod QR w bezpiecznym miejscu. Każdy, kto go posiada, może obejrzeć raport. Kod działa przez rok od zapisu.</value></data>
-  <data name="SurveyReportQrAlt" xml:space="preserve"><value>Kod QR otwierający zapisany raport</value></data>
-  <data name="SurveyReportAccessLabel" xml:space="preserve"><value>Kod dostępu do raportu</value></data>
   <data name="SidebarSavedReport" xml:space="preserve"><value>Zapisany raport</value></data>
-  <data name="SurveyReportOpenTitle" xml:space="preserve"><value>Otwórz zapisany raport</value></data>
-  <data name="SurveyReportOpenLead" xml:space="preserve"><value>Wpisz kod dostępu otrzymany podczas zapisywania raportu.</value></data>
-  <data name="SurveyReportRestore" xml:space="preserve"><value>Otwórz zapisany raport</value></data>
-  <data name="SurveyReportNotFound" xml:space="preserve"><value>Kod jest nieprawidłowy lub raport nie jest już dostępny.</value></data>
-  <data name="SurveyReportRestoreError" xml:space="preserve"><value>Nie udało się odczytać raportu. Spróbuj ponownie później.</value></data>
-  <data name="SurveyRule" xml:space="preserve"><value>Pierwsze miejsce otrzymuje 4 punkty, a czwarte 1 punkt.</value></data>
-  <data name="SurveyProgress" xml:space="preserve"><value>Potwierdzone zestawy: {0} z {1}</value></data>
-  <data name="SurveyProgressLabel" xml:space="preserve"><value>Postęp kwestionariusza</value></data>
-  <data name="SurveyRowLabel" xml:space="preserve"><value>Zestaw cech {0}</value></data>
-  <data name="SurveyOrderInstruction" xml:space="preserve"><value>Przeciągnij cechy lub użyj strzałek, aby ułożyć je od najbardziej do najmniej pasującej.</value></data>
-  <data name="SurveyRankLabel" xml:space="preserve"><value>Miejsce {0}</value></data>
-  <data name="SurveyMoveUp" xml:space="preserve"><value>Przesuń cechę „{0}” wyżej</value></data>
-  <data name="SurveyMoveDown" xml:space="preserve"><value>Przesuń cechę „{0}” niżej</value></data>
-  <data name="SurveyConfirmed" xml:space="preserve"><value>Potwierdzono</value></data>
-  <data name="SurveyNeedsConfirmation" xml:space="preserve"><value>Wymaga potwierdzenia</value></data>
-  <data name="SurveyConfirmedNote" xml:space="preserve"><value>Jeśli zmienisz kolejność, potwierdź ją ponownie.</value></data>
-  <data name="SurveyConfirmButton" xml:space="preserve"><value>Potwierdź kolejność</value></data>
-  <data name="SurveyCompleteAllTraits" xml:space="preserve"><value>Potwierdź wszystkie zestawy</value></data>
-  <data name="SurveyViewReport" xml:space="preserve"><value>Poznaj raport</value></data>
-  <data name="SurveyConfirmAllRowsDevelopment" xml:space="preserve"><value>Potwierdź wszystkie zestawy (tylko wersja deweloperska)</value></data>
-  <data name="SurveyReportTitle" xml:space="preserve"><value>Raport kwestionariusza</value></data>
-  <data name="SurveyReportHeroTitle" xml:space="preserve"><value>Twoje wyniki z kwestionariusza „Kolory osobowości”</value></data>
-  <data name="SurveyReportHeroLead" xml:space="preserve"><value>Poznaj swój wynik i spójrz na siebie oraz innych ludzi z różnych perspektyw.</value></data>
-  <data name="SurveyReportIncompleteTitle" xml:space="preserve"><value>Nie wszystkie zestawy są jeszcze potwierdzone</value></data>
-  <data name="SurveyReportIncompleteMessage" xml:space="preserve"><value>Wróć do kwestionariusza i potwierdź kolejność w każdym zestawie. Gdy wszystkie będą potwierdzone, raport będzie gotowy tutaj.</value></data>
-  <data name="SurveyReturnToSurvey" xml:space="preserve"><value>Wróć do kwestionariusza</value></data>
-  <data name="SurveyResultsTitle" xml:space="preserve"><value>Twoje wyniki</value></data>
-  <data name="SurveyDominantColor" xml:space="preserve"><value>Najwyższy wynik: {0}</value></data>
-  <data name="SurveyNoDominantColor" xml:space="preserve"><value>Masz remis na najwyższym wyniku — nie ma jednego dominującego koloru.</value></data>
-  <data name="SurveyPoints" xml:space="preserve"><value>punktów</value></data>
-  <data name="SurveyPercentage" xml:space="preserve"><value>wynik</value></data>
-  <data name="SurveyPercentageChart" xml:space="preserve"><value>Rozkład procentowy kolorów</value></data>
-  <data name="SurveyRecommendationsTitle" xml:space="preserve"><value>Interpretacja wyników</value></data>
-  <data name="SurveyRecommendationDominantTraits" xml:space="preserve"><value>Cechy, które postrzegasz u siebie jako dominujące</value></data>
-  <data name="SurveyRecommendationTraits" xml:space="preserve"><value>Cechy ocenione na {0} punkty:</value></data>
-  <data name="SurveyRecommendationDescriptions" xml:space="preserve"><value>Opisy</value></data>
-  <data name="SurveyScoreLevel" xml:space="preserve"><value>Poziom: {0}</value></data>
-  <data name="SurveyScoreLevelLow" xml:space="preserve"><value>Niski</value></data>
-  <data name="SurveyScoreLevelMedium" xml:space="preserve"><value>Średni</value></data>
-  <data name="SurveyScoreLevelHigh" xml:space="preserve"><value>Wysoki</value></data>
-  <data name="SurveyRestart" xml:space="preserve"><value>Rozpocznij od nowa</value></data>
-  <data name="ColorRed" xml:space="preserve"><value>Czerwony</value></data>
-  <data name="ColorBlue" xml:space="preserve"><value>Niebieski</value></data>
-  <data name="ColorYellow" xml:space="preserve"><value>Żółty</value></data>
-  <data name="ColorGreen" xml:space="preserve"><value>Zielony</value></data>
-  <data name="ColorIntroductionTitle" xml:space="preserve"><value>Poznaj kolory umysłu</value></data>
-  <data name="ColorIntroductionLead" xml:space="preserve"><value>Wyobraź sobie człowieka, który mówi o tym, jak myśli i działa… Każda z tych opowieści ukazuje jedną z możliwych perspektyw, nie zaś etykietę ani pełny obraz człowieka.</value></data>
-  <data name="ColorIntroductionRedStory" xml:space="preserve"><value>„Gdy pojawia się wyzwanie, czuję przypływ energii. Lubię wygrywać i mierzyć się z innymi, lecz jeszcze bardziej cieszy mnie cel, który udało się osiągnąć. Myślę o wyniku i szukam skutecznej drogi, a kiedy pojawia się problem, wolę go rozwiązać niż długo mu się przyglądać. Decyzje podejmuję szybko, czasem ryzykuję. Chętnie biorę ster i prowadzę innych, mówię stanowczo, co trzeba zrobić. Lubię działać niezależnie i mieć sytuację pod kontrolą; zdarza mi się sprawdzać każdy etap. Moja ambicja pomaga mi ruszyć naprzód, choć uczę się zatrzymać i zostawić innym przestrzeń, zanim mój głos zdominuje rozmowę.”</value></data>
-  <data name="ColorIntroductionBlueStory" xml:space="preserve"><value>„Zanim zacznę, porządkuję myśli i dzielę zadanie na kroki. Dobrze mi się pracuje w samotności, kiedy mogę spokojnie przeanalizować fakty. Szukam logicznych zależności, konkretów i możliwie obiektywnego obrazu; pytam też, co może się nie udać. Bywam krytyczny i ostrożny, bo wolę zauważyć błąd wcześniej. Zasady dają mi oparcie, a systematyczność i konsekwencja pomagają dotrzymać słowa. Staram się mówić prawdę, nawet gdy nie jest wygodna. Dbam o dokładność, czasem tak bardzo, że trudno mi uznać pracę za skończoną. Wtedy przypominam sobie, że staranność nie wymaga doskonałości.”</value></data>
-  <data name="ColorIntroductionYellowStory" xml:space="preserve"><value>„W rozmowie pomysły przychodzą mi jeden po drugim. Lubię ludzi, chętnie opowiadam, żartuję i z entuzjazmem zapraszam innych do wspólnej przygody. Zwykle dostrzegam możliwości i ufam, że znajdzie się jakieś wyjście. Czasem wystarczy przeczucie, bym spontanicznie spróbował czegoś nowego. Otwieram drzwi nieznajomym, a uśmiechem i słowem potrafię przekonać ich do pomysłu. Cieszy mnie, gdy moja energia kogoś inspiruje. Rutyna szybko mnie nudzi, więc zostawiam za sobą trochę chaosu i niedokończonych wątków. Uczę się wracać do nich, nie tracąc radości odkrywania.”</value></data>
-  <data name="ColorIntroductionGreenStory" xml:space="preserve"><value>„Najpierw słucham. Chcę zrozumieć, co druga osoba przeżywa, i znaleźć słowa, które jej nie zranią. Bliscy przyjaciele są dla mnie ważni; lubię być obok, życzliwie wspierać i współpracować, także w codziennych obowiązkach. Spokój i poczucie bezpieczeństwa pomagają mi działać, dlatego do zmian podchodzę powoli. Gdy pojawia się napięcie, szukam porozumienia i czasem ustępuję, by uniknąć konfliktu. Potrafię przy tym zachować opanowanie i wyrozumiałość, choć nie zawsze łatwo powiedzieć, czego sam potrzebuję. Uczę się, że troska o innych może iść w parze z troską o własny głos.”</value></data>
-  <data name="ColorIntroductionQuestionnaireLink" xml:space="preserve"><value>Przejdź do kwestionariusza</value></data>
-  <data name="ColorIntroductionBookInspiration" xml:space="preserve"><value>Inspiracją do powstania narzędzia jest książka Thomasa Eriksona:</value></data>
-  <data name="ColorIntroductionBookAuthorYear" xml:space="preserve"><value>Erikson, T. (2024).</value></data>
-  <data name="ColorIntroductionBookTitle" xml:space="preserve"><value>Otoczeni przez idiotów</value></data>
-  <data name="ColorIntroductionBookPublication" xml:space="preserve"><value> (M. Maruszkin, Trans.). Wielka Litera.</value></data>
-  <data name="ColorIntroductionBookUrl" xml:space="preserve"><value>https://books.google.com/books?id=4LWa0AEACAAJ</value></data>
-  <data name="SurveyIntroductionLink" xml:space="preserve"><value>Poznaj opisy kolorów</value></data>
   <data name="SidebarMindColors" xml:space="preserve"><value>Kolory umysłu</value></data>
   <data name="SidebarColorDescription" xml:space="preserve"><value>Wprowadzenie</value></data>
   <data name="SidebarQuestionnaire" xml:space="preserve"><value>Kwestionariusz</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Coś poszło nie tak</value></data>
+  <data name="ErrorMessage" xml:space="preserve"><value>Nie udało się wykonać tej operacji. Spróbuj ponownie później. Niezapisane zmiany mogą zostać utracone.</value></data>
+  <data name="RequestRejected" xml:space="preserve"><value>Operacja została odrzucona. Sprawdź podane informacje i spróbuj ponownie.</value></data>
 </root>

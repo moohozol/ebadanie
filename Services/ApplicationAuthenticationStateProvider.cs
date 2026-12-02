@@ -17,32 +17,23 @@ namespace Ebadanie
         private const string AuthenticationStateKey = "Ebadanie.AuthenticationState";
         private readonly SecurityService securityService;
         private readonly PersistentComponentState persistentComponentState;
-        private readonly ILogger<ApplicationAuthenticationStateProvider> logger;
         private ApplicationAuthenticationState authenticationState;
 
-        public ApplicationAuthenticationStateProvider(SecurityService securityService, PersistentComponentState persistentComponentState, ILogger<ApplicationAuthenticationStateProvider> logger)
+        public ApplicationAuthenticationStateProvider(SecurityService securityService, PersistentComponentState persistentComponentState)
         {
             this.securityService = securityService;
             this.persistentComponentState = persistentComponentState;
-            this.logger = logger;
         }
 
         public override async Task<AuthenticationState> GetAuthenticationStateAsync()
         {
             var identity = new ClaimsIdentity();
 
-            try
-            {
-                var state = await GetApplicationAuthenticationStateAsync();
+            var state = await GetApplicationAuthenticationStateAsync();
 
-                if (state.IsAuthenticated)
-                {
-                    identity = new ClaimsIdentity(state.Claims.Select(c => new Claim(c.Type, c.Value)), "MindColors");
-                }
-            }
-            catch (HttpRequestException ex)
+            if (state.IsAuthenticated)
             {
-                logger.LogWarning(ex, "Unable to retrieve the current authentication state; using an anonymous identity.");
+                identity = new ClaimsIdentity(state.Claims.Select(c => new Claim(c.Type, c.Value)), "MindColors");
             }
 
             var result = new AuthenticationState(new ClaimsPrincipal(identity));

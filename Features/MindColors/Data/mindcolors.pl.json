@@ -1,0 +1,730 @@
+{
+  "language": "pl",
+  "settings": {
+    "shuffleOrder": false
+  },
+  "definition": {
+    "rows": [
+      {
+        "id": "row-01",
+        "traits": [
+          {
+            "id": "competing",
+            "color": "Red"
+          },
+          {
+            "id": "organized",
+            "color": "Blue"
+          },
+          {
+            "id": "optimist",
+            "color": "Yellow"
+          },
+          {
+            "id": "sensitive-to-others",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-02",
+        "traits": [
+          {
+            "id": "effective",
+            "color": "Red"
+          },
+          {
+            "id": "follows-rules",
+            "color": "Blue"
+          },
+          {
+            "id": "likeable",
+            "color": "Yellow"
+          },
+          {
+            "id": "compliant",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-03",
+        "traits": [
+          {
+            "id": "dominant",
+            "color": "Red"
+          },
+          {
+            "id": "critical",
+            "color": "Blue"
+          },
+          {
+            "id": "inspiring",
+            "color": "Yellow"
+          },
+          {
+            "id": "good-listener",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-04",
+        "traits": [
+          {
+            "id": "assertive",
+            "color": "Red"
+          },
+          {
+            "id": "objective",
+            "color": "Blue"
+          },
+          {
+            "id": "spontaneous",
+            "color": "Yellow"
+          },
+          {
+            "id": "avoids-change",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-05",
+        "traits": [
+          {
+            "id": "ambitious",
+            "color": "Red"
+          },
+          {
+            "id": "systematic",
+            "color": "Blue"
+          },
+          {
+            "id": "persuasive",
+            "color": "Yellow"
+          },
+          {
+            "id": "understanding",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-06",
+        "traits": [
+          {
+            "id": "controlling",
+            "color": "Red"
+          },
+          {
+            "id": "cautious",
+            "color": "Blue"
+          },
+          {
+            "id": "open",
+            "color": "Yellow"
+          },
+          {
+            "id": "values-security",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-07",
+        "traits": [
+          {
+            "id": "results-oriented",
+            "color": "Red"
+          },
+          {
+            "id": "accurate",
+            "color": "Blue"
+          },
+          {
+            "id": "gets-bored-quickly",
+            "color": "Yellow"
+          },
+          {
+            "id": "supportive",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-08",
+        "traits": [
+          {
+            "id": "independent",
+            "color": "Red"
+          },
+          {
+            "id": "perfectionist",
+            "color": "Blue"
+          },
+          {
+            "id": "sociable",
+            "color": "Yellow"
+          },
+          {
+            "id": "tactful",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-09",
+        "traits": [
+          {
+            "id": "in-control",
+            "color": "Red"
+          },
+          {
+            "id": "works-alone",
+            "color": "Blue"
+          },
+          {
+            "id": "humorous",
+            "color": "Yellow"
+          },
+          {
+            "id": "cooperative",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-10",
+        "traits": [
+          {
+            "id": "problem-solver",
+            "color": "Red"
+          },
+          {
+            "id": "pessimistic",
+            "color": "Blue"
+          },
+          {
+            "id": "imaginative",
+            "color": "Yellow"
+          },
+          {
+            "id": "dutiful",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-11",
+        "traits": [
+          {
+            "id": "decisive",
+            "color": "Red"
+          },
+          {
+            "id": "logical",
+            "color": "Blue"
+          },
+          {
+            "id": "intuitive",
+            "color": "Yellow"
+          },
+          {
+            "id": "calm",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-12",
+        "traits": [
+          {
+            "id": "challenge-seeking",
+            "color": "Red"
+          },
+          {
+            "id": "truthful",
+            "color": "Blue"
+          },
+          {
+            "id": "enthusiastic",
+            "color": "Yellow"
+          },
+          {
+            "id": "accommodating",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-13",
+        "traits": [
+          {
+            "id": "leader",
+            "color": "Red"
+          },
+          {
+            "id": "analytical",
+            "color": "Blue"
+          },
+          {
+            "id": "charming",
+            "color": "Yellow"
+          },
+          {
+            "id": "kind",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-14",
+        "traits": [
+          {
+            "id": "likes-winning",
+            "color": "Red"
+          },
+          {
+            "id": "consistent",
+            "color": "Blue"
+          },
+          {
+            "id": "chaotic",
+            "color": "Yellow"
+          },
+          {
+            "id": "close-friends",
+            "color": "Green"
+          }
+        ]
+      },
+      {
+        "id": "row-15",
+        "traits": [
+          {
+            "id": "risk-taking",
+            "color": "Red"
+          },
+          {
+            "id": "specific",
+            "color": "Blue"
+          },
+          {
+            "id": "talkative",
+            "color": "Yellow"
+          },
+          {
+            "id": "avoids-conflict",
+            "color": "Green"
+          }
+        ]
+      }
+    ]
+  },
+  "content": {
+    "traitTexts": {
+      "competing": "konkurujący",
+      "organized": "zorganizowany",
+      "optimist": "optymista",
+      "sensitive-to-others": "wrażliwy na innych",
+      "effective": "skuteczny",
+      "follows-rules": "przestrzega zasad",
+      "likeable": "sympatyczny",
+      "compliant": "uległy",
+      "dominant": "dominujący",
+      "critical": "krytyczny",
+      "inspiring": "inspirujący",
+      "good-listener": "potrafi słuchać",
+      "assertive": "stanowczy",
+      "objective": "obiektywny",
+      "spontaneous": "spontaniczny",
+      "avoids-change": "unika zmian",
+      "ambitious": "ambitny",
+      "systematic": "systematyczny",
+      "persuasive": "przekonujący",
+      "understanding": "wyrozumiały",
+      "controlling": "kontrolujący",
+      "cautious": "ostrożny",
+      "open": "otwarty",
+      "values-security": "ceni bezpieczeństwo",
+      "results-oriented": "nastawiony na wyniki",
+      "accurate": "dokładny",
+      "gets-bored-quickly": "szybko się nudzi",
+      "supportive": "wspierający",
+      "independent": "niezależny",
+      "perfectionist": "perfekcjonista",
+      "sociable": "towarzyski",
+      "tactful": "taktowny",
+      "in-control": "panuje nad sytuacją",
+      "works-alone": "lubi pracować samotnie",
+      "humorous": "ma poczucie humoru",
+      "cooperative": "współpracujący",
+      "problem-solver": "rozwiązuje problemy",
+      "pessimistic": "pesymistyczny",
+      "imaginative": "pomysłowy",
+      "dutiful": "obowiązkowy",
+      "decisive": "szybko podejmuje decyzje",
+      "logical": "logiczny",
+      "intuitive": "ma intuicję",
+      "calm": "opanowany",
+      "challenge-seeking": "lubi wyzwania",
+      "truthful": "prawdomówny",
+      "enthusiastic": "entuzjastyczny",
+      "accommodating": "ugodowy",
+      "leader": "przywódca",
+      "analytical": "analityczny",
+      "charming": "czarujący",
+      "kind": "życzliwy",
+      "likes-winning": "lubi zwyciężać",
+      "consistent": "konsekwentny",
+      "chaotic": "chaotyczny",
+      "close-friends": "ma bliskich przyjaciół",
+      "risk-taking": "lubi ryzyko",
+      "specific": "konkretny",
+      "talkative": "rozmowny",
+      "avoids-conflict": "unika konfliktów"
+    },
+    "recommendationDescriptions": {
+      "leader": {
+        "4": "Wysoka ocena tej cechy może wskazywać, że masz naturalne predyspozycje przywódcze. Przyjmowanie odpowiedzialności za wspólny kierunek może być dla Ciebie bliskie. Zastanów się, jak łączysz inicjowanie działań ze słuchaniem innych.",
+        "3": "Ta ocena może wskazywać, że wykazujesz predyspozycje przywódcze. Przyjmowanie odpowiedzialności za wspólny kierunek może być dla Ciebie bliskie. Zastanów się, jak łączysz inicjowanie działań ze słuchaniem innych."
+      },
+      "dominant": {
+        "4": "Twój wybór może sugerować, że dominujesz w zespole. W grupie możesz chętnie zabierać głos i nadawać tempo rozmowie. Znaczenie tej cechy może zależeć od tego, ile przestrzeni pozostaje pozostałym osobom.",
+        "3": "Twoja odpowiedź może sugerować, że przeważnie dominujesz w zespole. W grupie możesz chętnie zabierać głos i nadawać tempo rozmowie. Znaczenie tej cechy może zależeć od tego, ile przestrzeni pozostaje pozostałym osobom."
+      },
+      "in-control": {
+        "4": "Możliwe, że panujesz nad sytuacją. Możesz cenić orientację w tym, co się dzieje, i jasność kolejnych kroków. W różnych sytuacjach kontrola może oznaczać zarówno przygotowanie, jak i reagowanie na zmiany.",
+        "3": "Być może dążysz do tego, żeby panować nad sytuacją. Możesz cenić orientację w tym, co się dzieje, i jasność kolejnych kroków. W różnych sytuacjach kontrola może oznaczać zarówno przygotowanie, jak i reagowanie na zmiany."
+      },
+      "controlling": {
+        "4": "Wysoka ocena tej cechy może wskazywać, że kontrolujesz przebieg zdarzeń. Ważne może być dla Ciebie śledzenie przebiegu działań i ich rezultatów. Warto zauważyć, kiedy szczegółowy nadzór pomaga, a kiedy inni wolą większą samodzielność.",
+        "3": "Ta ocena może wskazywać, że z reguły kontrolujesz przebieg zdarzeń. Ważne może być dla Ciebie śledzenie przebiegu działań i ich rezultatów. Warto zauważyć, kiedy szczegółowy nadzór pomaga, a kiedy inni wolą większą samodzielność."
+      },
+      "independent": {
+        "4": "Twój wybór może sugerować, że zachowujesz się niezależnie. Samodzielne wybory mogą dawać Ci poczucie swobody. Niezależność nie wyklucza korzystania ze wsparcia lub współpracy.",
+        "3": "Twoja odpowiedź może sugerować, że z zasady zachowujesz się niezależnie. Samodzielne wybory mogą dawać Ci poczucie swobody. Niezależność nie wyklucza korzystania ze wsparcia lub współpracy."
+      },
+      "competing": {
+        "4": "Możliwe, że lubisz konkurować. Porównywanie rezultatów może dodawać energii do działania. Znaczenie rywalizacji może się zmieniać zależnie od relacji i celu.",
+        "3": "Być może zwykle konkurujesz z innymi. Porównywanie rezultatów może dodawać energii do działania. Znaczenie rywalizacji może się zmieniać zależnie od relacji i celu."
+      },
+      "likes-winning": {
+        "4": "Dążenie do wygranej może być dla Ciebie szczególnie ważne. Osiągnięcie najlepszego rezultatu może być dla Ciebie ważnym motywatorem. Sukces może mieć różne znaczenie w pracy indywidualnej i we współpracy.",
+        "3": "Ta ocena może wskazywać, że dążysz do wygranej. Osiągnięcie najlepszego rezultatu może być dla Ciebie ważnym motywatorem. Sukces może mieć różne znaczenie w pracy indywidualnej i we współpracy."
+      },
+      "challenge-seeking": {
+        "4": "Twój wybór może sugerować, że nowe wyzwania traktujesz jako motywujące i inspirujące. Nowe zadania mogą budzić ciekawość i zachęcać do uczenia się. Różne wyzwania mogą być atrakcyjne z różnych powodów.",
+        "3": "Twoja odpowiedź może sugerować, że chętnie podejmujesz nowe wyzwania. Nowe zadania mogą budzić ciekawość i zachęcać do uczenia się. Różne wyzwania mogą być atrakcyjne z różnych powodów."
+      },
+      "ambitious": {
+        "4": "Możliwe, że stawianie sobie ambitnych celów jest dla Ciebie szczególnie ważne. Wysoko postawiona poprzeczka może pomagać Ci określać kierunek działania. Cele mogą też ewoluować wraz z okolicznościami i dostępnymi zasobami.",
+        "3": "Być może stawiasz sobie ambitne cele. Wysoko postawiona poprzeczka może pomagać Ci określać kierunek działania. Cele mogą też ewoluować wraz z okolicznościami i dostępnymi zasobami."
+      },
+      "results-oriented": {
+        "4": "Wysoka ocena tej cechy może wskazywać, że przykładasz dużą wagę do osiągania założonych wyników. Możesz zwracać szczególną uwagę na efekty podejmowanych działań. Warto przyjrzeć się także temu, jak przebiega droga do celu.",
+        "3": "Ta ocena może wskazywać, że osiągasz założone wyniki. Możesz zwracać szczególną uwagę na efekty podejmowanych działań. Warto przyjrzeć się także temu, jak przebiega droga do celu."
+      },
+      "risk-taking": {
+        "4": "Twój wybór może sugerować, że chętnie podejmujesz ryzyko. Sytuacje bez pewnego wyniku mogą wydawać Ci się interesujące. Gotowość do ryzyka może różnić się zależnie od stawki i dostępnych informacji.",
+        "3": "Twoja odpowiedź może sugerować, że dobrze odnajdujesz się w sytuacjach związanych z podejmowaniem ryzyka. Sytuacje bez pewnego wyniku mogą wydawać Ci się interesujące. Gotowość do ryzyka może różnić się zależnie od stawki i dostępnych informacji."
+      },
+      "decisive": {
+        "4": "Możliwe, że szybko podejmujesz decyzje. Możesz preferować przechodzenie od rozważań do działania. Tempo decyzji bywa różne, gdy zmienia się waga sprawy lub ilość informacji.",
+        "3": "Być może z reguły szybko podejmujesz decyzje. Możesz preferować przechodzenie od rozważań do działania. Tempo decyzji bywa różne, gdy zmienia się waga sprawy lub ilość informacji."
+      },
+      "effective": {
+        "4": "Wysoka ocena tej cechy może wskazywać, że działasz skutecznie. Możesz cenić sposoby działania, które prowadzą do zamierzonego celu. Skuteczność można oceniać zarówno przez rezultat, jak i sposób jego osiągnięcia.",
+        "3": "Ta ocena może wskazywać, że w głównej mierze działasz skutecznie. Możesz cenić sposoby działania, które prowadzą do zamierzonego celu. Skuteczność można oceniać zarówno przez rezultat, jak i sposób jego osiągnięcia."
+      },
+      "problem-solver": {
+        "4": "Twój wybór może sugerować, że rozwiązujesz problemy napotkane na swojej drodze. Trudności mogą kierować Twoją uwagę ku możliwym rozwiązaniom. Różne problemy mogą wymagać samodzielnego namysłu albo współpracy.",
+        "3": "Twoja odpowiedź może sugerować, że zazwyczaj rozwiązujesz problemy, które spotykasz na swojej drodze. Trudności mogą kierować Twoją uwagę ku możliwym rozwiązaniom. Różne problemy mogą wymagać samodzielnego namysłu albo współpracy."
+      },
+      "assertive": {
+        "4": "Stanowczość może być szczególnie widoczna w tym, jak postrzegają Cię inni. Jasne wyrażanie stanowiska może być Ci bliskie. Stanowczość może współistnieć z otwartością na odmienne perspektywy.",
+        "3": "Być może uchodzisz za osobę stanowczą. Jasne wyrażanie stanowiska może być Ci bliskie. Stanowczość może współistnieć z otwartością na odmienne perspektywy."
+      },
+      "organized": {
+        "4": "Wysoka ocena tej cechy może wskazywać, że dobrze organizujesz swoją pracę. Planowanie zadań może pomagać Ci porządkować codzienną pracę. Potrzeba struktury może się zmieniać wraz z rodzajem zadania.",
+        "3": "Ta ocena może wskazywać, że na ogół dobrze organizujesz swoją pracę. Planowanie zadań może pomagać Ci porządkować codzienną pracę. Potrzeba struktury może się zmieniać wraz z rodzajem zadania."
+      },
+      "works-alone": {
+        "4": "Twój wybór może sugerować, że preferujesz pracę indywidualną. Samodzielna praca może dawać Ci przestrzeń do skupienia. Preferencja ta nie przekreśla wartości wspólnego działania w innych okolicznościach.",
+        "3": "Twoja odpowiedź może sugerować, że zazwyczaj wybierasz pracę indywidualną. Samodzielna praca może dawać Ci przestrzeń do skupienia. Preferencja ta nie przekreśla wartości wspólnego działania w innych okolicznościach."
+      },
+      "follows-rules": {
+        "4": "Możliwe, że przywiązujesz dużą wagę do obowiązujących zasad i procedur. Ustalone zasady mogą zapewniać Ci przejrzystość działania. Warto zauważyć, jak rozumiesz ich cel w konkretnym kontekście.",
+        "3": "Być może przestrzegasz obowiązujących zasad i procedur. Ustalone zasady mogą zapewniać Ci przejrzystość działania. Warto zauważyć, jak rozumiesz ich cel w konkretnym kontekście."
+      },
+      "cautious": {
+        "4": "Wysoka ocena tej cechy może wskazywać, że zachowujesz się ostrożnie. Przed działaniem możesz rozważać możliwe konsekwencje. Ostrożność może przyjmować różne formy zależnie od sytuacji.",
+        "3": "Ta ocena może wskazywać, że zazwyczaj zachowujesz się ostrożnie. Przed działaniem możesz rozważać możliwe konsekwencje. Ostrożność może przyjmować różne formy zależnie od sytuacji."
+      },
+      "accurate": {
+        "4": "Twój wybór może sugerować, że dokładnie wypełniasz powierzone obowiązki. Możesz zwracać uwagę na szczegóły wykonywanych zadań. Poziom potrzebnej dokładności zależy od celu i dostępnego czasu.",
+        "3": "Twoja odpowiedź może sugerować, że z reguły dokładnie wypełniasz powierzone obowiązki. Możesz zwracać uwagę na szczegóły wykonywanych zadań. Poziom potrzebnej dokładności zależy od celu i dostępnego czasu."
+      },
+      "systematic": {
+        "4": "Systematyczny sposób działania może być dla Ciebie szczególnie ważny. Regularność i uporządkowane kroki mogą pomagać Ci realizować zadania. Rytm pracy można dostosowywać do zmieniających się warunków.",
+        "3": "Być może działasz systematycznie. Regularność i uporządkowane kroki mogą być dla Ciebie ważne. Rytm pracy można dostosowywać do zmieniających się warunków."
+      },
+      "consistent": {
+        "4": "Konsekwentne realizowanie postanowień może być dla Ciebie szczególnie istotne. Możesz przywiązywać wagę do wytrwałości w realizacji zamierzeń. Zmiana planu nie musi oznaczać rezygnacji z ważnego celu.",
+        "3": "Ta ocena może wskazywać, że konsekwentnie realizujesz swoje postanowienia. Możesz przywiązywać wagę do wytrwałości w realizacji zamierzeń. Zmiana planu nie musi oznaczać rezygnacji z ważnego celu."
+      },
+      "perfectionist": {
+        "4": "Twój wybór może sugerować, że masz wobec siebie bardzo wysokie wymagania. Jakość wykonania może mieć dla Ciebie duże znaczenie. Warto przyjrzeć się, jak wymagania wobec siebie zmieniają się w różnych zadaniach.",
+        "3": "Twoja odpowiedź może sugerować, że masz wobec siebie wysokie wymagania. Jakość wykonania może mieć dla Ciebie duże znaczenie. Warto przyjrzeć się, jak wymagania wobec siebie zmieniają się w różnych zadaniach."
+      },
+      "logical": {
+        "4": "Możliwe, że przy podejmowaniu decyzji przykładasz dużą wagę do logiki. Podejmując decyzje, możesz chcieć dostrzegać związki między przesłankami. Logika może współistnieć z uwzględnianiem emocji i kontekstu.",
+        "3": "Być może przy podejmowaniu decyzji kierujesz się logiką. Podejmując decyzje, możesz chcieć dostrzegać związki między przesłankami. Logika może współistnieć z uwzględnianiem emocji i kontekstu."
+      },
+      "analytical": {
+        "4": "Wysoka ocena tej cechy może wskazywać, że szczegółowo analizujesz uwarunkowania i sytuacje. Rozkładanie zagadnień na części może pomagać Ci je zrozumieć. Szczegóły i szerszy obraz mogą wnosić różne informacje.",
+        "3": "Ta ocena może wskazywać, że analizujesz uwarunkowania i sytuacje. Rozkładanie zagadnień na części może pomagać Ci je zrozumieć. Szczegóły i szerszy obraz mogą wnosić różne informacje."
+      },
+      "objective": {
+        "4": "Twój wybór może sugerować, że oceniasz przesłanki, korzystając z różnych punktów widzenia. Możesz szukać różnych perspektyw przed sformułowaniem oceny. Dążenie do obiektywizmu nie wymaga pomijania własnego punktu widzenia.",
+        "3": "Twoja odpowiedź może sugerować, że przeważnie oceniasz przesłanki, korzystając z różnych punktów widzenia. Możesz szukać różnych perspektyw przed sformułowaniem oceny. Dążenie do obiektywizmu nie wymaga pomijania własnego punktu widzenia."
+      },
+      "specific": {
+        "4": "Możliwe, że przywiązujesz szczególną wagę do faktów. Konkretne informacje mogą pomagać Ci porządkować rozmowę lub zadanie. Fakty można rozpatrywać obok znaczeń i doświadczeń innych osób.",
+        "3": "Być może koncentrujesz się na faktach. Konkretne informacje mogą pomagać Ci porządkować rozmowę lub zadanie. Fakty można rozpatrywać obok znaczeń i doświadczeń innych osób."
+      },
+      "critical": {
+        "4": "Wysoka ocena tej cechy może wskazywać, że myślisz krytycznie. Możesz uważnie przyglądać się założeniom oraz argumentom. Krytyczny namysł może dotyczyć zarówno cudzych, jak i własnych wniosków.",
+        "3": "Ta ocena może wskazywać, że z reguły myślisz krytycznie. Możesz uważnie przyglądać się założeniom oraz argumentom. Krytyczny namysł może dotyczyć zarówno cudzych, jak i własnych wniosków."
+      },
+      "pessimistic": {
+        "4": "Twój wybór może sugerować, że masz skłonność do tworzenia negatywnych scenariuszy. Możliwe trudności mogą przyciągać Twoją uwagę, gdy myślisz o przyszłości. Taka perspektywa może pomagać przygotować się na przeszkody, choć nie opisuje wszystkich możliwości.",
+        "3": "Twoja odpowiedź może sugerować, że miewasz pesymistyczne podejście do życia. Możliwe trudności mogą przyciągać Twoją uwagę, gdy myślisz o przyszłości. Taka perspektywa może pomagać przygotować się na przeszkody, choć nie opisuje wszystkich możliwości."
+      },
+      "truthful": {
+        "4": "Prawdomówność może mieć dla Ciebie szczególne znaczenie. Szczerość może być dla Ciebie ważnym elementem relacji. To, jak ją wyrażasz, może zależeć od sytuacji i rozmówcy.",
+        "3": "Być może cenisz sobie prawdomówność. Szczerość może być dla Ciebie ważnym elementem relacji. To, jak ją wyrażasz, może zależeć od sytuacji i rozmówcy."
+      },
+      "talkative": {
+        "4": "Wysoka ocena tej cechy może wskazywać, że chętnie rozmawiasz z ludźmi. Rozmowa może być dla Ciebie sposobem dzielenia się myślami. Potrzeba mówienia i słuchania może zmieniać się zależnie od otoczenia.",
+        "3": "Ta ocena może wskazywać, że z reguły chętnie się wypowiadasz. Rozmowa może być dla Ciebie sposobem dzielenia się myślami. Potrzeba mówienia i słuchania może zmieniać się zależnie od otoczenia."
+      },
+      "charming": {
+        "4": "Twój sposób rozmowy może wywierać szczególnie ujmujące wrażenie. Możesz zwracać uwagę na sposób nawiązywania kontaktu z innymi. To, co odbierane jest jako urok, może różnić się między osobami i sytuacjami.",
+        "3": "Twoja odpowiedź może sugerować, że potrafisz oczarować rozmówcę. Możesz zwracać uwagę na sposób nawiązywania kontaktu z innymi. To, co odbierane jest jako urok, może różnić się między osobami i sytuacjami."
+      },
+      "likeable": {
+        "4": "Możliwe, że często budzisz sympatię otoczenia. Życzliwy odbiór ze strony otoczenia może być ważną częścią Twoich relacji. Sposób, w jaki ludzie wzajemnie się postrzegają, zależy także od kontekstu.",
+        "3": "Być może cieszysz się sympatią otoczenia. Życzliwy odbiór ze strony otoczenia może być ważną częścią Twoich relacji. Sposób, w jaki ludzie wzajemnie się postrzegają, zależy także od kontekstu."
+      },
+      "persuasive": {
+        "4": "Wysoka ocena tej cechy może wskazywać, że skutecznie przekonujesz do swoich racji. Możesz przykładać wagę do przedstawiania swoich argumentów. Przekonywanie może przyjmować różne formy, również z uwzględnieniem stanowiska rozmówcy.",
+        "3": "Ta ocena może wskazywać, że masz siłę przekonywania. Możesz przykładać wagę do przedstawiania swoich argumentów. Przekonywanie może przyjmować różne formy, również z uwzględnieniem stanowiska rozmówcy."
+      },
+      "inspiring": {
+        "4": "Twój wybór może sugerować, że możesz inspirować innych do działania. Twoje pomysły lub zaangażowanie mogą zachęcać innych do działania. To, co inspiruje, bywa różne dla każdej osoby.",
+        "3": "Twoja odpowiedź może sugerować, że inspirujesz innych do działania. Twoje pomysły lub zaangażowanie mogą zachęcać innych do działania. To, co inspiruje, bywa różne dla każdej osoby."
+      },
+      "open": {
+        "4": "Otwartość na nowe znajomości i pomysły może być dla Ciebie szczególnie bliska. Nowe osoby i pomysły mogą budzić Twoją ciekawość. Otwartość może mieć inne znaczenie w znajomym i nieznanym otoczeniu.",
+        "3": "Być może masz w sobie otwartość na nowe znajomości i pomysły. Nowe osoby i pomysły mogą budzić Twoją ciekawość. Otwartość może mieć inne znaczenie w znajomym i nieznanym otoczeniu."
+      },
+      "sociable": {
+        "4": "Wysoka ocena tej cechy może wskazywać, że lubisz być w centrum uwagi i towarzystwa. Obecność innych może być dla Ciebie źródłem energii lub przyjemności. Potrzeba towarzystwa może zmieniać się wraz z okolicznościami.",
+        "3": "Ta ocena może wskazywać, że cenisz sobie towarzystwo. Obecność innych może być dla Ciebie źródłem energii lub przyjemności. Potrzeba towarzystwa może zmieniać się wraz z okolicznościami."
+      },
+      "spontaneous": {
+        "4": "Twój wybór może sugerować, że w kontaktach z innymi zachowujesz się spontanicznie. Możesz lubić reagować na to, co pojawia się w danej chwili. Spontaniczność może współistnieć z planowaniem tam, gdzie jest ono potrzebne.",
+        "3": "Twoja odpowiedź może sugerować, że na ogół zachowujesz się spontanicznie. Możesz lubić reagować na to, co pojawia się w danej chwili. Spontaniczność może współistnieć z planowaniem tam, gdzie jest ono potrzebne."
+      },
+      "optimist": {
+        "4": "Możliwe, że pozytywnie podchodzisz do życia. Możesz dostrzegać możliwości nawet wtedy, gdy sytuacja jest niepewna. Pozytywne spojrzenie nie musi wykluczać zauważania trudności.",
+        "3": "Być może zwykle pozytywnie podchodzisz do życia. Możesz dostrzegać możliwości nawet wtedy, gdy sytuacja jest niepewna. Pozytywne spojrzenie nie musi wykluczać zauważania trudności."
+      },
+      "enthusiastic": {
+        "4": "Wysoka ocena tej cechy może wskazywać, że swoim entuzjazmem wyzwalasz energię w innych ludziach. Żywe zaangażowanie może być widoczne w sposobie, w jaki dzielisz się pomysłami. Inni mogą odbierać i wyrażać entuzjazm na różne sposoby.",
+        "3": "Ta ocena może wskazywać, że zarażasz entuzjazmem. Żywe zaangażowanie może być widoczne w sposobie, w jaki dzielisz się pomysłami. Inni mogą odbierać i wyrażać entuzjazm na różne sposoby."
+      },
+      "intuitive": {
+        "4": "Twój wybór może sugerować, że kierujesz się intuicją. Pierwsze odczucie może być dla Ciebie jedną ze wskazówek przy wyborze. Intuicja może współistnieć z analizą dostępnych informacji.",
+        "3": "Twoja odpowiedź może sugerować, że przeważnie opierasz swoje wybory na intuicji. Pierwsze odczucie może być dla Ciebie jedną ze wskazówek przy wyborze. Intuicja może współistnieć z analizą dostępnych informacji."
+      },
+      "imaginative": {
+        "4": "Kreatywne myślenie może zajmować szczególne miejsce w Twoim sposobie działania. Możesz dostrzegać różne sposoby spojrzenia na zadanie. Twórcze pomysły mogą pojawiać się zarówno spontanicznie, jak i podczas namysłu.",
+        "3": "Być może myślisz kreatywnie. Możesz dostrzegać różne sposoby spojrzenia na zadanie. Twórcze pomysły mogą pojawiać się zarówno spontanicznie, jak i podczas namysłu."
+      },
+      "gets-bored-quickly": {
+        "4": "Wysoka ocena tej cechy może wskazywać, że szybko nudzisz się rutynowymi zadaniami. Powtarzalne zadania mogą słabiej przyciągać Twoją uwagę. Potrzeba zmienności może zależeć od zadania i okoliczności.",
+        "3": "Ta ocena może wskazywać, że zazwyczaj nudzisz się rutynowymi zadaniami. Powtarzalne zadania mogą słabiej przyciągać Twoją uwagę. Potrzeba zmienności może zależeć od zadania i okoliczności."
+      },
+      "chaotic": {
+        "4": "Twój wybór może sugerować, że wprowadzasz chaos w swoim otoczeniu. Sposób organizacji może niekiedy wydawać się Tobie lub innym mniej uporządkowany. To, co jedna osoba nazywa chaosem, inna może widzieć jako elastyczność.",
+        "3": "Twoja odpowiedź może sugerować, że czasem wprowadzasz chaos w swoim otoczeniu. Sposób organizacji może niekiedy wydawać się Tobie lub innym mniej uporządkowany. To, co jedna osoba nazywa chaosem, inna może widzieć jako elastyczność."
+      },
+      "humorous": {
+        "4": "Poczucie humoru może być szczególnie widoczne w Twoich kontaktach z innymi. Humor może być jednym ze sposobów nawiązywania kontaktu lub patrzenia na sytuacje. Poczucie humoru różni się między ludźmi i kontekstami.",
+        "3": "Być może masz poczucie humoru. Humor może być jednym ze sposobów nawiązywania kontaktu lub patrzenia na sytuacje. Poczucie humoru różni się między ludźmi i kontekstami."
+      },
+      "cooperative": {
+        "4": "Wysoka ocena tej cechy może wskazywać, że chętnie współpracujesz w zespole. Wspólne działanie może być dla Ciebie ważnym sposobem realizacji zadań. Współpraca może wyglądać inaczej w zależności od potrzeb zespołu.",
+        "3": "Ta ocena może wskazywać, że z reguły wybierasz pracę zespołową. Wspólne działanie może być dla Ciebie ważnym sposobem realizacji zadań. Współpraca może wyglądać inaczej w zależności od potrzeb zespołu."
+      },
+      "dutiful": {
+        "4": "Twój wybór może sugerować, że sumiennie wykonujesz swoje obowiązki. Możesz przywiązywać wagę do powierzonych Ci zadań. Poczucie obowiązku może wyrażać się na różne sposoby w różnych rolach.",
+        "3": "Twoja odpowiedź może sugerować, że wywiązujesz się ze swoich obowiązków. Możesz przywiązywać wagę do powierzonych Ci zadań. Poczucie obowiązku może wyrażać się na różne sposoby w różnych rolach."
+      },
+      "close-friends": {
+        "4": "Możliwe, że budujesz głębokie relacje. Bliskość i zaufanie mogą mieć dla Ciebie szczególną wartość. Relacje rozwijają się w różnym tempie i mogą przyjmować różne formy.",
+        "3": "Być może nawiązujesz bliskie przyjaźnie. Bliskość i zaufanie mogą mieć dla Ciebie szczególną wartość. Relacje rozwijają się w różnym tempie i mogą przyjmować różne formy."
+      },
+      "kind": {
+        "4": "Wysoka ocena tej cechy może wskazywać, że podchodzisz do innych z życzliwością. Życzliwość może być ważna w sposobie, w jaki odnosisz się do innych. Ludzie okazują ją na różne sposoby, zależnie od relacji i sytuacji.",
+        "3": "Ta ocena może wskazywać, że zwykle traktujesz innych życzliwie. Życzliwość może być ważna w sposobie, w jaki odnosisz się do innych. Ludzie okazują ją na różne sposoby, zależnie od relacji i sytuacji."
+      },
+      "sensitive-to-others": {
+        "4": "Twój wybór może sugerować, że przejawiasz wrażliwość na uczucia i potrzeby innych. Możesz zwracać uwagę na emocje i potrzeby osób wokół Ciebie. To, jak je rozumiesz, może zależeć od rozmowy i kontekstu.",
+        "3": "Twoja odpowiedź może sugerować, że zwykle okazujesz wrażliwość na uczucia i potrzeby innych. Możesz zwracać uwagę na emocje i potrzeby osób wokół Ciebie. To, jak je rozumiesz, może zależeć od rozmowy i kontekstu."
+      },
+      "supportive": {
+        "4": "Możliwe, że chętnie wspierasz i przychodzisz z pomocą. Możesz dostrzegać wartość w towarzyszeniu innym w ich działaniach. Wsparcie może przyjmować różne formy zależnie od potrzeb drugiej osoby.",
+        "3": "Być może chętnie udzielasz pomocy. Możesz dostrzegać wartość w towarzyszeniu innym w ich działaniach. Wsparcie może przyjmować różne formy zależnie od potrzeb drugiej osoby."
+      },
+      "good-listener": {
+        "4": "Uważne słuchanie może być szczególnie ważnym elementem Twoich rozmów. Możesz poświęcać uwagę temu, co druga osoba chce przekazać. Słuchanie może obejmować zarówno skupienie, jak i zadawanie pytań.",
+        "3": "Ta ocena może wskazywać, że jesteś dobrym słuchaczem. Uważność na słowa rozmówcy może być dla Ciebie ważnym elementem kontaktu. Słuchanie może obejmować zarówno skupienie, jak i zadawanie pytań."
+      },
+      "tactful": {
+        "4": "Twój wybór może sugerować, że zachowujesz się taktownie. Możesz zwracać uwagę na sposób przekazywania swoich myśli. Takt może mieć różne znaczenie w zależności od relacji i sytuacji.",
+        "3": "Twoja odpowiedź może sugerować, że zwykle zachowujesz się taktownie. Możesz zwracać uwagę na sposób przekazywania swoich myśli. Takt może mieć różne znaczenie w zależności od relacji i sytuacji."
+      },
+      "calm": {
+        "4": "Możliwe, że panujesz nad emocjami. W trudnych chwilach możesz zwracać uwagę na sposób wyrażania emocji. Opanowanie nie oznacza braku uczuć ani konieczności ich ukrywania.",
+        "3": "Być może starasz się panować nad emocjami. W trudnych chwilach możesz zwracać uwagę na sposób wyrażania emocji. Opanowanie nie oznacza braku uczuć ani konieczności ich ukrywania."
+      },
+      "understanding": {
+        "4": "Wysoka ocena tej cechy może wskazywać, że podchodzisz do ludzi z wyrozumiałością. Możesz starać się dostrzegać okoliczności i punkt widzenia innych osób. Wyrozumiałość może współistnieć z własnymi potrzebami i granicami.",
+        "3": "Ta ocena może wskazywać, że na ogół podchodzisz do ludzi z wyrozumiałością. Możesz starać się dostrzegać okoliczności i punkt widzenia innych osób. Wyrozumiałość może współistnieć z własnymi potrzebami i granicami."
+      },
+      "avoids-conflict": {
+        "4": "Twój wybór może sugerować, że unikasz konfliktów. Napięcie lub spór mogą skłaniać Cię do szukania spokojniejszej drogi. Unikanie konfliktu może mieć różne znaczenie zależnie od sytuacji.",
+        "3": "Twoja odpowiedź może sugerować, że przeważnie unikasz konfliktów. Napięcie lub spór mogą skłaniać Cię do szukania spokojniejszej drogi. Unikanie konfliktu może mieć różne znaczenie zależnie od sytuacji."
+      },
+      "accommodating": {
+        "4": "Możliwe, że w przypadku pojawienia się konfrontacji szukasz ugody. W sporze możesz dostrzegać wartość we wspólnym rozwiązaniu. Ugoda może uwzględniać potrzeby różnych osób, także Twoje.",
+        "3": "Być może w przypadku pojawienia się konfrontacji na ogół szukasz ugody. W sporze możesz dostrzegać wartość we wspólnym rozwiązaniu. Ugoda może uwzględniać potrzeby różnych osób, także Twoje."
+      },
+      "compliant": {
+        "4": "W trudnych sytuacjach możesz szczególnie skłaniać się do ulegania i rezygnowania ze swoich potrzeb. W sytuacjach napięcia możesz czasem ustępować miejsca potrzebom innych. To, jak wyrażasz swoje potrzeby, może zmieniać się w zależności od relacji.",
+        "3": "Ta ocena może wskazywać, że w trudnych sytuacjach możesz mieć skłonność do ulegania i rezygnowania ze swoich potrzeb. W sytuacjach napięcia możesz czasem ustępować miejsca potrzebom innych. To, jak wyrażasz swoje potrzeby, może zmieniać się w zależności od relacji."
+      },
+      "avoids-change": {
+        "4": "Możliwe, że zmiany są dla Ciebie szczególnie trudne do zaakceptowania. Znane sposoby działania mogą dawać Ci poczucie przewidywalności. Stosunek do zmiany może być różny w zależności od jej tempa i znaczenia.",
+        "3": "Twoja odpowiedź może sugerować, że nie lubisz zmian. Znane sposoby działania mogą dawać Ci poczucie przewidywalności. Stosunek do zmiany może być różny w zależności od jej tempa i znaczenia."
+      },
+      "values-security": {
+        "4": "Bezpieczeństwo może mieć dla Ciebie szczególne znaczenie. Przewidywalność i poczucie stabilności mogą być dla Ciebie ważne. Bezpieczeństwo może oznaczać różne rzeczy w różnych obszarach życia.",
+        "3": "Być może cenisz sobie bezpieczeństwo. Przewidywalność i poczucie stabilności mogą być dla Ciebie ważne. Bezpieczeństwo może oznaczać różne rzeczy w różnych obszarach życia."
+      }
+    },
+    "colors": [
+      {
+        "Id": "Red",
+        "Name": "Czerwony",
+        "IntroductionStory": "„Gdy pojawia się wyzwanie, czuję przypływ energii. Lubię wygrywać i mierzyć się z innymi, lecz jeszcze bardziej cieszy mnie cel, który udało się osiągnąć. Myślę o wyniku i szukam skutecznej drogi, a kiedy pojawia się problem, wolę go rozwiązać niż długo mu się przyglądać. Decyzje podejmuję szybko, czasem ryzykuję. Chętnie biorę ster i prowadzę innych, mówię stanowczo, co trzeba zrobić. Lubię działać niezależnie i mieć sytuację pod kontrolą; zdarza mi się sprawdzać każdy etap. Moja ambicja pomaga mi ruszyć naprzód, choć uczę się zatrzymać i zostawić innym przestrzeń, zanim mój głos zdominuje rozmowę.”"
+      },
+      {
+        "Id": "Blue",
+        "Name": "Niebieski",
+        "IntroductionStory": "„Zanim zacznę, porządkuję myśli i dzielę zadanie na kroki. Dobrze mi się pracuje w samotności, kiedy mogę spokojnie przeanalizować fakty. Szukam logicznych zależności, konkretów i możliwie obiektywnego obrazu; pytam też, co może się nie udać. Bywam krytyczny i ostrożny, bo wolę zauważyć błąd wcześniej. Zasady dają mi oparcie, a systematyczność i konsekwencja pomagają dotrzymać słowa. Staram się mówić prawdę, nawet gdy nie jest wygodna. Dbam o dokładność, czasem tak bardzo, że trudno mi uznać pracę za skończoną. Wtedy przypominam sobie, że staranność nie wymaga doskonałości.”"
+      },
+      {
+        "Id": "Yellow",
+        "Name": "Żółty",
+        "IntroductionStory": "„W rozmowie pomysły przychodzą mi jeden po drugim. Lubię ludzi, chętnie opowiadam, żartuję i z entuzjazmem zapraszam innych do wspólnej przygody. Zwykle dostrzegam możliwości i ufam, że znajdzie się jakieś wyjście. Czasem wystarczy przeczucie, bym spontanicznie spróbował czegoś nowego. Otwieram drzwi nieznajomym, a uśmiechem i słowem potrafię przekonać ich do pomysłu. Cieszy mnie, gdy moja energia kogoś inspiruje. Rutyna szybko mnie nudzi, więc zostawiam za sobą trochę chaosu i niedokończonych wątków. Uczę się wracać do nich, nie tracąc radości odkrywania.”"
+      },
+      {
+        "Id": "Green",
+        "Name": "Zielony",
+        "IntroductionStory": "„Najpierw słucham. Chcę zrozumieć, co druga osoba przeżywa, i znaleźć słowa, które jej nie zranią. Bliscy przyjaciele są dla mnie ważni; lubię być obok, życzliwie wspierać i współpracować, także w codziennych obowiązkach. Spokój i poczucie bezpieczeństwa pomagają mi działać, dlatego do zmian podchodzę powoli. Gdy pojawia się napięcie, szukam porozumienia i czasem ustępuję, by uniknąć konfliktu. Potrafię przy tym zachować opanowanie i wyrozumiałość, choć nie zawsze łatwo powiedzieć, czego sam potrzebuję. Uczę się, że troska o innych może iść w parze z troską o własny głos.”"
+      }
+    ],
+    "bookReference": {
+      "Inspiration": "Inspiracją do powstania narzędzia jest książka Thomasa Eriksona:",
+      "AuthorYear": "Erikson, T. (2024).",
+      "Title": "Otoczeni przez idiotów",
+      "Publication": " (M. Maruszkin, Trans.). Wielka Litera.",
+      "Url": "https://books.google.com/books?id=4LWa0AEACAAJ"
+    },
+    "pageTexts": {
+      "SurveyNav": "Kwestionariusz",
+      "SurveyTitle": "Kolory osobowości",
+      "SurveyLead": "Spójrz na siebie i innych ludzi z różnych perspektyw.",
+      "SurveyStory1": "Każdy z nas wnosi do świata własny sposób myślenia, odczuwania i działania.",
+      "SurveyStory2": "W tej samej sytuacji jedna osoba szuka nowych możliwości, inna uważnie słucha, a jeszcze inna porządkuje szczegóły lub podejmuje decyzję.",
+      "SurveyStory3": "Te różnice nie zamykają nas w sztywnych kategoriach: zmieniamy się, uczymy i reagujemy zależnie od okoliczności.",
+      "SurveyStory4": "Kolory mogą być punktem wyjścia do rozmowy o tym, co jest nam bliskie, a nie etykietą ani miarą wartości.",
+      "SurveyStory5": "Niezależnie od osobowości, doświadczeń i sposobu patrzenia na świat wszyscy ludzie są równi i zasługują na szacunek.",
+      "SurveyStory6": "Ciekawość wobec siebie i innych pomaga dostrzec to, co nas różni, oraz to, co nas łączy.",
+      "SurveyIntro": "W każdym zestawie ułóż cztery cechy od najbardziej do najmniej pasującej do Ciebie. Możesz przeciągać bloki z cechami lub zmieniać ich kolejność za pomocą strzałek. Potwierdź kolejność w każdym zestawie.",
+      "SurveyPrivacyNotice": "Kwestionariusz jest anonimowy. Odpowiedzi nie są zapisywane, chyba że wybierzesz zapisanie raportu po jego wyświetleniu.",
+      "SurveyReportSaveTitle": "Zachowaj raport",
+      "SurveyReportSaveNotice": "Czy chcesz zachować wynik i odpowiedzi, aby móc ponownie obejrzeć raport przez rok? Starsze wpisy są usuwane przy następnym zapisie raportu; do tego czasu mogą pozostawać w bazie.",
+      "SurveyReportSaveChoice": "Tak, zapisz mój raport",
+      "SurveyReportSaveError": "Nie udało się zapisać raportu. Spróbuj ponownie później.",
+      "SurveyReportAccessTitle": "Dostęp do zapisanego raportu",
+      "SurveyReportAccessNotice": "Zachowaj kod lub kod QR w bezpiecznym miejscu. Każdy, kto go posiada, może obejrzeć raport. Kod działa przez rok od zapisu.",
+      "SurveyReportQrAlt": "Kod QR otwierający zapisany raport",
+      "SurveyReportCopyLink": "Skopiuj link do raportu",
+      "SurveyReportCopySuccess": "Link do raportu został skopiowany. Przechowuj go bezpiecznie: każdy, kto go posiada, może obejrzeć raport.",
+      "SurveyReportCopyError": "Nie udało się skopiować linku. Sprawdź uprawnienia schowka i spróbuj ponownie.",
+      "SurveyReportAccessLabel": "Kod dostępu do raportu",
+      "SurveyReportOpenTitle": "Otwórz zapisany raport",
+      "SurveyReportOpenLead": "Wpisz kod dostępu otrzymany podczas zapisywania raportu.",
+      "SurveyReportRestore": "Otwórz zapisany raport",
+      "SurveyReportNotFound": "Kod jest nieprawidłowy lub raport nie jest już dostępny.",
+      "SurveyReportRestoreError": "Nie udało się odczytać raportu. Spróbuj ponownie później.",
+      "SurveyRule": "Pierwsze miejsce otrzymuje 4 punkty, a czwarte 1 punkt.",
+      "SurveyProgress": "Potwierdzone zestawy: {0} z {1}",
+      "SurveyProgressLabel": "Postęp kwestionariusza",
+      "SurveyRowLabel": "Zestaw cech {0}",
+      "SurveyOrderInstruction": "Przeciągnij cechy lub użyj strzałek, aby ułożyć je od najbardziej do najmniej pasującej.",
+      "SurveyRankLabel": "Miejsce {0}",
+      "SurveyMoveUp": "Przesuń cechę „{0}” wyżej",
+      "SurveyMoveDown": "Przesuń cechę „{0}” niżej",
+      "SurveyConfirmed": "Potwierdzono",
+      "SurveyNeedsConfirmation": "Wymaga potwierdzenia",
+      "SurveyConfirmedNote": "Jeśli zmienisz kolejność, potwierdź ją ponownie.",
+      "SurveyConfirmButton": "Potwierdź kolejność",
+      "SurveyCompleteAllTraits": "Potwierdź wszystkie zestawy",
+      "SurveyViewReport": "Poznaj raport",
+      "SurveyConfirmAllRowsDevelopment": "Potwierdź wszystkie zestawy",
+      "SurveyGenerateRandomDevelopment": "Wygeneruj dane losowe",
+      "SurveyReportTitle": "Raport kwestionariusza",
+      "SurveyReportHeroTitle": "Twoje wyniki z kwestionariusza „Kolory osobowości”",
+      "SurveyReportHeroLead": "Poznaj swój wynik i spójrz na siebie oraz innych ludzi z różnych perspektyw.",
+      "SurveyReportIncompleteTitle": "Nie wszystkie zestawy są jeszcze potwierdzone",
+      "SurveyReportIncompleteMessage": "Wróć do kwestionariusza i potwierdź kolejność w każdym zestawie. Gdy wszystkie będą potwierdzone, raport będzie gotowy tutaj.",
+      "SurveyReturnToSurvey": "Wróć do kwestionariusza",
+      "SurveyResultsTitle": "Twoje wyniki",
+      "SurveyDominantColor": "Najwyższy wynik: {0}",
+      "SurveyNoDominantColor": "Masz remis na najwyższym wyniku — nie ma jednego dominującego koloru.",
+      "SurveyPoints": "punktów",
+      "SurveyPercentage": "wynik",
+      "SurveyPercentageChart": "Rozkład procentowy kolorów",
+      "SurveyRecommendationsTitle": "Interpretacja wyników",
+      "SurveyRecommendationDominantTraits": "Cechy, które postrzegasz u siebie jako dominujące",
+      "SurveyRecommendationTraits": "Cechy ocenione na {0} punkty:",
+      "SurveyRecommendationDescriptions": "Opisy",
+      "SurveyScoreLevel": "Poziom: {0}",
+      "SurveyScoreLevelLow": "Niski",
+      "SurveyScoreLevelMedium": "Średni",
+      "SurveyScoreLevelHigh": "Wysoki",
+      "SurveyRestart": "Rozpocznij od nowa",
+      "ColorIntroductionTitle": "Poznaj kolory umysłu",
+      "ColorIntroductionLead": "Wyobraź sobie człowieka, który mówi o tym, jak myśli i działa… Każda z tych opowieści ukazuje jedną z możliwych perspektyw, nie zaś etykietę ani pełny obraz człowieka.",
+      "ColorIntroductionQuestionnaireLink": "Przejdź do kwestionariusza",
+      "SurveyIntroductionLink": "Poznaj opisy kolorów"
+    }
+  }
+}

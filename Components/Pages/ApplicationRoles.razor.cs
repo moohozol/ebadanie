@@ -66,10 +66,10 @@ namespace Ebadanie.Components.Pages
                     roles = await Security.GetRoles();
                 }
             }
-            catch (Exception ex)
+            catch (HttpRequestException ex) when (ex.StatusCode is >= System.Net.HttpStatusCode.BadRequest and < System.Net.HttpStatusCode.InternalServerError)
             {
                 errorVisible = true;
-                error = Result<object>.FromException(ex).Error;
+                error = L["RequestRejected"];
             }
         }
     }

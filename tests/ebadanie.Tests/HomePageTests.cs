@@ -53,7 +53,7 @@ public sealed class HomePageTests
     }
 
     [Fact]
-    public void PolishUserFacingResourcesUseQuestionnaireTerminology()
+    public async Task PolishUserFacingResourcesUseQuestionnaireTerminology()
     {
         var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
         var polish = resources.GetResourceSet(CultureInfo.GetCultureInfo("pl"), true, false);
@@ -65,7 +65,8 @@ public sealed class HomePageTests
                 Assert.DoesNotContain("ankiet", text, StringComparison.OrdinalIgnoreCase);
             }
         }
-        Assert.Equal("Wróć do kwestionariusza", resources.GetString("SurveyReturnToSurvey", CultureInfo.GetCultureInfo("pl")));
+        var mindColors = await MindColorsTestContent.Provider.LoadAsync("pl");
+        Assert.Equal("Wróć do kwestionariusza", mindColors.PageTexts["SurveyReturnToSurvey"]);
     }
 
     [Theory]

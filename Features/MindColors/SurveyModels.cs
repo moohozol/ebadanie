@@ -1,3 +1,5 @@
+#nullable enable
+
 namespace Ebadanie.Features.MindColors;
 
 public enum SurveyColor
@@ -15,11 +17,29 @@ public enum SurveyScoreLevel
     High
 }
 
-public sealed record SurveyTrait(string Id, SurveyColor Color, string Text);
+public sealed record SurveyTrait(string Id, SurveyColor Color);
 
 public sealed record SurveyRow(string Id, IReadOnlyList<SurveyTrait> Traits);
 
-public sealed record SurveyDefinition(string Language, IReadOnlyList<SurveyRow> Rows);
+public sealed record SurveyDefinition(IReadOnlyList<SurveyRow> Rows);
+
+public sealed record SurveyBookReference(
+    string Inspiration,
+    string AuthorYear,
+    string Title,
+    string Publication,
+    string Url);
+
+public sealed record MindColorsPageContent(
+    string Language,
+    SurveyDefinition Definition,
+    bool ShuffleOrder,
+    IReadOnlyDictionary<string, string> TraitTexts,
+    IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> RecommendationDescriptions,
+    IReadOnlyDictionary<SurveyColor, string> ColorNames,
+    IReadOnlyDictionary<SurveyColor, string> ColorIntroductionStories,
+    SurveyBookReference BookReference,
+    IReadOnlyDictionary<string, string> PageTexts);
 
 public sealed record SurveyRowAnswer(
     string RowId,

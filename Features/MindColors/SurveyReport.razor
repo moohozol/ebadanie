@@ -4,11 +4,10 @@
 @using System.Globalization
 @using Microsoft.AspNetCore.Authorization
 @using Microsoft.AspNetCore.Hosting
-@using Microsoft.Extensions.Localization
 @using Microsoft.JSInterop
 @using QRCoder
-@using System.Resources
 @inject SurveyFlowState FlowState
+@inject MindColorsPageContentProvider DefinitionProvider
 @inject NavigationManager Navigation
 @inject IWebHostEnvironment HostEnvironment
 @inject IServiceProvider Services
@@ -64,12 +63,10 @@
             <section class="survey-report-access" aria-labelledby="report-save-title">
                 <h2 id="report-save-title">@L["SurveyReportSaveTitle"]</h2>
                 <p>@L["SurveyReportSaveNotice"]</p>
-                <label for="report-save-choice-input">@L["SurveyReportSaveChoice"]</label>
-                <RadzenSwitch id="report-save-choice" Value="false" Change="@SaveReport" Disabled="@_loading" />
-                @if (_saveFailed)
-                {
-                    <p role="alert">@L["SurveyReportSaveError"]</p>
-                }
+                <div class="survey-save-choice">
+                    <label for="report-save-choice-input">@L["SurveyReportSaveChoice"]</label>
+                    <RadzenSwitch id="report-save-choice" Value="false" Change="@SaveReport" Disabled="@_loading" />
+                </div>
             </section>
         }
 
@@ -81,6 +78,10 @@
                         <h2 id="report-access-title">@L["SurveyReportAccessTitle"]</h2>
                         <p>@L["SurveyReportAccessNotice"]</p>
                         <p><code>@_accessCode</code></p>
+                        <button type="button" class="survey-secondary-button" data-report-url="@_reportUrl"
+                                onclick="mindColorsReport.copyLink(this)">@L["SurveyReportCopyLink"]</button>
+                        <p id="report-copy-success" role="status" hidden>@L["SurveyReportCopySuccess"]</p>
+                        <p id="report-copy-error" role="alert" hidden>@L["SurveyReportCopyError"]</p>
                     </div>
                     <img src="@_qrImage" alt="@L["SurveyReportQrAlt"]" width="220" height="220" />
                 </div>
@@ -187,34 +188,44 @@
     #nullable enable
     private SurveyResult _result = null!;
     private IReadOnlyList<SurveyRecommendation> _recommendations = [];
+    private IReadOnlyDictionary<SurveyColor, string> _colorNames = new Dictionary<SurveyColor, string>();
     private ChartScore[] _chartScores = [];
     private string[] _chartFills = [];
     private IReadOnlyDictionary<SurveyColor, SurveyScoreLevel>? _levels;
     private string? _accessCode;
     private string? _qrImage;
+    private string? _reportUrl;
     private string _inputCode = "";
     private string? _restoreMessage;
     private bool _loading;
-    private bool _saveFailed;
     private CultureInfo? _reportCulture;
-    private ReportLocalizer L => new(_reportCulture ?? CultureInfo.CurrentUICulture);
+    private SurveyJsonLocalizer L = null!;
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
-        if (FlowState.SavedReport is not null)
+        var snapshot = FlowState.SavedReport;
+        var language = snapshot?.Language
+            ?? (FlowState.HasStarted ? FlowState.PageContent.Language : CultureInfo.CurrentUICulture.Name);
+        var content = await DefinitionProvider.LoadAsync(language);
+        _reportCulture = snapshot is null ? null : CultureInfo.GetCultureInfo(snapshot.Language);
+        L = new SurveyJsonLocalizer(content.PageTexts, _reportCulture ?? CultureInfo.CurrentUICulture);
+
+        if (snapshot is not null)
         {
-            ShowSnapshot(FlowState.SavedReport, FlowState.ReportAccessCode);
+            ShowSnapshot(snapshot, FlowState.ReportAccessCode);
             return;
         }
 
         if (FlowState.Result is { } result)
         {
             _result = result;
+            _colorNames = FlowState.PageContent.ColorNames;
             _chartScores = _result.Scores.Select(score => new ChartScore(GetColorName(score.Color), score.Percentage)).ToArray();
             _chartFills = _result.Scores.Select(score => GetChartColor(score.Color)).ToArray();
-            var directory = Path.Combine(HostEnvironment.ContentRootPath, "Features", "MindColors", "Data");
-            var descriptions = SurveyRecommendations.LoadDescriptions(directory, FlowState.Definition);
-            _recommendations = SurveyRecommendations.Create(FlowState, descriptions);
+            _recommendations = SurveyRecommendations.Localize(
+                SurveyRecommendationSelector.Select(FlowState),
+                FlowState.Definition,
+                FlowState.PageContent);
         }
     }
 
@@ -260,13 +271,11 @@
                 _restoreMessage = "SurveyReportNotFound";
                 return;
             }
+            _reportCulture = CultureInfo.GetCultureInfo(snapshot.Language);
+            var content = await DefinitionProvider.LoadAsync(snapshot.Language);
+            L = new SurveyJsonLocalizer(content.PageTexts, _reportCulture);
             ShowSnapshot(snapshot, _inputCode.Trim());
             _inputCode = "";
-        }
-        catch (Exception exception)
-        {
-            Logger.LogError(exception, "Could not restore a survey report.");
-            _restoreMessage = "SurveyReportRestoreError";
         }
         finally
         {
@@ -281,21 +290,14 @@
             return;
         }
         _loading = true;
-        _saveFailed = false;
         try
         {
             GetPublicBaseUri();
-            var directory = Path.Combine(HostEnvironment.ContentRootPath, "Features", "MindColors", "Data");
-            var descriptions = SurveyRecommendations.LoadDescriptions(directory, FlowState.Definition);
-            var snapshot = SurveyReportSnapshot.Create(FlowState, descriptions);
+            var snapshot = SurveyReportSnapshot.Create(
+                FlowState);
             var code = await Services.GetRequiredService<ReportStorage>().SaveAsync(snapshot);
             FlowState.SetSavedReport(snapshot, code);
             ShowSnapshot(snapshot, code);
-        }
-        catch (Exception exception)
-        {
-            Logger.LogError(exception, "Could not save the survey report.");
-            _saveFailed = true;
         }
         finally
         {
@@ -306,8 +308,15 @@
     private void ShowSnapshot(SurveyReportSnapshot snapshot, string? code)
     {
         _reportCulture = CultureInfo.GetCultureInfo(snapshot.Language);
+        if (FlowState.HasStarted &&
+            string.Equals(FlowState.PageContent.Language, snapshot.Language, StringComparison.Ordinal))
+        {
+            L = new SurveyJsonLocalizer(FlowState.PageContent.PageTexts, _reportCulture);
+        }
+
         _result = snapshot.Result;
         _levels = snapshot.Levels;
+        _colorNames = snapshot.ColorNames;
         _recommendations = snapshot.Recommendations;
         _chartScores = _result.Scores.Select(score => new ChartScore(GetColorName(score.Color), score.Percentage)).ToArray();
         _chartFills = _result.Scores.Select(score => GetChartColor(score.Color)).ToArray();
@@ -315,9 +324,9 @@
         if (code is not null)
         {
             var reportUri = new Uri(GetPublicBaseUri(), "mindcolors/report");
-            var url = $"{reportUri}#report={code}";
+            _reportUrl = $"{reportUri}#report={code}";
             using var generator = new QRCodeGenerator();
-            using var data = generator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q);
+            using var data = generator.CreateQrCode(_reportUrl, QRCodeGenerator.ECCLevel.Q);
             var svg = new SvgQRCode(data).GetGraphic(4);
             _qrImage = $"data:image/svg+xml;base64,{Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(svg))}";
         }
@@ -354,10 +363,8 @@
         Navigation.NavigateTo("/mindcolors");
     }
 
-    private string GetColorName(SurveyColor color)
-    {
-        return L[$"Color{color}"];
-    }
+    private string GetColorName(SurveyColor color) =>
+        _colorNames.TryGetValue(color, out var name) ? name : color.ToString();
 
     private static string GetColorClass(SurveyColor color)
     {
@@ -385,14 +392,4 @@
 
     private sealed record ChartScore(string Label, double Percentage);
 
-    private sealed class ReportLocalizer(CultureInfo culture)
-    {
-        private static readonly ResourceManager Resources = new(typeof(LocalizationResource));
-
-        public LocalizedString this[string key] =>
-            new(key, Resources.GetString(key, culture) ?? key);
-
-        public LocalizedString this[string key, params object[] arguments] =>
-            new(key, string.Format(culture, Resources.GetString(key, culture) ?? key, arguments));
-    }
 }
