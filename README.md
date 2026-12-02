@@ -13,6 +13,10 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 - Eksport arkuszy Excel przez Open XML SDK. MiniExcel i QuestPDF są dodane jako zależności, ale ich funkcje eksportu nie są jeszcze podłączone do aplikacji.
 - Anonimowy kwestionariusz kolorów osobowości: raport pozostaje w sesji, chyba że użytkownik zdecyduje się go zapisać. Zapisany raport można otworzyć kodem dostępu lub kodem QR przez rok.
 
+## Dokumenty projektu
+
+Aktualne instrukcje dodatkowe, w tym wdrażanie Azure i konfiguracja poczty, znajdują się w [indeksie dokumentów](docs/dokumenty/README.md).
+
 ## TODO
 
 - Uzupełnić opis celów kwestionariusza: jasno wyjaśnić, że nie jest on standaryzowanym narzędziem psychometrycznym i nie aspiruje do tego, by nim zostać. Jego rolą jest wspieranie komunikacji, zwiększanie świadomości różnic w ludzkich postawach oraz pomaganie ludziom pełniej rozumieć siebie i innych.
