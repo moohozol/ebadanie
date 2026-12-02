@@ -6,8 +6,10 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Ebadanie.Features.Account;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -151,12 +153,143 @@ public sealed class EntraSignInFlowTests
             QueryHelpers.ParseQuery(logoutResponse.Headers.Location!.Query)["post_logout_redirect_uri"].ToString());
     }
 
+    [Theory]
+    [InlineData("pl", "en", "pl", false)]
+    [InlineData("en", "pl", "en", false)]
+    [InlineData("uk", "en", "uk", false)]
+    [InlineData(null, "en", "en", false)]
+    [InlineData(null, null, "pl", false)]
+    [InlineData("pl", "en", "pl", true)]
+    public async Task LoginAndLogoutPreserveRequestLanguage(
+        string? selectedLanguage, string? browserLanguage, string expectedLanguage, bool legacyWww)
+    {
+        using var signingRsa = RSA.Create(2048);
+        using var otherRsa = RSA.Create(2048);
+        var signingKey = new RsaSecurityKey(signingRsa) { KeyId = "test-key" };
+        var tokenEndpoint = new FakeTokenEndpoint("member", signingKey, new RsaSecurityKey(otherRsa));
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["AzureAd:TenantId"] = Tenant,
+            ["AzureAd:ClientId"] = Client,
+            ["AzureAd:ClientSecret"] = "test-only-secret"
+        }).Build();
+        var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseTestServer();
+        builder.Services.AddSingleton<IConfiguration>(configuration);
+        builder.Services.AddLocalization();
+        builder.Services.AddEntraAuthentication(configuration);
+        var clock = new TestClock();
+        builder.Services.Configure<CookieAuthenticationOptions>(CookieAuthenticationDefaults.AuthenticationScheme,
+            options => options.TimeProvider = clock);
+        builder.Services.AddAuthorization();
+        builder.Services.AddAntiforgery();
+        builder.Services.AddControllersWithViews().AddApplicationPart(typeof(AccountController).Assembly);
+        builder.Services.Configure<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme, options =>
+        {
+            options.Configuration = new OpenIdConnectConfiguration
+            {
+                Issuer = Issuer,
+                AuthorizationEndpoint = $"{Issuer}/authorize",
+                TokenEndpoint = $"{Issuer}/token",
+                EndSessionEndpoint = $"{Issuer}/logout"
+            };
+            options.Configuration.SigningKeys.Add(signingKey);
+            options.Backchannel = new HttpClient(tokenEndpoint);
+        });
+
+        await using var app = builder.Build();
+        app.UseRequestLocalization(options => options.AddSupportedCultures("pl", "en", "uk")
+            .AddSupportedUICultures("pl", "en", "uk").SetDefaultCulture("pl"));
+        app.UseAuthentication();
+        var redirectEnabled = !legacyWww;
+        app.UseWhen(_ => redirectEnabled, branch => branch.UseMiddleware<CanonicalHostMiddleware>());
+        app.UseAuthorization();
+        app.UseAntiforgery();
+        app.MapControllers();
+        app.MapGet("/whoami", async context => await context.Response.WriteAsync(
+            $"{CultureInfo.CurrentUICulture.Name}:{context.User.Identity?.IsAuthenticated == true}"));
+        app.MapGet("/csrf", async context => await context.Response.WriteAsync(
+            context.RequestServices.GetRequiredService<IAntiforgery>().GetAndStoreTokens(context).RequestToken!));
+        await app.StartAsync();
+        using var client = app.GetTestClient();
+        client.BaseAddress = new Uri(legacyWww ? "https://www.ebadanie.com/" : "https://ebadanie.com/");
+        var cultureCookie = selectedLanguage is null ? "" :
+            $"{CookieRequestCultureProvider.DefaultCookieName}={Uri.EscapeDataString(CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(selectedLanguage)))}";
+
+        async Task<HttpResponseMessage> SendAsync(HttpMethod method, string path, string cookies, HttpContent? content = null)
+        {
+            using var request = new HttpRequestMessage(method, path) { Content = content };
+            if (!string.IsNullOrEmpty(cookies))
+                request.Headers.TryAddWithoutValidation("Cookie", cookies);
+            if (browserLanguage is not null)
+                request.Headers.TryAddWithoutValidation("Accept-Language", browserLanguage);
+            return await client.SendAsync(request);
+        }
+
+        using var before = await SendAsync(HttpMethod.Get, "/whoami", cultureCookie);
+        Assert.Equal($"{expectedLanguage}:False", await before.Content.ReadAsStringAsync());
+        using var challenge = await SendAsync(HttpMethod.Get, "/Account/Login?returnUrl=%2Fwhoami", cultureCookie);
+        Assert.Equal(HttpStatusCode.Redirect, challenge.StatusCode);
+        var parameters = QueryHelpers.ParseQuery(challenge.Headers.Location!.Query);
+        Assert.Equal("form_post", parameters["response_mode"].ToString());
+        tokenEndpoint.Nonce = parameters["nonce"].ToString();
+        var correlationCookies = CookieHeader(challenge, null);
+        redirectEnabled = true;
+
+        using var callback = await SendAsync(HttpMethod.Post, "/signin-oidc", correlationCookies,
+            new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["code"] = "test-code",
+                ["state"] = parameters["state"].ToString()
+            }));
+        Assert.Equal(HttpStatusCode.Redirect, callback.StatusCode);
+        Assert.Equal("/whoami", callback.Headers.Location?.OriginalString);
+        var sessionCookie = CookieHeader(callback, ".AspNetCore.Cookies=");
+        Assert.NotEmpty(sessionCookie);
+        using var afterLogin = await SendAsync(HttpMethod.Get, "/whoami", $"{cultureCookie}; {sessionCookie}");
+        Assert.Equal($"{expectedLanguage}:True", await afterLogin.Content.ReadAsStringAsync());
+
+        using var csrfResponse = await SendAsync(HttpMethod.Get, "/csrf", $"{cultureCookie}; {sessionCookie}");
+        var csrfToken = await csrfResponse.Content.ReadAsStringAsync();
+        var csrfCookie = CookieHeader(csrfResponse, ".AspNetCore.Antiforgery.");
+        using var logout = await SendAsync(HttpMethod.Post, "/Account/Logout",
+            $"{cultureCookie}; {sessionCookie}; {csrfCookie}",
+            new FormUrlEncodedContent(new Dictionary<string, string> { ["__RequestVerificationToken"] = csrfToken }));
+        Assert.Equal(HttpStatusCode.Redirect, logout.StatusCode);
+        var logoutState = QueryHelpers.ParseQuery(logout.Headers.Location!.Query)["state"].ToString();
+        using var logoutCallback = await SendAsync(HttpMethod.Get,
+            $"/signout-callback-oidc?state={Uri.EscapeDataString(logoutState)}", cultureCookie);
+        Assert.Equal(HttpStatusCode.Redirect, logoutCallback.StatusCode);
+        if (legacyWww)
+        {
+            using var forged = await SendAsync(HttpMethod.Get, "/whoami", ".AspNetCore.Cookies=invalid");
+            Assert.Equal(HttpStatusCode.TemporaryRedirect, forged.StatusCode);
+            using var afterLogout = await SendAsync(HttpMethod.Get, "/", cultureCookie);
+            Assert.Equal(HttpStatusCode.TemporaryRedirect, afterLogout.StatusCode);
+            Assert.Equal("https://ebadanie.com/", afterLogout.Headers.Location?.OriginalString);
+            clock.Now = DateTimeOffset.UtcNow.AddHours(2);
+            using var expired = await SendAsync(HttpMethod.Get, "/whoami", sessionCookie);
+            Assert.Equal(HttpStatusCode.TemporaryRedirect, expired.StatusCode);
+        }
+        else
+        {
+            using var afterLogout = await SendAsync(HttpMethod.Get, "/whoami", cultureCookie);
+            Assert.Equal($"{expectedLanguage}:False", await afterLogout.Content.ReadAsStringAsync());
+        }
+    }
+
     private static string CookieHeader(HttpResponseMessage response, string? prefix)
     {
         if (!response.Headers.TryGetValues("Set-Cookie", out var headers))
             return "";
         return string.Join("; ", headers.Select(value => value.Split(';')[0])
             .Where(value => prefix is null || value.StartsWith(prefix, StringComparison.Ordinal)));
+    }
+
+    private sealed class TestClock : TimeProvider
+    {
+        public DateTimeOffset Now { get; set; } = DateTimeOffset.UtcNow;
+        public override DateTimeOffset GetUtcNow() => Now;
     }
 
     private sealed class FakeTokenEndpoint(string scenario, SecurityKey signingKey, SecurityKey otherKey) : HttpMessageHandler
@@ -172,6 +305,7 @@ public sealed class EntraSignInFlowTests
                 new("nonce", Nonce),
                 new("roles", "test-role"),
                 new("name", "Test User"),
+                new("locale", "en-US"),
                 new("iat", DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture), ClaimValueTypes.Integer64)
             };
             if (scenario != "missing-account")

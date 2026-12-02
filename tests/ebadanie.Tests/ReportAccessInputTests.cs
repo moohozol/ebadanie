@@ -53,6 +53,20 @@ public sealed class ReportAccessInputTests
         Assert.False(ReportAccessInput.TryGetCode(new string('x', 2049), local, null, development, out _));
     }
 
+    [Fact]
+    public void CanonicalSiteAcceptsLegacyWwwReportLinksOnly()
+    {
+        var canonical = new Uri("https://ebadanie.com/");
+        var www = $"https://www.ebadanie.com/mindcolors/report#report={Code}";
+        Assert.True(ReportAccessInput.TryGetCode(www, canonical, null, Production, out var code));
+        Assert.Equal(Code, code);
+        Assert.False(ReportAccessInput.TryGetCode(www, Current, Public, Production, out _));
+        Assert.False(ReportAccessInput.TryGetCode(
+            $"https://www.ebadanie.com.evil.test/mindcolors/report#report={Code}", canonical, null, Production, out _));
+        Assert.False(ReportAccessInput.TryGetCode(
+            $"http://www.ebadanie.com/mindcolors/report#report={Code}", canonical, null, Production, out _));
+    }
+
     private sealed class TestEnvironment(string environmentName) : IHostEnvironment
     {
         public string EnvironmentName { get; set; } = environmentName;

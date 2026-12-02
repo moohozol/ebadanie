@@ -129,6 +129,7 @@ app.UseRequestLocalization(options => options.AddSupportedCultures("pl", "en", "
 app.UseHeaderPropagation();
 app.MapStaticAssets();
 app.UseAuthentication();
+app.UseMiddleware<CanonicalHostMiddleware>();
 app.UseAuthorization();
 app.UseAntiforgery();
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
