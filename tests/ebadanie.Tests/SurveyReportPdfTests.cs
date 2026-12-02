@@ -63,6 +63,22 @@ public sealed class SurveyReportPdfTests
         Assert.True(document.Pages.Count > 2);
     }
 
+    [Fact]
+    public void LongHeroAndTraitTextCanFlowAcrossPages()
+    {
+        var longText = string.Join(" ", Enumerable.Repeat("Wielowierszowy tekst z polskimi znakami.", 600));
+        var report = new SurveyReportPdfModel(
+            "pl", "Kolory umysłu", longText, "Wyniki", "Podsumowanie",
+            "punkty", "procent", "Wykres", "Rekomendacje", "Opisy", "Sprawdź",
+            [new(SurveyColor.Blue, "Niebieski", 10, 50, "Poziom")],
+            [new(SurveyColor.Blue, "Niebieski", "Cechy", [new(longText, "Opis")])]);
+
+        var bytes = new SurveyReportPdfService().Generate(report);
+        VerifyPdf(bytes, true);
+        using var document = PdfReader.Open(new MemoryStream(bytes), PdfDocumentOpenMode.Import);
+        Assert.True(document.Pages.Count > 2);
+    }
+
     private static void VerifyPdf(byte[] bytes, bool expectUnicode)
     {
         Assert.StartsWith("%PDF-", Encoding.ASCII.GetString(bytes));

@@ -235,16 +235,7 @@ public sealed class SurveyReportPdfService
         section.PageSetup.TopMargin = Unit.FromCentimeter(2);
         section.PageSetup.BottomMargin = Unit.FromCentimeter(2);
 
-        var title = section.AddParagraph(report.Title);
-        title.Format.Font.Name = FontFamily;
-        title.Format.Font.Size = Unit.FromPoint(19);
-        title.Format.Font.Bold = true;
-        title.Format.Font.Color = DocColor.FromRgb(37, 61, 93);
-        title.Format.SpaceAfter = Unit.FromPoint(4);
-        title.Format.KeepWithNext = true;
-        var lead = section.AddParagraph(report.Lead);
-        lead.Format.SpaceAfter = Unit.FromPoint(4);
-        AddIllustration(section, "report-hero.png", 5.4, centered: true);
+        AddHero(section, report.Title, report.Lead);
 
         section.AddParagraph(report.ResultsTitle, StyleNames.Heading1);
         var dominant = section.AddParagraph(report.DominantSummary);
@@ -268,16 +259,7 @@ public sealed class SurveyReportPdfService
             colorHeading.Format.SpaceBefore = Unit.FromPoint(5);
             colorHeading.Format.Font.Color = GetHeadingColor(recommendation.Color);
             colorHeading.Format.KeepWithNext = true;
-            AddIllustration(section, $"survey-profile-{recommendation.Color.ToString().ToLowerInvariant()}.png", 2.2, centered: false);
-            var traitsHeading = section.AddParagraph(recommendation.TraitsHeading);
-            traitsHeading.Format.KeepWithNext = true;
-            foreach (var trait in recommendation.Traits)
-            {
-                var name = section.AddParagraph();
-                name.Format.LeftIndent = Unit.FromCentimeter(0.3);
-                name.Format.SpaceAfter = Unit.FromPoint(1);
-                name.AddFormattedText($"• {trait.Text}", TextFormat.Bold);
-            }
+            AddRecommendationTraits(section, recommendation);
 
             section.AddParagraph(report.DescriptionsTitle, StyleNames.Heading2);
             foreach (var trait in recommendation.Traits)
@@ -300,18 +282,103 @@ public sealed class SurveyReportPdfService
         return output.ToArray();
     }
 
-    private static void AddIllustration(Section section, string fileName, double widthCm, bool centered)
+    private static void AddHero(Section section, string titleText, string leadText)
+    {
+        if (FitsColumn(titleText, 150) && FitsColumn(leadText, 200))
+        {
+            var table = CreateColumns(section, 8.5, 8.5);
+            var row = table.AddRow();
+            row.VerticalAlignment = VerticalAlignment.Center;
+            AddIllustration(row.Cells[0].AddParagraph(), "report-hero.png", 7.5);
+            FormatTitle(row.Cells[1].AddParagraph(titleText));
+            row.Cells[1].AddParagraph(leadText);
+        }
+        else
+        {
+            AddIllustration(section.AddParagraph(), "report-hero.png", 7.5);
+            var title = section.AddParagraph(titleText);
+            FormatTitle(title);
+            title.Format.KeepWithNext = true;
+            section.AddParagraph(leadText);
+        }
+    }
+
+    private static void FormatTitle(Paragraph title)
+    {
+        title.Format.Font.Size = Unit.FromPoint(19);
+        title.Format.Font.Bold = true;
+        title.Format.Font.Color = DocColor.FromRgb(37, 61, 93);
+        title.Format.SpaceAfter = Unit.FromPoint(4);
+    }
+
+    private static void AddRecommendationTraits(Section section, SurveyReportPdfRecommendation recommendation)
+    {
+        var table = CreateColumns(section, 4.25, 12.75);
+        var row = table.AddRow();
+        row.VerticalAlignment = VerticalAlignment.Center;
+        AddIllustration(row.Cells[0].AddParagraph(),
+            $"survey-profile-{recommendation.Color.ToString().ToLowerInvariant()}.png", 3.5);
+
+        var count = 0;
+        var remainingBudget = 500;
+        if (FitsColumn(recommendation.TraitsHeading, 120))
+        {
+            row.Cells[1].AddParagraph(recommendation.TraitsHeading);
+            foreach (var trait in recommendation.Traits)
+            {
+                if (count == 8 || !FitsColumn(trait.Text, 100) || trait.Text.Length > remainingBudget)
+                {
+                    break;
+                }
+
+                AddTrait(row.Cells[1].AddParagraph(), trait.Text);
+                remainingBudget -= trait.Text.Length;
+                count++;
+            }
+        }
+        else
+        {
+            var heading = section.AddParagraph(recommendation.TraitsHeading);
+            heading.Format.KeepWithNext = recommendation.Traits.Count > 0;
+        }
+
+        foreach (var trait in recommendation.Traits.Skip(count))
+        {
+            var paragraph = section.AddParagraph();
+            paragraph.Format.LeftIndent = Unit.FromCentimeter(0.3);
+            AddTrait(paragraph, trait.Text);
+        }
+    }
+
+    private static bool FitsColumn(string text, int maxLength) =>
+        text.Length <= maxLength && !text.Contains('\n') && !text.Contains('\r');
+
+    private static Table CreateColumns(Section section, double leftCm, double rightCm)
+    {
+        var table = section.AddTable();
+        table.Borders.Visible = false;
+        table.LeftPadding = Unit.Zero;
+        table.RightPadding = Unit.Zero;
+        table.AddColumn(Unit.FromCentimeter(leftCm));
+        table.AddColumn(Unit.FromCentimeter(rightCm));
+        return table;
+    }
+
+    private static void AddTrait(Paragraph paragraph, string text)
+    {
+        paragraph.Format.SpaceAfter = Unit.FromPoint(1);
+        paragraph.AddFormattedText($"• {text}", TextFormat.Bold);
+    }
+
+    private static void AddIllustration(Paragraph paragraph, string fileName, double widthCm)
     {
         var resourceName = $"MindColors.Images.{fileName}";
         using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(resourceName)
             ?? throw new InvalidOperationException($"Embedded image resource '{resourceName}' was not found.");
         using var imageBytes = new MemoryStream();
         stream.CopyTo(imageBytes);
-        var paragraph = section.AddParagraph();
-        paragraph.Format.Alignment = centered ? ParagraphAlignment.Center : ParagraphAlignment.Left;
+        paragraph.Format.Alignment = ParagraphAlignment.Center;
         paragraph.Format.LineSpacingRule = LineSpacingRule.Single;
-        paragraph.Format.SpaceAfter = Unit.FromPoint(5);
-        paragraph.Format.KeepWithNext = true;
         var image = paragraph.AddImage($"base64:{Convert.ToBase64String(imageBytes.ToArray())}");
         image.Width = Unit.FromCentimeter(widthCm);
         image.LockAspectRatio = true;
