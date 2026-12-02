@@ -703,6 +703,7 @@
       "SurveyGenerateRandomDevelopment": "Згенерувати випадкові дані",
       "SurveyReportTitle": "Звіт опитувальника",
       "SurveyReportHeroTitle": "Ваші результати за опитувальником «Кольори особистості»",
+      "SurveyReportPdfTitle": "Ваші результати за опитувальником «Кольори розуму»",
       "SurveyReportHeroLead": "Ознайомтеся зі своїм результатом і погляньте на себе та інших людей з різних перспектив.",
       "SurveyReportDownloadPdf": "Завантажити звіт у форматі PDF",
       "SurveyReportPdfExportFailed": "Не вдалося завантажити PDF-звіт. Спробуйте ще раз.",

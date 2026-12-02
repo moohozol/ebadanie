@@ -703,6 +703,7 @@
       "SurveyGenerateRandomDevelopment": "Wygeneruj dane losowe",
       "SurveyReportTitle": "Raport kwestionariusza",
       "SurveyReportHeroTitle": "Twoje wyniki z kwestionariusza „Kolory osobowości”",
+      "SurveyReportPdfTitle": "Twoje wyniki z kwestionariusza „Kolory umysłu”",
       "SurveyReportHeroLead": "Poznaj swój wynik i spójrz na siebie oraz innych ludzi z różnych perspektyw.",
       "SurveyReportDownloadPdf": "Pobierz raport jako PDF",
       "SurveyReportPdfExportFailed": "Nie udało się pobrać raportu PDF. Spróbuj ponownie.",

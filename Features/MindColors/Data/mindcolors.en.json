@@ -703,6 +703,7 @@
       "SurveyGenerateRandomDevelopment": "Generate random data",
       "SurveyReportTitle": "Questionnaire report",
       "SurveyReportHeroTitle": "Your results from the Personality Colors questionnaire",
+      "SurveyReportPdfTitle": "Your results from the Mind Colors questionnaire",
       "SurveyReportHeroLead": "Explore your results and look at yourself and others from different perspectives.",
       "SurveyReportDownloadPdf": "Download report as PDF",
       "SurveyReportPdfExportFailed": "The PDF report could not be downloaded. Please try again.",

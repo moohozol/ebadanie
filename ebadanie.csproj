@@ -36,6 +36,7 @@
   <ItemGroup>
     <EmbeddedResource Include="Features\MindColors\Fonts\NotoSans-Regular.ttf" />
     <EmbeddedResource Include="Features\MindColors\Fonts\NotoSans-Bold.ttf" />
+    <EmbeddedResource Include="wwwroot\images\report-hero.png;wwwroot\images\survey-profile-*.png" LogicalName="MindColors.Images.%(Filename)%(Extension)" />
     <Compile Remove="tests\**\*.cs" />
     <Content Remove="tests\**\*" />
     <None Remove="tests\**\*" />

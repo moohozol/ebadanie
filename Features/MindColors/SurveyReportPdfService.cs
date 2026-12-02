@@ -121,7 +121,7 @@ public static class SurveyReportPdfModelFactory
 
         return new SurveyReportPdfModel(
             content.Language,
-            localizer["SurveyReportHeroTitle"].Value,
+            localizer["SurveyReportPdfTitle"].Value,
             localizer["SurveyReportHeroLead"].Value,
             localizer["SurveyResultsTitle"].Value,
             dominantSummary,
@@ -209,16 +209,23 @@ public sealed class SurveyReportPdfService
             ?? throw new InvalidOperationException("The default PDF style is missing.");
         normalStyle.Font.Name = FontFamily;
         normalStyle.Font.Size = Unit.FromPoint(9);
+        normalStyle.ParagraphFormat.LineSpacingRule = LineSpacingRule.OnePtFive;
         var heading1Style = document.Styles[StyleNames.Heading1]
             ?? throw new InvalidOperationException("The first PDF heading style is missing.");
         heading1Style.Font.Name = FontFamily;
         heading1Style.Font.Size = Unit.FromPoint(14);
         heading1Style.Font.Bold = true;
+        heading1Style.Font.Color = DocColor.FromRgb(37, 61, 93);
+        heading1Style.ParagraphFormat.SpaceBefore = Unit.FromPoint(9);
+        heading1Style.ParagraphFormat.SpaceAfter = Unit.FromPoint(4);
+        heading1Style.ParagraphFormat.KeepWithNext = true;
         var heading2Style = document.Styles[StyleNames.Heading2]
             ?? throw new InvalidOperationException("The second PDF heading style is missing.");
         heading2Style.Font.Name = FontFamily;
         heading2Style.Font.Size = Unit.FromPoint(11);
         heading2Style.Font.Bold = true;
+        heading2Style.Font.Color = DocColor.FromRgb(37, 61, 93);
+        heading2Style.ParagraphFormat.KeepWithNext = true;
 
         var section = document.AddSection();
         section.PageSetup.PageFormat = PageFormat.A4;
@@ -234,8 +241,10 @@ public sealed class SurveyReportPdfService
         title.Format.Font.Bold = true;
         title.Format.Font.Color = DocColor.FromRgb(37, 61, 93);
         title.Format.SpaceAfter = Unit.FromPoint(4);
+        title.Format.KeepWithNext = true;
         var lead = section.AddParagraph(report.Lead);
-        lead.Format.SpaceAfter = Unit.FromCentimeter(0.5);
+        lead.Format.SpaceAfter = Unit.FromPoint(4);
+        AddIllustration(section, "report-hero.png", 5.4, centered: true);
 
         section.AddParagraph(report.ResultsTitle, StyleNames.Heading1);
         var dominant = section.AddParagraph(report.DominantSummary);
@@ -257,7 +266,11 @@ public sealed class SurveyReportPdfService
         {
             var colorHeading = section.AddParagraph(recommendation.ColorName, StyleNames.Heading2);
             colorHeading.Format.SpaceBefore = Unit.FromPoint(5);
-            section.AddParagraph(recommendation.TraitsHeading);
+            colorHeading.Format.Font.Color = GetHeadingColor(recommendation.Color);
+            colorHeading.Format.KeepWithNext = true;
+            AddIllustration(section, $"survey-profile-{recommendation.Color.ToString().ToLowerInvariant()}.png", 2.2, centered: false);
+            var traitsHeading = section.AddParagraph(recommendation.TraitsHeading);
+            traitsHeading.Format.KeepWithNext = true;
             foreach (var trait in recommendation.Traits)
             {
                 var name = section.AddParagraph();
@@ -287,35 +300,44 @@ public sealed class SurveyReportPdfService
         return output.ToArray();
     }
 
+    private static void AddIllustration(Section section, string fileName, double widthCm, bool centered)
+    {
+        var resourceName = $"MindColors.Images.{fileName}";
+        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(resourceName)
+            ?? throw new InvalidOperationException($"Embedded image resource '{resourceName}' was not found.");
+        using var imageBytes = new MemoryStream();
+        stream.CopyTo(imageBytes);
+        var paragraph = section.AddParagraph();
+        paragraph.Format.Alignment = centered ? ParagraphAlignment.Center : ParagraphAlignment.Left;
+        paragraph.Format.LineSpacingRule = LineSpacingRule.Single;
+        paragraph.Format.SpaceAfter = Unit.FromPoint(5);
+        paragraph.Format.KeepWithNext = true;
+        var image = paragraph.AddImage($"base64:{Convert.ToBase64String(imageBytes.ToArray())}");
+        image.Width = Unit.FromCentimeter(widthCm);
+        image.LockAspectRatio = true;
+    }
+
     private static void AddChart(
         Section section,
         IReadOnlyList<SurveyReportPdfScore> scores,
         CultureInfo culture)
     {
-        var table = section.AddTable();
-        table.Borders.Visible = false;
-        table.AddColumn(Unit.FromCentimeter(3.2));
-        table.AddColumn(Unit.FromCentimeter(11));
-        table.AddColumn(Unit.FromCentimeter(2.2));
         foreach (var score in scores)
         {
+            var table = section.AddTable();
+            table.Borders.Visible = false;
+            table.AddColumn(Unit.FromCentimeter(3.2));
+            const double chartWidthPoints = 311;
+            var fillWidth = Math.Clamp(chartWidthPoints * score.Percentage / 100, 0.3, chartWidthPoints - 0.3);
+            table.AddColumn(Unit.FromPoint(fillWidth));
+            table.AddColumn(Unit.FromPoint(chartWidthPoints - fillWidth));
+            table.AddColumn(Unit.FromCentimeter(2.2));
             var row = table.AddRow();
             row.VerticalAlignment = VerticalAlignment.Center;
             row.Cells[0].AddParagraph(score.ColorName);
-
-            var bar = row.Cells[1].Elements.AddTable();
-            bar.Borders.Visible = false;
-            const double chartWidthPoints = 311;
-            var fillWidth = Math.Clamp(chartWidthPoints * score.Percentage / 100, 0.3, chartWidthPoints - 0.3);
-            bar.AddColumn(Unit.FromPoint(fillWidth));
-            bar.AddColumn(Unit.FromPoint(chartWidthPoints - fillWidth));
-            var barRow = bar.AddRow();
-            barRow.Height = Unit.FromCentimeter(0.25);
-            barRow.HeightRule = RowHeightRule.Exactly;
-            barRow.Cells[0].Shading.Color = GetColor(score.Color);
-            barRow.Cells[1].Shading.Color = DocColor.FromRgb(238, 241, 245);
-
-            row.Cells[2].AddParagraph($"{score.Percentage.ToString("0.#", culture)}%");
+            row.Cells[1].Shading.Color = GetColor(score.Color);
+            row.Cells[2].Shading.Color = DocColor.FromRgb(238, 241, 245);
+            row.Cells[3].AddParagraph($"{score.Percentage.ToString("0.#", culture)}%");
         }
     }
 
@@ -379,6 +401,15 @@ public sealed class SurveyReportPdfService
         SurveyColor.Blue => DocColor.FromRgb(93, 150, 232),
         SurveyColor.Yellow => DocColor.FromRgb(232, 180, 72),
         SurveyColor.Green => DocColor.FromRgb(103, 181, 142),
+        _ => throw new ArgumentOutOfRangeException(nameof(color))
+    };
+
+    private static DocColor GetHeadingColor(SurveyColor color) => color switch
+    {
+        SurveyColor.Red => DocColor.FromRgb(156, 54, 65),
+        SurveyColor.Blue => DocColor.FromRgb(43, 89, 153),
+        SurveyColor.Yellow => DocColor.FromRgb(128, 88, 18),
+        SurveyColor.Green => DocColor.FromRgb(43, 109, 77),
         _ => throw new ArgumentOutOfRangeException(nameof(color))
     };
 
