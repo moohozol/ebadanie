@@ -11,7 +11,6 @@ using Ebadanie;
 using Serilog;
 using FluentValidation;
 using Ebadanie.Features.Identity.Users;
-using QuestPDF.Infrastructure;
 using Ebadanie.Middleware;
 using Ebadanie.Features.Contact;
 using Ebadanie.Features.Mail;
@@ -20,14 +19,6 @@ using Ebadanie.Features.Account;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddJsonFile("application.json", optional: false, reloadOnChange: true);
-var questPdfLicenseSetting = builder.Configuration["QuestPDF:License"];
-if (!Enum.TryParse<LicenseType>(questPdfLicenseSetting, true, out var questPdfLicense) ||
-    !Enum.IsDefined(typeof(LicenseType), questPdfLicense))
-{
-    throw new InvalidOperationException("The 'QuestPDF:License' setting must contain a supported QuestPDF license type.");
-}
-
-QuestPDF.Settings.License = questPdfLicense;
 builder.Host.UseSerilog((context, services, loggerConfiguration) => loggerConfiguration
     .ReadFrom.Configuration(context.Configuration)
     .ReadFrom.Services(services)
@@ -66,6 +57,7 @@ var databaseConnection = builder.Configuration.GetConnectionString("Ebadanie")
 builder.Services.AddDbContextFactory<ReportStorageContext>(options =>
     options.UseSqlServer(databaseConnection));
 builder.Services.AddScoped<ReportStorage>();
+builder.Services.AddSingleton<SurveyReportPdfService>();
 builder.Services.AddScoped<Ebadanie.EbadanieService>();
 void ConfigureApplicationDatabase(DbContextOptionsBuilder options) =>
     options.UseSqlServer(databaseConnection);

@@ -57,6 +57,7 @@ public sealed class ReportAccessInteractionTests
             await using var services = new ServiceCollection()
                 .AddLogging().AddLocalization().AddOptions()
                 .AddSingleton(MindColorsTestContent.Provider)
+                .AddSingleton<SurveyReportPdfService>()
                 .AddSingleton<IWebHostEnvironment>(new TestEnvironment())
                 .AddSingleton<NavigationManager>(navigation)
                 .AddSingleton<IConfiguration>(config)

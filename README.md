@@ -8,7 +8,7 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 - Istniejące tabele Identity pozostają w SQL Server; migracje są automatyczne lokalnie, a poza Development wykonywane osobno.
 - Interfejs po polsku (domyślnie), angielsku i ukraińsku. Tłumaczenia angielskie i ukraińskie są robocze.
 - Logowanie Serilog do konsoli oraz ujednolicony format błędów API `Result<T>`.
-- Eksport arkuszy Excel przez Open XML SDK. MiniExcel i QuestPDF są dodane jako zależności, ale ich funkcje eksportu nie są jeszcze podłączone do aplikacji.
+- Eksport arkuszy Excel przez Open XML SDK oraz raportów MindColors do PDF w języku ankiety. Raport PDF zawiera wyniki, wykres, rekomendacje oraz publiczne wezwanie do działania z linkiem i kodem QR do kwestionariusza; używa A4 pionowo z marginesami 2 cm.
 - Anonimowy kwestionariusz kolorów osobowości: raport pozostaje w sesji, chyba że użytkownik zdecyduje się go zapisać. Zapisany raport można otworzyć kodem dostępu lub kodem QR przez rok.
 - Wersja aplikacji widoczna w stopce menu bocznego jest pobierana z wersji zestawu ustawionej we właściwości `Version` pliku projektu.
 
@@ -82,7 +82,6 @@ Ustawienia aplikacji znajdują się w `appsettings.json`, `appsettings.Developme
 | `DataProtection:KeyVaultKeyUri` | Poza Development wymagany bezwersyjny URI klucza Key Vault do szyfrowania kluczy Data Protection. Brak lub błąd konfiguracji uniemożliwia start całej aplikacji. |
 | `ContactSmtp:TenantId`, `ContactSmtp:ClientId`, `ContactSmtp:ManagedIdentityClientId`, `ContactSmtp:Mailbox` | Formularz kontaktowy: identyfikatory dzierżawy, aplikacji Entra i przypisanej tożsamości zarządzanej oraz główny adres skrzynki nadawczej Exchange Online. Brak lub błąd konfiguracji uniemożliwia wysyłkę. |
 | `Serilog` | Poziomy logowania, wzbogacanie kontekstem i wyjście do konsoli. |
-| `QuestPDF:License` | Typ licencji ustawiany przy starcie aplikacji; obecnie `Community`. |
 
 Nowe klucze tłumaczeń interfejsu pozostałych części aplikacji dodawaj do `LocalizationResource.resx` (angielski), `LocalizationResource.pl.resx` (polski) i `LocalizationResource.uk.resx` (ukraiński). Cała treść stron MindColors należy do ich JSON. Teksty wbudowanych kontrolek Radzen znajdują się w `ApplicationRadzenLocalizer.cs`.
 
@@ -276,12 +275,10 @@ Poniższa tabela obejmuje bezpośrednie zależności z `ebadanie.csproj`.
 | `Serilog.AspNetCore` | `11.0.0` | Integracja Serilog z hostem ASP.NET Core. | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | `Serilog.Sinks.Console` | `6.1.1` | Zapis logów Serilog do konsoli. | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | `MiniExcel` | `2.0.0` | Biblioteka do odczytu i zapisu arkuszy Excel; nie jest jeszcze używana w kodzie aplikacji. | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
-| `QuestPDF` | `2026.9.2` | Biblioteka generowania PDF; nie jest jeszcze używana przez endpoint eksportu. | QuestPDF Community License (własne warunki, bez identyfikatora SPDX) |
+| `PDFsharp-MigraDoc` | `6.2.3` | Wieloplatformowe generowanie dokumentów PDF. | [MIT](https://github.com/empira/PDFsharp/blob/v6.2.3/LICENSE) |
 
 Microsoft .NET i ASP.NET Core są dostarczane przez SDK/framework, a nie jako bezpośrednie pakiety powyższej tabeli. Projekt nie zawiera obecnie własnego pliku `LICENSE`, więc licencje wymienione w tabeli dotyczą bibliotek i **nie określają licencji kodu tego repozytorium**.
 
-### Warunki QuestPDF Community
-
-`QuestPDF:License` jest ustawiony na `Community`. Według aktualnych warunków QuestPDF licencja Community jest dostępna m.in. dla osób i organizacji o rocznych przychodach brutto poniżej 1 mln USD. Niezależnie od przychodów mogą kwalifikować się określone organizacje charytatywne, publiczne lub non-profit instytucje akademickie oraz projekty open source rozpowszechniane na licencji zatwierdzonej przez OSI. Organizacje rządowe i sektora publicznego oraz spółki giełdowe nie kwalifikują się; wyjątkiem są kwalifikujące się publiczne instytucje akademickie. Przed wdrożeniem sprawdź aktualne kryteria i warunki: [QuestPDF — licencje i kwalifikacja](https://www.questpdf.com/pricing.html).
+Raport PDF osadza czcionki Noto Sans Regular i Bold (Copyright 2022 The Noto Project Authors) z plików `Features/MindColors/Fonts`. Czcionki są objęte licencją SIL Open Font License 1.1; jej tekst i atrybucję zawiera `Features/MindColors/Fonts/OFL.txt`. Dzięki osadzeniu czcionek generowanie polskich i ukraińskich znaków nie zależy od czcionek zainstalowanych w systemie Windows ani Azure Linux.
 
 Przed dystrybucją aplikacji sprawdź warunki wszystkich bibliotek bezpośrednich i przechodnich oraz dołącz wymagane informacje o prawach autorskich/licencjach. Listę pakietów przechodnich można uzyskać poleceniem `dotnet list ebadanie.csproj package --include-transitive`.

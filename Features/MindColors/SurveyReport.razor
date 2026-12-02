@@ -13,6 +13,7 @@
 @inject IServiceProvider Services
 @inject IJSRuntime JS
 @inject ILogger<SurveyReport> Logger
+@inject SurveyReportPdfService PdfService
 
 <PageTitle>@L["SurveyReportTitle"]</PageTitle>
 
@@ -51,9 +52,16 @@
             <div class="survey-report-intro">
                 <h1>@L["SurveyReportHeroTitle"]</h1>
                 <p>@L["SurveyReportHeroLead"]</p>
+                <button type="button" class="survey-secondary-button" @onclick="ExportPdf" disabled="@_exporting">
+                    @L["SurveyReportDownloadPdf"]
+                </button>
                 <button type="button" class="survey-secondary-button" @onclick="RestartSurvey">
                     @L["SurveyRestart"]
                 </button>
+                @if (_exportError is not null)
+                {
+                    <p role="alert">@L[_exportError]</p>
+                }
             </div>
             <img class="survey-report-image" src="images/report-hero.png" alt="" aria-hidden="true" />
         </header>
@@ -198,6 +206,10 @@
     private string _inputCode = "";
     private string? _restoreMessage;
     private bool _loading;
+    private bool _exporting;
+    private string? _exportError;
+    private SurveyReportSnapshot? _snapshot;
+    private MindColorsPageContent? _content;
     private CultureInfo? _reportCulture;
     private SurveyJsonLocalizer L = null!;
 
@@ -207,6 +219,7 @@
         var language = snapshot?.Language
             ?? (FlowState.HasStarted ? FlowState.PageContent.Language : CultureInfo.CurrentUICulture.Name);
         var content = await DefinitionProvider.LoadAsync(language);
+        _content = content;
         _reportCulture = snapshot is null ? null : CultureInfo.GetCultureInfo(snapshot.Language);
         L = new SurveyJsonLocalizer(content.PageTexts, _reportCulture ?? CultureInfo.CurrentUICulture);
 
@@ -279,6 +292,7 @@
             }
             _reportCulture = CultureInfo.GetCultureInfo(snapshot.Language);
             var content = await DefinitionProvider.LoadAsync(snapshot.Language);
+            _content = content;
             L = new SurveyJsonLocalizer(content.PageTexts, _reportCulture);
             ShowSnapshot(snapshot, code);
             _inputCode = "";
@@ -311,8 +325,39 @@
         }
     }
 
+    private async Task ExportPdf()
+    {
+        if (_exporting || _result is null)
+        {
+            return;
+        }
+
+        _exporting = true;
+        _exportError = null;
+        try
+        {
+            var report = _snapshot is null
+                ? SurveyReportPdfModelFactory.FromCurrent(FlowState)
+                : SurveyReportPdfModelFactory.FromSnapshot(_snapshot, _content
+                    ?? throw new InvalidOperationException("The report language content has not been loaded."));
+            await using var stream = new MemoryStream(PdfService.Generate(report));
+            using var streamReference = new DotNetStreamReference(stream);
+            await JS.InvokeVoidAsync("mindColorsReport.downloadFileFromStream", "mindcolors-report.pdf", streamReference);
+        }
+        catch (JSException exception)
+        {
+            Logger.LogWarning(exception, "Could not download the MindColors PDF report.");
+            _exportError = "SurveyReportPdfExportFailed";
+        }
+        finally
+        {
+            _exporting = false;
+        }
+    }
+
     private void ShowSnapshot(SurveyReportSnapshot snapshot, string? code)
     {
+        _snapshot = snapshot;
         _reportCulture = CultureInfo.GetCultureInfo(snapshot.Language);
         if (FlowState.HasStarted &&
             string.Equals(FlowState.PageContent.Language, snapshot.Language, StringComparison.Ordinal))
