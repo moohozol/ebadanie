@@ -3,6 +3,7 @@
 ## 1.0.4 - 2026-12-02
 
 - Skrócono etykietę developerskiego przycisku potwierdzania zestawów.
+- Skorygowano konfigurację Azure: dodano `ReportStorage__PublicBaseUrl`; użytkownik potwierdził działanie zapisu raportu.
 
 ## 1.0.3 - 2026-12-02
 

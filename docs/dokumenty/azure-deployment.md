@@ -12,11 +12,29 @@ Artykuły Microsoft o GitHub Actions podają ścieżki GitHub po angielsku. Pols
 
 Według przekazanego zrzutu z Azure Portal aplikacja `ebadanie` ma system Linux, stos .NET 11.0 ze stanem „W dobrej kondycji”, model publikacji „Kod” i plan Free F1. Centrum wdrażania pokazuje dostawcę `None`. Workflow wdraża pliki opublikowane przez `dotnet publish`; nie zmienia konfiguracji stosu ani ustawień aplikacji w Azure.
 
-> Aplikacja używa wyłącznie SQL Server; Identity, dane aplikacji i raporty korzystają z jednego `ConnectionStrings:Ebadanie`. Workflow wdraża bezpośrednio na domyślny slot `ebadanie` i nie modyfikuje App Settings. Przed wdrożeniem sprawdź, że tożsamość, serwer i baza należą do izolowanego środowiska testowego, a ustawienia `ConnectionStrings__Ebadanie`, `EbadanieStorage__EncryptionKey` i `ReportStorage__PublicBaseUrl` są gotowe. Nie ujawniaj ani nie generuj ponownie istniejącego klucza szyfrującego.
+> Aplikacja używa wyłącznie SQL Server; Identity, dane aplikacji i raporty korzystają z jednego `ConnectionStrings:Ebadanie`. Workflow wdraża bezpośrednio na domyślny slot `ebadanie` i nie modyfikuje App Settings. Przed wdrożeniem sprawdź tożsamość, serwer, bazę oraz ustawienia `ConnectionStrings__Ebadanie`, klucza szyfrowania i `ReportStorage__PublicBaseUrl`; testy wymagające zmian danych wykonuj wyłącznie w izolowanym środowisku testowym. Nie ujawniaj ani nie generuj ponownie istniejącego klucza szyfrującego.
 >
 > Jeśli `ASPNETCORE_ENVIRONMENT=Test` i `Database__ResetOnStartup=true`, uruchomienie aplikacji usuwa i odtwarza całą bazę `ebadanie`. `Database__ResetTarget` musi dokładnie odpowiadać serwerowi i bazie we wspólnym connection string; tożsamość musi mieć `dbmanager` w `master` oraz być tą samą tożsamością, która utworzy bazę. Przed deployem zatrzymaj inne instancje aplikacji i sprawdź domyślny tier, pulę, redundancję, TDE oraz koszt utworzenia bazy. Jeśli któregokolwiek warunku nie potwierdzono, nie wdrażaj resetującej konfiguracji.
 
 Wdrożenie z `main` trafia bezpośrednio na działającą aplikację. Plan F1 nie zapewnia slotów wdrożeniowych do testowego wdrożenia i zamiany (swap), więc najpierw uruchamiane są testy, ale samo wdrożenie może zrestartować aplikację. Ręczne uruchomienie z gałęzi innej niż `main` zakończy część budującą, lecz wdrożenie zostanie pominięte.
+
+### Ustawienia aplikacji przekazane 2 grudnia 2026
+
+Użytkownik wskazał następujące nazwy ustawień dla `ebadanie`; poniżej nie zapisujemy ich wartości:
+
+| Nazwa | Wskazane miejsce |
+| --- | --- |
+| `ConnectionStrings__Ebadanie` | App Service |
+| `ContactSmtp__ClientId` | App Service |
+| `ContactSmtp__Mailbox` | App Service |
+| `ContactSmtp__ManagedIdentityClientId` | App Service |
+| `ContactSmtp__TenantId` | App Service |
+| `ReportStorage__EncryptionKey` | Referencja do Key Vault |
+| `ReportStorage__PublicBaseUrl` | App Service |
+
+`ReportStorage__PublicBaseUrl` jest wymagany poza Development już przy zapisie raportu: musi być bezwzględnym publicznym adresem HTTPS zakończonym `/`, bez danych uwierzytelniających w adresie, parametrów zapytania i fragmentu. Służy również do linku i QR. Po dodaniu ustawienia użytkownik potwierdził działanie zapisu raportu.
+
+`ReportStorage__EncryptionKey` jest nadal obsługiwaną starszą nazwą klucza i pozostaje obecnie bez zmian. Przy następnym dużym refaktorze zaplanowano ujednolicenie nazwy na `EbadanieStorage__EncryptionKey` w kodzie, konfiguracji i dokumentacji. Zmiana wymaga zachowania tej samej referencji Key Vault i wartości sekretu, bez generowania nowego klucza ani jego rotacji. Jeżeli skonfigurowano obie nazwy, ich wartości muszą być identyczne. Nie zmieniaj ustawień Azure bez osobnej procedury.
 
 ## 1. Sprawdź aplikację w Azure Portal
 
