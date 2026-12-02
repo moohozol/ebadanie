@@ -18,6 +18,7 @@ public sealed class ApplicationDatabaseStartupService(
         IF OBJECT_ID(N'[dbo].[AspNetRoleClaims]', N'U') IS NOT NULL DROP TABLE [dbo].[AspNetRoleClaims];
         IF OBJECT_ID(N'[dbo].[AspNetUsers]', N'U') IS NOT NULL DROP TABLE [dbo].[AspNetUsers];
         IF OBJECT_ID(N'[dbo].[AspNetRoles]', N'U') IS NOT NULL DROP TABLE [dbo].[AspNetRoles];
+        IF OBJECT_ID(N'[dbo].[Reports]', N'U') IS NOT NULL DROP TABLE [dbo].[Reports];
         IF OBJECT_ID(N'[MindColors].[Reports]', N'U') IS NOT NULL DROP TABLE [MindColors].[Reports];
         IF OBJECT_ID(N'[dbo].[__EFMigrationsHistory]', N'U') IS NOT NULL DROP TABLE [dbo].[__EFMigrationsHistory];
         """;
