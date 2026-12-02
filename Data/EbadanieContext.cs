@@ -3,15 +3,15 @@ using System.Linq;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
-namespace MindColors.Data
+namespace Ebadanie.Data
 {
-    public partial class MindColorsContext : DbContext
+    public partial class EbadanieContext : DbContext
     {
-        public MindColorsContext()
+        public EbadanieContext()
         {
         }
 
-        public MindColorsContext(DbContextOptions<MindColorsContext> options) : base(options)
+        public EbadanieContext(DbContextOptions<EbadanieContext> options) : base(options)
         {
         }
 

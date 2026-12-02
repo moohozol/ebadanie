@@ -1,6 +1,6 @@
-using MindColors.Models;
+using Ebadanie.Models;
 
-namespace MindColors.Middleware;
+namespace Ebadanie.Middleware;
 
 public sealed class ResultExceptionMiddleware
 {

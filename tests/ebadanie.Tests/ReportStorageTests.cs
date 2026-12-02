@@ -6,10 +6,10 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
-using MindColors.Features.MindColors;
+using Ebadanie.Features.MindColors;
 using Xunit;
 
-namespace MindColors.Tests;
+namespace Ebadanie.Tests;
 
 public sealed class ReportStorageTests
 {
@@ -84,6 +84,101 @@ public sealed class ReportStorageTests
         Assert.NotEqual(code, row.AccessHash);
         Assert.DoesNotContain("private trait", Encoding.UTF8.GetString(row.Payload));
         Assert.DoesNotContain(code, Encoding.UTF8.GetString(row.Payload));
+    }
+
+    [Fact]
+    public async Task ExistingEncryptedReportLoadsWithRenamedEncryptionSetting()
+    {
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
+            .UseSqlite(connection).Options);
+        await MigrateAsync(factory);
+        var clock = new TestClock(new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero));
+
+        var legacyStorage = CreateStorage(factory, clock, keyName: "ReportStorage:EncryptionKey");
+        var code = await legacyStorage.SaveAsync(CreateSnapshot());
+        var renamedStorage = CreateStorage(factory, clock);
+
+        var restored = await renamedStorage.LoadAsync(code);
+
+        Assert.NotNull(restored);
+        Assert.Equal("private trait", restored.Answers[0].RankedTraitIds[0]);
+    }
+
+    [Fact]
+    public async Task IncorrectEncryptionKeyCannotDecryptExistingReport()
+    {
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
+            .UseSqlite(connection).Options);
+        await MigrateAsync(factory);
+        var clock = new TestClock(new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero));
+        var storage = CreateStorage(factory, clock);
+        var code = await storage.SaveAsync(CreateSnapshot());
+        var incorrectKey = Convert.ToBase64String(Enumerable.Repeat((byte)42, 32).ToArray());
+        var storageWithIncorrectKey = CreateStorage(factory, clock, keyValue: incorrectKey);
+
+        await Assert.ThrowsAsync<AuthenticationTagMismatchException>(() => storageWithIncorrectKey.LoadAsync(code));
+    }
+
+    [Fact]
+    public async Task LegacyEncryptionSettingRemainsSupportedDuringConfigurationMigration()
+    {
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
+            .UseSqlite(connection).Options);
+        await MigrateAsync(factory);
+        var storage = CreateStorage(factory, TimeProvider.System, keyName: "ReportStorage:EncryptionKey");
+
+        var code = await storage.SaveAsync(CreateSnapshot());
+        var restored = await storage.LoadAsync(code);
+
+        Assert.NotNull(restored);
+        Assert.Equal("private trait", restored.Answers[0].RankedTraitIds[0]);
+    }
+
+    [Fact]
+    public async Task MissingEncryptionKeyFailsBeforeDatabaseAccess()
+    {
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
+            .UseSqlite(connection).Options);
+        var storage = CreateStorage(factory, TimeProvider.System, keyName: null);
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => storage.LoadAsync(new string('A', 43)));
+    }
+
+    [Theory]
+    [InlineData("not-base64")]
+    [InlineData("AQID")]
+    public async Task InvalidEncryptionKeyFailsBeforeDatabaseAccess(string key)
+    {
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
+            .UseSqlite(connection).Options);
+        var storage = CreateStorage(factory, TimeProvider.System, keyValue: key);
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => storage.LoadAsync(new string('A', 43)));
+    }
+
+    [Fact]
+    public async Task ConflictingEncryptionKeySettingsAreRejected()
+    {
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
+            .UseSqlite(connection).Options);
+        var storage = CreateStorage(
+            factory,
+            TimeProvider.System,
+            legacyKeyValue: Convert.ToBase64String(Enumerable.Repeat((byte)42, 32).ToArray()));
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => storage.LoadAsync(new string('A', 43)));
     }
 
     [Fact]
@@ -162,13 +257,28 @@ public sealed class ReportStorageTests
         await db.Database.MigrateAsync();
     }
 
-    private static ReportStorage CreateStorage(IDbContextFactory<ReportStorageContext> factory, TimeProvider clock, bool autoMigrate = false)
+    private static ReportStorage CreateStorage(
+        IDbContextFactory<ReportStorageContext> factory,
+        TimeProvider clock,
+        bool autoMigrate = false,
+        string? keyName = "EbadanieStorage:EncryptionKey",
+        string? keyValue = null,
+        string? legacyKeyValue = null)
     {
-        var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        var values = new Dictionary<string, string?>
         {
-            ["ReportStorage:EncryptionKey"] = Convert.ToBase64String(Enumerable.Range(0, 32).Select(value => (byte)value).ToArray()),
             ["Database:AutoMigrate"] = autoMigrate.ToString()
-        }).Build();
+        };
+        var defaultKey = Convert.ToBase64String(Enumerable.Range(0, 32).Select(value => (byte)value).ToArray());
+        if (keyName is not null)
+        {
+            values[keyName] = keyValue ?? defaultKey;
+        }
+        if (legacyKeyValue is not null)
+        {
+            values["ReportStorage:EncryptionKey"] = legacyKeyValue;
+        }
+        var config = new ConfigurationBuilder().AddInMemoryCollection(values).Build();
         return new ReportStorage(factory, config, clock);
     }
 

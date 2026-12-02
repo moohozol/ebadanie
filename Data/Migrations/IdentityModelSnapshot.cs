@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
-namespace MindColors.Data.Migrations
+namespace Ebadanie.Data.Migrations
 {
     [DbContext(typeof(ApplicationIdentityDbContext))]
     partial class IdentityModelSnapshot : ModelSnapshot
@@ -19,7 +19,7 @@ namespace MindColors.Data.Migrations
                  .HasAnnotation("ProductVersion", "3.0.0")
                  .HasAnnotation("Sqlite:Autoincrement", true);
 
-            modelBuilder.Entity("MindColors.Models.ApplicationRole", b =>
+            modelBuilder.Entity("Ebadanie.Models.ApplicationRole", b =>
                 {
                     b.Property<string>("Id");
 
@@ -124,7 +124,7 @@ namespace MindColors.Data.Migrations
                     b.ToTable("AspNetUserTokens");
                 });
 
-            modelBuilder.Entity("MindColors.Models.ApplicationUser", b =>
+            modelBuilder.Entity("Ebadanie.Models.ApplicationUser", b =>
                 {
                     b.Property<string>("Id");
 
@@ -177,7 +177,7 @@ namespace MindColors.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityRoleClaim<string>", b =>
                 {
-                    b.HasOne("MindColors.Models.ApplicationRole")
+                    b.HasOne("Ebadanie.Models.ApplicationRole")
                         .WithMany("Claims")
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade);
@@ -185,7 +185,7 @@ namespace MindColors.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("MindColors.Models.ApplicationUser")
+                    b.HasOne("Ebadanie.Models.ApplicationUser")
                         .WithMany("Claims")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade);
@@ -193,7 +193,7 @@ namespace MindColors.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("MindColors.Models.ApplicationUser")
+                    b.HasOne("Ebadanie.Models.ApplicationUser")
                         .WithMany("Logins")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade);
@@ -201,7 +201,7 @@ namespace MindColors.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("MindColors.Models.ApplicationUser")
+                    b.HasOne("Ebadanie.Models.ApplicationUser")
                         .WithMany("Tokens")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade);
@@ -209,12 +209,12 @@ namespace MindColors.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityUserRole<string>", b =>
                 {
-                    b.HasOne("MindColors.Models.ApplicationRole")
+                    b.HasOne("Ebadanie.Models.ApplicationRole")
                         .WithMany("Users")
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade);
 
-                    b.HasOne("MindColors.Models.ApplicationUser")
+                    b.HasOne("Ebadanie.Models.ApplicationUser")
                         .WithMany("Roles")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade);

@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Radzen;
 using Radzen.Blazor;
-using MindColors.Models;
+using Ebadanie.Models;
 
-namespace MindColors.Components.Pages
+namespace Ebadanie.Components.Pages
 {
     public partial class AddApplicationUser
     {
@@ -31,8 +31,8 @@ namespace MindColors.Components.Pages
         [Inject]
         protected NotificationService NotificationService { get; set; }
 
-        protected IEnumerable<MindColors.Models.ApplicationRole> roles;
-        protected MindColors.Models.ApplicationUser user;
+        protected IEnumerable<Ebadanie.Models.ApplicationRole> roles;
+        protected Ebadanie.Models.ApplicationUser user;
         protected IEnumerable<string> userRoles = Enumerable.Empty<string>();
         protected string error;
         protected bool errorVisible;
@@ -42,12 +42,12 @@ namespace MindColors.Components.Pages
 
         protected override async Task OnInitializedAsync()
         {
-            user = new MindColors.Models.ApplicationUser();
+            user = new Ebadanie.Models.ApplicationUser();
 
             roles = await Security.GetRoles();
         }
 
-        protected async Task FormSubmit(MindColors.Models.ApplicationUser user)
+        protected async Task FormSubmit(Ebadanie.Models.ApplicationUser user)
         {
             try
             {

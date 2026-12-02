@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.AspNetCore.Mvc.Filters;
 
-namespace MindColors.Filters
+namespace Ebadanie.Filters
 {
     public class ApplicationAuthorizeFilter : AuthorizeFilter
     {

@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 
-namespace MindColors.Features.MindColors;
+namespace Ebadanie.Features.MindColors;
 
 public sealed record SurveyRecommendationTrait(string Text, string Description);
 

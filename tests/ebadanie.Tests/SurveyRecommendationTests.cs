@@ -1,9 +1,9 @@
-using MindColors.Features.MindColors;
+using Ebadanie.Features.MindColors;
 using System.Text.RegularExpressions;
 using System.Text.Json;
 using Xunit;
 
-namespace MindColors.Tests;
+namespace Ebadanie.Tests;
 
 public sealed class SurveyRecommendationTests
 {

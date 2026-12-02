@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Radzen;
 using Radzen.Blazor;
-using MindColors.Models;
+using Ebadanie.Models;
 
-namespace MindColors.Components.Pages
+namespace Ebadanie.Components.Pages
 {
     public partial class ResetPassword
     {
@@ -31,7 +31,7 @@ namespace MindColors.Components.Pages
         [Inject]
         protected NotificationService NotificationService { get; set; }
 
-        protected MindColors.Models.ApplicationUser user;
+        protected Ebadanie.Models.ApplicationUser user;
         protected bool isBusy;
         protected bool errorVisible;
         protected string error;
@@ -41,7 +41,7 @@ namespace MindColors.Components.Pages
 
         protected override async Task OnInitializedAsync()
         {
-            user = new MindColors.Models.ApplicationUser();
+            user = new Ebadanie.Models.ApplicationUser();
         }
 
         protected async Task FormSubmit()

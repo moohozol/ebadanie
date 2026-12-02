@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Query;
 using Microsoft.AspNetCore.OData.Routing.Controllers;
 using FluentValidation;
-using MindColors.Models;
+using Ebadanie.Models;
 
-namespace MindColors.Features.Identity.Roles
+namespace Ebadanie.Features.Identity.Roles
 {
     [Authorize]
     [Route("odata/Identity/ApplicationRoles")]

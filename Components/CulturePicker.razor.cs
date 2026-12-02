@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Components.Web;
 using Radzen;
 using Radzen.Blazor;
 
-namespace MindColors.Components
+namespace Ebadanie.Components
 {
     public partial class CulturePicker
     {

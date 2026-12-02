@@ -1,6 +1,6 @@
 using System.Threading.RateLimiting;
 
-namespace MindColors.Features.Contact;
+namespace Ebadanie.Features.Contact;
 
 public sealed class ContactRateLimiter : IDisposable
 {

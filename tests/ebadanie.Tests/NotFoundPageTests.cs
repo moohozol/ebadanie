@@ -8,9 +8,9 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Xunit;
-using NotFoundPage = MindColors.Components.Pages.NotFound;
+using NotFoundPage = Ebadanie.Components.Pages.NotFound;
 
-namespace MindColors.Tests;
+namespace Ebadanie.Tests;
 
 public sealed class NotFoundPageTests
 {
@@ -77,6 +77,7 @@ public sealed class NotFoundPageTests
         startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = autoMigrate ? "Development" : "Production";
         startInfo.Environment["Database__Provider"] = "Sqlite";
         startInfo.Environment["Database__AutoMigrate"] = autoMigrate.ToString();
+        startInfo.Environment["Database__ResetOnStartup"] = "false";
         startInfo.Environment["ConnectionStrings__MindColorsConnection"] = $"Data Source={database}";
 
         using var server = Process.Start(startInfo)!;

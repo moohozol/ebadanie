@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 
-namespace MindColors.Features.MindColors;
+namespace Ebadanie.Features.MindColors;
 
 public sealed class ReportStorageContext(DbContextOptions<ReportStorageContext> options) : DbContext(options)
 {
@@ -87,6 +87,8 @@ public sealed class ReportStorage(
     TimeProvider clock)
 {
     private const int TokenBytes = 32;
+    private const string EncryptionKeySetting = "EbadanieStorage:EncryptionKey";
+    private const string LegacyEncryptionKeySetting = "ReportStorage:EncryptionKey";
 
     public async Task<string> SaveAsync(SurveyReportSnapshot snapshot, CancellationToken cancellationToken = default)
     {
@@ -142,7 +144,16 @@ public sealed class ReportStorage(
 
     private byte[] GetEncryptionKey()
     {
-        var value = configuration["ReportStorage:EncryptionKey"];
+        var value = configuration[EncryptionKeySetting];
+        var legacyValue = configuration[LegacyEncryptionKeySetting];
+        if (value is not null && legacyValue is not null &&
+            !string.Equals(value, legacyValue, StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException(
+                $"{EncryptionKeySetting} and {LegacyEncryptionKeySetting} must match while both are configured; key rotation is not supported.");
+        }
+
+        value ??= legacyValue;
         try
         {
             var key = Convert.FromBase64String(value ?? "");
@@ -155,7 +166,8 @@ public sealed class ReportStorage(
         {
         }
 
-        throw new InvalidOperationException("ReportStorage:EncryptionKey must be a persistent, secret 32-byte Base64 key.");
+        throw new InvalidOperationException(
+            $"{EncryptionKeySetting} (or legacy {LegacyEncryptionKeySetting}) must be a persistent, secret 32-byte Base64 key.");
     }
 
     private static string Hash(string token) => Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(token)));

@@ -3,9 +3,9 @@ using System.IO;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Hosting;
-using MindColors.Models;
+using Ebadanie.Models;
 
-namespace MindColors.Features.Uploads
+namespace Ebadanie.Features.Uploads
 {
     public partial class UploadController : Controller
     {

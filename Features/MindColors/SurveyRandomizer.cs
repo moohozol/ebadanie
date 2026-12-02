@@ -1,4 +1,4 @@
-namespace MindColors.Features.MindColors;
+namespace Ebadanie.Features.MindColors;
 
 public static class SurveyRandomizer
 {

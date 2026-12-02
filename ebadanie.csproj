@@ -4,7 +4,7 @@
     <NuGetAuditMode>direct</NuGetAuditMode>
     <TargetFramework>net11.0</TargetFramework>
     <AssemblyName>ebadanie</AssemblyName>
-    <RootNamespace>MindColors</RootNamespace>
+    <RootNamespace>Ebadanie</RootNamespace>
     <UserSecretsId>ebadanie-local-reports</UserSecretsId>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>

@@ -8,9 +8,9 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.Localization;
 using Radzen;
 using Radzen.Blazor;
-using MindColors.Models;
+using Ebadanie.Models;
 
-namespace MindColors.Components.Pages
+namespace Ebadanie.Components.Pages
 {
     public partial class ApplicationRoles
     {
@@ -32,8 +32,8 @@ namespace MindColors.Components.Pages
         [Inject]
         protected NotificationService NotificationService { get; set; }
 
-        protected IEnumerable<MindColors.Models.ApplicationRole> roles;
-        protected RadzenDataGrid<MindColors.Models.ApplicationRole> grid0;
+        protected IEnumerable<Ebadanie.Models.ApplicationRole> roles;
+        protected RadzenDataGrid<Ebadanie.Models.ApplicationRole> grid0;
         protected string error;
         protected bool errorVisible;
 
@@ -55,7 +55,7 @@ namespace MindColors.Components.Pages
             roles = await Security.GetRoles();
         }
 
-        protected async Task DeleteClick(MindColors.Models.ApplicationRole role)
+        protected async Task DeleteClick(Ebadanie.Models.ApplicationRole role)
         {
             try
             {

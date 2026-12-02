@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Mvc;
 
-namespace MindColors.Features.Reports
+namespace Ebadanie.Features.Reports
 {
     public partial class ReportController : Controller
     {

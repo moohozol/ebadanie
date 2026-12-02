@@ -8,9 +8,9 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.JSInterop;
 using Xunit;
-using ContactPage = MindColors.Components.Pages.Contact;
+using ContactPage = Ebadanie.Components.Pages.Contact;
 
-namespace MindColors.Tests;
+namespace Ebadanie.Tests;
 
 public sealed class ContactPageTests
 {
@@ -53,7 +53,7 @@ public sealed class ContactPageTests
             Assert.Matches("<a class=\"app-link-button\" href=\"tel:\\+480577120900\"[^>]*>\\+480577120900</a>", html);
             Assert.Contains("src=\"images/contact-hero.png\"", html);
 
-            var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+            var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
             Assert.Equal(aboutLabel, resources.GetString("SidebarAboutPage", CultureInfo.GetCultureInfo(language)));
         }
         finally

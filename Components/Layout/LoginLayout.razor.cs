@@ -11,7 +11,7 @@ using Radzen;
 using Radzen.Blazor;
 
 
-namespace MindColors.Components.Layout
+namespace Ebadanie.Components.Layout
 {
     public partial class LoginLayout
     {

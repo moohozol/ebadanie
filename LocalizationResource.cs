@@ -1,4 +1,4 @@
-namespace MindColors;
+namespace Ebadanie;
 
 public sealed class LocalizationResource
 {

@@ -24,7 +24,7 @@ Aktualne instrukcje dodatkowe, w tym wdrażanie Azure i konfiguracja poczty, zna
 ## Start nowego projektu z tego szablonu
 
 1. Utwórz nowe repozytorium na bazie `ebadanie` (*Use this template* na GitHubie lub klon bez historii poprzednich zmian i podpięcie nowego `origin`).
-2. Zmień nazwę solucji, pliku `.csproj` oraz głównej przestrzeni nazw (`MindColors` $\rightarrow$ nazwa nowego projektu).
+2. Zmień nazwę solucji, pliku `.csproj` oraz głównej przestrzeni nazw (`Ebadanie` $\rightarrow$ nazwa nowego projektu). Nazwy w `Features/MindColors` dotyczą odrębnego modułu i zmieniaj je tylko wtedy, gdy zmieniasz nazwę tego modułu.
 3. Zaktualizuj `appsettings.json` (nowa nazwa pliku/bazy SQLite w `ConnectionStrings`, ewentualny typ licencji `QuestPDF:License`) oraz skonfiguruj sekrety (`Smtp__Password`) poza repozytorium.
 4. Jeśli zmieniasz schemat bazy danych na starcie, wygeneruj nową migrację EF Core i usuń lokalny plik testowej bazy `DataBase`.
 5. Dodaj pierwszy dedykowany pion funkcjonalny w `Features/[NazwaModulu]/` oraz opisz domenę nowego projektu w tym pliku `README.md` (i opcjonalnie w `.github/copilot-instructions.md`).
@@ -36,6 +36,7 @@ Kod backendu jest organizowany według **Vertical Slice Architecture**: każdy o
 - Przykładowo `Features/Identity/Users` zawiera endpointy i walidator użytkownika, a `Features/Identity/Roles` endpointy i walidator ról.
 - Logika kwestionariusza znajduje się w `Features/MindColors`; edytowalne dane polskie i robocze tłumaczenia są w plikach `Features/MindColors/Data/survey.pl.json`, `survey.en.json` i `survey.uk.json`.
 - Komponenty kwestionariusza i ich style znajdują się w tym samym katalogu. Główne adresy to `/mindcolors`, `/mindcolors/introduction`, `/mindcolors/report` i `/mindcolors/report/open`; odpowiedniki zaczynające się od `/survey` również pozostają dostępne.
+- Kod globalny aplikacji używa przestrzeni nazw `Ebadanie.*`; `Ebadanie.Features.MindColors` jest odrębnym pionowym wycinkiem kwestionariusza. Nazwy tras publicznych i ustawień kompatybilnych wstecznie pozostają bez zmian.
 - Opisy cech dla ocen 4 i 3 znajdują się w `Features/MindColors/Data/descriptions.pl.json`, `descriptions.en.json` i `descriptions.uk.json`. Polskie opisy pochodzą z arkusza „Opis”; tłumaczenia angielskie i ukraińskie są robocze.
 - Pozostałe obszary to `Account`, `Culture`, `Exports`, `Reports` i `Uploads`.
 - Nowe funkcjonalności biznesowe dodawaj jako osobne podfoldery w `Features/` zamiast rozbudowywać generyczne warstwy serwisów/repozytoriów.
@@ -64,10 +65,11 @@ Ustawienia aplikacji znajdują się w `appsettings.json`, `appsettings.Developme
 
 | Ustawienie | Zastosowanie |
 |---|---|
-| `Database:Provider`, `ConnectionStrings:MindColorsConnection` | W Development: `SqlServer` i osobna baza LocalDB dla Identity. Domyślna konfiguracja poza Development zachowuje dotychczasowe SQLite; na SQL Server ustaw `Database__Provider=SqlServer` i odpowiedni connection string. |
-| `ConnectionStrings:Ebadanie` | Docelowa wspólna nazwa połączenia aplikacji. W tej zmianie odczytuje ją wyłącznie magazyn raportów Kolorów umysłu; Identity nadal korzysta z `ConnectionStrings:MindColorsConnection` i zachowuje dotychczasowy provider oraz bazę. Lokalnie raporty pozostają w osobnej bazie `MindColorsReportsLocal` w LocalDB. Przed wdrożeniem zmień nazwę raportowego ustawienia Azure (`ReportStorage` lub `MindColorsReports`) na `Ebadanie`; nie zmieniaj ustawienia Identity. |
-| `Database:AutoMigrate` | `true` w Development: migracja Identity przy starcie i raportów przy użyciu. Poza Development domyślnie `false`: schemat należy przygotować osobno. Nie włączaj w Azure. |
-| `ReportStorage:EncryptionKey` | Stały, tajny klucz Base64 o długości 32 bajtów, skonfigurowany poza repozytorium. Jego utrata lub zastąpienie uniemożliwia odczyt zapisanych raportów. |
+| `Database:Provider`, `ConnectionStrings:MindColorsConnection` | Zachowana dotychczasowa konfiguracja bazy Identity i współdzielonego kontekstu aplikacji. W Development używa SQL Server i LocalDB `MindColorsLocal`; domyślnie poza Development pozostaje SQLite. Nie zmieniaj jej w ramach samego refaktoru nazw. |
+| `ConnectionStrings:Ebadanie` | Docelowa wspólna nazwa połączenia aplikacji; obecnie używana przez magazyn raportów. Lokalnie pozostaje osobna baza `MindColorsReportsLocal` w LocalDB. W Azure przed wdrożeniem zmień nazwę raportowego ustawienia (`ReportStorage` lub `MindColorsReports`) na `Ebadanie`; nie zmieniaj ustawienia Identity ani jego bazy/providerów. |
+| `Database:AutoMigrate` | `true` w Development: migracja Identity przy starcie, raportów przy użyciu (oraz przy starcie po resecie). Poza Development domyślnie `false`: schemat należy przygotować osobno. Nie włączaj w Azure bez osobnej procedury migracji. |
+| `Database:ResetOnStartup`, `Database:ResetTarget` | Reset testowy: automatycznie w Development tylko dla jawnie dozwolonych LocalDB; poza Development wyłącznie w środowisku `Test`, z flagą `true` i dokładnym serwerem/bazą `ebadanie`. Produkcja odrzuca tę opcję. |
+| `EbadanieStorage:EncryptionKey` | Stały, tajny klucz Base64 o długości 32 bajtów, skonfigurowany poza repozytorium. Jego utrata lub zastąpienie uniemożliwia odczyt zapisanych raportów. |
 | `ReportStorage:PublicBaseUrl` | Publiczny bazowy adres HTTPS zakończony `/`, wymagany poza Development do generowania QR; w Development domyślnie bieżący adres aplikacji. |
 | `Smtp:Host`, `Smtp:Port`, `Smtp:Ssl`, `Smtp:User`, `Smtp:Password` | Wysyłka potwierdzeń rejestracji i wiadomości do resetowania hasła. Wartości w repozytorium są przykładowe; skonfiguruj właściwe dane poza repozytorium, np. przez User Secrets lub zmienne środowiskowe (`Smtp__Password`). |
 | `ContactSmtp:TenantId`, `ContactSmtp:ClientId`, `ContactSmtp:ManagedIdentityClientId`, `ContactSmtp:Mailbox` | Formularz kontaktowy: identyfikatory dzierżawy, aplikacji Entra i przypisanej tożsamości zarządzanej oraz główny adres skrzynki nadawczej Exchange Online. Brak lub błąd konfiguracji uniemożliwia wysyłkę. |
@@ -79,14 +81,53 @@ Nowe klucze tłumaczeń dodawaj do `LocalizationResource.resx` (angielski), `Loc
 
 ### Lokalne zapisywanie raportów
 
-LocalDB tworzy dwie nowe bazy przy pierwszym użyciu; istniejący plik SQLite `DataBase` nie jest usuwany ani automatycznie migrowany. Istniejąca tabela raportów `dbo.Reports` jest lokalnie automatycznie przenoszona do `MindColors.Reports` przy pierwszym użyciu raportów. Raporty nie są zapisywane bez zgody użytkownika. Aby lokalnie włączyć ich zapis, wygeneruj **raz** klucz i zachowaj go w User Secrets:
+LocalDB tworzy dwie nowe bazy przy pierwszym użyciu; w Development każdy start aplikacji usuwa z nich wyłącznie tabele Identity, `MindColors.Reports` i historię migracji, po czym odtwarza schemat migracjami. Usuwane są więc lokalne konta i zapisane raporty. Reset nie kasuje pliku SQLite `DataBase`, nie usuwa całych baz ani nie dotyka innych baz. Zmiana providera lub nazw baz bez zmiany bezpiecznej listy powoduje odmowę startu. Istniejąca tabela raportów `dbo.Reports` jest lokalnie automatycznie przenoszona do `MindColors.Reports` przy pierwszym użyciu raportów, ale kolejny reset Development odtworzy jej pusty schemat. Raporty nie są zapisywane bez zgody użytkownika. Jeśli masz już lokalny klucz `ReportStorage:EncryptionKey`, przenieś go bez wyświetlania ani generowania nowej wartości, wykonując poniższy skrypt w PowerShell:
+
+```powershell
+$secretFile = Join-Path $env:APPDATA 'Microsoft\UserSecrets\ebadanie-local-reports\secrets.json'
+if (-not (Test-Path -LiteralPath $secretFile)) { throw 'Nie znaleziono pliku lokalnych User Secrets.' }
+$secrets = Get-Content -LiteralPath $secretFile -Raw | ConvertFrom-Json
+$oldName = 'ReportStorage:EncryptionKey'
+$newName = 'EbadanieStorage:EncryptionKey'
+$oldProperty = $secrets.PSObject.Properties[$oldName]
+$newProperty = $secrets.PSObject.Properties[$newName]
+if ($null -eq $oldProperty -and $null -eq $newProperty) { throw 'Nie znaleziono istniejącego klucza raportów.' }
+if ($null -ne $oldProperty) {
+    $keyBytes = [Convert]::FromBase64String([string]$oldProperty.Value)
+    if ($keyBytes.Length -ne 32) { throw 'Istniejący klucz nie ma wymaganej długości; plik nie został zmieniony.' }
+    if ($null -ne $newProperty -and [string]$newProperty.Value -cne [string]$oldProperty.Value) {
+        throw 'Istniejący klucz pod nową nazwą ma inną wartość; plik nie został zmieniony.'
+    }
+    if ($null -eq $newProperty) {
+        $secrets | Add-Member -MemberType NoteProperty -Name $newName -Value $oldProperty.Value
+    }
+    $secrets.PSObject.Properties.Remove($oldName)
+} else {
+    $keyBytes = [Convert]::FromBase64String([string]$newProperty.Value)
+    if ($keyBytes.Length -ne 32) { throw 'Klucz pod nową nazwą nie ma wymaganej długości; plik nie został zmieniony.' }
+}
+$secretDirectory = Split-Path -Parent $secretFile
+$tempFile = Join-Path $secretDirectory ([IO.Path]::GetRandomFileName())
+$backupFile = Join-Path $secretDirectory ([IO.Path]::GetRandomFileName())
+try {
+    [IO.File]::WriteAllText($tempFile, (ConvertTo-Json -InputObject $secrets), [Text.UTF8Encoding]::new($false))
+    [IO.File]::Replace($tempFile, $secretFile, $backupFile)
+    Remove-Item -LiteralPath $backupFile -Force
+} finally {
+    if (Test-Path -LiteralPath $tempFile) { Remove-Item -LiteralPath $tempFile -Force }
+    if (Test-Path -LiteralPath $backupFile) { Remove-Item -LiteralPath $backupFile -Force }
+}
+Write-Output 'Klucz przeniesiono bez ujawniania jego wartości.'
+```
+
+Skrypt zachowuje pozostałe wpisy User Secrets i bezpiecznie zastępuje plik tymczasowy; nie pokazuje ani nie zapisuje klucza w historii poleceń. Kod nadal tymczasowo akceptuje starą nazwę, jeśli nowa nie istnieje; jeśli obie są skonfigurowane, ich wartości muszą być identyczne. Dla nowej instalacji bez istniejących raportów wygeneruj **raz** klucz i zachowaj go w User Secrets:
 
 ```powershell
 $bytes = New-Object byte[] 32
 $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
 $rng.GetBytes($bytes)
 $rng.Dispose()
-dotnet user-secrets set "ReportStorage:EncryptionKey" ([Convert]::ToBase64String($bytes))
+dotnet user-secrets set "EbadanieStorage:EncryptionKey" ([Convert]::ToBase64String($bytes))
 ```
 
 User Secrets nie szyfruje danych i służy wyłącznie do lokalnego programowania. Nie uruchamiaj tego polecenia ponownie dla istniejących raportów. Odpowiedzi, wynik i treść rekomendacji są szyfrowane AES-GCM; w bazie przechowywany jest skrót losowego kodu, a nie sam kod. Kod i QR dają dostęp każdemu, kto je posiada. Raport przestaje być dostępny po roku; wygasłe rekordy są usuwane przy kolejnym zapisie, więc fizyczne usunięcie może nastąpić później. Kopie zapasowe również wymagają odrębnej polityki retencji.
@@ -126,18 +167,22 @@ Poniższa procedura dotyczy nowej bazy `ebadanie`, współdzielonej przez Identi
    ```
 
 5. Utwórz **odrębny** trwały sekret w Azure Key Vault: 32 kryptograficznie losowe bajty zakodowane Base64. Wygeneruj go raz bez wysyłania do czatu, logów ani repozytorium. TDE szyfruje bazę w spoczynku, lecz nie zastępuje tego klucza aplikacyjnego. Zapewnij możliwość odtworzenia sekretu i ogranicz dostęp administratorów. Utrata lub zmiana klucza uniemożliwi odczyt starych raportów; aktualny kod nie obsługuje rotacji ani wielu kluczy. Nadaj managed identity dostęp do odczytu tego sekretu, np. `Key Vault Secrets User` na zakresie sekretu przy modelu RBAC, i zapewnij dostęp sieciowy. Referencję przypnij do konkretnej wersji sekretu, by przypadkowo nie przełączyć klucza. Rozważ osobne vaulty dla środowisk.
-6. Dopiero przy uzgodnionym wdrożeniu ustaw w App Service wartości poniżej. Przykład nie zawiera hasła; `User ID` pomiń dla system-assigned identity. Serwer zastąp rzeczywistą nazwą FQDN. Aplikacja używa SqlClient z rozszerzeniem Azure; poprawność managed identity i połączenia musi zostać sprawdzona w rzeczywistym środowisku Azure.
+6. Dopiero przy uzgodnionym wdrożeniu ustaw w **produkcyjnym** App Service wartości poniżej. Przykład nie zawiera hasła; `User ID` pomiń dla system-assigned identity. Serwer zastąp rzeczywistą nazwą FQDN. Aplikacja używa SqlClient z rozszerzeniem Azure; poprawność managed identity i połączenia musi zostać sprawdzona w rzeczywistym środowisku Azure. Reset pozostaw wyłączony w produkcji.
 
    ```text
+   ASPNETCORE_ENVIRONMENT = Production
    Database__Provider = SqlServer
    Database__AutoMigrate = false
+   Database__ResetOnStartup = false
    ConnectionStrings__MindColorsConnection = Server=tcp:<serwer>.database.windows.net,1433;Database=ebadanie;Authentication=Active Directory Managed Identity;Encrypt=True;TrustServerCertificate=False;
    ConnectionStrings__Ebadanie = Server=tcp:<serwer>.database.windows.net,1433;Database=ebadanie;Authentication=Active Directory Managed Identity;Encrypt=True;TrustServerCertificate=False;
-   ReportStorage__EncryptionKey = @Microsoft.KeyVault(SecretUri=https://<vault>.vault.azure.net/secrets/<sekret>/<wersja>)
+   EbadanieStorage__EncryptionKey = @Microsoft.KeyVault(SecretUri=https://<vault>.vault.azure.net/secrets/<sekret>/<wersja>)
    ReportStorage__PublicBaseUrl = https://<adres-aplikacji>/
    ```
 
-   Wartości podane jako **App settings** stosują podwójne podkreślenie. Jeśli korzystasz z sekcji Connection strings portalu, użyj nazw `MindColorsConnection` i `Ebadanie` oraz typu SQLAzure, nie powyższych nazw App settings. Wartość dla Identity pozostaje odrębnym ustawieniem i jej nazwa/provider nie zmieniają się w ramach tej pracy. W Key Vault reference App Service używa domyślnie system-assigned identity; sprawdź w portalu status rozwiązania referencji bez ujawniania jej wartości. Wydziel środowiska/sloty i klucze.
+   Wartości podane jako **App settings** stosują podwójne podkreślenie. Jeśli korzystasz z sekcji Connection strings portalu, użyj nazw `MindColorsConnection` i `Ebadanie` oraz typu SQLAzure, nie powyższych nazw App settings. Wartości dla Identity i raportów muszą wskazywać ten sam serwer i bazę `ebadanie`. `Database__ResetOnStartup` ma pozostać `false` (lub być pominięte) w produkcji. Przy wdrożeniu zmień wyłącznie nazwę aplikacyjnego ustawienia klucza z `ReportStorage__EncryptionKey` na `EbadanieStorage__EncryptionKey`, zachowując dokładnie tę samą referencję Key Vault i wartość sekretu; nie generuj ani nie rotuj klucza. Azure nie zostało zmienione przez tę zmianę kodu. W Key Vault reference App Service używa domyślnie system-assigned identity; sprawdź w portalu status rozwiązania referencji bez ujawniania jej wartości. Wydziel środowiska/sloty i klucze.
+
+   **Wyłącznie dla odrębnej, izolowanej bazy testowej** (nie dla produkcyjnej bazy `ebadanie`) reset zdalny wymaga jawnego `ASPNETCORE_ENVIRONMENT=Test`, `Database__ResetOnStartup=true` oraz `Database__ResetTarget` równego `Data Source|Initial Catalog` obu connection strings, np. `tcp:<serwer-testowy>.database.windows.net,1433|ebadanie`. Oba connection strings muszą wskazywać ten sam serwer i bazę, a baza nie może zawierać danych produkcyjnych ani cudzych tabel wymagających zachowania. Reset usuwa wymienione tabele aplikacji i historię migracji; nie usuwa bazy ani nie dotyka innych baz na serwerze. **Konflikt uprawnień:** obecne minimalne granty DML nie wystarczą. Reset i odtworzenie schematu wymagają DDL; tożsamość aplikacji w środowisku testowym musiałaby mieć `db_owner` (lub równoważne prawa DDL) ograniczone do tej testowej bazy. Użyj odrębnej tożsamości testowej i odbierz jej te prawa przed jakimkolwiek użyciem produkcyjnym. Jeśli tożsamość lub baza nie są odrębne i izolowane, nie włączaj resetu. Produkcja odrzuca tę opcję nawet przy przypadkowo włączonej fladze. Nie przyznano uprawnień ani nie zmieniono Azure; przed włączeniem zdalnego resetu trzeba potwierdzić izolację bazy i tożsamości.
 7. Po wdrożeniu, przed dopuszczeniem użytkowników, sprawdź logowanie i role oraz zapis testowego raportu po zgodzie, odtworzenie kodem i QR po restarcie i błąd braku dostępu; potwierdź, że bez zgody nie powstaje rekord. Zweryfikuj kopie bazy i odtworzenie również z właściwą wersją sekretu. Wygasłe raporty nie są dostępne po roku, lecz fizyczne usunięcie następuje dopiero przy następnym zapisie; kopie wymagają osobnej polityki retencji.
 
 Dokumentacja: [migracje EF Core](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying), [managed identity i Azure SQL](https://learn.microsoft.com/en-us/azure/app-service/tutorial-connect-msi-azure-database), [uwierzytelnianie SqlClient](https://learn.microsoft.com/en-us/sql/connect/ado-net/sql/azure-active-directory-authentication), [referencje Key Vault](https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references).

@@ -1,8 +1,8 @@
 using FluentValidation;
 using Microsoft.Extensions.Localization;
-using MindColors.Models;
+using Ebadanie.Models;
 
-namespace MindColors.Features.Identity.Users;
+namespace Ebadanie.Features.Identity.Users;
 
 public sealed class ApplicationUserValidator : AbstractValidator<ApplicationUser>
 {

@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace MindColors.Features.Contact;
+namespace Ebadanie.Features.Contact;
 
 [AllowAnonymous]
 public sealed class ContactController(

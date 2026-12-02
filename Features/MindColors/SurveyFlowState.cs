@@ -1,6 +1,6 @@
 #nullable enable
 
-namespace MindColors.Features.MindColors;
+namespace Ebadanie.Features.MindColors;
 
 public sealed class SurveyFlowState
 {

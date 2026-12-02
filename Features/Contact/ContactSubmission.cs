@@ -1,6 +1,6 @@
 using System.Net.Mail;
 
-namespace MindColors.Features.Contact;
+namespace Ebadanie.Features.Contact;
 
 public sealed class ContactSubmission
 {

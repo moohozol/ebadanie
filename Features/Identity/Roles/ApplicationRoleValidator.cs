@@ -1,8 +1,8 @@
 using FluentValidation;
 using Microsoft.Extensions.Localization;
-using MindColors.Models;
+using Ebadanie.Models;
 
-namespace MindColors.Features.Identity.Roles;
+namespace Ebadanie.Features.Identity.Roles;
 
 public sealed class ApplicationRoleValidator : AbstractValidator<ApplicationRole>
 {

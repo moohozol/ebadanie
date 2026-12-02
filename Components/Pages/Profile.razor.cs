@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Radzen;
 using Radzen.Blazor;
-using MindColors.Models;
+using Ebadanie.Models;
 
-namespace MindColors.Components.Pages
+namespace Ebadanie.Components.Pages
 {
     public partial class Profile
     {
@@ -34,7 +34,7 @@ namespace MindColors.Components.Pages
         protected string oldPassword = "";
         protected string newPassword = "";
         protected string confirmPassword = "";
-        protected MindColors.Models.ApplicationUser user;
+        protected Ebadanie.Models.ApplicationUser user;
         protected string error;
         protected bool errorVisible;
         protected bool successVisible;

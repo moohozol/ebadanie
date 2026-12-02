@@ -9,10 +9,10 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Logging;
 using Microsoft.JSInterop;
-using MindColors.Features.MindColors;
+using Ebadanie.Features.MindColors;
 using Xunit;
 
-namespace MindColors.Tests;
+namespace Ebadanie.Tests;
 
 public sealed class SurveyReportPageTests
 {
@@ -63,7 +63,7 @@ public sealed class SurveyReportPageTests
             Assert.Contains(title, html);
             Assert.Contains(resultsTitle, html);
             Assert.Contains(lead, html);
-            var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+            var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
             Assert.Contains(resources.GetString("SurveyPercentageChart", CultureInfo.GetCultureInfo(language))!, html);
             Assert.Contains(interpretation, html);
             Assert.Contains(dominantTraits, html);
@@ -385,7 +385,7 @@ public sealed class SurveyReportPageTests
 
     private sealed class TestEnvironment : IWebHostEnvironment
     {
-        public string ApplicationName { get; set; } = "MindColors";
+        public string ApplicationName { get; set; } = "ebadanie";
         public IFileProvider WebRootFileProvider { get; set; } = new NullFileProvider();
         public string WebRootPath { get; set; } = "";
         public string EnvironmentName { get; set; } = "Development";

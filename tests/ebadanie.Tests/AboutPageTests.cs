@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Xunit;
-using AboutPage = MindColors.Components.Pages.About;
+using AboutPage = Ebadanie.Components.Pages.About;
 
-namespace MindColors.Tests;
+namespace Ebadanie.Tests;
 
 public sealed class AboutPageTests
 {
@@ -56,7 +56,7 @@ public sealed class AboutPageTests
             var purposeStart = html.IndexOf("class=\"about-purpose", StringComparison.Ordinal);
             Assert.True(teamEnd >= 0 && petsStart > teamEnd && purposeStart > petsStart);
 
-            var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+            var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
             foreach (var key in new[]
             {
                 "AboutApproachTitle",
@@ -100,7 +100,7 @@ public sealed class AboutPageTests
     [InlineData("uk", "Невдовзі стане психологом.")]
     public void JakubAndJoannaDescriptionsIncludeLocalizedSecondSentence(string language, string expectedSentence)
     {
-        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
         foreach (var key in new[] { "AboutJakubDescription", "AboutJoannaDescription" })
         {
             var description = resources.GetString(key, CultureInfo.GetCultureInfo(language));
@@ -118,7 +118,7 @@ public sealed class AboutPageTests
     [InlineData("uk", "Познайоммося")]
     public void AboutMenuLabelIsLocalized(string language, string expected)
     {
-        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
         Assert.Equal(expected, resources.GetString("SidebarAbout", CultureInfo.GetCultureInfo(language)));
     }
 
@@ -128,7 +128,7 @@ public sealed class AboutPageTests
     [InlineData("uk", "Власниця компанії та координаторка команди")]
     public void DorotaDescriptionClarifiesCompanyOwnership(string language, string expected)
     {
-        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
         Assert.StartsWith(expected, resources.GetString("AboutDorotaDescription", CultureInfo.GetCultureInfo(language)));
     }
 
@@ -138,7 +138,7 @@ public sealed class AboutPageTests
     [InlineData("uk", "Гуру діагностики та сенсорної терапії")]
     public void JoannaRoleIsLocalized(string language, string expected)
     {
-        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
         Assert.Equal(expected, resources.GetString("AboutJoannaRole", CultureInfo.GetCultureInfo(language)));
     }
 
@@ -148,7 +148,7 @@ public sealed class AboutPageTests
     [InlineData("uk", "Chrupka, Żelka, Delicja, Pina, Colada, Sofijka, Wafelek, Nutella, Krotka, Carmela, Drops, Oreos, Tina і Tuptuś.")]
     public void PetNamesRemainUnchangedAcrossLocales(string language, string expected)
     {
-        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
         Assert.Equal(expected, resources.GetString("AboutPetsNames", CultureInfo.GetCultureInfo(language)));
     }
 
@@ -158,7 +158,7 @@ public sealed class AboutPageTests
     [InlineData("uk", "Дві собаки, два коти й хом’як разом")]
     public void PetsImageAltAccuratelyDescribesTheIllustration(string language, string expected)
     {
-        var resources = new ResourceManager("MindColors.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
         Assert.Equal(expected, resources.GetString("AboutPetsImageAlt", CultureInfo.GetCultureInfo(language)));
     }
 
