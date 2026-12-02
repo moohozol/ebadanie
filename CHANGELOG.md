@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.7 - 2026-12-02
+
+- Udostępniono skróty ankiety zalogowanym użytkownikom także poza Development, z kontrolą aktywnej sesji przy wykonaniu.
+- Zmniejszono przyciski logowania i wylogowania w nagłówku.
+- Dodano odnośnik do strony głównej w nagłówku lewego menu.
+
 ## 1.0.6 - 2026-12-02
 
 - Skonfigurowano katalog kluczy Data Protection poza wdrożeniem i ich szyfrowanie osobnym kluczem Azure Key Vault przez systemową managed identity; poza Development brak poprawnej konfiguracji blokuje start.

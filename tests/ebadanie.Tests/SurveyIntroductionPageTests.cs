@@ -3,11 +3,15 @@ using System.Net;
 using System.Reflection;
 using System.Resources;
 using System.Text.RegularExpressions;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Components.RenderTree;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Logging;
 using Microsoft.JSInterop;
@@ -19,6 +23,13 @@ namespace Ebadanie.Tests;
 public sealed class SurveyIntroductionPageTests
 {
     private static MindColorsPageContentProvider ContentProvider => MindColorsTestContent.Provider;
+    private static readonly IConfiguration AuthConfiguration = new ConfigurationBuilder().AddInMemoryCollection(
+        new Dictionary<string, string?>
+        {
+            ["AzureAd:TenantId"] = "11111111-1111-1111-1111-111111111111",
+            ["AzureAd:ClientId"] = "22222222-2222-2222-2222-222222222222",
+            ["AzureAd:ClientSecret"] = "test-secret"
+        }).Build();
 
     [Theory]
     [InlineData("pl")]
@@ -147,10 +158,12 @@ public sealed class SurveyIntroductionPageTests
                 .AddSingleton<IJSRuntime, TestJSRuntime>()
                 .AddSingleton(ContentProvider)
                 .AddSingleton<SurveyFlowState>()
+                .AddSingleton(AuthConfiguration)
+                .AddSingleton(TimeProvider.System)
+                .AddSingleton<AuthenticationStateProvider>(new TestAuthenticationStateProvider(new ClaimsPrincipal()))
                 .BuildServiceProvider();
             await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
-            var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
-                (await renderer.RenderComponentAsync<Survey>()).ToHtmlString()));
+            var html = WebUtility.HtmlDecode(await RenderSurvey(renderer, new ClaimsPrincipal()));
 
             Assert.Contains("class=\"app-page survey-page\"", html);
             Assert.Contains("class=\"app-page-hero survey-hero\"", html);
@@ -164,14 +177,23 @@ public sealed class SurveyIntroductionPageTests
     }
 
     [Theory]
-    [InlineData("Development", true)]
-    [InlineData("Production", false)]
-    public async Task DevelopmentShortcutVisibilityFollowsHostEnvironment(string environmentName, bool isVisible)
+    [InlineData("Development", false, false, true)]
+    [InlineData("Production", false, false, false)]
+    [InlineData("Production", true, false, true)]
+    [InlineData("Production", true, true, false)]
+    public async Task ShortcutVisibilityFollowsEnvironmentAndActiveSession(
+        string environmentName, bool authenticated, bool expired, bool isVisible)
     {
         var previousCulture = CultureInfo.CurrentUICulture;
         try
         {
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en");
+            var principal = authenticated
+                ? new ClaimsPrincipal(new ClaimsIdentity(
+                    [new Claim("tid", "11111111-1111-1111-1111-111111111111"), new Claim("acct", "0"),
+                     new Claim("urn:ebadanie:session-expires",
+                         DateTimeOffset.UtcNow.AddMinutes(expired ? -1 : 10).ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture))], "test"))
+                : new ClaimsPrincipal();
             await using var services = new ServiceCollection()
                 .AddLogging()
                 .AddLocalization()
@@ -181,10 +203,12 @@ public sealed class SurveyIntroductionPageTests
                 .AddSingleton<IJSRuntime, TestJSRuntime>()
                 .AddSingleton(ContentProvider)
                 .AddSingleton<SurveyFlowState>()
+                .AddSingleton(AuthConfiguration)
+                .AddSingleton(TimeProvider.System)
+                .AddSingleton<AuthenticationStateProvider>(new TestAuthenticationStateProvider(principal))
                 .BuildServiceProvider();
             await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
-            var html = await renderer.Dispatcher.InvokeAsync(async () =>
-                (await renderer.RenderComponentAsync<Survey>()).ToHtmlString());
+            var html = await RenderSurvey(renderer, principal);
 
             Assert.Equal(isVisible, html.Contains("class=\"survey-dev-button\"", StringComparison.Ordinal));
             Assert.Equal(isVisible, html.Contains("Generate random data", StringComparison.Ordinal));
@@ -193,12 +217,148 @@ public sealed class SurveyIntroductionPageTests
                 Assert.Equal(2, html.Split("class=\"survey-dev-button\"", StringSplitOptions.None).Length - 1);
             }
         }
-
         finally
         {
             CultureInfo.CurrentUICulture = previousCulture;
         }
     }
+
+    [Theory]
+    [InlineData("Production", 0, "active", true)]
+    [InlineData("Production", 1, "active", true)]
+    [InlineData("Production", 0, "anonymous", false)]
+    [InlineData("Production", 1, "anonymous", false)]
+    [InlineData("Production", 0, "expired", false)]
+    [InlineData("Production", 1, "expired", false)]
+    [InlineData("Development", 0, "anonymous", true)]
+    [InlineData("Development", 1, "anonymous", true)]
+    public async Task ShortcutClickChecksCurrentAuthentication(
+        string environment, int buttonIndex, string session, bool allowed)
+    {
+        var now = DateTimeOffset.FromUnixTimeSeconds(2_000_000_000);
+        var principal = new ClaimsPrincipal(new ClaimsIdentity(
+            [new Claim("tid", "11111111-1111-1111-1111-111111111111"), new Claim("acct", "0"),
+             new Claim("urn:ebadanie:session-expires",
+                 now.AddMinutes(10).ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture))], "test"));
+        var auth = new TestAuthenticationStateProvider(principal);
+        var clock = new TestClock { Now = now };
+        var navigation = new TestNavigationManager();
+        var flow = new SurveyFlowState();
+        await using var services = new ServiceCollection()
+            .AddLogging()
+            .AddLocalization()
+            .AddOptions()
+            .AddSingleton<IWebHostEnvironment>(new TestEnvironment(environment))
+            .AddSingleton<NavigationManager>(navigation)
+            .AddSingleton<IJSRuntime, InteractiveTestJSRuntime>()
+            .AddSingleton(ContentProvider)
+            .AddSingleton(flow)
+            .AddSingleton(AuthConfiguration)
+            .AddSingleton<TimeProvider>(clock)
+            .AddSingleton<AuthenticationStateProvider>(auth)
+            .BuildServiceProvider();
+        await using var renderer = new EventTestRenderer(services, services.GetRequiredService<ILoggerFactory>());
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var eventIds = await renderer.RenderSurveyAndGetShortcutEvents(principal);
+            Assert.Equal(2, eventIds.Count);
+            if (session == "anonymous")
+                auth.Principal = new ClaimsPrincipal();
+            if (session == "expired")
+                clock.Now = now.AddMinutes(10);
+#pragma warning disable BL0006
+            await renderer.DispatchEventAsync(eventIds[buttonIndex], null, new Microsoft.AspNetCore.Components.Web.MouseEventArgs());
+#pragma warning restore BL0006
+        });
+        Assert.All(flow.Definition.Rows, row => Assert.Equal(allowed, flow.Session.GetAnswer(row.Id).IsConfirmed));
+        if (allowed)
+        {
+            Assert.NotNull(flow.Result);
+            Assert.Null(flow.SavedReport);
+            Assert.Equal(buttonIndex == 1 ? "/mindcolors/report" : null, navigation.LastUri);
+        }
+        else
+        {
+            Assert.Null(flow.Result);
+            Assert.Null(navigation.LastUri);
+        }
+    }
+
+    private sealed class TestClock : TimeProvider
+    {
+        public DateTimeOffset Now { get; set; }
+        public override DateTimeOffset GetUtcNow() => Now;
+    }
+
+    private static Task<string> RenderSurvey(HtmlRenderer renderer, ClaimsPrincipal principal) =>
+        renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var parameters = ParameterView.FromDictionary(new Dictionary<string, object?>
+            {
+                ["Value"] = Task.FromResult(new AuthenticationState(principal)),
+                ["ChildContent"] = (RenderFragment)(builder =>
+                {
+                    builder.OpenComponent<Survey>(0);
+                    builder.CloseComponent();
+                })
+            });
+            return (await renderer.RenderComponentAsync<CascadingValue<Task<AuthenticationState>>>(parameters)).ToHtmlString();
+        });
+
+    private sealed class TestAuthenticationStateProvider(ClaimsPrincipal principal) : AuthenticationStateProvider
+    {
+        public ClaimsPrincipal Principal { get; set; } = principal;
+        public override Task<AuthenticationState> GetAuthenticationStateAsync() =>
+            Task.FromResult(new AuthenticationState(Principal));
+    }
+
+#pragma warning disable BL0006
+    private sealed class EventTestRenderer(IServiceProvider services, ILoggerFactory loggerFactory) : Renderer(services, loggerFactory)
+    {
+        public override Dispatcher Dispatcher { get; } = Dispatcher.CreateDefault();
+
+        public async Task<List<ulong>> RenderSurveyAndGetShortcutEvents(ClaimsPrincipal principal)
+        {
+            var root = new CascadingValue<Task<AuthenticationState>>();
+            var id = AssignRootComponentId(root);
+            await RenderRootComponentAsync(id, ParameterView.FromDictionary(new Dictionary<string, object?>
+            {
+                ["Value"] = Task.FromResult(new AuthenticationState(principal)),
+                ["ChildContent"] = (RenderFragment)(builder =>
+                {
+                    builder.OpenComponent<Survey>(0);
+                    builder.CloseComponent();
+                })
+            }));
+            var rootFrames = GetCurrentRenderTreeFrames(id);
+            var surveyFrame = rootFrames.Array.Take(rootFrames.Count)
+                .Single(frame => frame.FrameType == RenderTreeFrameType.Component && frame.ComponentType == typeof(Survey));
+            var frames = GetCurrentRenderTreeFrames(surveyFrame.ComponentId);
+            var result = new List<ulong>();
+            for (var i = 0; i < frames.Count; i++)
+            {
+                if (frames.Array[i].FrameType != RenderTreeFrameType.Element || frames.Array[i].ElementName != "button")
+                    continue;
+                var isShortcut = false;
+                ulong eventId = 0;
+                for (var j = i + 1; j < frames.Count && frames.Array[j].FrameType == RenderTreeFrameType.Attribute; j++)
+                {
+                    var attribute = frames.Array[j];
+                    if (attribute.AttributeName == "class" && Equals(attribute.AttributeValue, "survey-dev-button"))
+                        isShortcut = true;
+                    if (attribute.AttributeName == "onclick")
+                        eventId = attribute.AttributeEventHandlerId;
+                }
+                if (isShortcut)
+                    result.Add(eventId);
+            }
+            return result;
+        }
+
+        protected override Task UpdateDisplayAsync(in RenderBatch renderBatch) => Task.CompletedTask;
+        protected override void HandleException(Exception exception) => throw new InvalidOperationException("Rendering failed.", exception);
+    }
+#pragma warning restore BL0006
 
     private ServiceProvider CreateServices() => new ServiceCollection()
         .AddLogging()
@@ -210,6 +370,9 @@ public sealed class SurveyIntroductionPageTests
     private sealed class TestNavigationManager : NavigationManager
     {
         public TestNavigationManager() => Initialize("http://localhost/", "http://localhost/survey");
+        public string? LastUri { get; private set; }
+        protected override void NavigateToCore(string uri, bool forceLoad) => LastUri = uri;
+        protected override void NavigateToCore(string uri, NavigationOptions options) => LastUri = uri;
     }
 
     private sealed class TestJSRuntime : IJSRuntime
@@ -219,6 +382,15 @@ public sealed class SurveyIntroductionPageTests
 
         public ValueTask<TValue> InvokeAsync<TValue>(string identifier, CancellationToken cancellationToken, object?[]? args) =>
             throw new InvalidOperationException("JavaScript is not available during static rendering.");
+    }
+
+    private sealed class InteractiveTestJSRuntime : IJSRuntime
+    {
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, object?[]? args) =>
+            ValueTask.FromResult(default(TValue)!);
+
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, CancellationToken cancellationToken, object?[]? args) =>
+            ValueTask.FromResult(default(TValue)!);
     }
 
     private sealed class TestEnvironment : IWebHostEnvironment

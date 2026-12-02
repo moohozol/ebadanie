@@ -1,7 +1,9 @@
 using System.Globalization;
 using System.Resources;
 using System.Text.Json;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using Ebadanie.Features.MindColors;
@@ -11,6 +13,18 @@ namespace Ebadanie.Tests;
 
 public sealed class SurveyTests
 {
+    private static readonly DateTimeOffset TestNow = DateTimeOffset.FromUnixTimeSeconds(2_000_000_000);
+    private static readonly IConfiguration AuthConfiguration = new ConfigurationBuilder().AddInMemoryCollection(
+        new Dictionary<string, string?>
+        {
+            ["AzureAd:TenantId"] = "11111111-1111-1111-1111-111111111111",
+            ["AzureAd:ClientId"] = "22222222-2222-2222-2222-222222222222",
+            ["AzureAd:ClientSecret"] = "test-secret"
+        }).Build();
+
+    private static ClaimsPrincipal Member(long expires) => new(new ClaimsIdentity(
+        [new Claim("tid", "11111111-1111-1111-1111-111111111111"), new Claim("acct", "0"),
+         new Claim("urn:ebadanie:session-expires", expires.ToString(CultureInfo.InvariantCulture))], "test"));
     private static readonly string[][] ExpectedPolishRows =
     [
         ["konkurujący", "zorganizowany", "optymista", "wrażliwy na innych"],
@@ -410,8 +424,8 @@ public sealed class SurveyTests
         var rankings = definition.Rows.Select(row =>
             (row.Id, (IReadOnlyList<string>)row.Traits.Select(trait => trait.Id).ToArray()));
 
-        Assert.False(SurveyDevelopmentActions.IsAvailable(environment));
-        Assert.False(SurveyDevelopmentActions.ConfirmAllRows(environment, state.Session, rankings));
+        Assert.False(SurveyDevelopmentActions.IsAvailable(environment, null, AuthConfiguration, TestNow));
+        Assert.False(SurveyDevelopmentActions.ConfirmAllRows(environment, null, AuthConfiguration, TestNow, state.Session, rankings));
         Assert.All(definition.Rows, row => Assert.False(state.Session.GetAnswer(row.Id).IsConfirmed));
         Assert.Null(state.Result);
     }
@@ -427,8 +441,8 @@ public sealed class SurveyTests
         var rankings = definition.Rows.Select(row =>
             (row.Id, (IReadOnlyList<string>)row.Traits.Select(trait => trait.Id).ToArray()));
 
-        Assert.True(SurveyDevelopmentActions.IsAvailable(environment));
-        Assert.True(SurveyDevelopmentActions.ConfirmAllRows(environment, state.Session, rankings));
+        Assert.True(SurveyDevelopmentActions.IsAvailable(environment, null, AuthConfiguration, TestNow));
+        Assert.True(SurveyDevelopmentActions.ConfirmAllRows(environment, null, AuthConfiguration, TestNow, state.Session, rankings));
         Assert.All(definition.Rows, row => Assert.True(state.Session.GetAnswer(row.Id).IsConfirmed));
         Assert.NotNull(state.Result);
     }
@@ -447,7 +461,7 @@ public sealed class SurveyTests
         state.Session.ConfirmRow(firstRow.Id);
 
         Assert.False(SurveyDevelopmentActions.GenerateRandomAnswers(
-            new TestHostEnvironment(environmentName), state, new Random(42)));
+            new TestHostEnvironment(environmentName), null, AuthConfiguration, TestNow, state, new Random(42)));
         Assert.Equal(ranking, state.Session.GetAnswer(firstRow.Id).RankedTraitIds);
         Assert.True(state.Session.GetAnswer(firstRow.Id).IsConfirmed);
         Assert.Null(state.Result);
@@ -460,13 +474,13 @@ public sealed class SurveyTests
         state.StartOrResume("pl", LoadPage("pl"));
         var environment = new TestHostEnvironment("Development");
 
-        Assert.True(SurveyDevelopmentActions.GenerateRandomAnswers(environment, state, new Random(42)));
+        Assert.True(SurveyDevelopmentActions.GenerateRandomAnswers(environment, null, AuthConfiguration, TestNow, state, new Random(42)));
         Assert.NotNull(state.Result);
         var firstRankings = state.Definition.Rows.ToDictionary(
             row => row.Id, row => state.Session.GetAnswer(row.Id).RankedTraitIds.ToArray());
         state.SetSavedReport(SurveyReportSnapshot.Create(state), "old-access-code");
 
-        Assert.True(SurveyDevelopmentActions.GenerateRandomAnswers(environment, state, new Random(42)));
+        Assert.True(SurveyDevelopmentActions.GenerateRandomAnswers(environment, null, AuthConfiguration, TestNow, state, new Random(42)));
         Assert.NotNull(state.Result);
         Assert.Null(state.SavedReport);
         Assert.Null(state.ReportAccessCode);
@@ -478,6 +492,42 @@ public sealed class SurveyTests
             Assert.True(answer.IsConfirmed);
             Assert.True(SurveyAnswerRules.IsValidRanking(row, answer.RankedTraitIds));
         });
+    }
+
+    [Fact]
+    public void AuthenticatedMemberCanUseBothShortcutsOutsideDevelopmentWithoutARole()
+    {
+        var state = new SurveyFlowState();
+        state.StartOrResume("pl", LoadPage("pl"));
+        var env = new TestHostEnvironment("Production");
+        var member = Member(TestNow.ToUnixTimeSeconds() + 1);
+        var rankings = state.Definition.Rows.Select(row =>
+            (row.Id, (IReadOnlyList<string>)row.Traits.Select(trait => trait.Id).ToArray()));
+
+        Assert.True(SurveyDevelopmentActions.IsAvailable(env, member, AuthConfiguration, TestNow));
+        Assert.True(SurveyDevelopmentActions.ConfirmAllRows(env, member, AuthConfiguration, TestNow, state.Session, rankings));
+        Assert.NotNull(state.Result);
+        Assert.True(SurveyDevelopmentActions.GenerateRandomAnswers(env, member, AuthConfiguration, TestNow, state, new Random(42)));
+        Assert.All(state.Definition.Rows, row =>
+            Assert.True(SurveyAnswerRules.IsValidRanking(row, state.Session.GetAnswer(row.Id).RankedTraitIds)));
+    }
+
+    [Fact]
+    public void ExpiredSessionCannotUseShortcutsOrAlterSurvey()
+    {
+        var state = new SurveyFlowState();
+        state.StartOrResume("pl", LoadPage("pl"));
+        var env = new TestHostEnvironment("Production");
+        var member = Member(TestNow.ToUnixTimeSeconds() + 1);
+        var rankings = state.Definition.Rows.Select(row =>
+            (row.Id, (IReadOnlyList<string>)row.Traits.Select(trait => trait.Id).ToArray()));
+
+        Assert.True(SurveyDevelopmentActions.IsAvailable(env, member, AuthConfiguration, TestNow));
+        var expiredAt = TestNow.AddSeconds(1);
+        Assert.False(SurveyDevelopmentActions.ConfirmAllRows(env, member, AuthConfiguration, expiredAt, state.Session, rankings));
+        Assert.False(SurveyDevelopmentActions.GenerateRandomAnswers(env, member, AuthConfiguration, expiredAt, state, new Random(42)));
+        Assert.All(state.Definition.Rows, row => Assert.False(state.Session.GetAnswer(row.Id).IsConfirmed));
+        Assert.Null(state.Result);
     }
 
     [Fact]

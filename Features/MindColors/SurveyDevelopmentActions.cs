@@ -1,23 +1,30 @@
+#nullable enable
+using System.Security.Claims;
+using Ebadanie.Features.Account;
 using Microsoft.Extensions.Hosting;
 
 namespace Ebadanie.Features.MindColors;
 
 public static class SurveyDevelopmentActions
 {
-    public static bool IsAvailable(IHostEnvironment environment)
+    public static bool IsAvailable(
+        IHostEnvironment environment, ClaimsPrincipal? user, IConfiguration configuration, DateTimeOffset now)
     {
         ArgumentNullException.ThrowIfNull(environment);
-        return environment.IsDevelopment();
+        return environment.IsDevelopment() || EntraAuthentication.IsSessionActive(user, configuration, now);
     }
 
     public static bool ConfirmAllRows(
         IHostEnvironment environment,
+        ClaimsPrincipal? user,
+        IConfiguration configuration,
+        DateTimeOffset now,
         SurveySession session,
         IEnumerable<(string RowId, IReadOnlyList<string> RankedTraitIds)> rowRankings)
     {
         ArgumentNullException.ThrowIfNull(session);
         ArgumentNullException.ThrowIfNull(rowRankings);
-        if (!IsAvailable(environment))
+        if (!IsAvailable(environment, user, configuration, now))
         {
             return false;
         }
@@ -31,11 +38,13 @@ public static class SurveyDevelopmentActions
         return true;
     }
 
-    public static bool GenerateRandomAnswers(IHostEnvironment environment, SurveyFlowState flow, Random random)
+    public static bool GenerateRandomAnswers(
+        IHostEnvironment environment, ClaimsPrincipal? user, IConfiguration configuration,
+        DateTimeOffset now, SurveyFlowState flow, Random random)
     {
         ArgumentNullException.ThrowIfNull(flow);
         ArgumentNullException.ThrowIfNull(random);
-        if (!IsAvailable(environment))
+        if (!IsAvailable(environment, user, configuration, now))
         {
             return false;
         }
@@ -53,7 +62,7 @@ public static class SurveyDevelopmentActions
         }
 
         flow.ForgetSavedReport();
-        return ConfirmAllRows(environment, flow.Session,
+        return ConfirmAllRows(environment, user, configuration, now, flow.Session,
             rankings.Select(ranking => (ranking.RowId, (IReadOnlyList<string>)ranking.TraitIds)));
     }
 }

@@ -295,6 +295,29 @@ a:focus {
     outline-offset: 3px;
 }
 
+.header-actions {
+    min-width: 0;
+}
+
+.header-user-name {
+    min-width: 0;
+    max-width: 12rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.header-actions form {
+    flex-shrink: 0;
+}
+
+.header-auth-button {
+    flex-shrink: 0;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
 .rz-layout {
     background-color: transparent;
 }
@@ -342,6 +365,12 @@ a:focus {
     border-radius: var(--app-radius-card);
     background: linear-gradient(135deg, var(--app-brand-subtle), var(--app-neutral-background-1));
     box-shadow: 0 6px 18px rgb(15 23 42 / 5%);
+    text-decoration: none;
+}
+
+.sidebar-brand:focus-visible {
+    outline: 3px solid var(--app-focus-ring, #0078d4);
+    outline-offset: 3px;
 }
 
 .sidebar-brand-icon {

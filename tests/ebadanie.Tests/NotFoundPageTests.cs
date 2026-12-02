@@ -114,6 +114,9 @@ public sealed class NotFoundPageTests
         startInfo.Environment["Database__AutoMigrate"] = autoMigrate.ToString();
         startInfo.Environment["Database__ResetOnStartup"] = "false";
         startInfo.Environment["ConnectionStrings__Ebadanie"] = database.ConnectionString;
+        startInfo.Environment["AzureAd__TenantId"] = "";
+        startInfo.Environment["AzureAd__ClientId"] = "";
+        startInfo.Environment["AzureAd__ClientSecret"] = "";
 
         using var server = Process.Start(startInfo)!;
         var output = server.StandardOutput.ReadToEndAsync();

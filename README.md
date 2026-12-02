@@ -63,7 +63,7 @@ dotnet run --project .\ebadanie.csproj
 
 Testy: `dotnet test .\tests\ebadanie.Tests\ebadanie.Tests.csproj` oraz, dla obsługi schowka, `node --test .\tests\ebadanie.Tests\report-access.test.cjs` (wymaga Node.js).
 
-W środowisku Development przycisk „Wygeneruj dane losowe” w ankiecie losuje i zatwierdza wszystkie odpowiedzi, a następnie otwiera raport bez automatycznego zapisu.
+W środowisku Development oraz dla zalogowanych użytkowników w pozostałych środowiskach dostępne są skróty do potwierdzenia wszystkich zestawów i wygenerowania losowych odpowiedzi. Generator zatwierdza odpowiedzi i otwiera raport bez automatycznego zapisu. Skróty nie wymagają roli aplikacji.
 
 ## Konfiguracja
 

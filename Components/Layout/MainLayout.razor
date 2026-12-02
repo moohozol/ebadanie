@@ -6,23 +6,23 @@
 <RadzenLayout>
     <RadzenHeader>
         <RadzenRow JustifyContent="JustifyContent.Start" AlignItems="AlignItems.Center" Gap="0">
-            <RadzenColumn Size="5">
+            <RadzenColumn Size="2" SizeMD="5">
                 <RadzenSidebarToggle Click="@SidebarToggleClick"></RadzenSidebarToggle>
             </RadzenColumn>
-            <RadzenColumn Size="7">
-                <RadzenStack AlignItems="AlignItems.Center" Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem" class="rz-px-2">
+            <RadzenColumn Size="10" SizeMD="7">
+                <RadzenStack AlignItems="AlignItems.Center" Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem" class="rz-px-2 header-actions">
                     <CulturePicker />
                     <RadzenAppearanceToggle />
                     <AuthorizeView>
                         <Authorized Context="authState">
-                            <span>@authState.User.Identity?.Name</span>
+                            <span class="header-user-name" title="@authState.User.Identity?.Name">@authState.User.Identity?.Name</span>
                             <form method="post" action="Account/Logout">
                                 <AntiforgeryToken />
-                                <button type="submit" class="app-link-button">@L["Logout"]</button>
+                                <button type="submit" class="app-link-button header-auth-button">@L["Logout"]</button>
                             </form>
                         </Authorized>
                         <NotAuthorized>
-                            <a class="app-link-button" href="Account/Login">@L["SignIn"]</a>
+                            <a class="app-link-button header-auth-button" href="Account/Login">@L["SignIn"]</a>
                         </NotAuthorized>
                     </AuthorizeView>
                 </RadzenStack>
@@ -38,13 +38,13 @@
     </RadzenBody>
     <RadzenSidebar @bind-Expanded="@sidebarExpanded">
         <div class="sidebar-layout">
-            <div class="sidebar-brand">
+            <a class="sidebar-brand" href="/" aria-label="@L["Home"]">
                 <img class="sidebar-brand-icon" src="images/mindcolors-assessment.svg" alt="" aria-hidden="true" />
                 <div class="sidebar-brand-copy">
                     <span class="sidebar-brand-name">ebadanie.com</span>
                     <span class="sidebar-brand-description">@L["SidebarDescription"]</span>
                 </div>
-            </div>
+            </a>
             <RadzenPanelMenu class="sidebar-navigation">
                 <RadzenPanelMenuItem Text="@(L["Home"])" Path="/" Icon="home" Match="NavLinkMatch.All" />
                 <RadzenPanelMenuItem Text="@(L["SidebarMindColors"])" Icon="palette" Expanded="true">
