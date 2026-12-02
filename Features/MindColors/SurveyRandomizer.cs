@@ -22,7 +22,7 @@ public static class SurveyRandomizer
         return definition with { Rows = Shuffle(rows, random) };
     }
 
-    private static IReadOnlyList<T> Shuffle<T>(IReadOnlyList<T> values, Random random)
+    internal static IReadOnlyList<T> Shuffle<T>(IReadOnlyList<T> values, Random random)
     {
         var shuffled = values.ToArray();
         for (var index = shuffled.Length - 1; index > 0; index--)

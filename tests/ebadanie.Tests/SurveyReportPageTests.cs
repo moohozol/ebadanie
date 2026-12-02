@@ -107,6 +107,70 @@ public sealed class SurveyReportPageTests
     }
 
     [Theory]
+    [InlineData("pl", SurveyColor.Red)]
+    [InlineData("pl", SurveyColor.Blue)]
+    [InlineData("pl", SurveyColor.Yellow)]
+    [InlineData("pl", SurveyColor.Green)]
+    [InlineData("en", SurveyColor.Red)]
+    [InlineData("en", SurveyColor.Blue)]
+    [InlineData("en", SurveyColor.Yellow)]
+    [InlineData("en", SurveyColor.Green)]
+    [InlineData("uk", SurveyColor.Red)]
+    [InlineData("uk", SurveyColor.Blue)]
+    [InlineData("uk", SurveyColor.Yellow)]
+    [InlineData("uk", SurveyColor.Green)]
+    public async Task ExampleReportIsMarkedAndDoesNotTouchTheCurrentSurvey(string language, SurveyColor featuredColor)
+    {
+        var previousCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+            var content = await ContentProvider.LoadAsync(language);
+            var flow = new SurveyFlowState();
+            flow.StartOrResume(language, content);
+            var partialRow = content.Definition.Rows[0];
+            var partialRanking = partialRow.Traits.Reverse().Select(trait => trait.Id).ToArray();
+            flow.Session.SetRanking(partialRow.Id, partialRanking);
+
+            await using var services = new ServiceCollection()
+                .AddLogging()
+                .AddLocalization()
+                .AddSingleton(ContentProvider)
+                .AddSingleton<SurveyReportPdfService>()
+                .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
+                .AddSingleton<Radzen.TooltipService>()
+                .AddSingleton(flow)
+                .AddSingleton<IWebHostEnvironment>(new TestEnvironment())
+                .AddSingleton<NavigationManager, TestNavigationManager>()
+                .BuildServiceProvider();
+            await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+            var parameters = ParameterView.FromDictionary(new Dictionary<string, object?>
+            {
+                [nameof(SurveyReport.ExampleColor)] = featuredColor.ToString()
+            });
+            var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
+                (await renderer.RenderComponentAsync<SurveyReport>(parameters)).ToHtmlString()));
+
+            Assert.Contains(content.PageTexts["SurveyExampleReportNotice"], html);
+            Assert.Contains(content.PageTexts["SurveyExampleReportHeroTitle"], html);
+            Assert.Contains(content.PageTexts["SurveyExampleReportResultsTitle"], html);
+            Assert.Contains(content.PageTexts["SurveyExampleReportRecommendationsTitle"], html);
+            Assert.Contains("class=\"survey-results\"", html);
+            Assert.Contains("class=\"survey-recommendations\"", html);
+            Assert.DoesNotContain("report-save-choice", html);
+            Assert.DoesNotContain(content.PageTexts["SurveyReportDownloadPdf"], html);
+            Assert.DoesNotContain(content.PageTexts["SurveyRestart"], html);
+            Assert.Null(flow.Result);
+            Assert.Equal(partialRanking, flow.Session.GetAnswer(partialRow.Id).RankedTraitIds);
+            Assert.False(flow.Session.GetAnswer(partialRow.Id).IsConfirmed);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previousCulture;
+        }
+    }
+
+    [Theory]
     [InlineData(SurveyColor.Red, "#fc9e8b")]
     [InlineData(SurveyColor.Blue, "#92b2fb")]
     [InlineData(SurveyColor.Yellow, "#fdd37d")]

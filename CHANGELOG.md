@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.12 - 2026-12-02
+
+- Dodano przykładowe raporty czterech kolorów dostępne bez wprowadzania ani zapisywania odpowiedzi ankietowych.
+
 ## 1.0.11 - 2026-12-02
 
 - Dopasowano podstawowy akcent i wykres raportu do palety słupków PDF, udostępniając cztery kolory w zmiennych CSS szablonu.

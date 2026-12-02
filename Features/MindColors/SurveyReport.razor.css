@@ -26,6 +26,16 @@
     line-height: 1.5;
 }
 
+.survey-report-intro .survey-example-notice {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border-inline-start: 4px solid var(--rz-primary, #0969da);
+    border-radius: var(--app-radius-medium, 8px);
+    background: var(--app-neutral-background-2, var(--rz-base-100, #f6f8fa));
+    font-size: 1rem;
+    font-weight: 600;
+}
+
 .survey-report-image {
     display: block;
     width: min(100%, 25rem);
