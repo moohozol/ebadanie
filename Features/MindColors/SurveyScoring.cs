@@ -2,8 +2,6 @@ namespace Ebadanie.Features.MindColors;
 
 public static class SurveyScoring
 {
-    private static readonly int[] Weights = [4, 3, 2, 1];
-
     public static SurveyScoreLevel GetLevel(double percentage)
     {
         if (!double.IsFinite(percentage) || percentage < 0 || percentage > 100)
@@ -39,22 +37,12 @@ public static class SurveyScoring
         foreach (var row in definition.Rows)
         {
             var answer = answersLookup[row.Id];
-            if (!answer.IsConfirmed)
-            {
-                throw new InvalidOperationException($"Survey row '{row.Id}' has not been confirmed.");
-            }
+            SurveyAnswerRules.ValidateConfirmedAnswer(row, answer);
 
             var traitsById = row.Traits.ToDictionary(trait => trait.Id, StringComparer.Ordinal);
-            if (answer.RankedTraitIds.Count != Weights.Length ||
-                answer.RankedTraitIds.Distinct(StringComparer.Ordinal).Count() != Weights.Length ||
-                !answer.RankedTraitIds.ToHashSet(StringComparer.Ordinal).SetEquals(traitsById.Keys))
+            for (var index = 0; index < answer.RankedTraitIds.Count; index++)
             {
-                throw new InvalidOperationException($"Survey row '{row.Id}' must rank each of its four traits exactly once.");
-            }
-
-            for (var index = 0; index < Weights.Length; index++)
-            {
-                totals[traitsById[answer.RankedTraitIds[index]].Color] += Weights[index];
+                totals[traitsById[answer.RankedTraitIds[index]].Color] += SurveyAnswerRules.GetPointsForRank(index);
             }
         }
 

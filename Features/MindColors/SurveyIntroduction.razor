@@ -3,7 +3,7 @@
 @attribute [AllowAnonymous]
 @using System.Globalization
 @using Microsoft.AspNetCore.Authorization
-@inject SurveyDefinitionProvider DefinitionProvider
+@inject MindColorsPageContentProvider DefinitionProvider
 
 <PageTitle>@L["ColorIntroductionTitle"]</PageTitle>
 
@@ -16,7 +16,7 @@
         <img class="color-introduction-hero-image" src="images/introduction-hero.png" alt="" aria-hidden="true" />
     </header>
 
-    @if (_definition is not null)
+    @if (_content is not null)
     {
         @foreach (var color in Enum.GetValues<SurveyColor>())
         {
@@ -25,8 +25,8 @@
                 <div class="color-portrait-content">
                     <img src="@($"images/survey-profile-{colorName}.png")" alt="" aria-hidden="true" loading="lazy" />
                     <div>
-                        <h2 id="@($"portrait-{colorName}")">@_definition.ColorNames[color]</h2>
-                        <p>@_definition.ColorIntroductionStories[color]</p>
+                        <h2 id="@($"portrait-{colorName}")">@_content.ColorNames[color]</h2>
+                        <p>@_content.ColorIntroductionStories[color]</p>
                     </div>
                 </div>
             </article>
@@ -34,9 +34,9 @@
 
         <a class="app-link-button color-introduction-link" href="mindcolors">@L["ColorIntroductionQuestionnaireLink"] <span aria-hidden="true">→</span></a>
         <div class="color-introduction-source">
-            <p>@_definition.BookReference!.Inspiration</p>
-            <p class="color-introduction-citation">@_definition.BookReference.AuthorYear <cite>@_definition.BookReference.Title</cite>@_definition.BookReference.Publication</p>
-            <a class="app-link-button color-introduction-book-link" href="@_definition.BookReference.Url" target="_blank" rel="noopener noreferrer">@_definition.BookReference.Url</a>
+            <p>@_content.BookReference.Inspiration</p>
+            <p class="color-introduction-citation">@_content.BookReference.AuthorYear <cite>@_content.BookReference.Title</cite>@_content.BookReference.Publication</p>
+            <a class="app-link-button color-introduction-book-link" href="@_content.BookReference.Url" target="_blank" rel="noopener noreferrer">@_content.BookReference.Url</a>
         </div>
     }
 </main>
@@ -44,13 +44,13 @@
 @code {
     #nullable enable
 
-    private SurveyDefinition? _definition;
+    private MindColorsPageContent? _content;
     private SurveyJsonLocalizer L = null!;
 
     protected override async Task OnInitializedAsync()
     {
         var culture = CultureInfo.CurrentUICulture;
-        _definition = await DefinitionProvider.LoadAsync(culture.Name);
-        L = new SurveyJsonLocalizer(_definition.PageTexts, culture);
+        _content = await DefinitionProvider.LoadAsync(culture.Name);
+        L = new SurveyJsonLocalizer(_content.PageTexts, culture);
     }
 }

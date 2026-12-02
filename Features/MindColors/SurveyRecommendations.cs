@@ -11,37 +11,32 @@ public sealed record SurveyRecommendation(
 
 public static class SurveyRecommendations
 {
-    public static IReadOnlyList<SurveyRecommendation> Create(
-        SurveyFlowState flow, IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> descriptions)
+    public static IReadOnlyList<SurveyRecommendation> Localize(
+        IReadOnlyList<SurveyRecommendationSelection> selections,
+        SurveyDefinition definition,
+        MindColorsPageContent content)
     {
-        ArgumentNullException.ThrowIfNull(flow);
-        ArgumentNullException.ThrowIfNull(descriptions);
-        var result = flow.Result ?? throw new InvalidOperationException("The survey must be completed before creating recommendations.");
-        var highScores = result.Scores.Where(score => SurveyScoring.GetLevel(score.Percentage) == SurveyScoreLevel.High).ToArray();
-        var selected = highScores.Length > 0
-            ? highScores
-            : result.Scores.Where(score => score.Points == result.Scores[0].Points).ToArray();
+        ArgumentNullException.ThrowIfNull(selections);
+        ArgumentNullException.ThrowIfNull(definition);
+        ArgumentNullException.ThrowIfNull(content);
 
-        var weightedTraits = flow.Definition.Rows.SelectMany(row =>
+        var traitsById = definition.Rows.SelectMany(row => row.Traits)
+            .ToDictionary(trait => trait.Id, StringComparer.Ordinal);
+        return selections.Select(selection =>
         {
-            var answer = flow.Session.GetAnswer(row.Id);
-            var byId = row.Traits.ToDictionary(trait => trait.Id, StringComparer.Ordinal);
-            return answer.RankedTraitIds.Select((id, index) => (Trait: byId[id], Weight: 4 - index));
-        }).ToArray();
-
-        return selected.Select(score =>
-        {
-            var traits = weightedTraits.Where(item => item.Trait.Color == score.Color).ToArray();
-            var weight = traits.Any(item => item.Weight == 4) ? 4 : 3;
-            var recommendations = traits.Where(item => item.Weight == weight)
-                .Select(item => new SurveyRecommendationTrait(item.Trait.Text, descriptions[item.Trait.Id][weight.ToString(CultureInfo.InvariantCulture)]))
-                .ToArray();
-            if (recommendations.Length == 0)
+            var traits = selection.TraitIds.Select(traitId =>
             {
-                throw new InvalidOperationException($"Recommended color '{score.Color}' has no traits ranked 4 or 3.");
-            }
+                if (traitsById[traitId].Color != selection.Color)
+                {
+                    throw new InvalidDataException($"Selected trait '{traitId}' does not belong to '{selection.Color}'.");
+                }
 
-            return new SurveyRecommendation(score.Color, weight, recommendations);
+                return new SurveyRecommendationTrait(
+                    content.TraitTexts[traitId],
+                    content.RecommendationDescriptions[traitId][selection.Weight.ToString(CultureInfo.InvariantCulture)]);
+            })
+                .ToArray();
+            return new SurveyRecommendation(selection.Color, selection.Weight, traits);
         }).ToArray();
     }
 }

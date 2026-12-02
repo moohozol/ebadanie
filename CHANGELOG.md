@@ -1,0 +1,8 @@
+# Changelog
+
+## 1.0.1 - 2026-12-02
+
+- Rozdzielono definicję domenową ankiety od lokalizowanych treści stron i opisów rekomendacji.
+- Ujednolicono reguły rankingów i punktacji oraz rozdzielono wybór rekomendacji od ich lokalizacji.
+- Uporządkowano SQL Server, EF Core, migracje i zapis raportów w infrastrukturze wycinka MindColors.
+- Powiązano wersję stopki menu bocznego z wersją zestawu aplikacji.

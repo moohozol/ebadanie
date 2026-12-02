@@ -50,7 +50,7 @@ builder.Services.AddSingleton<InternalMailRateLimiter>();
 builder.Services.AddSingleton<IContactTokenProvider, ContactTokenProvider>();
 builder.Services.AddScoped<IContactSmtpTransport, ContactSmtpTransport>();
 builder.Services.AddScoped<IContactMailSender, ContactMailSender>();
-builder.Services.AddSingleton(new SurveyDefinitionProvider(
+builder.Services.AddSingleton(new MindColorsPageContentProvider(
     Path.Combine(builder.Environment.ContentRootPath, "Features", "MindColors", "Data")));
 builder.Services.AddScoped<Ebadanie.Features.MindColors.SurveyFlowState>();
 builder.Services.AddSingleton(TimeProvider.System);

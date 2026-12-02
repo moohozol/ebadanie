@@ -13,8 +13,8 @@ public sealed class SurveyRecommendationTests
     [InlineData("uk")]
     public void EveryTraitHasBothDescriptionsInEachLanguage(string language)
     {
-        var definition = Load(language);
-        var descriptions = definition.RecommendationDescriptions;
+        var content = Load(language);
+        var descriptions = content.RecommendationDescriptions;
         Assert.Equal(60, descriptions.Count);
         Assert.All(descriptions.Values, value =>
         {
@@ -39,9 +39,10 @@ public sealed class SurveyRecommendationTests
     [InlineData("fallback", 1)]
     public void SelectsQualifyingColorsAndOnlyTheAppropriateWeight(string scenario, int expectedCount)
     {
-        var definition = Load("pl");
+        var content = Load("pl");
+        var definition = content.Definition;
         var flow = new SurveyFlowState();
-        flow.StartOrResume("pl", definition);
+        flow.StartOrResume("pl", content);
         for (var index = 0; index < definition.Rows.Count; index++)
         {
             var row = definition.Rows[index];
@@ -69,8 +70,8 @@ public sealed class SurveyRecommendationTests
             flow.Session.ConfirmRow(row.Id);
         }
 
-        var descriptions = definition.RecommendationDescriptions;
-        var recommendations = SurveyRecommendations.Create(flow, descriptions);
+        var selections = SurveyRecommendationSelector.Select(flow);
+        var recommendations = SurveyRecommendations.Localize(selections, definition, content);
         Assert.Equal(scenario is "high" or "fallback",
             flow.Result!.Scores.Any(score => SurveyScoring.GetLevel(score.Percentage) == SurveyScoreLevel.High));
         Assert.Equal(expectedCount, recommendations.Count);
@@ -86,8 +87,10 @@ public sealed class SurveyRecommendationTests
                 var id = answer.RankedTraitIds[4 - recommendation.Weight];
                 return row.Traits.Single(trait => trait.Id == id);
             }).Where(trait => trait.Color == recommendation.Color).ToArray();
-            Assert.Equal(expectedTraits.Select(trait => trait.Text), recommendation.Traits.Select(trait => trait.Text));
-            Assert.Equal(expectedTraits.Select(trait => descriptions[trait.Id][recommendation.Weight.ToString()]),
+            Assert.Equal(expectedTraits.Select(trait => content.TraitTexts[trait.Id]),
+                recommendation.Traits.Select(trait => trait.Text));
+            Assert.Equal(expectedTraits.Select(trait =>
+                    content.RecommendationDescriptions[trait.Id][recommendation.Weight.ToString()]),
                 recommendation.Traits.Select(trait => trait.Description));
         }
     }
@@ -95,11 +98,10 @@ public sealed class SurveyRecommendationTests
     [Fact]
     public void IncompleteSurveyCannotGenerateRecommendations()
     {
-        var definition = Load("pl");
+        var content = Load("pl");
         var flow = new SurveyFlowState();
-        flow.StartOrResume("pl", definition);
-        var descriptions = definition.RecommendationDescriptions;
-        Assert.Throws<InvalidOperationException>(() => SurveyRecommendations.Create(flow, descriptions));
+        flow.StartOrResume("pl", content);
+        Assert.Throws<InvalidOperationException>(() => SurveyRecommendationSelector.Select(flow));
     }
 
     [Theory]
@@ -108,17 +110,17 @@ public sealed class SurveyRecommendationTests
     [InlineData("uk")]
     public void ReportSnapshotRoundTripsAnswersScoresAndRecommendations(string language)
     {
-        var definition = Load(language);
+        var content = Load(language);
+        var definition = content.Definition;
         var flow = new SurveyFlowState();
-        flow.StartOrResume(language, definition);
+        flow.StartOrResume(language, content);
         foreach (var row in definition.Rows)
         {
             flow.Session.SetRanking(row.Id, row.Traits.OrderBy(trait => trait.Color).Select(trait => trait.Id).ToArray());
             flow.Session.ConfirmRow(row.Id);
         }
 
-        var descriptions = definition.RecommendationDescriptions;
-        var snapshot = SurveyReportSnapshot.Create(flow, descriptions);
+        var snapshot = SurveyReportSnapshot.Create(flow);
         var restored = JsonSerializer.Deserialize<SurveyReportSnapshot>(JsonSerializer.Serialize(snapshot))!;
         flow.Restart();
 
@@ -134,7 +136,42 @@ public sealed class SurveyRecommendationTests
             restored.Recommendations.SelectMany(item => item.Traits));
     }
 
+    [Fact]
+    public void RecommendationSelectionUsesStableIdsAndLocalizesDescriptionsSeparately()
+    {
+        var polish = SelectRecommendations(Load("pl"));
+        var english = SelectRecommendations(Load("en"));
+
+        Assert.Equal(polish.Selections.Select(selection => selection.Color), english.Selections.Select(selection => selection.Color));
+        Assert.Equal(polish.Selections.Select(selection => selection.Weight), english.Selections.Select(selection => selection.Weight));
+        Assert.Equal(polish.Selections.SelectMany(selection => selection.TraitIds),
+            english.Selections.SelectMany(selection => selection.TraitIds));
+        var polishDescriptions = polish.Recommendations
+            .SelectMany(recommendation => recommendation.Traits).Select(trait => trait.Description).ToArray();
+        var englishDescriptions = english.Recommendations
+            .SelectMany(recommendation => recommendation.Traits).Select(trait => trait.Description).ToArray();
+        Assert.Equal(polishDescriptions.Length, englishDescriptions.Length);
+        Assert.NotEqual(polishDescriptions[0], englishDescriptions[0]);
+    }
+
+    private static (IReadOnlyList<SurveyRecommendationSelection> Selections, IReadOnlyList<SurveyRecommendation> Recommendations)
+        SelectRecommendations(MindColorsPageContent content)
+    {
+        var flow = new SurveyFlowState();
+        flow.StartOrResume(content.Language, content);
+        foreach (var row in content.Definition.Rows)
+        {
+            var traitsByColor = row.Traits.ToDictionary(trait => trait.Color);
+            flow.Session.SetRanking(row.Id, Enum.GetValues<SurveyColor>()
+                .Select(color => traitsByColor[color].Id).ToArray());
+            flow.Session.ConfirmRow(row.Id);
+        }
+
+        var selections = SurveyRecommendationSelector.Select(flow);
+        return (selections, SurveyRecommendations.Localize(selections, content.Definition, content));
+    }
+
     private static string DataDirectory => Path.Combine(AppContext.BaseDirectory, "Features", "MindColors", "Data");
-    private static SurveyDefinition Load(string language) =>
+    private static MindColorsPageContent Load(string language) =>
         SurveyDataLoader.Load(Path.Combine(DataDirectory, $"mindcolors.{language}.json"));
 }

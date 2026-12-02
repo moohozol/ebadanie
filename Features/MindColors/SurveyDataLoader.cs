@@ -15,15 +15,15 @@ public static class SurveyDataLoader
         Converters = { new JsonStringEnumConverter() }
     };
 
-    public static SurveyDefinition Load(string filePath)
+    public static MindColorsPageContent Load(string filePath)
     {
         using var stream = File.OpenRead(filePath);
         var document = JsonSerializer.Deserialize<SurveyPageDocument>(stream, JsonOptions)
             ?? throw new InvalidDataException($"MindColors JSON file '{filePath}' is empty.");
-        return CreateDefinition(document, filePath);
+        return CreatePageContent(document, filePath);
     }
 
-    private static SurveyDefinition CreateDefinition(SurveyPageDocument document, string filePath)
+    private static MindColorsPageContent CreatePageContent(SurveyPageDocument document, string filePath)
     {
         if (string.IsNullOrWhiteSpace(document.Language))
         {
@@ -36,38 +36,52 @@ public static class SurveyDataLoader
             throw new InvalidDataException($"MindColors JSON file '{filePath}' must use the normalized language code '{language}'.");
         }
 
-        if (document.Rows is null ||
-            document.Rows.Any(row => row is null || row.Traits is null || row.Traits.Any(trait => trait is null)) ||
-            document.Colors is null ||
-            document.Colors.Any(color => color is null) ||
-            document.RecommendationDescriptions is null ||
-            document.RecommendationDescriptions.Values.Any(weights => weights is null) ||
-            document.PageTexts is null)
+        var definitionDocument = document.Definition;
+        var contentDocument = document.Content;
+        if (document.Settings is null ||
+            definitionDocument?.Rows is null ||
+            definitionDocument.Rows.Any(row => row is null || row.Traits is null || row.Traits.Any(trait => trait is null)) ||
+            contentDocument?.TraitTexts is null ||
+            contentDocument.RecommendationDescriptions is null ||
+            contentDocument.RecommendationDescriptions.Values.Any(weights => weights is null) ||
+            contentDocument.Colors is null ||
+            contentDocument.Colors.Any(color => color is null) ||
+            contentDocument.PageTexts is null)
         {
             throw new InvalidDataException($"MindColors JSON file '{filePath}' is missing required content collections.");
         }
 
         var definition = new SurveyDefinition(
-            language,
-            Array.AsReadOnly(document.Rows.Select(row => new SurveyRow(
+            Array.AsReadOnly(definitionDocument.Rows.Select(row => new SurveyRow(
                 row.Id,
-                Array.AsReadOnly(row.Traits.Select(trait => new SurveyTrait(trait.Id, trait.Color, trait.Text)).ToArray())
-            )).ToArray()))
+                Array.AsReadOnly(row.Traits!.Select(trait => new SurveyTrait(trait.Id, trait.Color)).ToArray())
+            )).ToArray()));
+        var traitIds = definition.Rows.SelectMany(row => row.Traits).Select(trait => trait.Id)
+            .ToHashSet(StringComparer.Ordinal);
+        if (!traitIds.SetEquals(contentDocument.TraitTexts.Keys) ||
+            contentDocument.TraitTexts.Values.Any(string.IsNullOrWhiteSpace))
         {
-            ShuffleOrder = document.ShuffleOrder,
-            RecommendationDescriptions = new ReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>(
-                document.RecommendationDescriptions.ToDictionary(
-                    entry => entry.Key,
-                    entry => (IReadOnlyDictionary<string, string>)new ReadOnlyDictionary<string, string>(
-                        new Dictionary<string, string>(entry.Value, StringComparer.Ordinal)),
-                    StringComparer.Ordinal)),
-            PageTexts = new ReadOnlyDictionary<string, string>(
-                new Dictionary<string, string>(document.PageTexts, StringComparer.Ordinal))
-        };
+            throw new InvalidDataException($"MindColors JSON file '{filePath}' must provide text for every survey trait.");
+        }
+
+        var recommendationDescriptions = new ReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>(
+            contentDocument.RecommendationDescriptions.ToDictionary(
+                entry => entry.Key,
+                entry => (IReadOnlyDictionary<string, string>)new ReadOnlyDictionary<string, string>(
+                    new Dictionary<string, string>(entry.Value, StringComparer.Ordinal)),
+                StringComparer.Ordinal));
+        if (!traitIds.SetEquals(recommendationDescriptions.Keys) ||
+            recommendationDescriptions.Values.Any(weights =>
+                weights.Count != 2 ||
+                !weights.TryGetValue("3", out var three) || string.IsNullOrWhiteSpace(three) ||
+                !weights.TryGetValue("4", out var four) || string.IsNullOrWhiteSpace(four)))
+        {
+            throw new InvalidDataException($"MindColors JSON file '{filePath}' must provide descriptions for every trait and weight.");
+        }
 
         var colorNames = new Dictionary<SurveyColor, string>();
         var introductionStories = new Dictionary<SurveyColor, string>();
-        foreach (var color in document.Colors)
+        foreach (var color in contentDocument.Colors)
         {
             if (!Enum.TryParse<SurveyColor>(color.Id, ignoreCase: false, out var parsedColor) ||
                 !Enum.IsDefined(parsedColor) ||
@@ -85,49 +99,43 @@ public static class SurveyDataLoader
             throw new InvalidDataException($"MindColors JSON file '{filePath}' must define each supported color exactly once.");
         }
 
-        if (document.BookReference is null ||
-            string.IsNullOrWhiteSpace(document.BookReference.Inspiration) ||
-            string.IsNullOrWhiteSpace(document.BookReference.AuthorYear) ||
-            string.IsNullOrWhiteSpace(document.BookReference.Title) ||
-            string.IsNullOrWhiteSpace(document.BookReference.Publication) ||
-            !Uri.TryCreate(document.BookReference.Url, UriKind.Absolute, out var bookUrl) ||
+        var bookReference = contentDocument.BookReference;
+        if (bookReference is null ||
+            string.IsNullOrWhiteSpace(bookReference.Inspiration) ||
+            string.IsNullOrWhiteSpace(bookReference.AuthorYear) ||
+            string.IsNullOrWhiteSpace(bookReference.Title) ||
+            string.IsNullOrWhiteSpace(bookReference.Publication) ||
+            !Uri.TryCreate(bookReference.Url, UriKind.Absolute, out var bookUrl) ||
             bookUrl.Scheme != Uri.UriSchemeHttps)
         {
             throw new InvalidDataException($"MindColors JSON file '{filePath}' has an invalid book reference.");
         }
 
-        var traitIds = definition.Rows.SelectMany(row => row.Traits).Select(trait => trait.Id)
-            .ToHashSet(StringComparer.Ordinal);
-        if (!traitIds.SetEquals(definition.RecommendationDescriptions.Keys) ||
-            definition.RecommendationDescriptions.Values.Any(weights =>
-                weights is null ||
-                weights.Count != 2 ||
-                !weights.TryGetValue("3", out var three) || string.IsNullOrWhiteSpace(three) ||
-                !weights.TryGetValue("4", out var four) || string.IsNullOrWhiteSpace(four)))
-        {
-            throw new InvalidDataException($"MindColors JSON file '{filePath}' must provide descriptions for every trait and weight.");
-        }
-
-        if (definition.PageTexts.Count == 0 ||
-            definition.PageTexts.Any(text => string.IsNullOrWhiteSpace(text.Key) || string.IsNullOrWhiteSpace(text.Value)))
+        var pageTexts = new ReadOnlyDictionary<string, string>(
+            new Dictionary<string, string>(contentDocument.PageTexts, StringComparer.Ordinal));
+        if (pageTexts.Count == 0 ||
+            pageTexts.Any(text => string.IsNullOrWhiteSpace(text.Key) || string.IsNullOrWhiteSpace(text.Value)))
         {
             throw new InvalidDataException($"MindColors JSON file '{filePath}' must provide non-empty page translations.");
         }
 
-        definition = definition with
-        {
-            ColorNames = new ReadOnlyDictionary<SurveyColor, string>(colorNames),
-            ColorIntroductionStories = new ReadOnlyDictionary<SurveyColor, string>(introductionStories),
-            BookReference = new SurveyBookReference(
-                document.BookReference.Inspiration,
-                document.BookReference.AuthorYear,
-                document.BookReference.Title,
-                document.BookReference.Publication,
-                document.BookReference.Url)
-        };
-
         SurveyDefinitionValidator.Validate(definition);
-        return definition;
+        return new MindColorsPageContent(
+            language,
+            definition,
+            document.Settings.ShuffleOrder,
+            new ReadOnlyDictionary<string, string>(
+                new Dictionary<string, string>(contentDocument.TraitTexts, StringComparer.Ordinal)),
+            recommendationDescriptions,
+            new ReadOnlyDictionary<SurveyColor, string>(colorNames),
+            new ReadOnlyDictionary<SurveyColor, string>(introductionStories),
+            new SurveyBookReference(
+                bookReference.Inspiration,
+                bookReference.AuthorYear,
+                bookReference.Title,
+                bookReference.Publication,
+                bookReference.Url),
+            pageTexts);
     }
 
     public static string GetDataFilePath(string dataDirectory, string cultureName)
@@ -139,26 +147,40 @@ public static class SurveyDataLoader
     private sealed class SurveyPageDocument
     {
         public string Language { get; init; } = "";
+        public SurveyPageSettingsDocument? Settings { get; init; }
+        public SurveyDefinitionDocument? Definition { get; init; }
+        public SurveyPageContentDocument? Content { get; init; }
+    }
+
+    private sealed class SurveyPageSettingsDocument
+    {
         public bool ShuffleOrder { get; init; }
-        public List<SurveyRowDocument> Rows { get; init; } = [];
-        public Dictionary<string, Dictionary<string, string>> RecommendationDescriptions { get; init; } =
-            new(StringComparer.Ordinal);
-        public List<ColorDocument> Colors { get; init; } = [];
+    }
+
+    private sealed class SurveyDefinitionDocument
+    {
+        public List<SurveyRowDocument>? Rows { get; init; }
+    }
+
+    private sealed class SurveyPageContentDocument
+    {
+        public Dictionary<string, string>? TraitTexts { get; init; }
+        public Dictionary<string, Dictionary<string, string>>? RecommendationDescriptions { get; init; }
+        public List<ColorDocument>? Colors { get; init; }
         public BookReferenceDocument? BookReference { get; init; }
-        public Dictionary<string, string> PageTexts { get; init; } = new(StringComparer.Ordinal);
+        public Dictionary<string, string>? PageTexts { get; init; }
     }
 
     private sealed class SurveyRowDocument
     {
         public string Id { get; init; } = "";
-        public List<SurveyTraitDocument> Traits { get; init; } = [];
+        public List<SurveyTraitDocument>? Traits { get; init; }
     }
 
     private sealed class SurveyTraitDocument
     {
         public string Id { get; init; } = "";
         public SurveyColor Color { get; init; }
-        public string Text { get; init; } = "";
     }
 
     private sealed class ColorDocument

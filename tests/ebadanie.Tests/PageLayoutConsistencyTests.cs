@@ -54,6 +54,16 @@ public sealed class PageLayoutConsistencyTests
         Assert.Contains("grid-template-columns: minmax(0, 1fr) minmax(0, 3fr)", reportStyles);
     }
 
+    [Fact]
+    public void SidebarFooterUsesTheProjectAssemblyVersion()
+    {
+        var root = FindRepositoryRoot();
+        var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
+
+        Assert.Contains("ebadanie.com v{ApplicationVersion.Current}", layout);
+        Assert.Equal("1.0.1", Ebadanie.ApplicationVersion.Current);
+    }
+
     private static string FindRepositoryRoot()
     {
         for (DirectoryInfo? directory = new(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)

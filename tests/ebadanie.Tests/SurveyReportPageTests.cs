@@ -15,7 +15,7 @@ namespace Ebadanie.Tests;
 
 public sealed class SurveyReportPageTests
 {
-    private static SurveyDefinitionProvider ContentProvider => MindColorsTestContent.Provider;
+    private static MindColorsPageContentProvider ContentProvider => MindColorsTestContent.Provider;
 
     [Fact]
     public void SavedReportEntryIsAnonymousAndHasBothRoutes()
@@ -41,7 +41,7 @@ public sealed class SurveyReportPageTests
             var definition = await ContentProvider.LoadAsync(language);
             var flow = new SurveyFlowState();
             flow.StartOrResume(language, definition);
-            foreach (var row in definition.Rows)
+            foreach (var row in definition.Definition.Rows)
             {
                 flow.Session.SetRanking(row.Id, row.Traits.OrderBy(trait => trait.Color).Select(trait => trait.Id).ToArray());
                 flow.Session.ConfirmRow(row.Id);
@@ -88,7 +88,8 @@ public sealed class SurveyReportPageTests
             Assert.Matches($"(?s)class=\"survey-score color-blue\"(?:(?!</article>).)*?<strong[^>]*>{high}</strong>", html);
             Assert.Matches($"(?s)class=\"survey-score color-yellow\"(?:(?!</article>).)*?<p[^>]*>\\s*{medium}\\s*</p>", html);
             Assert.Matches($"(?s)class=\"survey-score color-green\"(?:(?!</article>).)*?<p[^>]*>\\s*{low}\\s*</p>", html);
-            Assert.Contains(definition.Rows[0].Traits.Single(trait => trait.Color == SurveyColor.Red).Text, html);
+            var redTrait = definition.Definition.Rows[0].Traits.Single(trait => trait.Color == SurveyColor.Red);
+            Assert.Contains(definition.TraitTexts[redTrait.Id], html);
             Assert.Contains(definition.RecommendationDescriptions["competing"]["4"], html);
             Assert.DoesNotContain(definition.RecommendationDescriptions["competing"]["3"], html);
         }
@@ -108,9 +109,9 @@ public sealed class SurveyReportPageTests
             var definition = await ContentProvider.LoadAsync("en");
             var flow = new SurveyFlowState();
             flow.StartOrResume("en", definition);
-            for (var index = 0; index < definition.Rows.Count; index++)
+            for (var index = 0; index < definition.Definition.Rows.Count; index++)
             {
-                var row = definition.Rows[index];
+                var row = definition.Definition.Rows[index];
                 var traitsByColor = row.Traits.ToDictionary(trait => trait.Color);
                 var ranking = index == 0
                     ? new[] { SurveyColor.Blue, SurveyColor.Red, SurveyColor.Yellow, SurveyColor.Green }
@@ -265,9 +266,9 @@ public sealed class SurveyReportPageTests
             var definition = await ContentProvider.LoadAsync(language);
             var flow = new SurveyFlowState();
             flow.StartOrResume(language, definition);
-            for (var index = 0; index < definition.Rows.Count; index++)
+            for (var index = 0; index < definition.Definition.Rows.Count; index++)
             {
-                var row = definition.Rows[index];
+                var row = definition.Definition.Rows[index];
                 var others = new[] { SurveyColor.Blue, SurveyColor.Yellow, SurveyColor.Green };
                 var colors = new[] { others[index % 3], SurveyColor.Red, others[(index + 1) % 3], others[(index + 2) % 3] };
                 var traits = row.Traits.ToDictionary(trait => trait.Color);
@@ -309,7 +310,7 @@ public sealed class SurveyReportPageTests
         var definition = await ContentProvider.LoadAsync("pl");
         var flow = new SurveyFlowState();
         flow.StartOrResume("pl", definition);
-        foreach (var row in definition.Rows)
+        foreach (var row in definition.Definition.Rows)
         {
             flow.Session.SetRanking(row.Id, row.Traits.OrderBy(trait => trait.Color == color ? 0 : 1).Select(trait => trait.Id).ToArray());
             flow.Session.ConfirmRow(row.Id);
@@ -342,9 +343,9 @@ public sealed class SurveyReportPageTests
         var definition = await ContentProvider.LoadAsync("pl");
         var flow = new SurveyFlowState();
         flow.StartOrResume("pl", definition);
-        for (var index = 0; index < definition.Rows.Count; index++)
+        for (var index = 0; index < definition.Definition.Rows.Count; index++)
         {
-            var row = definition.Rows[index];
+            var row = definition.Definition.Rows[index];
             var colors = !tie ? [SurveyColor.Red, SurveyColor.Blue, SurveyColor.Yellow, SurveyColor.Green]
                 : index < 12
                     ? Enumerable.Range(0, 4).Select(offset => (SurveyColor)(((4 - index % 4) + offset) % 4)).ToArray()

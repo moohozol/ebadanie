@@ -4,7 +4,7 @@
 @using System.Globalization
 @using Microsoft.AspNetCore.Authorization
 @inject SurveyFlowState FlowState
-@inject SurveyDefinitionProvider DefinitionProvider
+@inject MindColorsPageContentProvider DefinitionProvider
 @inject IServiceProvider Services
 @inject NavigationManager Navigation
 @inject ILogger<SurveyReportOpen> Logger
@@ -43,8 +43,8 @@
     protected override async Task OnInitializedAsync()
     {
         var culture = CultureInfo.CurrentUICulture;
-        var definition = await DefinitionProvider.LoadAsync(culture.Name);
-        L = new SurveyJsonLocalizer(definition.PageTexts, culture);
+        var content = await DefinitionProvider.LoadAsync(culture.Name);
+        L = new SurveyJsonLocalizer(content.PageTexts, culture);
     }
 
     private async Task RestoreReport()

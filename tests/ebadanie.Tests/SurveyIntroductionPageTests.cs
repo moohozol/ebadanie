@@ -18,7 +18,7 @@ namespace Ebadanie.Tests;
 
 public sealed class SurveyIntroductionPageTests
 {
-    private static SurveyDefinitionProvider ContentProvider => MindColorsTestContent.Provider;
+    private static MindColorsPageContentProvider ContentProvider => MindColorsTestContent.Provider;
 
     [Theory]
     [InlineData("pl")]

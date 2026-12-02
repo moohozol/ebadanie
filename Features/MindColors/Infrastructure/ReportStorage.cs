@@ -1,81 +1,12 @@
 #nullable enable
+
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace Ebadanie.Features.MindColors;
-
-public sealed class ReportStorageContext(DbContextOptions<ReportStorageContext> options) : DbContext(options)
-{
-    public DbSet<StoredSurveyReport> Reports => Set<StoredSurveyReport>();
-
-    protected override void OnModelCreating(ModelBuilder builder)
-    {
-        builder.Entity<StoredSurveyReport>().ToTable("Reports", "MindColors");
-        builder.Entity<StoredSurveyReport>().HasKey(report => report.Id);
-        builder.Entity<StoredSurveyReport>().Property(report => report.AccessHash).HasMaxLength(64).IsRequired();
-        builder.Entity<StoredSurveyReport>().HasIndex(report => report.AccessHash).IsUnique();
-        builder.Entity<StoredSurveyReport>().HasIndex(report => report.ExpiresTicks);
-        builder.Entity<StoredSurveyReport>().Property(report => report.Payload).IsRequired();
-    }
-}
-
-public sealed class StoredSurveyReport
-{
-    public Guid Id { get; set; }
-    public string AccessHash { get; set; } = "";
-    public long ExpiresTicks { get; set; }
-    public byte[] Payload { get; set; } = [];
-}
-
-[DbContext(typeof(ReportStorageContext))]
-[Migration("20261201000000_CreateReportStorage")]
-public sealed class CreateReportStorage : Migration
-{
-    protected override void Up(MigrationBuilder migrationBuilder)
-    {
-        migrationBuilder.CreateTable(
-            name: "Reports",
-            columns: table => new
-            {
-                Id = table.Column<Guid>(nullable: false),
-                AccessHash = table.Column<string>(maxLength: 64, nullable: false),
-                ExpiresTicks = table.Column<long>(nullable: false),
-                Payload = table.Column<byte[]>(nullable: false)
-            },
-            constraints: table => table.PrimaryKey("PK_Reports", x => x.Id));
-        migrationBuilder.CreateIndex("IX_Reports_AccessHash", "Reports", "AccessHash", unique: true);
-        migrationBuilder.CreateIndex("IX_Reports_ExpiresTicks", "Reports", "ExpiresTicks");
-    }
-
-    protected override void Down(MigrationBuilder migrationBuilder) => migrationBuilder.DropTable("Reports");
-}
-
-[DbContext(typeof(ReportStorageContext))]
-[Migration("20261201180000_MoveReportsToMindColorsSchema")]
-public sealed class MoveReportsToMindColorsSchema : Migration
-{
-    protected override void Up(MigrationBuilder migrationBuilder)
-    {
-        if (ActiveProvider != "Microsoft.EntityFrameworkCore.SqlServer")
-            throw new NotSupportedException($"Unsupported database provider: {ActiveProvider}");
-
-        migrationBuilder.EnsureSchema("MindColors");
-        migrationBuilder.RenameTable(name: "Reports", schema: "dbo", newSchema: "MindColors");
-    }
-
-    protected override void Down(MigrationBuilder migrationBuilder)
-    {
-        if (ActiveProvider != "Microsoft.EntityFrameworkCore.SqlServer")
-            throw new NotSupportedException($"Unsupported database provider: {ActiveProvider}");
-
-        migrationBuilder.RenameTable(name: "Reports", schema: "MindColors", newSchema: "dbo");
-    }
-}
 
 public sealed class ReportStorage(
     IDbContextFactory<ReportStorageContext> contexts,
@@ -99,6 +30,7 @@ public sealed class ReportStorage(
         {
             await db.Database.MigrateAsync(cancellationToken);
         }
+
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         await db.Reports.Where(report => report.ExpiresTicks <= now.UtcTicks).ExecuteDeleteAsync(cancellationToken);
         db.Reports.Add(new StoredSurveyReport
@@ -127,6 +59,7 @@ public sealed class ReportStorage(
         {
             await db.Database.MigrateAsync(cancellationToken);
         }
+
         var hash = Hash(token);
         var now = clock.GetUtcNow().UtcTicks;
         var payload = await db.Reports.AsNoTracking()
@@ -185,6 +118,7 @@ public sealed class ReportStorage(
         {
             throw new InvalidDataException("The saved report has an unsupported format.");
         }
+
         var plaintext = new byte[payload.Length - 29];
         using var aes = new AesGcm(key, 16);
         aes.Decrypt(payload.AsSpan(1, 12), payload.AsSpan(29), payload.AsSpan(13, 16), plaintext, Encoding.ASCII.GetBytes(accessHash));

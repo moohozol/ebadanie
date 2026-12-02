@@ -8,7 +8,7 @@ namespace Ebadanie.Tests;
 
 internal static class MindColorsTestContent
 {
-    public static SurveyDefinitionProvider Provider { get; } = new(
+    public static MindColorsPageContentProvider Provider { get; } = new(
         Path.Combine(AppContext.BaseDirectory, "Features", "MindColors", "Data"));
 }
 
@@ -18,21 +18,46 @@ public sealed class SurveyContentTests
     [InlineData("pl")]
     [InlineData("en")]
     [InlineData("uk")]
-    public async Task PageJsonContainsLocalizedPageAndDomainContent(string language)
+    public async Task PageJsonSeparatesDomainDefinitionFromLocalizedContent(string language)
     {
         var culture = CultureInfo.GetCultureInfo(language);
-        var definition = await MindColorsTestContent.Provider.LoadAsync(language);
+        var content = await MindColorsTestContent.Provider.LoadAsync(language);
         var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
+        using var document = JsonDocument.Parse(await File.ReadAllTextAsync(
+            Path.Combine(AppContext.BaseDirectory, "Features", "MindColors", "Data", $"mindcolors.{language}.json")));
 
-        Assert.Equal(15, definition.Rows.Count);
-        Assert.Equal(60, definition.Rows.Sum(row => row.Traits.Count));
-        Assert.Equal(Enum.GetValues<SurveyColor>().Length, definition.ColorNames.Count);
-        Assert.Equal(Enum.GetValues<SurveyColor>().Length, definition.ColorIntroductionStories.Count);
-        Assert.Equal(60, definition.RecommendationDescriptions.Count);
-        Assert.Equal(64, definition.PageTexts.Count);
-        Assert.All(definition.PageTexts.Keys, key => Assert.Null(resources.GetString(key, culture)));
+        Assert.False(document.RootElement.TryGetProperty("rows", out _));
+        Assert.True(document.RootElement.TryGetProperty("definition", out _));
+        Assert.True(document.RootElement.TryGetProperty("content", out _));
+        Assert.Equal(15, content.Definition.Rows.Count);
+        Assert.Equal(60, content.Definition.Rows.Sum(row => row.Traits.Count));
+        Assert.Equal(60, content.TraitTexts.Count);
+        Assert.Equal(Enum.GetValues<SurveyColor>().Length, content.ColorNames.Count);
+        Assert.Equal(Enum.GetValues<SurveyColor>().Length, content.ColorIntroductionStories.Count);
+        Assert.Equal(60, content.RecommendationDescriptions.Count);
+        Assert.Equal(64, content.PageTexts.Count);
+        Assert.All(content.PageTexts.Keys, key => Assert.Null(resources.GetString(key, culture)));
         Assert.Null(resources.GetString("ColorRed", culture));
         Assert.Null(resources.GetString("ColorIntroductionBookTitle", culture));
+    }
+
+    [Fact]
+    public async Task SurveyDefinitionIsLanguageIndependentWhileTraitTextIsLocalized()
+    {
+        var polish = await MindColorsTestContent.Provider.LoadAsync("pl");
+        var english = await MindColorsTestContent.Provider.LoadAsync("en");
+
+        Assert.Equal(
+            polish.Definition.Rows.SelectMany(row => row.Traits.Select(trait =>
+                    (RowId: row.Id, TraitId: trait.Id, trait.Color)))
+                .OrderBy(item => item.RowId, StringComparer.Ordinal)
+                .ThenBy(item => item.TraitId, StringComparer.Ordinal),
+            english.Definition.Rows.SelectMany(row => row.Traits.Select(trait =>
+                    (RowId: row.Id, TraitId: trait.Id, trait.Color)))
+                .OrderBy(item => item.RowId, StringComparer.Ordinal)
+                .ThenBy(item => item.TraitId, StringComparer.Ordinal));
+        var traitId = polish.Definition.Rows[0].Traits[0].Id;
+        Assert.NotEqual(polish.TraitTexts[traitId], english.TraitTexts[traitId]);
     }
 
     [Theory]
@@ -41,16 +66,17 @@ public sealed class SurveyContentTests
     [InlineData("uk")]
     public async Task JsonContentPreservesSurveyResultsAndSavedReport(string language)
     {
-        var definition = await MindColorsTestContent.Provider.LoadAsync(language);
-        Assert.All(definition.RecommendationDescriptions.Values, weights =>
+        var content = await MindColorsTestContent.Provider.LoadAsync(language);
+        Assert.All(content.RecommendationDescriptions.Values, weights =>
         {
             Assert.False(string.IsNullOrWhiteSpace(weights["3"]));
             Assert.False(string.IsNullOrWhiteSpace(weights["4"]));
         });
 
-        var flow = CompleteSurvey(definition);
-        var recommendations = SurveyRecommendations.Create(flow, definition.RecommendationDescriptions);
-        var snapshot = SurveyReportSnapshot.Create(flow, definition.RecommendationDescriptions);
+        var flow = CompleteSurvey(content);
+        var selections = SurveyRecommendationSelector.Select(flow);
+        var recommendations = SurveyRecommendations.Localize(selections, flow.Definition, content);
+        var snapshot = SurveyReportSnapshot.Create(flow);
         var restored = JsonSerializer.Deserialize<SurveyReportSnapshot>(JsonSerializer.Serialize(snapshot))!;
 
         Assert.Equal(4, flow.Result!.Scores.Count);
@@ -68,23 +94,24 @@ public sealed class SurveyContentTests
             .Select(_ => MindColorsTestContent.Provider.LoadAsync("en-US")));
         var ukrainian = await MindColorsTestContent.Provider.LoadAsync("uk-UA");
 
-        Assert.All(loads, definition => Assert.Same(loads[0], definition));
+        Assert.All(loads, content => Assert.Same(loads[0], content));
         Assert.NotSame(loads[0], ukrainian);
         Assert.NotEqual(loads[0].PageTexts["SurveyTitle"], ukrainian.PageTexts["SurveyTitle"]);
     }
 
     [Fact]
-    public async Task CachedDefinitionCollectionsCannotBeMutated()
+    public async Task CachedPageContentCollectionsCannotBeMutated()
     {
-        var definition = await MindColorsTestContent.Provider.LoadAsync("en");
-        var row = definition.Rows[0];
-        var weights = definition.RecommendationDescriptions.First().Value;
+        var content = await MindColorsTestContent.Provider.LoadAsync("en");
+        var row = content.Definition.Rows[0];
+        var weights = content.RecommendationDescriptions.First().Value;
 
-        Assert.Throws<NotSupportedException>(() => ((IList<SurveyRow>)definition.Rows).Add(row));
+        Assert.Throws<NotSupportedException>(() => ((IList<SurveyRow>)content.Definition.Rows).Add(row));
         Assert.Throws<NotSupportedException>(() => ((IList<SurveyTrait>)row.Traits).Add(row.Traits[0]));
-        Assert.Throws<NotSupportedException>(() => ((IDictionary<string, string>)definition.PageTexts).Add("extra", "text"));
+        Assert.Throws<NotSupportedException>(() => ((IDictionary<string, string>)content.TraitTexts).Add("extra", "text"));
+        Assert.Throws<NotSupportedException>(() => ((IDictionary<string, string>)content.PageTexts).Add("extra", "text"));
         Assert.Throws<NotSupportedException>(() =>
-            ((IDictionary<string, IReadOnlyDictionary<string, string>>)definition.RecommendationDescriptions)
+            ((IDictionary<string, IReadOnlyDictionary<string, string>>)content.RecommendationDescriptions)
                 .Add("extra", weights));
         Assert.Throws<NotSupportedException>(() => ((IDictionary<string, string>)weights).Add("5", "text"));
     }
@@ -92,8 +119,8 @@ public sealed class SurveyContentTests
     [Fact]
     public async Task JsonLocalizerFormatsPageTextAndRejectsMissingTranslations()
     {
-        var definition = await MindColorsTestContent.Provider.LoadAsync("pl");
-        var localizer = new SurveyJsonLocalizer(definition.PageTexts, CultureInfo.GetCultureInfo("pl"));
+        var content = await MindColorsTestContent.Provider.LoadAsync("pl");
+        var localizer = new SurveyJsonLocalizer(content.PageTexts, CultureInfo.GetCultureInfo("pl"));
 
         Assert.Equal("Zestaw cech 4", localizer["SurveyRowLabel", 4].Value);
         Assert.Throws<InvalidDataException>(() => localizer["MissingMindColorsText"]);
@@ -104,7 +131,7 @@ public sealed class SurveyContentTests
     {
         var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(directory);
-        var provider = new SurveyDefinitionProvider(directory);
+        var provider = new MindColorsPageContentProvider(directory);
 
         try
         {
@@ -124,7 +151,7 @@ public sealed class SurveyContentTests
         try
         {
             await File.WriteAllTextAsync(Path.Combine(directory, "mindcolors.en.json"), "{ invalid");
-            var provider = new SurveyDefinitionProvider(directory);
+            var provider = new MindColorsPageContentProvider(directory);
 
             await Assert.ThrowsAsync<JsonException>(() => provider.LoadAsync("en"));
         }
@@ -134,11 +161,11 @@ public sealed class SurveyContentTests
         }
     }
 
-    private static SurveyFlowState CompleteSurvey(SurveyDefinition definition)
+    private static SurveyFlowState CompleteSurvey(MindColorsPageContent content)
     {
         var flow = new SurveyFlowState();
-        flow.StartOrResume(definition.Language, definition);
-        foreach (var row in definition.Rows)
+        flow.StartOrResume(content.Language, content);
+        foreach (var row in content.Definition.Rows)
         {
             flow.Session.SetRanking(row.Id, row.Traits.OrderBy(trait => trait.Color).Select(trait => trait.Id).ToArray());
             flow.Session.ConfirmRow(row.Id);

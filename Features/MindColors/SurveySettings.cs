@@ -6,43 +6,46 @@ using Microsoft.Extensions.Localization;
 
 namespace Ebadanie.Features.MindColors;
 
-public sealed class SurveyDefinitionProvider
+public sealed class MindColorsPageContentProvider
 {
     private readonly string _dataDirectory;
-    private readonly ConcurrentDictionary<string, Lazy<Task<SurveyDefinition>>> _definitions = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, Lazy<Task<MindColorsPageContent>>> _contents = new(StringComparer.Ordinal);
 
-    public SurveyDefinitionProvider(string dataDirectory)
+    public MindColorsPageContentProvider(string dataDirectory)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(dataDirectory);
         _dataDirectory = Path.GetFullPath(dataDirectory);
     }
 
-    public async Task<SurveyDefinition> LoadAsync(string cultureName, CancellationToken cancellationToken = default)
+    public async Task<MindColorsPageContent> LoadAsync(string cultureName, CancellationToken cancellationToken = default)
     {
         var language = CultureInfo.GetCultureInfo(cultureName).TwoLetterISOLanguageName;
-        var lazyDefinition = _definitions.GetOrAdd(language, CreateDefinitionTask);
-        var definition = await lazyDefinition.Value.WaitAsync(cancellationToken);
+        var lazyContent = _contents.GetOrAdd(language, CreateContentTask);
+        var content = await lazyContent.Value.WaitAsync(cancellationToken);
 
-        return definition.ShuffleOrder
-            ? SurveyRandomizer.Apply(definition, enabled: true)
-            : definition;
+        return content.ShuffleOrder
+            ? content with { Definition = SurveyRandomizer.Apply(content.Definition, enabled: true) }
+            : content;
     }
 
-    private Lazy<Task<SurveyDefinition>> CreateDefinitionTask(string language) =>
+    private Lazy<Task<MindColorsPageContent>> CreateContentTask(string language) =>
         new(
             () =>
             {
                 var path = SurveyDataLoader.GetDataFilePath(_dataDirectory, language);
-                var definition = SurveyDataLoader.Load(path);
-                if (!string.Equals(definition.Language, language, StringComparison.Ordinal))
+                var content = SurveyDataLoader.Load(path);
+                if (!string.Equals(content.Language, language, StringComparison.Ordinal))
                 {
                     throw new InvalidDataException(
-                        $"MindColors JSON file '{path}' contains '{definition.Language}' content, not '{language}'.");
+                        $"MindColors JSON file '{path}' contains '{content.Language}' content, not '{language}'.");
                 }
 
-                return Task.FromResult(definition.ShuffleOrder
-                    ? definition
-                    : SurveyAlphabetizer.Apply(definition));
+                return Task.FromResult(content.ShuffleOrder
+                    ? content
+                    : content with
+                    {
+                        Definition = SurveyAlphabetizer.Apply(content.Definition, content.TraitTexts, language)
+                    });
             },
             LazyThreadSafetyMode.ExecutionAndPublication);
 }

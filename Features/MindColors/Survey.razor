@@ -5,7 +5,7 @@
 @using Microsoft.AspNetCore.Hosting
 @using Microsoft.AspNetCore.Authorization
 @using Radzen.Blazor
-@inject SurveyDefinitionProvider DefinitionProvider
+@inject MindColorsPageContentProvider DefinitionProvider
 @inject SurveyFlowState FlowState
 @inject IWebHostEnvironment HostEnvironment
 @inject NavigationManager Navigation
@@ -54,7 +54,7 @@
                 </div>
                 <p class="survey-order-hint">@L["SurveyOrderInstruction"]</p>
                 <div class="survey-ranking">
-                    <RadzenDropZoneContainer TItem="SurveyTrait"
+                    <RadzenDropZoneContainer TItem="SurveyTraitView"
                                              Data="@entry.Traits"
                                              ItemSelector="@SelectTraitForZone"
                                              Drop="@((args) => ReorderTrait(entry, args))">
@@ -143,15 +143,16 @@
     protected override async Task OnInitializedAsync()
     {
         var cultureName = CultureInfo.CurrentUICulture.Name;
-        var definition = await DefinitionProvider.LoadAsync(cultureName);
-        L = new SurveyJsonLocalizer(definition.PageTexts, CultureInfo.CurrentUICulture);
-        FlowState.StartOrResume(cultureName, definition);
+        var content = await DefinitionProvider.LoadAsync(cultureName);
+        L = new SurveyJsonLocalizer(content.PageTexts, CultureInfo.CurrentUICulture);
+        FlowState.StartOrResume(cultureName, content);
         _session = FlowState.Session;
-        _rows.AddRange(FlowState.Definition.Rows.Select(row => new SurveyRowState(row, _session.GetAnswer(row.Id))));
+        _rows.AddRange(FlowState.Definition.Rows.Select(row =>
+            new SurveyRowState(row, _session.GetAnswer(row.Id), FlowState.PageContent.TraitTexts)));
         UpdateResult();
     }
 
-    private static bool SelectTraitForZone(SurveyTrait trait, RadzenDropZone<SurveyTrait> zone) => true;
+    private static bool SelectTraitForZone(SurveyTraitView trait, RadzenDropZone<SurveyTraitView> zone) => true;
 
     private void MoveTrait(SurveyRowState entry, int traitIndex, int offset)
     {
@@ -170,7 +171,7 @@
         UpdateResult();
     }
 
-    private void ReorderTrait(SurveyRowState entry, RadzenDropZoneItemEventArgs<SurveyTrait> args)
+    private void ReorderTrait(SurveyRowState entry, RadzenDropZoneItemEventArgs<SurveyTraitView> args)
     {
         if (args.FromZone != args.ToZone || args.ToItem is null || ReferenceEquals(args.Item, args.ToItem))
         {
@@ -234,18 +235,27 @@
 
     private sealed class SurveyRowState
     {
-        public SurveyRowState(SurveyRow definition, SurveyRowAnswer answer)
+        public SurveyRowState(
+            SurveyRow definition,
+            SurveyRowAnswer answer,
+            IReadOnlyDictionary<string, string> traitTexts)
         {
             Definition = definition;
-            var traitsById = definition.Traits.ToDictionary(trait => trait.Id, StringComparer.Ordinal);
+            var traitsById = definition.Traits.ToDictionary(
+                trait => trait.Id,
+                trait => new SurveyTraitView(trait.Id, trait.Color, traitTexts[trait.Id]),
+                StringComparer.Ordinal);
             Traits = answer.RankedTraitIds.Count == 0
                 ? definition.Traits.ToList()
+                    .Select(trait => traitsById[trait.Id]).ToList()
                 : answer.RankedTraitIds.Select(id => traitsById[id]).ToList();
             IsConfirmed = answer.IsConfirmed;
         }
 
         public SurveyRow Definition { get; }
-        public List<SurveyTrait> Traits { get; set; }
+        public List<SurveyTraitView> Traits { get; set; }
         public bool IsConfirmed { get; set; }
     }
+
+    private sealed record SurveyTraitView(string Id, SurveyColor Color, string Text);
 }

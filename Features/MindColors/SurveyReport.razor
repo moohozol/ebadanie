@@ -7,7 +7,7 @@
 @using Microsoft.JSInterop
 @using QRCoder
 @inject SurveyFlowState FlowState
-@inject SurveyDefinitionProvider DefinitionProvider
+@inject MindColorsPageContentProvider DefinitionProvider
 @inject NavigationManager Navigation
 @inject IWebHostEnvironment HostEnvironment
 @inject IServiceProvider Services
@@ -203,10 +203,10 @@
     {
         var snapshot = FlowState.SavedReport;
         var language = snapshot?.Language
-            ?? (FlowState.HasStarted ? FlowState.Definition.Language : CultureInfo.CurrentUICulture.Name);
-        var definition = await DefinitionProvider.LoadAsync(language);
+            ?? (FlowState.HasStarted ? FlowState.PageContent.Language : CultureInfo.CurrentUICulture.Name);
+        var content = await DefinitionProvider.LoadAsync(language);
         _reportCulture = snapshot is null ? null : CultureInfo.GetCultureInfo(snapshot.Language);
-        L = new SurveyJsonLocalizer(definition.PageTexts, _reportCulture ?? CultureInfo.CurrentUICulture);
+        L = new SurveyJsonLocalizer(content.PageTexts, _reportCulture ?? CultureInfo.CurrentUICulture);
 
         if (snapshot is not null)
         {
@@ -217,12 +217,13 @@
         if (FlowState.Result is { } result)
         {
             _result = result;
-            _colorNames = FlowState.Definition.ColorNames;
+            _colorNames = FlowState.PageContent.ColorNames;
             _chartScores = _result.Scores.Select(score => new ChartScore(GetColorName(score.Color), score.Percentage)).ToArray();
             _chartFills = _result.Scores.Select(score => GetChartColor(score.Color)).ToArray();
-            _recommendations = SurveyRecommendations.Create(
-                FlowState,
-                FlowState.Definition.RecommendationDescriptions);
+            _recommendations = SurveyRecommendations.Localize(
+                SurveyRecommendationSelector.Select(FlowState),
+                FlowState.Definition,
+                FlowState.PageContent);
         }
     }
 
@@ -269,8 +270,8 @@
                 return;
             }
             _reportCulture = CultureInfo.GetCultureInfo(snapshot.Language);
-            var definition = await DefinitionProvider.LoadAsync(snapshot.Language);
-            L = new SurveyJsonLocalizer(definition.PageTexts, _reportCulture);
+            var content = await DefinitionProvider.LoadAsync(snapshot.Language);
+            L = new SurveyJsonLocalizer(content.PageTexts, _reportCulture);
             ShowSnapshot(snapshot, _inputCode.Trim());
             _inputCode = "";
         }
@@ -297,8 +298,7 @@
         {
             GetPublicBaseUri();
             var snapshot = SurveyReportSnapshot.Create(
-                FlowState,
-                FlowState.Definition.RecommendationDescriptions);
+                FlowState);
             var code = await Services.GetRequiredService<ReportStorage>().SaveAsync(snapshot);
             FlowState.SetSavedReport(snapshot, code);
             ShowSnapshot(snapshot, code);
@@ -318,9 +318,9 @@
     {
         _reportCulture = CultureInfo.GetCultureInfo(snapshot.Language);
         if (FlowState.HasStarted &&
-            string.Equals(FlowState.Definition.Language, snapshot.Language, StringComparison.Ordinal))
+            string.Equals(FlowState.PageContent.Language, snapshot.Language, StringComparison.Ordinal))
         {
-            L = new SurveyJsonLocalizer(FlowState.Definition.PageTexts, _reportCulture);
+            L = new SurveyJsonLocalizer(FlowState.PageContent.PageTexts, _reportCulture);
         }
 
         _result = snapshot.Result;

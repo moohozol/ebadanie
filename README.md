@@ -12,6 +12,7 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 - Logowanie Serilog do konsoli oraz ujednolicony format błędów API `Result<T>`.
 - Eksport arkuszy Excel przez Open XML SDK. MiniExcel i QuestPDF są dodane jako zależności, ale ich funkcje eksportu nie są jeszcze podłączone do aplikacji.
 - Anonimowy kwestionariusz kolorów osobowości: raport pozostaje w sesji, chyba że użytkownik zdecyduje się go zapisać. Zapisany raport można otworzyć kodem dostępu lub kodem QR przez rok.
+- Wersja aplikacji widoczna w stopce menu bocznego jest pobierana z wersji zestawu ustawionej we właściwości `Version` pliku projektu.
 
 ## Dokumenty projektu
 
@@ -34,8 +35,9 @@ Aktualne instrukcje dodatkowe, w tym wdrażanie Azure i konfiguracja poczty, zna
 Kod backendu jest organizowany według **Vertical Slice Architecture**: każdy obszar funkcjonalny trzyma swoje endpointy, logikę oraz powiązaną walidację razem w katalogu `Features/`.
 
 - Przykładowo `Features/Identity/Users` zawiera endpointy i walidator użytkownika, a `Features/Identity/Roles` endpointy i walidator ról.
-- Logika kwestionariusza znajduje się w `Features/MindColors`; komplet treści stron — wiersze i cechy, opisy rekomendacji, nazwy kolorów, portrety, cytaty, teksty interfejsu oraz ustawienia — jest w `mindcolors.<lang>.json`. Plik per język to edytowalne źródło danych stron, a cache współdzielony w procesie unika wielokrotnego odczytu.
+- Logika kwestionariusza znajduje się w `Features/MindColors`; każdy `mindcolors.<lang>.json` rozdziela językowo niezależną definicję ankiety (identyfikatory wierszy i cech oraz przypisania kolorów) od treści (teksty cech, opisy rekomendacji, nazwy i historie kolorów, cytaty i teksty interfejsu). Pliki pozostają edytowalnym źródłem treści, a cache współdzielony w procesie unika wielokrotnego odczytu.
 - Komponenty kwestionariusza i ich style znajdują się w tym samym katalogu. Główne adresy to `/mindcolors`, `/mindcolors/introduction`, `/mindcolors/report` i `/mindcolors/report/open`; odpowiedniki zaczynające się od `/survey` również pozostają dostępne.
+- SQL Server, EF Core, migracje, szyfrowanie i zapis raportów znajdują się w `Features/MindColors/Infrastructure`; nie zawierają logiki punktacji ani wyboru rekomendacji.
 - Kod globalny aplikacji używa przestrzeni nazw `Ebadanie.*`; `Ebadanie.Features.MindColors` jest odrębnym pionowym wycinkiem kwestionariusza. Nazwy tras publicznych i ustawień kompatybilnych wstecznie pozostają bez zmian.
 - Polskie opisy cech dla ocen 4 i 3 pochodzą z arkusza „Opis”; tłumaczenia angielskie i ukraińskie są robocze. Dane i tłumaczenia stron MindColors są ładowane wyłącznie z JSON, bez tabel ani zapytań do bazy treści. `.resx` pozostaje źródłem tekstów pozostałej części aplikacji.
 - Pozostałe obszary to `Account`, `Culture`, `Exports`, `Reports` i `Uploads`.
@@ -81,7 +83,11 @@ Nowe klucze tłumaczeń interfejsu pozostałych części aplikacji dodawaj do `L
 
 Pliki `Features/MindColors/Data/mindcolors.pl.json`, `mindcolors.en.json` i `mindcolors.uk.json` zawierają pełny, niezależny zestaw danych i tekstów każdej strony: wiersze i cechy, opisy rekomendacji, nazwy i portrety kolorów, cytaty, etykiety, komunikaty, tłumaczenia oraz `ShuffleOrder`. Nowy język dodaje się przez utworzenie `mindcolors.<kod>.json` z tym samym układem, znormalizowanym kodem języka, kompletnymi tłumaczeniami, wszystkimi 15 wierszami i opisami obu wag dla każdej cechy.
 
-`SurveyDefinitionProvider` jest singletonem aplikacji i współdzieli w procesie niezmienny cache definicji, osobny dla każdego języka. Pierwsze żądanie danego języka czyta i waliduje jego JSON; równoległe sesje korzystają z jednego ładowania, a kolejne używają pamięci. Cache nie zawiera odpowiedzi, wyników ani stanu użytkownika i nie jest współdzielony pomiędzy serwerami. Wymaga restartu procesu, aby wczytać zmienione pliki.
+`MindColorsPageContentProvider` jest singletonem aplikacji i współdzieli w procesie niezmienny cache definicji oraz treści, osobny dla każdego języka. Pierwsze żądanie danego języka czyta i waliduje jego JSON; równoległe sesje korzystają z jednego ładowania, a kolejne używają pamięci. Cache nie zawiera odpowiedzi, wyników ani stanu użytkownika i nie jest współdzielony pomiędzy serwerami. Wymaga restartu procesu, aby wczytać zmienione pliki.
+
+## Wersjonowanie
+
+Zwiększaj właściwość `Version` w `ebadanie.csproj` i dodawaj wpis dla tej wersji w `CHANGELOG.md`. Stopka menu bocznego pobiera numer z wersji zestawu, więc nie wymaga ręcznej synchronizacji.
 
 ### Lokalne zapisywanie raportów
 
