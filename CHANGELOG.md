@@ -1,8 +1,11 @@
 # Changelog
 
-## 1.0.12 - 2026-12-02
+## 1.0.13 - 2026-12-02
 
-- Dodano przykładowe raporty czterech kolorów dostępne bez wprowadzania ani zapisywania odpowiedzi ankietowych.
+- Dodano przykładowe raporty czterech kolorów z pełnymi odpowiedziami, losowymi pozostałymi rankingami i bez wpływu na bieżącą ankietę.
+- Przekierowano anonimowy ruch z `www.ebadanie.com` na `ebadanie.com`, zachowując istniejące sesje, rozpoczęte logowania i obsługę starszych linków raportów.
+- Zastosowano fingerprintowane adresy zasobów CSS i skryptu raportu, poprawiono odstęp komunikatu błędu PDF, dopracowano typografię raportu i usunięto obramowania wykresu.
+- Dodano eksploracyjną analizę zakresu i ograniczeń MindColors w dokumentacji projektu.
 
 ## 1.0.11 - 2026-12-02
 
