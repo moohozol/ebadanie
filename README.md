@@ -65,7 +65,7 @@ Ustawienia aplikacji znajdują się w `appsettings.json`, `appsettings.Developme
 | Ustawienie | Zastosowanie |
 |---|---|
 | `Database:Provider`, `ConnectionStrings:MindColorsConnection` | W Development: `SqlServer` i osobna baza LocalDB dla Identity. Domyślna konfiguracja poza Development zachowuje dotychczasowe SQLite; na SQL Server ustaw `Database__Provider=SqlServer` i odpowiedni connection string. |
-| `ConnectionStrings:MindColorsReports` | Baza SQL Server raportów Kolorów umysłu; lokalnie osobna `MindColorsReportsLocal` w LocalDB, w Azure może być współdzielona z Identity. Przed kolejnym wdrożeniem zmień dotychczasową nazwę `ReportStorage` na `MindColorsReports` w konfiguracji Azure; aplikacja nie odczytuje już starej nazwy. |
+| `ConnectionStrings:Ebadanie` | Docelowa wspólna nazwa połączenia aplikacji. W tej zmianie odczytuje ją wyłącznie magazyn raportów Kolorów umysłu; Identity nadal korzysta z `ConnectionStrings:MindColorsConnection` i zachowuje dotychczasowy provider oraz bazę. Lokalnie raporty pozostają w osobnej bazie `MindColorsReportsLocal` w LocalDB. Przed wdrożeniem zmień nazwę raportowego ustawienia Azure (`ReportStorage` lub `MindColorsReports`) na `Ebadanie`; nie zmieniaj ustawienia Identity. |
 | `Database:AutoMigrate` | `true` w Development: migracja Identity przy starcie i raportów przy użyciu. Poza Development domyślnie `false`: schemat należy przygotować osobno. Nie włączaj w Azure. |
 | `ReportStorage:EncryptionKey` | Stały, tajny klucz Base64 o długości 32 bajtów, skonfigurowany poza repozytorium. Jego utrata lub zastąpienie uniemożliwia odczyt zapisanych raportów. |
 | `ReportStorage:PublicBaseUrl` | Publiczny bazowy adres HTTPS zakończony `/`, wymagany poza Development do generowania QR; w Development domyślnie bieżący adres aplikacji. |
@@ -104,7 +104,7 @@ Poniższa procedura dotyczy nowej bazy `ebadanie`, współdzielonej przez Identi
    $env:ASPNETCORE_ENVIRONMENT = 'Development'
    $env:Database__Provider = 'SqlServer'
    $env:ConnectionStrings__MindColorsConnection = 'Server=(localdb)\MSSQLLocalDB;Database=MindColorsLocal;Integrated Security=true;TrustServerCertificate=true'
-   $env:ConnectionStrings__MindColorsReports = 'Server=(localdb)\MSSQLLocalDB;Database=MindColorsReportsLocal;Integrated Security=true;TrustServerCertificate=true'
+   $env:ConnectionStrings__Ebadanie = 'Server=(localdb)\MSSQLLocalDB;Database=MindColorsReportsLocal;Integrated Security=true;TrustServerCertificate=true'
    dotnet ef migrations script --configuration Release --context ApplicationIdentityDbContext --idempotent --output "$env:TEMP\ebadanie-identity.sql"
    if ($LASTEXITCODE -ne 0) { throw 'Nie udało się wygenerować migracji Identity.' }
    dotnet ef migrations script --configuration Release --context ReportStorageContext --idempotent --output "$env:TEMP\ebadanie-reports.sql"
@@ -132,12 +132,12 @@ Poniższa procedura dotyczy nowej bazy `ebadanie`, współdzielonej przez Identi
    Database__Provider = SqlServer
    Database__AutoMigrate = false
    ConnectionStrings__MindColorsConnection = Server=tcp:<serwer>.database.windows.net,1433;Database=ebadanie;Authentication=Active Directory Managed Identity;Encrypt=True;TrustServerCertificate=False;
-   ConnectionStrings__MindColorsReports = Server=tcp:<serwer>.database.windows.net,1433;Database=ebadanie;Authentication=Active Directory Managed Identity;Encrypt=True;TrustServerCertificate=False;
+   ConnectionStrings__Ebadanie = Server=tcp:<serwer>.database.windows.net,1433;Database=ebadanie;Authentication=Active Directory Managed Identity;Encrypt=True;TrustServerCertificate=False;
    ReportStorage__EncryptionKey = @Microsoft.KeyVault(SecretUri=https://<vault>.vault.azure.net/secrets/<sekret>/<wersja>)
    ReportStorage__PublicBaseUrl = https://<adres-aplikacji>/
    ```
 
-   Wartości podane jako **App settings** stosują podwójne podkreślenie. Jeśli korzystasz z sekcji Connection strings portalu, użyj nazw `MindColorsConnection` i `MindColorsReports` oraz typu SQLAzure, nie powyższych nazw App settings. W Key Vault reference App Service używa domyślnie system-assigned identity; sprawdź w portalu status rozwiązania referencji bez ujawniania jej wartości. Wydziel środowiska/sloty i klucze.
+   Wartości podane jako **App settings** stosują podwójne podkreślenie. Jeśli korzystasz z sekcji Connection strings portalu, użyj nazw `MindColorsConnection` i `Ebadanie` oraz typu SQLAzure, nie powyższych nazw App settings. Wartość dla Identity pozostaje odrębnym ustawieniem i jej nazwa/provider nie zmieniają się w ramach tej pracy. W Key Vault reference App Service używa domyślnie system-assigned identity; sprawdź w portalu status rozwiązania referencji bez ujawniania jej wartości. Wydziel środowiska/sloty i klucze.
 7. Po wdrożeniu, przed dopuszczeniem użytkowników, sprawdź logowanie i role oraz zapis testowego raportu po zgodzie, odtworzenie kodem i QR po restarcie i błąd braku dostępu; potwierdź, że bez zgody nie powstaje rekord. Zweryfikuj kopie bazy i odtworzenie również z właściwą wersją sekretu. Wygasłe raporty nie są dostępne po roku, lecz fizyczne usunięcie następuje dopiero przy następnym zapisie; kopie wymagają osobnej polityki retencji.
 
 Dokumentacja: [migracje EF Core](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying), [managed identity i Azure SQL](https://learn.microsoft.com/en-us/azure/app-service/tutorial-connect-msi-azure-database), [uwierzytelnianie SqlClient](https://learn.microsoft.com/en-us/sql/connect/ado-net/sql/azure-active-directory-authentication), [referencje Key Vault](https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references).
