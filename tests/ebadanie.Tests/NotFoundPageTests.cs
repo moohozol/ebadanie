@@ -52,6 +52,41 @@ public sealed class NotFoundPageTests
         Assert.True(Attribute.IsDefined(typeof(NotFoundPage), typeof(AllowAnonymousAttribute)));
     }
 
+    [Fact]
+    public async Task ProductionWithoutKeyVaultConfigurationFailsBeforeServingRequests()
+    {
+        var startInfo = new ProcessStartInfo("dotnet")
+        {
+            WorkingDirectory = AppContext.BaseDirectory,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        };
+        startInfo.ArgumentList.Add(typeof(NotFoundPage).Assembly.Location);
+        startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = "Production";
+        startInfo.Environment["DataProtection__KeyVaultKeyUri"] = "";
+        startInfo.Environment["Database__ResetOnStartup"] = "false";
+        startInfo.Environment["Database__AutoMigrate"] = "false";
+        using var process = Process.Start(startInfo)!;
+        var output = process.StandardOutput.ReadToEndAsync();
+        var errors = process.StandardError.ReadToEndAsync();
+        try
+        {
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+            await process.WaitForExitAsync(timeout.Token);
+            Assert.NotEqual(0, process.ExitCode);
+            Assert.Contains("DataProtection:KeyVaultKeyUri", await errors);
+        }
+        finally
+        {
+            if (!process.HasExited)
+                process.Kill(entireProcessTree: true);
+            await process.WaitForExitAsync();
+            await Task.WhenAll(output, errors);
+        }
+    }
+
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
@@ -74,7 +109,7 @@ public sealed class NotFoundPageTests
         startInfo.ArgumentList.Add(typeof(NotFoundPage).Assembly.Location);
         startInfo.ArgumentList.Add("--urls");
         startInfo.ArgumentList.Add($"http://127.0.0.1:{port}");
-        startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = autoMigrate ? "Development" : "Production";
+        startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = "Development";
         startInfo.Environment["Database__Provider"] = "SqlServer";
         startInfo.Environment["Database__AutoMigrate"] = autoMigrate.ToString();
         startInfo.Environment["Database__ResetOnStartup"] = "false";

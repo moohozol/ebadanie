@@ -34,6 +34,7 @@ builder.Host.UseSerilog((context, services, loggerConfiguration) => loggerConfig
     .Enrich.FromLogContext());
 
 // Add services to the container.
+builder.Services.AddApplicationDataProtection(builder.Environment, builder.Configuration);
 builder.Services.AddRazorComponents().AddInteractiveServerComponents().AddHubOptions(options => options.MaximumReceiveMessageSize = 10 * 1024 * 1024);
 builder.Services.AddControllersWithViews();
 builder.Services.AddValidatorsFromAssemblyContaining<ApplicationUserValidator>();
@@ -88,6 +89,9 @@ builder.Services.AddControllers().AddOData(o =>
     o.AddRouteComponents("odata/Identity", oDataBuilder.GetEdmModel()).Count().Filter().OrderBy().Expand().Select().SetMaxTop(null).TimeZone = TimeZoneInfo.Utc;
 });
 await using var app = builder.Build();
+if (!app.Environment.IsDevelopment())
+    ApplicationDataProtection.VerifyReady(app.Services, ApplicationDataProtection.KeyDirectory,
+        ApplicationDataProtection.ParseKeyUri(builder.Configuration["DataProtection:KeyVaultKeyUri"]));
 var forwardingOptions = new ForwardedHeadersOptions()
 {
     ForwardedHeaders = Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedFor | Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedProto

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.6 - 2026-12-02
+
+- Skonfigurowano katalog kluczy Data Protection poza wdrożeniem i ich szyfrowanie osobnym kluczem Azure Key Vault przez systemową managed identity; poza Development brak poprawnej konfiguracji blokuje start.
+- Zaktualizowano `Azure.Identity` do 1.21.0 dla zgodności z biblioteką Key Vault.
+
 ## 1.0.5 - 2026-12-02
 
 - Zastąpiono lokalne logowanie formularzowe logowaniem członków jednej organizacji przez Microsoft Entra ID i odczytem ról aplikacji z tokenu.
