@@ -4,13 +4,12 @@ namespace Ebadanie.Data;
 
 public static class TestDatabaseResetPolicy
 {
-    public const string DevelopmentTarget = "LocalDB:MindColorsLocal+MindColorsReportsLocal";
+    public const string DevelopmentTarget = "LocalDB:EbadanieLocal";
 
     public static IReadOnlyList<string> ResolveTargets(
         string environmentName,
         string databaseProvider,
-        string identityConnection,
-        string reportsConnection,
+        string connectionString,
         string configuredTarget)
     {
         if (!string.Equals(databaseProvider, "SqlServer", StringComparison.OrdinalIgnoreCase))
@@ -18,10 +17,8 @@ public static class TestDatabaseResetPolicy
             throw new InvalidOperationException("Startup reset is supported only for SQL Server targets.");
         }
 
-        var identity = ParseConnection(identityConnection);
-        var reports = ParseConnection(reportsConnection);
-        if (!string.IsNullOrWhiteSpace(identity.AttachDBFilename) ||
-            !string.IsNullOrWhiteSpace(reports.AttachDBFilename))
+        var connection = ParseConnection(connectionString);
+        if (!string.IsNullOrWhiteSpace(connection.AttachDBFilename))
         {
             throw new InvalidOperationException("Startup reset does not support attached database files.");
         }
@@ -29,15 +26,13 @@ public static class TestDatabaseResetPolicy
         if (string.Equals(environmentName, "Development", StringComparison.OrdinalIgnoreCase))
         {
             if (!string.Equals(configuredTarget, DevelopmentTarget, StringComparison.Ordinal) ||
-                !string.Equals(identity.DataSource, @"(localdb)\MSSQLLocalDB", StringComparison.OrdinalIgnoreCase) ||
-                !string.Equals(reports.DataSource, @"(localdb)\MSSQLLocalDB", StringComparison.OrdinalIgnoreCase) ||
-                !string.Equals(identity.InitialCatalog, "MindColorsLocal", StringComparison.OrdinalIgnoreCase) ||
-                !string.Equals(reports.InitialCatalog, "MindColorsReportsLocal", StringComparison.OrdinalIgnoreCase))
+                !string.Equals(connection.DataSource, @"(localdb)\MSSQLLocalDB", StringComparison.OrdinalIgnoreCase) ||
+                !string.Equals(connection.InitialCatalog, "EbadanieLocal", StringComparison.OrdinalIgnoreCase))
             {
-                throw new InvalidOperationException("Development reset is restricted to the two configured LocalDB databases.");
+                throw new InvalidOperationException("Development reset is restricted to the configured LocalDB database.");
             }
 
-            return [identityConnection, reportsConnection];
+            return [connectionString];
         }
 
         if (!string.Equals(environmentName, "Test", StringComparison.OrdinalIgnoreCase))
@@ -45,20 +40,18 @@ public static class TestDatabaseResetPolicy
             throw new InvalidOperationException("Startup reset is allowed only in Development or an explicitly configured Test environment.");
         }
 
-        if (!string.Equals(identity.InitialCatalog, "ebadanie", StringComparison.OrdinalIgnoreCase) ||
-            !string.Equals(reports.InitialCatalog, "ebadanie", StringComparison.OrdinalIgnoreCase) ||
-            !string.Equals(identity.DataSource, reports.DataSource, StringComparison.OrdinalIgnoreCase))
+        if (!string.Equals(connection.InitialCatalog, "ebadanie", StringComparison.OrdinalIgnoreCase))
         {
-            throw new InvalidOperationException("Test reset requires both application contexts to target the same ebadanie database.");
+            throw new InvalidOperationException("Test reset requires the application connection to target the ebadanie database.");
         }
 
-        var expectedTarget = $"{identity.DataSource}|{identity.InitialCatalog}";
+        var expectedTarget = $"{connection.DataSource}|{connection.InitialCatalog}";
         if (!string.Equals(configuredTarget, expectedTarget, StringComparison.OrdinalIgnoreCase))
         {
             throw new InvalidOperationException("Database:ResetTarget must exactly match the configured test server and database.");
         }
 
-        return [identityConnection];
+        return [connectionString];
     }
 
     private static SqlConnectionStringBuilder ParseConnection(string connectionString)
@@ -66,7 +59,7 @@ public static class TestDatabaseResetPolicy
         var builder = new SqlConnectionStringBuilder(connectionString);
         if (string.IsNullOrWhiteSpace(builder.DataSource) || string.IsNullOrWhiteSpace(builder.InitialCatalog))
         {
-            throw new InvalidOperationException("Startup reset requires an explicit SQL Server and database in both connection strings.");
+            throw new InvalidOperationException("Startup reset requires an explicit SQL Server and database in the application connection string.");
         }
 
         return builder;

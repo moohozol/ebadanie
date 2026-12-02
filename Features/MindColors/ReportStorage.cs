@@ -61,8 +61,6 @@ public sealed class MoveReportsToMindColorsSchema : Migration
 {
     protected override void Up(MigrationBuilder migrationBuilder)
     {
-        if (ActiveProvider == "Microsoft.EntityFrameworkCore.Sqlite")
-            return;
         if (ActiveProvider != "Microsoft.EntityFrameworkCore.SqlServer")
             throw new NotSupportedException($"Unsupported database provider: {ActiveProvider}");
 
@@ -72,8 +70,6 @@ public sealed class MoveReportsToMindColorsSchema : Migration
 
     protected override void Down(MigrationBuilder migrationBuilder)
     {
-        if (ActiveProvider == "Microsoft.EntityFrameworkCore.Sqlite")
-            return;
         if (ActiveProvider != "Microsoft.EntityFrameworkCore.SqlServer")
             throw new NotSupportedException($"Unsupported database provider: {ActiveProvider}");
 

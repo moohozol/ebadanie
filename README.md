@@ -25,8 +25,8 @@ Aktualne instrukcje dodatkowe, w tym wdrażanie Azure i konfiguracja poczty, zna
 
 1. Utwórz nowe repozytorium na bazie `ebadanie` (*Use this template* na GitHubie lub klon bez historii poprzednich zmian i podpięcie nowego `origin`).
 2. Zmień nazwę solucji, pliku `.csproj` oraz głównej przestrzeni nazw (`Ebadanie` $\rightarrow$ nazwa nowego projektu). Nazwy w `Features/MindColors` dotyczą odrębnego modułu i zmieniaj je tylko wtedy, gdy zmieniasz nazwę tego modułu.
-3. Zaktualizuj `appsettings.json` (nowa nazwa pliku/bazy SQLite w `ConnectionStrings`, ewentualny typ licencji `QuestPDF:License`) oraz skonfiguruj sekrety (`Smtp__Password`) poza repozytorium.
-4. Jeśli zmieniasz schemat bazy danych na starcie, wygeneruj nową migrację EF Core i usuń lokalny plik testowej bazy `DataBase`.
+3. Zaktualizuj konfigurację wspólnego połączenia SQL Server (`ConnectionStrings:Ebadanie`, ustawiane poza repozytorium) oraz skonfiguruj sekrety (`Smtp__Password`).
+4. Jeśli zmieniasz schemat bazy danych, wygeneruj nową migrację EF Core.
 5. Dodaj pierwszy dedykowany pion funkcjonalny w `Features/[NazwaModulu]/` oraz opisz domenę nowego projektu w tym pliku `README.md` (i opcjonalnie w `.github/copilot-instructions.md`).
 
 ## Architektura
@@ -65,8 +65,7 @@ Ustawienia aplikacji znajdują się w `appsettings.json`, `appsettings.Developme
 
 | Ustawienie | Zastosowanie |
 |---|---|
-| `Database:Provider`, `ConnectionStrings:MindColorsConnection` | Zachowana dotychczasowa konfiguracja bazy Identity i współdzielonego kontekstu aplikacji. W Development używa SQL Server i LocalDB `MindColorsLocal`; domyślnie poza Development pozostaje SQLite. Nie zmieniaj jej w ramach samego refaktoru nazw. |
-| `ConnectionStrings:Ebadanie` | Docelowa wspólna nazwa połączenia aplikacji; obecnie używana przez magazyn raportów. Lokalnie pozostaje osobna baza `MindColorsReportsLocal` w LocalDB. W Azure przed wdrożeniem zmień nazwę raportowego ustawienia (`ReportStorage` lub `MindColorsReports`) na `Ebadanie`; nie zmieniaj ustawienia Identity ani jego bazy/providerów. |
+| `Database:Provider`, `ConnectionStrings:Ebadanie` | Aplikacja używa wyłącznie SQL Server. Identity, dane aplikacji i raporty korzystają ze wspólnego połączenia. W Development jest to baza LocalDB `EbadanieLocal`; pozostałe środowiska muszą skonfigurować własne połączenie. |
 | `Database:AutoMigrate` | `true` w Development: migracja Identity przy starcie, raportów przy użyciu (oraz przy starcie po resecie). Poza Development domyślnie `false`: schemat należy przygotować osobno. Nie włączaj w Azure bez osobnej procedury migracji. |
 | `Database:ResetOnStartup`, `Database:ResetTarget` | W Development dropuje i tworzy od nowa tylko dwie jawnie dozwolone bazy LocalDB; poza Development tylko w `Test`, po jawnym włączeniu i potwierdzeniu dokładnego celu `ebadanie`. Tworzy bazę przez `master`; produkcja odrzuca reset, a inne bazy na serwerze pozostają nietknięte. |
 | `EbadanieStorage:EncryptionKey` | Stały, tajny klucz Base64 o długości 32 bajtów, skonfigurowany poza repozytorium. Jego utrata lub zastąpienie uniemożliwia odczyt zapisanych raportów. |
@@ -81,7 +80,7 @@ Nowe klucze tłumaczeń dodawaj do `LocalizationResource.resx` (angielski), `Loc
 
 ### Lokalne zapisywanie raportów
 
-LocalDB tworzy dwie nowe bazy przy pierwszym użyciu; w Development każdy start aplikacji usuwa z nich wyłącznie tabele Identity, `MindColors.Reports` i historię migracji, po czym odtwarza schemat migracjami. Usuwane są więc lokalne konta i zapisane raporty. Reset nie kasuje pliku SQLite `DataBase`, nie usuwa całych baz ani nie dotyka innych baz. Zmiana providera lub nazw baz bez zmiany bezpiecznej listy powoduje odmowę startu. Istniejąca tabela raportów `dbo.Reports` jest lokalnie automatycznie przenoszona do `MindColors.Reports` przy pierwszym użyciu raportów, ale kolejny reset Development odtworzy jej pusty schemat. Raporty nie są zapisywane bez zgody użytkownika. Jeśli masz już lokalny klucz `ReportStorage:EncryptionKey`, przenieś go bez wyświetlania ani generowania nowej wartości, wykonując poniższy skrypt w PowerShell:
+W Development aplikacja przy każdym starcie usuwa i odtwarza wyłącznie bazę LocalDB `EbadanieLocal`, po czym migruje schemat Identity i raportów. Usuwane są lokalne konta i zapisane raporty. Reset dotyczy jednej jawnie dozwolonej bazy i nie wpływa na inne bazy. Aplikacja nie obsługuje plikowych baz danych. Istniejąca tabela raportów `dbo.Reports` jest przenoszona do `MindColors.Reports` przez migrację; kolejny reset Development odtworzy pusty schemat. Raporty nie są zapisywane bez zgody użytkownika. Jeśli masz już lokalny klucz `ReportStorage:EncryptionKey`, przenieś go bez wyświetlania ani generowania nowej wartości, wykonując poniższy skrypt w PowerShell:
 
 ```powershell
 $secretFile = Join-Path $env:APPDATA 'Microsoft\UserSecrets\ebadanie-local-reports\secrets.json'
@@ -132,7 +131,7 @@ dotnet user-secrets set "EbadanieStorage:EncryptionKey" ([Convert]::ToBase64Stri
 
 User Secrets nie szyfruje danych i służy wyłącznie do lokalnego programowania. Nie uruchamiaj tego polecenia ponownie dla istniejących raportów. Odpowiedzi, wynik i treść rekomendacji są szyfrowane AES-GCM; w bazie przechowywany jest skrót losowego kodu, a nie sam kod. Kod i QR dają dostęp każdemu, kto je posiada. Raport przestaje być dostępny po roku; wygasłe rekordy są usuwane przy kolejnym zapisie, więc fizyczne usunięcie może nastąpić później. Kopie zapasowe również wymagają odrębnej polityki retencji.
 
-Na produkcji skonfiguruj osobną trwałą bazę SQL Server, stabilny klucz zabezpieczony np. odwołaniem do Azure Key Vault, bazowy adres HTTPS i kopie zapasowe. Ogranicz dostęp do bazy, klucza oraz kopii; przed wdrożeniem sprawdź migracje, uprawnienia, odzyskiwanie i koszty. Nie przechowuj SQLite w `/home` na Linux App Service: [Microsoft wskazuje brak obsługi wymaganych blokad](https://learn.microsoft.com/en-us/troubleshoot/azure/app-service/faqs-app-service-linux-new#can-i-use-a-file-based-database-like-sqlite-with-my-linux-web-app). Ta zmiana nie konfiguruje Azure ani nie przenosi istniejących danych Identity.
+W Azure skonfiguruj wspólne połączenie do trwałej bazy SQL Server i stabilny klucz raportów zabezpieczony np. odwołaniem do Azure Key Vault. Ogranicz dostęp do bazy, klucza oraz kopii; przed wdrożeniem sprawdź migracje, uprawnienia, odzyskiwanie i koszty. Ustawienia App Service nie są zmieniane przez workflow wdrożeniowy.
 
 ### Przygotowanie Azure SQL i klucza raportów
 
@@ -144,8 +143,7 @@ Poniższa procedura dotyczy nowej bazy `ebadanie`, współdzielonej przez Identi
    ```powershell
    $env:ASPNETCORE_ENVIRONMENT = 'Development'
    $env:Database__Provider = 'SqlServer'
-   $env:ConnectionStrings__MindColorsConnection = 'Server=(localdb)\MSSQLLocalDB;Database=MindColorsLocal;Integrated Security=true;TrustServerCertificate=true'
-   $env:ConnectionStrings__Ebadanie = 'Server=(localdb)\MSSQLLocalDB;Database=MindColorsReportsLocal;Integrated Security=true;TrustServerCertificate=true'
+   $env:ConnectionStrings__Ebadanie = 'Server=(localdb)\MSSQLLocalDB;Database=EbadanieLocal;Integrated Security=true;TrustServerCertificate=true'
    dotnet ef migrations script --configuration Release --context ApplicationIdentityDbContext --idempotent --output "$env:TEMP\ebadanie-identity.sql"
    if ($LASTEXITCODE -ne 0) { throw 'Nie udało się wygenerować migracji Identity.' }
    dotnet ef migrations script --configuration Release --context ReportStorageContext --idempotent --output "$env:TEMP\ebadanie-reports.sql"
@@ -174,15 +172,14 @@ Poniższa procedura dotyczy nowej bazy `ebadanie`, współdzielonej przez Identi
    Database__Provider = SqlServer
    Database__AutoMigrate = false
    Database__ResetOnStartup = false
-   ConnectionStrings__MindColorsConnection = Server=tcp:<serwer>.database.windows.net,1433;Database=ebadanie;Authentication=Active Directory Managed Identity;Encrypt=True;TrustServerCertificate=False;
    ConnectionStrings__Ebadanie = Server=tcp:<serwer>.database.windows.net,1433;Database=ebadanie;Authentication=Active Directory Managed Identity;Encrypt=True;TrustServerCertificate=False;
    EbadanieStorage__EncryptionKey = @Microsoft.KeyVault(SecretUri=https://<vault>.vault.azure.net/secrets/<sekret>/<wersja>)
    ReportStorage__PublicBaseUrl = https://<adres-aplikacji>/
    ```
 
-   Wartości podane jako **App settings** stosują podwójne podkreślenie. Jeśli korzystasz z sekcji Connection strings portalu, użyj nazw `MindColorsConnection` i `Ebadanie` oraz typu SQLAzure, nie powyższych nazw App settings. Wartości dla Identity i raportów muszą wskazywać ten sam serwer i bazę `ebadanie`. `Database__ResetOnStartup` ma pozostać `false` (lub być pominięte) w produkcji. Przy wdrożeniu zmień wyłącznie nazwę aplikacyjnego ustawienia klucza z `ReportStorage__EncryptionKey` na `EbadanieStorage__EncryptionKey`, zachowując dokładnie tę samą referencję Key Vault i wartość sekretu; nie generuj ani nie rotuj klucza. Azure nie zostało zmienione przez tę zmianę kodu. W Key Vault reference App Service używa domyślnie system-assigned identity; sprawdź w portalu status rozwiązania referencji bez ujawniania jej wartości. Wydziel środowiska/sloty i klucze.
+   Wartości podane jako **App settings** stosują podwójne podkreślenie. Jeśli korzystasz z sekcji Connection strings portalu, użyj nazwy `Ebadanie` i typu SQLAzure. Identity, dane aplikacji i raporty korzystają z tego samego serwera i bazy. `Database__ResetOnStartup` ma pozostać `false` (lub być pominięte) w produkcji. Przy wdrożeniu zmień wyłącznie nazwę aplikacyjnego ustawienia klucza z `ReportStorage__EncryptionKey` na `EbadanieStorage__EncryptionKey`, zachowując dokładnie tę samą referencję Key Vault i wartość sekretu; nie generuj ani nie rotuj klucza. Workflow wdrożeniowy nie zmienia konfiguracji Azure. W Key Vault reference App Service używa domyślnie system-assigned identity; sprawdź w portalu status rozwiązania referencji bez ujawniania jej wartości. Wydziel środowiska/sloty i klucze.
 
-   **Wyłącznie dla odrębnej, izolowanej bazy testowej** (nie dla produkcyjnej bazy `ebadanie`) reset zdalny wymaga jawnego `ASPNETCORE_ENVIRONMENT=Test`, `Database__ResetOnStartup=true` oraz `Database__ResetTarget` równego `Data Source|Initial Catalog` obu connection strings, np. `tcp:<serwer-testowy>.database.windows.net,1433|ebadanie`. Oba connection strings muszą wskazywać ten sam serwer i bazę, a baza nie może zawierać danych produkcyjnych ani cudzych tabel wymagających zachowania. Reset usuwa wymienione tabele aplikacji i historię migracji; nie usuwa bazy ani nie dotyka innych baz na serwerze. **Konflikt uprawnień:** obecne minimalne granty DML nie wystarczą. Reset i odtworzenie schematu wymagają DDL; tożsamość aplikacji w środowisku testowym musiałaby mieć `db_owner` (lub równoważne prawa DDL) ograniczone do tej testowej bazy. Użyj odrębnej tożsamości testowej i odbierz jej te prawa przed jakimkolwiek użyciem produkcyjnym. Jeśli tożsamość lub baza nie są odrębne i izolowane, nie włączaj resetu. Produkcja odrzuca tę opcję nawet przy przypadkowo włączonej fladze. Nie przyznano uprawnień ani nie zmieniono Azure; przed włączeniem zdalnego resetu trzeba potwierdzić izolację bazy i tożsamości.
+   **Wyłącznie dla odrębnej, izolowanej bazy testowej** zdalny reset wymaga jawnego `ASPNETCORE_ENVIRONMENT=Test`, `Database__ResetOnStartup=true` oraz `Database__ResetTarget` równego `Data Source|Initial Catalog` wspólnego connection string, np. `tcp:<serwer-testowy>.database.windows.net,1433|ebadanie`. Reset usuwa i odtwarza całą bazę, wraz z kontami, rolami i raportami; nie dotyka innych baz na serwerze. Tożsamość testowa musi łączyć się z `master` i mieć rolę `dbmanager`; oba konteksty aplikacji muszą korzystać z tej samej tożsamości, która utworzy bazę. Przed włączeniem sprawdź izolację, domyślny tier/pulę/redundancję, TDE i koszt oraz zatrzymaj inne instancje aplikacji. Produkcja odrzuca reset.
 7. Po wdrożeniu, przed dopuszczeniem użytkowników, sprawdź logowanie i role oraz zapis testowego raportu po zgodzie, odtworzenie kodem i QR po restarcie i błąd braku dostępu; potwierdź, że bez zgody nie powstaje rekord. Zweryfikuj kopie bazy i odtworzenie również z właściwą wersją sekretu. Wygasłe raporty nie są dostępne po roku, lecz fizyczne usunięcie następuje dopiero przy następnym zapisie; kopie wymagają osobnej polityki retencji.
 
 Dokumentacja: [migracje EF Core](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying), [managed identity i Azure SQL](https://learn.microsoft.com/en-us/azure/app-service/tutorial-connect-msi-azure-database), [uwierzytelnianie SqlClient](https://learn.microsoft.com/en-us/sql/connect/ado-net/sql/azure-active-directory-authentication), [referencje Key Vault](https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references).
@@ -222,7 +219,7 @@ Poniższa tabela obejmuje bezpośrednie zależności z `ebadanie.csproj`.
 | `MailKit` | `5.0.0` | SMTP z STARTTLS i OAuth2; korzysta z MimeKit.Core. | [MIT](https://github.com/jstedfast/MailKit/blob/master/LICENSE) |
 | `Radzen.Blazor` | `*` (`13.3.0`) | Komponenty interfejsu i lokalizacja kontrolek Radzen. | [MIT](https://opensource.org/license/mit) |
 | `DocumentFormat.OpenXml` | `2.20.0` | Tworzenie eksportów Excel w `ExportController`. | [MIT](https://opensource.org/license/mit) |
-| `Microsoft.EntityFrameworkCore`, `Microsoft.EntityFrameworkCore.Sqlite`, `Microsoft.EntityFrameworkCore.SqlServer`, `Microsoft.EntityFrameworkCore.Design` | `11.*-*` (`11.0.0`) | ORM, SQLite, SQL Server i narzędzia projektowe/migracje. | [MIT](https://opensource.org/license/mit) |
+| `Microsoft.EntityFrameworkCore`, `Microsoft.EntityFrameworkCore.SqlServer`, `Microsoft.EntityFrameworkCore.Design` | `11.*-*` (`11.0.0`) | ORM, SQL Server i narzędzia projektowe/migracje. | [MIT](https://opensource.org/license/mit) |
 | `QRCoder` | `1.7.0` | Lokalne generowanie kodów QR. | [MIT](https://github.com/codebude/QRCoder/blob/master/LICENSE.txt) |
 | `Microsoft.AspNetCore.Identity.EntityFrameworkCore`, `Microsoft.AspNetCore.HeaderPropagation` | `11.*-*` (`11.0.0`) | Tożsamość użytkowników i przekazywanie nagłówka cookie. | [MIT](https://opensource.org/license/mit) |
 | `Microsoft.AspNetCore.OData` | `9.*-*` (`9.5.0`) | Endpointy OData dla użytkowników i ról. | [MIT](https://opensource.org/license/mit) |

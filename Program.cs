@@ -55,26 +55,19 @@ builder.Services.Configure<Ebadanie.Features.MindColors.SurveySettings>(
 builder.Services.AddScoped<Ebadanie.Features.MindColors.SurveyDefinitionProvider>();
 builder.Services.AddScoped<Ebadanie.Features.MindColors.SurveyFlowState>();
 builder.Services.AddSingleton(TimeProvider.System);
-builder.Services.AddDbContextFactory<ReportStorageContext>(options =>
+var databaseProvider = builder.Configuration["Database:Provider"] ?? "SqlServer";
+if (databaseProvider is not "SqlServer")
 {
-    var connection = builder.Configuration.GetConnectionString("Ebadanie")
-        ?? throw new InvalidOperationException("The Ebadanie connection string must be configured.");
-    options.UseSqlServer(connection);
-});
+    throw new InvalidOperationException("Database:Provider must be SqlServer.");
+}
+var databaseConnection = builder.Configuration.GetConnectionString("Ebadanie")
+    ?? throw new InvalidOperationException("The Ebadanie connection string must be configured.");
+builder.Services.AddDbContextFactory<ReportStorageContext>(options =>
+    options.UseSqlServer(databaseConnection));
 builder.Services.AddScoped<ReportStorage>();
 builder.Services.AddScoped<Ebadanie.EbadanieService>();
-var databaseProvider = builder.Configuration["Database:Provider"] ?? "Sqlite";
-if (databaseProvider is not ("SqlServer" or "Sqlite"))
-{
-    throw new InvalidOperationException("Database:Provider must be SqlServer or Sqlite.");
-}
-void ConfigureApplicationDatabase(DbContextOptionsBuilder options)
-{
-    if (databaseProvider == "SqlServer")
-        options.UseSqlServer(builder.Configuration.GetConnectionString("MindColorsConnection"));
-    else
-        options.UseSqlite(builder.Configuration.GetConnectionString("MindColorsConnection"));
-}
+void ConfigureApplicationDatabase(DbContextOptionsBuilder options) =>
+    options.UseSqlServer(databaseConnection);
 builder.Services.AddDbContext<Ebadanie.Data.EbadanieContext>(ConfigureApplicationDatabase);
 builder.Services.AddHttpClient("Ebadanie").ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { UseCookies = false }).AddHeaderPropagation(o => o.Headers.Add("Cookie"));
 builder.Services.AddHeaderPropagation(o => o.Headers.Add("Cookie"));

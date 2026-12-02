@@ -5,13 +5,9 @@ namespace Ebadanie.Tests;
 
 public sealed class TestDatabaseResetPolicyTests
 {
-    private const string IdentityLocalDb =
-        @"Server=(localdb)\MSSQLLocalDB;Database=MindColorsLocal;Integrated Security=true;TrustServerCertificate=true";
-    private const string ReportsLocalDb =
-        @"Server=(localdb)\MSSQLLocalDB;Database=MindColorsReportsLocal;Integrated Security=true;TrustServerCertificate=true";
-    private const string IdentityTestDb =
-        "Server=tcp:test-sql.database.windows.net,1433;Database=ebadanie;Authentication=Active Directory Managed Identity;Encrypt=True;TrustServerCertificate=False";
-    private const string ReportsTestDb =
+    private const string LocalDbConnection =
+        @"Server=(localdb)\MSSQLLocalDB;Database=EbadanieLocal;Integrated Security=true;TrustServerCertificate=true";
+    private const string TestDbConnection =
         "Server=tcp:test-sql.database.windows.net,1433;Database=ebadanie;Authentication=Active Directory Managed Identity;Encrypt=True;TrustServerCertificate=False";
 
     [Fact]
@@ -20,11 +16,10 @@ public sealed class TestDatabaseResetPolicyTests
         var targets = TestDatabaseResetPolicy.ResolveTargets(
             "Development",
             "SqlServer",
-            IdentityLocalDb,
-            ReportsLocalDb,
+            LocalDbConnection,
             TestDatabaseResetPolicy.DevelopmentTarget);
 
-        Assert.Equal([IdentityLocalDb, ReportsLocalDb], targets);
+        Assert.Equal([LocalDbConnection], targets);
     }
 
     [Fact]
@@ -33,12 +28,11 @@ public sealed class TestDatabaseResetPolicyTests
         var targets = TestDatabaseResetPolicy.ResolveTargets(
             "Test",
             "SqlServer",
-            IdentityTestDb,
-            ReportsTestDb,
+            TestDbConnection,
             "tcp:test-sql.database.windows.net,1433|ebadanie");
 
         Assert.Single(targets);
-        Assert.Equal(IdentityTestDb, targets[0]);
+        Assert.Equal(TestDbConnection, targets[0]);
     }
 
     [Theory]
@@ -49,34 +43,19 @@ public sealed class TestDatabaseResetPolicyTests
         Assert.Throws<InvalidOperationException>(() => TestDatabaseResetPolicy.ResolveTargets(
             environment,
             "SqlServer",
-            IdentityTestDb,
-            ReportsTestDb,
+            TestDbConnection,
             "tcp:test-sql.database.windows.net,1433|ebadanie"));
     }
 
     [Fact]
     public void TestResetRejectsAConnectionToAnotherDatabase()
     {
-        var otherDatabase = IdentityTestDb.Replace("Database=ebadanie", "Database=shared", StringComparison.Ordinal);
+        var otherDatabase = TestDbConnection.Replace("Database=ebadanie", "Database=shared", StringComparison.Ordinal);
 
         Assert.Throws<InvalidOperationException>(() => TestDatabaseResetPolicy.ResolveTargets(
             "Test",
             "SqlServer",
             otherDatabase,
-            ReportsTestDb,
-            "tcp:test-sql.database.windows.net,1433|ebadanie"));
-    }
-
-    [Fact]
-    public void TestResetRejectsASecondServerForTheReportsConnection()
-    {
-        var otherServer = ReportsTestDb.Replace("test-sql", "other-sql", StringComparison.Ordinal);
-
-        Assert.Throws<InvalidOperationException>(() => TestDatabaseResetPolicy.ResolveTargets(
-            "Test",
-            "SqlServer",
-            IdentityTestDb,
-            otherServer,
             "tcp:test-sql.database.windows.net,1433|ebadanie"));
     }
 
@@ -86,8 +65,7 @@ public sealed class TestDatabaseResetPolicyTests
         Assert.Throws<InvalidOperationException>(() => TestDatabaseResetPolicy.ResolveTargets(
             "Test",
             "SqlServer",
-            IdentityTestDb,
-            ReportsTestDb,
+            TestDbConnection,
             "other-sql.database.windows.net|ebadanie"));
     }
 
@@ -96,9 +74,8 @@ public sealed class TestDatabaseResetPolicyTests
     {
         Assert.Throws<InvalidOperationException>(() => TestDatabaseResetPolicy.ResolveTargets(
             "Development",
-            "Sqlite",
-            IdentityLocalDb,
-            ReportsLocalDb,
+            "PostgreSql",
+            LocalDbConnection,
             TestDatabaseResetPolicy.DevelopmentTarget));
     }
 }

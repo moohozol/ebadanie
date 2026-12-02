@@ -32,7 +32,6 @@
   <data name="SidebarAbout" xml:space="preserve"><value>Познайоммося</value></data>
   <data name="SidebarAboutPage" xml:space="preserve"><value>Люди та улюбленці</value></data>
   <data name="ContactTitle" xml:space="preserve"><value>Контакт</value></data>
-  <data name="ContactLead" xml:space="preserve"><value>Маєте запитання? Напишіть нам.</value></data>
   <data name="ContactPhoneLead" xml:space="preserve"><value>Бажаєте поговорити? Зателефонуйте за номером:</value></data>
   <data name="ContactFormTitle" xml:space="preserve"><value>Напишіть нам</value></data>
   <data name="ContactPrivacyWarning" xml:space="preserve"><value>Не надсилайте через цю форму конфіденційну інформацію чи дані про здоров’я.</value></data>

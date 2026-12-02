@@ -32,7 +32,6 @@
   <data name="SidebarAbout" xml:space="preserve"><value>Meet the team</value></data>
   <data name="SidebarAboutPage" xml:space="preserve"><value>People and pets</value></data>
   <data name="ContactTitle" xml:space="preserve"><value>Contact</value></data>
-  <data name="ContactLead" xml:space="preserve"><value>Have a question? Write to us.</value></data>
   <data name="ContactPhoneLead" xml:space="preserve"><value>Prefer to talk? Call us on:</value></data>
   <data name="ContactFormTitle" xml:space="preserve"><value>Write to us</value></data>
   <data name="ContactPrivacyWarning" xml:space="preserve"><value>Please do not send confidential information or health information through this form.</value></data>

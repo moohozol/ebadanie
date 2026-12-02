@@ -11,12 +11,11 @@ namespace Ebadanie.Data.Migrations
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            var sqlServer = ActiveProvider == "Microsoft.EntityFrameworkCore.SqlServer";
             migrationBuilder.CreateTable(
                 name: "AspNetRoles",
                 columns: table => new
                 {
-                    Id = table.Column<string>(maxLength: sqlServer ? 128 : null, nullable: false),
+                    Id = table.Column<string>(maxLength: 128, nullable: false),
                     ConcurrencyStamp = table.Column<string>(nullable: true),
                     Name = table.Column<string>(maxLength: 256, nullable: true),
                     NormalizedName = table.Column<string>(maxLength: 256, nullable: true),
@@ -30,7 +29,7 @@ namespace Ebadanie.Data.Migrations
                 name: "AspNetUsers",
                 columns: table => new
                 {
-                    Id = table.Column<string>(maxLength: sqlServer ? 128 : null, nullable: false),
+                    Id = table.Column<string>(maxLength: 128, nullable: false),
                     AccessFailedCount = table.Column<int>(nullable: false),
                     ConcurrencyStamp = table.Column<string>(nullable: true),
                     Email = table.Column<string>(maxLength: 256, nullable: true),
@@ -55,9 +54,9 @@ namespace Ebadanie.Data.Migrations
                 name: "AspNetUserTokens",
                 columns: table => new
                 {
-                    UserId = table.Column<string>(maxLength: sqlServer ? 128 : null, nullable: false),
-                    LoginProvider = table.Column<string>(maxLength: sqlServer ? 128 : null, nullable: false),
-                    Name = table.Column<string>(maxLength: sqlServer ? 128 : null, nullable: false),
+                    UserId = table.Column<string>(maxLength: 128, nullable: false),
+                    LoginProvider = table.Column<string>(maxLength: 128, nullable: false),
+                    Name = table.Column<string>(maxLength: 128, nullable: false),
                     Value = table.Column<string>(nullable: true)
                 },
                 constraints: table =>
@@ -76,11 +75,10 @@ namespace Ebadanie.Data.Migrations
                 columns: table => new
                 {
                     Id = table.Column<int>(nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     ClaimType = table.Column<string>(nullable: true),
                     ClaimValue = table.Column<string>(nullable: true),
-                    RoleId = table.Column<string>(maxLength: sqlServer ? 128 : null, nullable: false)
+                    RoleId = table.Column<string>(maxLength: 128, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -98,11 +96,10 @@ namespace Ebadanie.Data.Migrations
                 columns: table => new
                 {
                     Id = table.Column<int>(nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     ClaimType = table.Column<string>(nullable: true),
                     ClaimValue = table.Column<string>(nullable: true),
-                    UserId = table.Column<string>(maxLength: sqlServer ? 128 : null, nullable: false)
+                    UserId = table.Column<string>(maxLength: 128, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -119,10 +116,10 @@ namespace Ebadanie.Data.Migrations
                 name: "AspNetUserLogins",
                 columns: table => new
                 {
-                    LoginProvider = table.Column<string>(maxLength: sqlServer ? 128 : null, nullable: false),
-                    ProviderKey = table.Column<string>(maxLength: sqlServer ? 128 : null, nullable: false),
+                    LoginProvider = table.Column<string>(maxLength: 128, nullable: false),
+                    ProviderKey = table.Column<string>(maxLength: 128, nullable: false),
                     ProviderDisplayName = table.Column<string>(nullable: true),
-                    UserId = table.Column<string>(maxLength: sqlServer ? 128 : null, nullable: false)
+                    UserId = table.Column<string>(maxLength: 128, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -139,8 +136,8 @@ namespace Ebadanie.Data.Migrations
                 name: "AspNetUserRoles",
                 columns: table => new
                 {
-                    UserId = table.Column<string>(maxLength: sqlServer ? 128 : null, nullable: false),
-                    RoleId = table.Column<string>(maxLength: sqlServer ? 128 : null, nullable: false)
+                    UserId = table.Column<string>(maxLength: 128, nullable: false),
+                    RoleId = table.Column<string>(maxLength: 128, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -164,7 +161,7 @@ namespace Ebadanie.Data.Migrations
                 table: "AspNetRoles",
                 column: "NormalizedName",
                 unique: true,
-                filter: sqlServer ? "[NormalizedName] IS NOT NULL" : null);
+                filter: "[NormalizedName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",
@@ -196,7 +193,7 @@ namespace Ebadanie.Data.Migrations
                 table: "AspNetUsers",
                 column: "NormalizedUserName",
                 unique: true,
-                filter: sqlServer ? "[NormalizedUserName] IS NOT NULL" : null);
+                filter: "[NormalizedUserName] IS NOT NULL");
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)

@@ -31,7 +31,7 @@ public sealed class ContactPageTests
                 (await renderer.RenderComponentAsync<ContactPage>()).ToHtmlString()));
 
             Assert.Contains(title, html);
-            Assert.Contains(lead, html);
+            Assert.DoesNotContain(lead, html);
             Assert.Contains(phoneLead, html);
             Assert.DoesNotContain("mailto:", html);
             Assert.Matches("(?s)<header class=\"app-page-hero contact-hero\"[^>]*>.*<form method=\"post\" action=\"contact/send\"[^>]*>.*</form>.*src=\"images/contact-hero.png\".*tel:\\+480577120900.*</header>", html);

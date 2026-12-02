@@ -22,15 +22,12 @@ public sealed class ApplicationDatabaseStartupService(
 
         if (reset)
         {
-            var identityConnection = configuration.GetConnectionString("MindColorsConnection")
-                ?? throw new InvalidOperationException("The Identity connection string must be configured.");
-            var reportsConnection = configuration.GetConnectionString("Ebadanie")
+            var connection = configuration.GetConnectionString("Ebadanie")
                 ?? throw new InvalidOperationException("The Ebadanie connection string must be configured.");
             var targets = TestDatabaseResetPolicy.ResolveTargets(
                 environment.EnvironmentName,
-                configuration["Database:Provider"] ?? "Sqlite",
-                identityConnection,
-                reportsConnection,
+                configuration["Database:Provider"] ?? "SqlServer",
+                connection,
                 configuration["Database:ResetTarget"] ?? "");
 
             foreach (var target in targets)

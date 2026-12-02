@@ -1,7 +1,6 @@
-using System.Text;
 using System.Security.Cryptography;
+using System.Text;
 using Microsoft.Data.SqlClient;
-using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
@@ -20,49 +19,46 @@ public sealed class ReportStorageTests
     }
 
     [Fact]
-    public async Task ExistingSqliteReportSurvivesSchemaMigration()
+    public async Task ExistingReportSurvivesSchemaMigration()
     {
-        await using var connection = new SqliteConnection("Data Source=:memory:");
-        await connection.OpenAsync();
-        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
-            .UseSqlite(connection).Options);
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var factory = CreateFactory(database);
         await using (var db = factory.CreateDbContext())
         {
             await db.GetService<IMigrator>().MigrateAsync("20261201000000_CreateReportStorage");
         }
 
-        var storage = CreateStorage(factory, TimeProvider.System);
-        var code = await storage.SaveAsync(CreateSnapshot());
+        var reportId = Guid.NewGuid();
+        var accessHash = new string('A', 64);
+        var expiryTicks = DateTimeOffset.UtcNow.AddYears(1).UtcTicks;
+        byte[] payload = [1, 2, 3];
+        await database.ExecuteAsync(
+            "INSERT INTO dbo.Reports (Id, AccessHash, ExpiresTicks, Payload) VALUES (@id, @accessHash, @expiresTicks, @payload);",
+            new SqlParameter("@id", reportId),
+            new SqlParameter("@accessHash", accessHash),
+            new SqlParameter("@expiresTicks", expiryTicks),
+            new SqlParameter("@payload", payload));
         await MigrateAsync(factory);
-        var restored = await storage.LoadAsync(code);
 
-        Assert.NotNull(restored);
-        Assert.Equal("private trait", restored.Answers[0].RankedTraitIds[0]);
         await using var migrated = factory.CreateDbContext();
+        var preserved = await migrated.Reports.SingleAsync(report => report.Id == reportId);
+        Assert.Equal(accessHash, preserved.AccessHash);
+        Assert.Equal(expiryTicks, preserved.ExpiresTicks);
+        Assert.Equal(payload, preserved.Payload);
         Assert.Contains("20261201180000_MoveReportsToMindColorsSchema", await migrated.Database.GetAppliedMigrationsAsync());
     }
 
     [Fact]
     public async Task LegacyDefaultSchemaReportsTableBlocksInitialMigrationUntilRemoved()
     {
-        await using var connection = new SqliteConnection("Data Source=:memory:");
-        await connection.OpenAsync();
-        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
-            .UseSqlite(connection).Options);
-        await using (var db = factory.CreateDbContext())
-        {
-            await db.Database.ExecuteSqlRawAsync("CREATE TABLE Reports (Id TEXT NOT NULL)");
-        }
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var factory = CreateFactory(database);
+        await database.ExecuteAsync("CREATE TABLE dbo.Reports (Id uniqueidentifier NOT NULL);");
 
-        var migrationError = await Assert.ThrowsAsync<SqliteException>(() => MigrateAsync(factory));
-        Assert.Contains("already exists", migrationError.Message, StringComparison.OrdinalIgnoreCase);
+        var migrationError = await Assert.ThrowsAsync<SqlException>(() => MigrateAsync(factory));
         Assert.Contains("Reports", migrationError.Message, StringComparison.Ordinal);
 
-        await using (var db = factory.CreateDbContext())
-        {
-            await db.Database.ExecuteSqlRawAsync("DROP TABLE IF EXISTS Reports");
-        }
-
+        await database.ExecuteAsync("DROP TABLE IF EXISTS dbo.Reports;");
         await MigrateAsync(factory);
         await using var migrated = factory.CreateDbContext();
         Assert.Contains("20261201000000_CreateReportStorage", await migrated.Database.GetAppliedMigrationsAsync());
@@ -85,10 +81,8 @@ public sealed class ReportStorageTests
     [Fact]
     public async Task SavesEncryptedSnapshotAndRestoresItWithOnlyTheCorrectCode()
     {
-        await using var connection = new SqliteConnection("Data Source=:memory:");
-        await connection.OpenAsync();
-        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
-            .UseSqlite(connection).Options);
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var factory = CreateFactory(database);
         await MigrateAsync(factory);
         var clock = new TestClock(new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero));
         var storage = CreateStorage(factory, clock);
@@ -115,10 +109,8 @@ public sealed class ReportStorageTests
     [Fact]
     public async Task ExistingEncryptedReportLoadsWithRenamedEncryptionSetting()
     {
-        await using var connection = new SqliteConnection("Data Source=:memory:");
-        await connection.OpenAsync();
-        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
-            .UseSqlite(connection).Options);
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var factory = CreateFactory(database);
         await MigrateAsync(factory);
         var clock = new TestClock(new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero));
 
@@ -135,10 +127,8 @@ public sealed class ReportStorageTests
     [Fact]
     public async Task IncorrectEncryptionKeyCannotDecryptExistingReport()
     {
-        await using var connection = new SqliteConnection("Data Source=:memory:");
-        await connection.OpenAsync();
-        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
-            .UseSqlite(connection).Options);
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var factory = CreateFactory(database);
         await MigrateAsync(factory);
         var clock = new TestClock(new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero));
         var storage = CreateStorage(factory, clock);
@@ -152,10 +142,8 @@ public sealed class ReportStorageTests
     [Fact]
     public async Task LegacyEncryptionSettingRemainsSupportedDuringConfigurationMigration()
     {
-        await using var connection = new SqliteConnection("Data Source=:memory:");
-        await connection.OpenAsync();
-        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
-            .UseSqlite(connection).Options);
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var factory = CreateFactory(database);
         await MigrateAsync(factory);
         var storage = CreateStorage(factory, TimeProvider.System, keyName: "ReportStorage:EncryptionKey");
 
@@ -169,10 +157,8 @@ public sealed class ReportStorageTests
     [Fact]
     public async Task MissingEncryptionKeyFailsBeforeDatabaseAccess()
     {
-        await using var connection = new SqliteConnection("Data Source=:memory:");
-        await connection.OpenAsync();
-        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
-            .UseSqlite(connection).Options);
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var factory = CreateFactory(database);
         var storage = CreateStorage(factory, TimeProvider.System, keyName: null);
 
         await Assert.ThrowsAsync<InvalidOperationException>(() => storage.LoadAsync(new string('A', 43)));
@@ -183,10 +169,8 @@ public sealed class ReportStorageTests
     [InlineData("AQID")]
     public async Task InvalidEncryptionKeyFailsBeforeDatabaseAccess(string key)
     {
-        await using var connection = new SqliteConnection("Data Source=:memory:");
-        await connection.OpenAsync();
-        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
-            .UseSqlite(connection).Options);
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var factory = CreateFactory(database);
         var storage = CreateStorage(factory, TimeProvider.System, keyValue: key);
 
         await Assert.ThrowsAsync<InvalidOperationException>(() => storage.LoadAsync(new string('A', 43)));
@@ -195,10 +179,8 @@ public sealed class ReportStorageTests
     [Fact]
     public async Task ConflictingEncryptionKeySettingsAreRejected()
     {
-        await using var connection = new SqliteConnection("Data Source=:memory:");
-        await connection.OpenAsync();
-        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
-            .UseSqlite(connection).Options);
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var factory = CreateFactory(database);
         var storage = CreateStorage(
             factory,
             TimeProvider.System,
@@ -210,10 +192,8 @@ public sealed class ReportStorageTests
     [Fact]
     public async Task ExpiredReportsCannotBeLoadedAndAreDeletedOnTheNextSave()
     {
-        await using var connection = new SqliteConnection("Data Source=:memory:");
-        await connection.OpenAsync();
-        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
-            .UseSqlite(connection).Options);
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var factory = CreateFactory(database);
         await MigrateAsync(factory);
         var clock = new TestClock(new DateTimeOffset(2024, 2, 29, 12, 0, 0, TimeSpan.Zero));
         var storage = CreateStorage(factory, clock);
@@ -230,10 +210,8 @@ public sealed class ReportStorageTests
     [Fact]
     public async Task SwappingEncryptedPayloadsBetweenCodesIsRejected()
     {
-        await using var connection = new SqliteConnection("Data Source=:memory:");
-        await connection.OpenAsync();
-        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
-            .UseSqlite(connection).Options);
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var factory = CreateFactory(database);
         await MigrateAsync(factory);
         var storage = CreateStorage(factory, TimeProvider.System);
         var firstCode = await storage.SaveAsync(CreateSnapshot());
@@ -256,10 +234,8 @@ public sealed class ReportStorageTests
     [InlineData(true)]
     public async Task AutomaticMigrationRequiresExplicitOptIn(bool autoMigrate)
     {
-        await using var connection = new SqliteConnection("Data Source=:memory:");
-        await connection.OpenAsync();
-        var factory = new TestContextFactory(new DbContextOptionsBuilder<ReportStorageContext>()
-            .UseSqlite(connection).Options);
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var factory = CreateFactory(database);
         var storage = CreateStorage(factory, TimeProvider.System, autoMigrate);
 
         if (autoMigrate)
@@ -269,13 +245,16 @@ public sealed class ReportStorageTests
         }
         else
         {
-            await Assert.ThrowsAsync<SqliteException>(() => storage.SaveAsync(CreateSnapshot()));
-            await Assert.ThrowsAsync<SqliteException>(() => storage.LoadAsync(new string('A', 43)));
-            await using var command = connection.CreateCommand();
-            command.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name IN ('Reports', '__EFMigrationsHistory')";
-            Assert.Equal(0L, (long)(await command.ExecuteScalarAsync())!);
+            await Assert.ThrowsAsync<SqlException>(() => storage.SaveAsync(CreateSnapshot()));
+            await Assert.ThrowsAsync<SqlException>(() => storage.LoadAsync(new string('A', 43)));
+            Assert.False(await database.TableExistsAsync("dbo", "__EFMigrationsHistory"));
+            Assert.False(await database.TableExistsAsync("MindColors", "Reports"));
         }
     }
+
+    private static TestContextFactory CreateFactory(SqlServerTestDatabase database) =>
+        new(new DbContextOptionsBuilder<ReportStorageContext>()
+            .UseSqlServer(database.ConnectionString).Options);
 
     private static async Task MigrateAsync(IDbContextFactory<ReportStorageContext> factory)
     {

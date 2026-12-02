@@ -16,8 +16,7 @@ namespace Ebadanie.Data.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
             modelBuilder
-                 .HasAnnotation("ProductVersion", "3.0.0")
-                 .HasAnnotation("Sqlite:Autoincrement", true);
+                 .HasAnnotation("ProductVersion", "3.0.0");
 
             modelBuilder.Entity("Ebadanie.Models.ApplicationRole", b =>
                 {

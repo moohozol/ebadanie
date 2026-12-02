@@ -57,12 +57,12 @@ public sealed class NotFoundPageTests
     [InlineData(false)]
     public async Task UnknownRouteReturnsLocalized404AndHomeIsAccessibleAnonymously(bool autoMigrate)
     {
+        await using var database = await SqlServerTestDatabase.CreateAsync();
         var listener = new TcpListener(IPAddress.Loopback, 0);
         listener.Start();
         var port = ((IPEndPoint)listener.LocalEndpoint).Port;
         listener.Stop();
 
-        var database = Path.Combine(Path.GetTempPath(), $"mindcolors-404-{Guid.NewGuid():N}.db");
         var startInfo = new ProcessStartInfo("dotnet")
         {
             WorkingDirectory = AppContext.BaseDirectory,
@@ -75,10 +75,10 @@ public sealed class NotFoundPageTests
         startInfo.ArgumentList.Add("--urls");
         startInfo.ArgumentList.Add($"http://127.0.0.1:{port}");
         startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = autoMigrate ? "Development" : "Production";
-        startInfo.Environment["Database__Provider"] = "Sqlite";
+        startInfo.Environment["Database__Provider"] = "SqlServer";
         startInfo.Environment["Database__AutoMigrate"] = autoMigrate.ToString();
         startInfo.Environment["Database__ResetOnStartup"] = "false";
-        startInfo.Environment["ConnectionStrings__MindColorsConnection"] = $"Data Source={database}";
+        startInfo.Environment["ConnectionStrings__Ebadanie"] = database.ConnectionString;
 
         using var server = Process.Start(startInfo)!;
         var output = server.StandardOutput.ReadToEndAsync();
@@ -106,7 +106,7 @@ public sealed class NotFoundPageTests
                 }
             }
 
-            Assert.Equal(autoMigrate, File.Exists(database));
+            Assert.Equal(autoMigrate, await database.TableExistsAsync("dbo", "AspNetUsers"));
             using var request = new HttpRequestMessage(HttpMethod.Get, "/missing-page?example=1");
             request.Headers.AcceptLanguage.ParseAdd("en");
             using var response = await client.SendAsync(request, timeout.Token);
@@ -147,9 +147,6 @@ public sealed class NotFoundPageTests
                 server.Kill(entireProcessTree: true);
             await server.WaitForExitAsync();
             await Task.WhenAll(output, errors);
-            File.Delete(database);
-            File.Delete(database + "-shm");
-            File.Delete(database + "-wal");
         }
     }
 }
