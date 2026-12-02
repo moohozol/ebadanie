@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4 - 2026-12-02
+
+- Skrócono etykietę developerskiego przycisku potwierdzania zestawów.
+
 ## 1.0.3 - 2026-12-02
 
 - Dodano developerskie generowanie losowych odpowiedzi i przejście do raportu.

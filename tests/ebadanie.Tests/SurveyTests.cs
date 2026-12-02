@@ -494,10 +494,12 @@ public sealed class SurveyTests
         Assert.Equal("Підтвердьте всі набори, щоб переглянути звіт", ukrainian["SurveyCompleteAllTraits"]);
         Assert.Equal("Poznaj raport", polish["SurveyViewReport"]);
         Assert.Equal("Explore report", english["SurveyViewReport"]);
-        Assert.Equal("Potwierdź wszystkie zestawy (tylko wersja deweloperska)",
+        Assert.Equal("Potwierdź wszystkie zestawy",
             polish["SurveyConfirmAllRowsDevelopment"]);
-        Assert.Equal("Confirm all sets (development only)",
+        Assert.Equal("Confirm all sets",
             english["SurveyConfirmAllRowsDevelopment"]);
+        Assert.Equal("Підтвердити всі набори",
+            ukrainian["SurveyConfirmAllRowsDevelopment"]);
         Assert.Equal("Wygeneruj dane losowe", polish["SurveyGenerateRandomDevelopment"]);
         Assert.Equal("Generate random data", english["SurveyGenerateRandomDevelopment"]);
         Assert.Equal("Згенерувати випадкові дані", ukrainian["SurveyGenerateRandomDevelopment"]);
