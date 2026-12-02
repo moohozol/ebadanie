@@ -252,7 +252,8 @@ public sealed class SurveyReportPdfService
         section.AddParagraph(report.ChartTitle, StyleNames.Heading2);
         AddChart(section, report.Scores, culture);
 
-        section.AddParagraph(report.RecommendationsTitle, StyleNames.Heading1);
+        var recommendationsHeading = section.AddParagraph(report.RecommendationsTitle, StyleNames.Heading1);
+        recommendationsHeading.Format.SpaceBefore = Unit.FromPoint(17);
         foreach (var recommendation in report.Recommendations)
         {
             var colorHeading = section.AddParagraph(recommendation.ColorName, StyleNames.Heading2);
@@ -308,6 +309,7 @@ public sealed class SurveyReportPdfService
         title.Format.Font.Size = Unit.FromPoint(19);
         title.Format.Font.Bold = true;
         title.Format.Font.Color = DocColor.FromRgb(37, 61, 93);
+        title.Format.LineSpacingRule = LineSpacingRule.Single;
         title.Format.SpaceAfter = Unit.FromPoint(4);
     }
 
@@ -389,8 +391,17 @@ public sealed class SurveyReportPdfService
         IReadOnlyList<SurveyReportPdfScore> scores,
         CultureInfo culture)
     {
-        foreach (var score in scores)
+        for (var index = 0; index < scores.Count; index++)
         {
+            var score = scores[index];
+            if (index > 0)
+            {
+                var gap = section.AddParagraph();
+                gap.Format.Font.Size = Unit.FromPoint(1);
+                gap.Format.LineSpacingRule = LineSpacingRule.Exactly;
+                gap.Format.LineSpacing = Unit.FromPoint(3);
+            }
+
             var table = section.AddTable();
             table.Borders.Visible = false;
             table.AddColumn(Unit.FromCentimeter(3.2));
@@ -401,10 +412,12 @@ public sealed class SurveyReportPdfService
             table.AddColumn(Unit.FromCentimeter(2.2));
             var row = table.AddRow();
             row.VerticalAlignment = VerticalAlignment.Center;
-            row.Cells[0].AddParagraph(score.ColorName);
+            row.Cells[0].AddParagraph(score.ColorName).Format.LineSpacingRule = LineSpacingRule.Single;
             row.Cells[1].Shading.Color = GetColor(score.Color);
             row.Cells[2].Shading.Color = DocColor.FromRgb(238, 241, 245);
-            row.Cells[3].AddParagraph($"{score.Percentage.ToString("0.#", culture)}%");
+            row.Cells[1].AddParagraph().Format.LineSpacingRule = LineSpacingRule.Single;
+            row.Cells[2].AddParagraph().Format.LineSpacingRule = LineSpacingRule.Single;
+            row.Cells[3].AddParagraph($"{score.Percentage.ToString("0.#", culture)}%").Format.LineSpacingRule = LineSpacingRule.Single;
         }
     }
 
@@ -462,12 +475,13 @@ public sealed class SurveyReportPdfService
         }
     }
 
+    // Median colors sampled from the centers of the four dots in report-hero.png.
     private static DocColor GetColor(SurveyColor color) => color switch
     {
-        SurveyColor.Red => DocColor.FromRgb(232, 107, 116),
-        SurveyColor.Blue => DocColor.FromRgb(93, 150, 232),
-        SurveyColor.Yellow => DocColor.FromRgb(232, 180, 72),
-        SurveyColor.Green => DocColor.FromRgb(103, 181, 142),
+        SurveyColor.Red => DocColor.FromRgb(252, 158, 139),
+        SurveyColor.Blue => DocColor.FromRgb(146, 178, 251),
+        SurveyColor.Yellow => DocColor.FromRgb(253, 211, 125),
+        SurveyColor.Green => DocColor.FromRgb(140, 200, 178),
         _ => throw new ArgumentOutOfRangeException(nameof(color))
     };
 
