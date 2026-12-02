@@ -30,10 +30,10 @@ public sealed class SurveyReportPageTests
     }
 
     [Theory]
-    [InlineData("pl", "Twoje wyniki z kwestionariusza „Kolory osobowości”", "Twoje wyniki", "Poznaj swój wynik i spójrz na siebie oraz innych ludzi z różnych perspektyw.", "Poziom: Niski", "Poziom: Średni", "Poziom: Wysoki", "Interpretacja wyników", "Cechy, które postrzegasz u siebie jako dominujące")]
-    [InlineData("en", "Your results from the Personality Colors questionnaire", "Your results", "Explore your results and look at yourself and others from different perspectives.", "Level: Low", "Level: Medium", "Level: High", "Interpreting your results", "Traits you see as dominant in yourself")]
-    [InlineData("uk", "Ваші результати за опитувальником «Кольори особистості»", "Ваші результати", "Ознайомтеся зі своїм результатом і погляньте на себе та інших людей з різних перспектив.", "Рівень: Низький", "Рівень: Середній", "Рівень: Високий", "Інтерпретація результатів", "Риси, які ви вважаєте домінантними у себе")]
-    public async Task CompletedReportRendersLocalizedHeroAndResults(string language, string title, string resultsTitle, string lead, string low, string medium, string high, string interpretation, string dominantTraits)
+    [InlineData("pl", "Twoje wyniki z kwestionariusza", "„Kolory umysłu”", "Twoje wyniki", "Poznaj swój wynik i spójrz na siebie oraz innych ludzi z różnych perspektyw.", "Poziom: Niski", "Poziom: Średni", "Poziom: Wysoki", "Interpretacja wyników", "Cechy, które postrzegasz u siebie jako dominujące")]
+    [InlineData("en", "Your results from the questionnaire", "Mind Colors", "Your results", "Explore your results and look at yourself and others from different perspectives.", "Level: Low", "Level: Medium", "Level: High", "Interpreting your results", "Traits you see as dominant in yourself")]
+    [InlineData("uk", "Ваші результати за опитувальником", "«Кольори розуму»", "Ваші результати", "Ознайомтеся зі своїм результатом і погляньте на себе та інших людей з різних перспектив.", "Рівень: Низький", "Рівень: Середній", "Рівень: Високий", "Інтерпретація результатів", "Риси, які ви вважаєте домінантними у себе")]
+    public async Task CompletedReportRendersLocalizedHeroAndResults(string language, string title, string name, string resultsTitle, string lead, string low, string medium, string high, string interpretation, string dominantTraits)
     {
         var previousCulture = CultureInfo.CurrentUICulture;
         try
@@ -64,7 +64,8 @@ public sealed class SurveyReportPageTests
                 (await renderer.RenderComponentAsync<SurveyReport>()).ToHtmlString());
             html = WebUtility.HtmlDecode(html);
 
-            Assert.Contains(title, html);
+            Assert.Matches($"<h1[^>]*>{Regex.Escape(title)}\\s*<span class=\"survey-report-name\"[^>]*>{Regex.Escape(name)}</span></h1>",
+                Regex.Replace(html, "<!--.*?-->", ""));
             Assert.Contains(resultsTitle, html);
             Assert.Contains(lead, html);
             Assert.Contains(definition.PageTexts["SurveyReportDownloadPdf"], html);

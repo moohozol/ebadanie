@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.11 - 2026-12-02
+
+- Dopasowano podstawowy akcent i wykres raportu do palety słupków PDF, udostępniając cztery kolory w zmiennych CSS szablonu.
+- Przeniesiono nazwę „Kolory umysłu” do osobnego wiersza w nagłówku strony raportu.
+
 ## 1.0.10 - 2026-12-02
 
 - Dodano eksport bieżącego i odtworzonego raportu MindColors do PDF w języku ankiety, z wykresem, rekomendacjami, klikalnym odnośnikiem i kodem QR do kwestionariusza.

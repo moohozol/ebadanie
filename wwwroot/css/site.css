@@ -26,6 +26,10 @@
     --app-radius-large: 12px;
     --app-radius-card: 16px;
     --app-page-max-width: 1080px;
+    --app-palette-red: #fc9e8b;
+    --app-palette-blue: #92b2fb;
+    --app-palette-yellow: #fdd37d;
+    --app-palette-green: #8cc8b2;
 }
 
 body {
@@ -38,7 +42,7 @@ body {
         radial-gradient(ellipse at 88% 2%, var(--app-decoration-glow, transparent) 0, transparent 38%),
         radial-gradient(ellipse at 12% 0, var(--app-brand-subtle, transparent) 0, transparent 58%);
     background-attachment: fixed;
-    --app-brand-background: #92b2fb;
+    --app-brand-background: var(--app-palette-blue);
     --app-brand-hover: #7da2f2;
     --app-brand-pressed: #7499e9;
     --app-brand-on-background: #202c42;
@@ -131,7 +135,7 @@ body {
 }
 
 :root:has(#radzen-theme-link[href*="-dark"]) body {
-    --app-brand-background: #92b2fb;
+    --app-brand-background: var(--app-palette-blue);
     --app-brand-hover: #7da2f2;
     --app-brand-pressed: #7499e9;
     --app-brand-on-background: #202c42;
