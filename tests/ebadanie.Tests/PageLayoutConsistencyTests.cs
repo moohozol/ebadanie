@@ -65,6 +65,15 @@ public sealed class PageLayoutConsistencyTests
     }
 
     [Fact]
+    public void ReportScriptUsesFingerprintedAssetUrl()
+    {
+        var root = FindRepositoryRoot();
+        var app = File.ReadAllText(Path.Combine(root, "Components", "App.razor"));
+
+        Assert.Contains("<script src=\"@Assets[\"js/report-access.js\"]\"></script>", app);
+    }
+
+    [Fact]
     public void SidebarBrandIsAnAccessibleHomeLink()
     {
         var root = FindRepositoryRoot();

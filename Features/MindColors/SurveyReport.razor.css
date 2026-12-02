@@ -36,6 +36,10 @@
     font-weight: 600;
 }
 
+.survey-report-intro p.survey-report-export-error {
+    margin-top: 0.75rem;
+}
+
 .survey-report-image {
     display: block;
     width: min(100%, 25rem);
