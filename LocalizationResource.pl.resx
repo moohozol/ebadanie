@@ -159,4 +159,43 @@
   <data name="ErrorTitle" xml:space="preserve"><value>Coś poszło nie tak</value></data>
   <data name="ErrorMessage" xml:space="preserve"><value>Nie udało się wykonać tej operacji. Spróbuj ponownie później. Niezapisane zmiany mogą zostać utracone.</value></data>
   <data name="RequestRejected" xml:space="preserve"><value>Operacja została odrzucona. Sprawdź podane informacje i spróbuj ponownie.</value></data>
+<data name="AdventTitle" xml:space="preserve"><value>Kalendarz adwentowy 2026</value></data>
+<data name="AdventEyebrow" xml:space="preserve"><value>Grudniowe spotkania z Kolorami umysłu</value></data>
+<data name="AdventIntro" xml:space="preserve"><value>24 krótkie, świąteczne myśli z czterech perspektyw Kolorów umysłu — z przymrużeniem oka i bez przypinania komukolwiek etykiet.</value></data>
+<data name="AdventCalendarHeading" xml:space="preserve"><value>Otwórz grudniowe okienka</value></data>
+<data name="AdventProgress" xml:space="preserve"><value>Otwarte dni: {0} z 24</value></data>
+<data name="AdventTimeZone" xml:space="preserve"><value>Daty według czasu Europe/Warsaw</value></data>
+<data name="AdventDaysLabel" xml:space="preserve"><value>Dni kalendarza adwentowego</value></data>
+<data name="AdventOpenCalendar" xml:space="preserve"><value>Otwórz kalendarz</value></data>
+<data name="AdventDayLabel" xml:space="preserve"><value>Dzień {0}, {1}</value></data>
+<data name="AdventOpensOn" xml:space="preserve"><value>Otworzy się {0}</value></data>
+<data name="AdventTemporaryNote" xml:space="preserve"><value>To tymczasowe propozycje, które można później łatwo podmienić. Okienka sterują tym, co widać na stronie — nie zapewniają poufności tekstów, które mogą być publiczne w repozytorium.</value></data>
+<data name="AdventPerspectiveRed" xml:space="preserve"><value>Perspektywa działania</value></data>
+<data name="AdventPerspectiveBlue" xml:space="preserve"><value>Perspektywa szczegółu</value></data>
+<data name="AdventPerspectiveYellow" xml:space="preserve"><value>Perspektywa możliwości</value></data>
+<data name="AdventPerspectiveGreen" xml:space="preserve"><value>Perspektywa relacji</value></data>
+<data name="AdventMessage01" xml:space="preserve"><value>Jedna mała decyzja: gdzie zawiesić pierwszą bombkę? Choinka czeka na świąteczny plan minimum!</value></data>
+<data name="AdventMessage02" xml:space="preserve"><value>Lista zakupów już gotowa? Piernikowe składniki lubią, gdy każdy ma swoje miejsce.</value></data>
+<data name="AdventMessage03" xml:space="preserve"><value>A gdyby tak lampki ułożyć w kształt renifera? Święta to świetny czas na pomysły z błyskiem.</value></data>
+<data name="AdventMessage04" xml:space="preserve"><value>Najcieplejsza ozdoba? Miejsce przy stole dla kogoś, z kim dawno nie było okazji porozmawiać.</value></data>
+<data name="AdventMessage05" xml:space="preserve"><value>Prezent zapakowany, kokarda zawiązana — można odhaczyć małe „zrobione!” i odetchnąć.</value></data>
+<data name="AdventMessage06" xml:space="preserve"><value>Świąteczny przepis mówi „szczypta cynamonu”. Ile to szczypta? Łyżeczka i ciekawość są mile widziane.</value></data>
+<data name="AdventMessage07" xml:space="preserve"><value>Wśród grudniowych planów zostawmy okienko na niespodziankę — nie każda dobra chwila ma harmonogram.</value></data>
+<data name="AdventMessage08" xml:space="preserve"><value>Wspólne lepienie pierogów: każdy kształt jest dobry, a te krzywe mają własny charakter.</value></data>
+<data name="AdventMessage09" xml:space="preserve"><value>Gdy świąteczna misja wydaje się duża, podzielmy ją na małe kroki. Nawet renifer zaczyna od jednego kopytka.</value></data>
+<data name="AdventMessage10" xml:space="preserve"><value>Sprawdźmy, czy w przepisie są dwie łyżeczki, czy dwie łyżki — makowiec doceni tę drobną kontrolę.</value></data>
+<data name="AdventMessage11" xml:space="preserve"><value>Wymyślmy nową tradycję: świąteczny sweter dla pluszowego bałwana? Kreatywność nie potrzebuje zaproszenia.</value></data>
+<data name="AdventMessage12" xml:space="preserve"><value>Najlepszy prezent czasem brzmi: „Pomogę, od czego zaczynamy?” — i od razu robi się raźniej.</value></data>
+<data name="AdventMessage13" xml:space="preserve"><value>Mały krok na dziś: przygotować jedną rzecz, która jutro oszczędzi nam przedświątecznego biegu.</value></data>
+<data name="AdventMessage14" xml:space="preserve"><value>Świąteczna herbata smakuje jeszcze lepiej, gdy wiadomo, czy kubek jest dla gościa, czy dla renifera.</value></data>
+<data name="AdventMessage15" xml:space="preserve"><value>Niech pudełko po prezencie zostanie rakietą, zamkiem albo bazą elfów. Drugie życie opakowań!</value></data>
+<data name="AdventMessage16" xml:space="preserve"><value>Jedna wiadomość „dobrze, że jesteś” może ogrzać dzień lepiej niż skarpety z reniferem.</value></data>
+<data name="AdventMessage17" xml:space="preserve"><value>Plan na dziś? Zrobić jedną ważną rzecz, a potem uczciwie przyznać sobie punkt za postęp.</value></data>
+<data name="AdventMessage18" xml:space="preserve"><value>Świąteczne śledztwo: skąd ten dodatkowy guzik przy pierniku? Warto obejrzeć dowody, zanim zniknie.</value></data>
+<data name="AdventMessage19" xml:space="preserve"><value>Pomysł na wspólny wieczór: każdy dopowiada jedno zdanie do historii o Mikołaju, który zgubił mapę.</value></data>
+<data name="AdventMessage20" xml:space="preserve"><value>Przedświąteczna pomoc nie musi być wielka: czasem wystarczy posłuchać i zapytać, czego potrzeba.</value></data>
+<data name="AdventMessage21" xml:space="preserve"><value>Do świąt został już krótki odcinek. Wybierzmy najbliższy krok, nie całą górę prezentów naraz.</value></data>
+<data name="AdventMessage22" xml:space="preserve"><value>Choinka stoi, lampki świecą — czy kabel na pewno nie został pod dywanem? Kontrola daje spokój.</value></data>
+<data name="AdventMessage23" xml:space="preserve"><value>Ostatni prezent może być doświadczeniem: wspólny spacer, opowieść albo chwila bez pośpiechu.</value></data>
+<data name="AdventMessage24" xml:space="preserve"><value>Wesołych świąt! Niech przy stole znajdzie się miejsce na różne pomysły, śmiech i dokładkę.</value></data>
 </root>

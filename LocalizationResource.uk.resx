@@ -161,4 +161,43 @@
   <data name="ErrorTitle" xml:space="preserve"><value>Щось пішло не так</value></data>
   <data name="ErrorMessage" xml:space="preserve"><value>Не вдалося виконати цю дію. Спробуйте пізніше. Незбережені зміни можуть бути втрачені.</value></data>
   <data name="RequestRejected" xml:space="preserve"><value>Запит відхилено. Перевірте введені дані та спробуйте ще раз.</value></data>
+<data name="AdventTitle" xml:space="preserve"><value>Адвент-календар 2026</value></data>
+<data name="AdventEyebrow" xml:space="preserve"><value>Грудневі зустрічі з Кольорами розуму</value></data>
+<data name="AdventIntro" xml:space="preserve"><value>24 короткі святкові думки з чотирьох перспектив Кольорів розуму — з усмішкою та без ярликів для людей.</value></data>
+<data name="AdventCalendarHeading" xml:space="preserve"><value>Відкрийте грудневі віконця</value></data>
+<data name="AdventProgress" xml:space="preserve"><value>Відкрито днів: {0} із 24</value></data>
+<data name="AdventTimeZone" xml:space="preserve"><value>Дати за часом Europe/Warsaw</value></data>
+<data name="AdventDaysLabel" xml:space="preserve"><value>Дні адвент-календаря</value></data>
+<data name="AdventOpenCalendar" xml:space="preserve"><value>Відкрити календар</value></data>
+<data name="AdventDayLabel" xml:space="preserve"><value>День {0}, {1}</value></data>
+<data name="AdventOpensOn" xml:space="preserve"><value>Відкриється {0}</value></data>
+<data name="AdventTemporaryNote" xml:space="preserve"><value>Це тимчасові пропозиції, які згодом легко замінити. Віконця керують тим, що видно на сторінці, але не забезпечують конфіденційності текстів — вони можуть бути публічними в репозиторії.</value></data>
+<data name="AdventPerspectiveRed" xml:space="preserve"><value>Перспектива дії</value></data>
+<data name="AdventPerspectiveBlue" xml:space="preserve"><value>Перспектива деталей</value></data>
+<data name="AdventPerspectiveYellow" xml:space="preserve"><value>Перспектива можливостей</value></data>
+<data name="AdventPerspectiveGreen" xml:space="preserve"><value>Перспектива стосунків</value></data>
+<data name="AdventMessage01" xml:space="preserve"><value>Маленьке рішення: куди повісити першу ялинкову кульку? Ялинка чекає на святковий план — нехай і невеличкий!</value></data>
+<data name="AdventMessage02" xml:space="preserve"><value>Список покупок уже готовий? Інгредієнтам для пряників подобається, коли кожен має своє місце.</value></data>
+<data name="AdventMessage03" xml:space="preserve"><value>А якщо викласти гірлянду у формі оленя? Грудень — чудова пора для яскравих ідей.</value></data>
+<data name="AdventMessage04" xml:space="preserve"><value>Найзатишніша прикраса — місце за столом для людини, з якою давно не вдавалося поговорити.</value></data>
+<data name="AdventMessage05" xml:space="preserve"><value>Подарунок запаковано, бант зав’язано — можна поставити маленьку позначку «готово!» й перевести подих.</value></data>
+<data name="AdventMessage06" xml:space="preserve"><value>У рецепті сказано «дрібка кориці». Скільки це? Чайна ложка й трохи цікавості доречні.</value></data>
+<data name="AdventMessage07" xml:space="preserve"><value>Залишмо у грудневих планах місце для сюрпризу — не кожна гарна мить має розклад.</value></data>
+<data name="AdventMessage08" xml:space="preserve"><value>Ліпимо вареники разом: кожна форма вдала, а кривенькі мають свій характер.</value></data>
+<data name="AdventMessage09" xml:space="preserve"><value>Якщо святкова справа здається великою, розділімо її на маленькі кроки. Навіть олень починає з одного копита.</value></data>
+<data name="AdventMessage10" xml:space="preserve"><value>Перевірмо, у рецепті дві чайні ложки чи дві столові — маківник оцінить цю дрібницю.</value></data>
+<data name="AdventMessage11" xml:space="preserve"><value>Вигадаймо нову традицію: святковий светр для плюшевого сніговика? Для творчості запрошення не потрібне.</value></data>
+<data name="AdventMessage12" xml:space="preserve"><value>Найкращий подарунок іноді звучить так: «Я допоможу — з чого почати?» І на серці легше.</value></data>
+<data name="AdventMessage13" xml:space="preserve"><value>Маленький крок на сьогодні: підготувати одну річ, яка завтра заощадить час.</value></data>
+<data name="AdventMessage14" xml:space="preserve"><value>Святковий чай смакує краще, коли знаєш: ця чашка для гостя чи для оленя.</value></data>
+<data name="AdventMessage15" xml:space="preserve"><value>Коробка з-під подарунка може стати ракетою, замком або базою ельфів. Друге життя пакування!</value></data>
+<data name="AdventMessage16" xml:space="preserve"><value>Одне «добре, що ти є» зігріє день краще за шкарпетки з оленями.</value></data>
+<data name="AdventMessage17" xml:space="preserve"><value>План на сьогодні? Зробити одну важливу справу, а потім зарахувати собі бал за поступ.</value></data>
+<data name="AdventMessage18" xml:space="preserve"><value>Святкова загадка: звідки в прянику зайвий ґудзик? Перевірмо докази, поки він не зник.</value></data>
+<data name="AdventMessage19" xml:space="preserve"><value>Ідея для затишного вечора: кожен додає речення до історії про Санту, який загубив мапу.</value></data>
+<data name="AdventMessage20" xml:space="preserve"><value>Допомога перед святами не мусить бути великою: іноді достатньо вислухати й запитати, що потрібно.</value></data>
+<data name="AdventMessage21" xml:space="preserve"><value>До Різдва вже зовсім близько. Оберімо наступний крок, а не всю гору подарунків одразу.</value></data>
+<data name="AdventMessage22" xml:space="preserve"><value>Ялинка стоїть, вогники сяють — а дріт точно не під килимом? Перевірка дарує спокій.</value></data>
+<data name="AdventMessage23" xml:space="preserve"><value>Останнім подарунком може стати спільна прогулянка, історія чи хвилина без поспіху.</value></data>
+<data name="AdventMessage24" xml:space="preserve"><value>Веселих свят! Нехай за столом знайдеться місце різним думкам, сміху й добавці.</value></data>
 </root>

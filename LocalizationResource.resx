@@ -159,4 +159,43 @@
   <data name="ErrorTitle" xml:space="preserve"><value>Something went wrong</value></data>
   <data name="ErrorMessage" xml:space="preserve"><value>We couldn't complete your request. Please try again later. Unsaved changes may be lost.</value></data>
   <data name="RequestRejected" xml:space="preserve"><value>The request was rejected. Check the information provided and try again.</value></data>
+<data name="AdventTitle" xml:space="preserve"><value>Advent Calendar 2026</value></data>
+<data name="AdventEyebrow" xml:space="preserve"><value>December moments with Colors of the Mind</value></data>
+<data name="AdventIntro" xml:space="preserve"><value>24 short, festive thoughts from four Colors of the Mind perspectives — with a wink and without putting labels on anyone.</value></data>
+<data name="AdventCalendarHeading" xml:space="preserve"><value>Open a December window</value></data>
+<data name="AdventProgress" xml:space="preserve"><value>Days open: {0} of 24</value></data>
+<data name="AdventTimeZone" xml:space="preserve"><value>Dates follow Europe/Warsaw time</value></data>
+<data name="AdventDaysLabel" xml:space="preserve"><value>Advent calendar days</value></data>
+<data name="AdventOpenCalendar" xml:space="preserve"><value>Open the calendar</value></data>
+<data name="AdventDayLabel" xml:space="preserve"><value>Day {0}, {1}</value></data>
+<data name="AdventOpensOn" xml:space="preserve"><value>Opens on {0}</value></data>
+<data name="AdventTemporaryNote" xml:space="preserve"><value>These are temporary suggestions that can be replaced later. The windows control what appears on this page; they do not make the text confidential, and it may be public in the repository.</value></data>
+<data name="AdventPerspectiveRed" xml:space="preserve"><value>Action perspective</value></data>
+<data name="AdventPerspectiveBlue" xml:space="preserve"><value>Detail perspective</value></data>
+<data name="AdventPerspectiveYellow" xml:space="preserve"><value>Possibility perspective</value></data>
+<data name="AdventPerspectiveGreen" xml:space="preserve"><value>Relationship perspective</value></data>
+<data name="AdventMessage01" xml:space="preserve"><value>One little decision: where should the first bauble go? The tree is ready for a festive plan, however small!</value></data>
+<data name="AdventMessage02" xml:space="preserve"><value>Shopping list ready? Gingerbread ingredients appreciate having a place of their own.</value></data>
+<data name="AdventMessage03" xml:space="preserve"><value>What if the lights made a reindeer shape? December is a fine time for bright ideas.</value></data>
+<data name="AdventMessage04" xml:space="preserve"><value>The warmest decoration might be a place at the table for someone you haven't caught up with lately.</value></data>
+<data name="AdventMessage05" xml:space="preserve"><value>Gift wrapped, bow tied — time to tick off a small “done!” and take a breath.</value></data>
+<data name="AdventMessage06" xml:space="preserve"><value>The recipe says “a pinch of cinnamon.” How much is a pinch? A teaspoon and a little curiosity are welcome.</value></data>
+<data name="AdventMessage07" xml:space="preserve"><value>Let's leave a window in the December plans for a surprise — not every good moment needs a schedule.</value></data>
+<data name="AdventMessage08" xml:space="preserve"><value>Making dumplings together: every shape is welcome, and the wonky ones have their own character.</value></data>
+<data name="AdventMessage09" xml:space="preserve"><value>When a festive mission feels big, break it into small steps. Even a reindeer starts with one hoof.</value></data>
+<data name="AdventMessage10" xml:space="preserve"><value>Let's check whether the recipe says two teaspoons or two tablespoons — the poppy-seed cake may thank us.</value></data>
+<data name="AdventMessage11" xml:space="preserve"><value>Let's invent a tradition: a festive sweater for a plush snowperson? Creativity needs no invitation.</value></data>
+<data name="AdventMessage12" xml:space="preserve"><value>Sometimes the best gift sounds like: “I can help — where shall we start?” It makes things feel lighter.</value></data>
+<data name="AdventMessage13" xml:space="preserve"><value>A small step for today: prepare one thing that saves a dash tomorrow.</value></data>
+<data name="AdventMessage14" xml:space="preserve"><value>Festive tea tastes even better when you know whether the mug is for a guest or a reindeer.</value></data>
+<data name="AdventMessage15" xml:space="preserve"><value>That gift box could become a rocket, a castle, or an elf base. Packaging gets a second life!</value></data>
+<data name="AdventMessage16" xml:space="preserve"><value>One “I'm glad you're here” can warm a day better than reindeer socks.</value></data>
+<data name="AdventMessage17" xml:space="preserve"><value>Today's plan? Do one important thing, then give yourself a point for making progress.</value></data>
+<data name="AdventMessage18" xml:space="preserve"><value>A festive mystery: how did an extra button get into the gingerbread? Check the clues before it disappears.</value></data>
+<data name="AdventMessage19" xml:space="preserve"><value>An idea for a cosy evening: each person adds one sentence to a story about Santa losing his map.</value></data>
+<data name="AdventMessage20" xml:space="preserve"><value>Help before the holidays needn't be grand: sometimes listening and asking what would help is enough.</value></data>
+<data name="AdventMessage21" xml:space="preserve"><value>Christmas is just around the corner. Choose the next step, not the whole mountain of presents at once.</value></data>
+<data name="AdventMessage22" xml:space="preserve"><value>The tree is up, the lights are on — is that cable under the rug? A quick check brings peace of mind.</value></data>
+<data name="AdventMessage23" xml:space="preserve"><value>The last gift could be an experience: a walk together, a story, or an unhurried moment.</value></data>
+<data name="AdventMessage24" xml:space="preserve"><value>Happy holidays! May your table have room for different ideas, laughter, and seconds.</value></data>
 </root>

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.14 - 2026-12-03
+
+- Dodano responsywny, dostępny kalendarz adwentowy w językach PL/EN/UK z automatycznym otwieraniem dni według czasu Europe/Warsaw.
+- Dodano tymczasowe świąteczne teksty, wyraźne oznaczenia dni zablokowanych, dostęp z menu i strony głównej oraz informację, że blokada nie zapewnia poufności treści.
+
 ## 1.0.13 - 2026-12-02
 
 - Dodano przykładowe raporty czterech kolorów z pełnymi odpowiedziami, losowymi pozostałymi rankingami i bez wpływu na bieżącą ankietę.

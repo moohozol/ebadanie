@@ -1,0 +1,109 @@
+using System.Globalization;
+using System.Net;
+using System.Resources;
+using System.Text.RegularExpressions;
+using Ebadanie.Features.AdventCalendar;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Web;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Xunit;
+
+namespace Ebadanie.Tests;
+
+public sealed class AdventCalendarTests
+{
+    [Theory]
+    [InlineData("2026-11-30T22:59:00+00:00", 0)]
+    [InlineData("2026-11-30T23:00:00+00:00", 1)]
+    [InlineData("2026-12-03T22:59:00+00:00", 3)]
+    [InlineData("2026-12-23T22:59:00+00:00", 23)]
+    [InlineData("2026-12-24T22:59:00+00:00", 24)]
+    [InlineData("2026-12-25T00:00:00+00:00", 24)]
+    public void UnlocksDaysByWarsawCalendarDate(string instant, int expectedDayCount)
+    {
+        Assert.Equal(expectedDayCount,
+            AdventCalendarSchedule.GetUnlockedDayCount(DateTimeOffset.Parse(instant, CultureInfo.InvariantCulture)));
+    }
+
+    [Fact]
+    public void CalculatesNextRefreshAtWarsawMidnight()
+    {
+        var oneSecondBeforeMidnight = DateTimeOffset.Parse("2026-12-03T22:59:59+00:00", CultureInfo.InvariantCulture);
+
+        Assert.Equal(TimeSpan.FromSeconds(1),
+            AdventCalendarSchedule.UntilNextLocalMidnight(oneSecondBeforeMidnight));
+    }
+
+    [Theory]
+    [InlineData("pl", "Kalendarz adwentowy 2026", "Perspektywa działania")]
+    [InlineData("en", "Advent Calendar 2026", "Action perspective")]
+    [InlineData("uk", "Адвент-календар 2026", "Перспектива дії")]
+    public async Task RendersOnlyUnlockedMessagesAndAllDays(string language, string expectedTitle, string expectedPerspective)
+    {
+        var previousCulture = CultureInfo.CurrentCulture;
+        var previousUiCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            var culture = CultureInfo.GetCultureInfo(language);
+            CultureInfo.CurrentCulture = culture;
+            CultureInfo.CurrentUICulture = culture;
+            await using var services = new ServiceCollection()
+                .AddLogging()
+                .AddLocalization()
+                .AddSingleton<TimeProvider>(new FixedTimeProvider(
+                    DateTimeOffset.Parse("2026-12-03T22:59:00+00:00", CultureInfo.InvariantCulture)))
+                .BuildServiceProvider();
+            await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+
+            var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
+                (await renderer.RenderComponentAsync<AdventCalendar>()).ToHtmlString()));
+
+            Assert.Contains(expectedTitle, html);
+            Assert.Contains(expectedPerspective, html);
+            Assert.Contains("advent-day advent-day-open", html);
+            Assert.Contains("advent-day advent-day-locked", html);
+            Assert.Equal(24, Regex.Matches(html, "class=\"advent-day ").Count);
+            var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
+            Assert.Contains(resources.GetString("AdventMessage03", culture)!, html);
+            Assert.DoesNotContain(resources.GetString("AdventMessage04", culture)!, html);
+            Assert.Contains("Europe/Warsaw", html);
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = previousCulture;
+            CultureInfo.CurrentUICulture = previousUiCulture;
+        }
+    }
+
+    [Theory]
+    [InlineData("pl")]
+    [InlineData("en")]
+    [InlineData("uk")]
+    public void ProvidesAllTwentyFourMessagesInEveryLanguage(string language)
+    {
+        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var culture = CultureInfo.GetCultureInfo(language);
+
+        for (var day = 1; day <= AdventCalendarSchedule.DayCount; day++)
+        {
+            Assert.False(string.IsNullOrWhiteSpace(resources.GetString($"AdventMessage{day:00}", culture)));
+        }
+    }
+
+    [Fact]
+    public void CalendarRouteIsPublic()
+    {
+        var type = typeof(AdventCalendar);
+
+        Assert.Contains(type.GetCustomAttributes(typeof(RouteAttribute), false)
+            .Cast<RouteAttribute>(), route => route.Template == "/advent-calendar");
+        Assert.NotNull(type.GetCustomAttributes(typeof(AllowAnonymousAttribute), false).SingleOrDefault());
+    }
+
+    private sealed class FixedTimeProvider(DateTimeOffset now) : TimeProvider
+    {
+        public override DateTimeOffset GetUtcNow() => now;
+    }
+}
