@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.34 - 2026-12-03
+
+- Rozciągnięto końcową sekcję autorefleksji raportu MindColors na całą dostępną szerokość w wersji webowej, z zachowaniem czytelnego układu mobilnego.
+
 ## 1.0.33 - 2026-12-03
 
 - Uzupełniono angielskie i ukraińskie tłumaczenia końcowej autorefleksji oraz klocków tematów po akceptacji polskiej wersji.

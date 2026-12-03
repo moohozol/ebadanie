@@ -293,6 +293,8 @@
 }
 
 .survey-report-reflection {
+    box-sizing: border-box;
+    width: 100%;
     margin: 2rem 0;
     padding: 1.25rem;
     border: 1px solid var(--rz-border-color, #d0d7de);
@@ -307,7 +309,9 @@
 }
 
 .survey-report-reflection p {
-    max-width: 75ch;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
     margin: 0.8rem 0 0;
     line-height: 1.65;
 }
