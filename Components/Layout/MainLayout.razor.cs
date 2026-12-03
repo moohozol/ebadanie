@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Components.Routing;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.Web.Virtualization;
 using Microsoft.JSInterop;
+using Ebadanie.Features.Account;
 using Radzen;
 using Radzen.Blazor;
 
@@ -31,6 +32,8 @@ namespace Ebadanie.Components.Layout
 
         [Inject]
         protected NotificationService NotificationService { get; set; }
+
+        private string LoginUrl => LoginNavigation.GetUrl(NavigationManager);
 
         private bool sidebarExpanded = true;
 

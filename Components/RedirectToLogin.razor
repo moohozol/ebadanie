@@ -1,4 +1,5 @@
 @inject NavigationManager NavigationManager
+@using Ebadanie.Features.Account
 
 @code {
     [Parameter]
@@ -8,15 +9,7 @@
     {
         if (!IsAuthenticated)
         {
-            var redirectUrl = NavigationManager.ToBaseRelativePath(NavigationManager.Uri);
-            if (!string.IsNullOrEmpty(redirectUrl))
-            {
-                NavigationManager.NavigateTo($"Account/Login?returnUrl={Uri.EscapeDataString("/" + redirectUrl)}", true);
-            }
-            else
-            {
-                NavigationManager.NavigateTo("Account/Login", true);
-            }
+            NavigationManager.NavigateTo(LoginNavigation.GetUrl(NavigationManager), true);
         }
         else
         {

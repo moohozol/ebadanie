@@ -135,6 +135,21 @@ public sealed class PageLayoutConsistencyTests
         Assert.Contains(".header-auth-button::after", styles);
     }
 
+    [Fact]
+    public void HeaderLoginUsesTheCurrentTabWithoutChangingIntentionalExternalTargets()
+    {
+        var root = FindRepositoryRoot();
+        var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
+        var license = File.ReadAllText(Path.Combine(root, "Components", "Pages", "License.razor"));
+        var introduction = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "SurveyIntroduction.razor"));
+
+        Assert.Contains(
+            "href=\"@LoginUrl\" data-enhance-nav=\"false\" target=\"_self\"",
+            layout);
+        Assert.Contains("target=\"_blank\" rel=\"noopener noreferrer\"", license);
+        Assert.Contains("target=\"_blank\" rel=\"noopener noreferrer\"", introduction);
+    }
+
     private static string FindRepositoryRoot()
     {
         for (DirectoryInfo? directory = new(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
