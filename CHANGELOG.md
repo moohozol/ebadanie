@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.25 - 2026-12-03
+
+- Przywrócono wspólny układ aplikacji dla kalendarza adwentowego, w tym dostęp do menu i pozostałych stron.
+
 ## 1.0.24 - 2026-12-03
 
 - W okienku powitalnym pozostawiono wyłącznie link do kalendarza; nawigacja nie zapisuje zgody ani potwierdzenia zapoznania się.

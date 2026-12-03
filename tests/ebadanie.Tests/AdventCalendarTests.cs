@@ -143,6 +143,17 @@ public sealed class AdventCalendarTests
         Assert.NotNull(type.GetCustomAttributes(typeof(AllowAnonymousAttribute), false).SingleOrDefault());
     }
 
+    [Fact]
+    public void CalendarUsesTheSharedApplicationLayout()
+    {
+        var layout = typeof(AdventCalendar).GetCustomAttributes(typeof(LayoutAttribute), false)
+            .Cast<LayoutAttribute>()
+            .SingleOrDefault();
+
+        Assert.NotNull(layout);
+        Assert.Equal(typeof(Ebadanie.Components.Layout.MainLayout), layout.LayoutType);
+    }
+
     private sealed class FixedTimeProvider(DateTimeOffset now) : TimeProvider
     {
         public override DateTimeOffset GetUtcNow() => now;
