@@ -42,7 +42,7 @@ public sealed class ReportAccessInteractionTests
             original.Session.ConfirmRow(row.Id);
         }
         var snapshot = SurveyReportSnapshot.Create(original);
-        var storage = new ReportStorage(factory, config, TimeProvider.System);
+        var storage = new ReportStorage(factory, config, TimeProvider.System, new TestEnvironment());
         var code = await storage.SaveAsync(snapshot);
 
         var inputs = new List<string> { "https://evil.test/mindcolors/report#report=" + code, "invalid", code,

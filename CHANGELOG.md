@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.14 - 2026-12-03
+
+- Zablokowano reset bazy i automatyczne migracje przy starcie poza środowiskiem Development; zdalny reset testowy nie jest obsługiwany.
+- Wyłączono reset developerskiej bazy przy starcie domyślnie; jawnie włączony reset nadal jest ograniczony do LocalDB `EbadanieLocal`.
+
 ## 1.0.13 - 2026-12-02
 
 - Dodano przykładowe raporty czterech kolorów z pełnymi odpowiedziami, losowymi pozostałymi rankingami i bez wpływu na bieżącą ankietę.
