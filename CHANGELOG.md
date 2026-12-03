@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.18 - 2026-12-03
+
+- Pokolorowano nazwy perspektyw i numery dni zgodnie z akcentem okienka; dobrano kontrastowe odcienie dla jasnego i ciemnego motywu.
+- Zaktualizowano treści 8, 20 i 24 grudnia zgodnie z propozycjami użytkownika i uzupełniono tłumaczenia.
+
 ## 1.0.17 - 2026-12-03
 
 - Usunięto przyciski kwestionariusza z otwartych dni kalendarza.

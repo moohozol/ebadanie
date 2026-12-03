@@ -183,7 +183,7 @@
 <data name="AdventMessage05" xml:space="preserve"><value>Червоний план із трьох кроків: подарунок, папір, стрічка. Блискітки? Це просто додатковий етап!</value></data>
 <data name="AdventMessage06" xml:space="preserve"><value>Синє око до деталей перевіряє список покупок — менше походів до крамниці, більше часу на маківник.</value></data>
 <data name="AdventMessage07" xml:space="preserve"><value>Жовта іскра ідеї: конкурс на найкумеднішу пику оленя, а журі — пряники.</value></data>
-<data name="AdventMessage08" xml:space="preserve"><value>Зелена мить близькості: запитаймо, чи комусь до вподоби розмова, допомога або спокійна присутність.</value></data>
+<data name="AdventMessage08" xml:space="preserve"><value>Зелена мить близькості: запитаймо, чи комусь до вподоби розмова, обійми, допомога або спокійна присутність.</value></data>
 <data name="AdventMessage09" xml:space="preserve"><value>Червоний старт: один подарунок запаковано до обіду. Маленьку ціль виконано, в ельфів мінус одна справа!</value></data>
 <data name="AdventMessage10" xml:space="preserve"><value>Синя перевірка пряників: ще хвилина в духовці — і маємо святкові скам’янілості!</value></data>
 <data name="AdventMessage11" xml:space="preserve"><value>Жовта уява доповідає: коробка з-під подарунка тепер космічний корабель для ельфів.</value></data>
@@ -195,9 +195,9 @@
 <data name="AdventMessage17" xml:space="preserve"><value>Червона ціль на сьогодні: знайти скотч раніше за ельфів. На старт… увага… руш! Допомоги теж можна попросити.</value></data>
 <data name="AdventMessage18" xml:space="preserve"><value>Синій контроль якості перевіряє святковий светр: олені всі на місці, етикетка — не дуже.</value></data>
 <data name="AdventMessage19" xml:space="preserve"><value>Жовта казка на ніч: Санта загубив мапу, а пряник став штурманом. Що може піти не так?</value></data>
-<data name="AdventMessage20" xml:space="preserve"><value>Зелений жест турботи: замість здогадок запитаймо «що зараз допомогло б?» — без жодного тиску.</value></data>
+<data name="AdventMessage20" xml:space="preserve"><value>Зелений жест турботи: замість здогадуватися, запитаймо: «Що тобі було б потрібно?» — без тиску.</value></data>
 <data name="AdventMessage21" xml:space="preserve"><value>Святкова історія: як Червоний Санта переживе зиму поруч із партнеркою, зеленою, мов ялинка? Навіть Рудольф не знає — та спільний план і какао стануть добрим початком. Погляньмо на кольори!</value></data>
 <data name="AdventMessage22" xml:space="preserve"><value>Синій святковий аудит: гірлянда, вилка, розетка — перевірено? Тепер можна милуватися сяйвом.</value></data>
 <data name="AdventMessage23" xml:space="preserve"><value>Жовта перспектива пропонує подарунок-сюрприз: спільну прогулянку або історію з абсурдним фіналом.</value></data>
-<data name="AdventMessage24" xml:space="preserve"><value>Зелене побажання: нехай за столом буде місце для різних перспектив, сміху й добавки. Веселих свят!</value></data>
+<data name="AdventMessage24" xml:space="preserve"><value>Зелене побажання: нехай за столом буде місце для різних перспектив, сміху й добавки — або... може, ніхто не прийде? Сховаюся під ковдрою й дивитимуся на мерехтливі вогники. Спокійних свят.</value></data>
 </root>

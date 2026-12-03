@@ -221,6 +221,22 @@ body {
     --rz-sidebar-color: var(--app-neutral-foreground-1);
 }
 
+:root:has(#radzen-theme-link[href*="-dark"]) .advent-day[data-perspective="Red"] article {
+    --advent-heading-color: #fc9e8b;
+}
+
+:root:has(#radzen-theme-link[href*="-dark"]) .advent-day[data-perspective="Blue"] article {
+    --advent-heading-color: #92b2fb;
+}
+
+:root:has(#radzen-theme-link[href*="-dark"]) .advent-day[data-perspective="Yellow"] article {
+    --advent-heading-color: #fdd37d;
+}
+
+:root:has(#radzen-theme-link[href*="-dark"]) .advent-day[data-perspective="Green"] article {
+    --advent-heading-color: #8cc8b2;
+}
+
 h1,
 h2,
 h3,

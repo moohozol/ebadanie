@@ -181,7 +181,7 @@
 <data name="AdventMessage05" xml:space="preserve"><value>Czerwony plan w trzech krokach: prezent, papier, kokarda. Gdy wpadnie brokat, to tylko dodatkowy etap!</value></data>
 <data name="AdventMessage06" xml:space="preserve"><value>Niebieskie oko do szczegółów sprawdza listę zakupów — mniej powrotów do sklepu, więcej czasu na makowiec.</value></data>
 <data name="AdventMessage07" xml:space="preserve"><value>Żółta iskra pomysłu: konkurs na najdziwniejszą minę renifera — jury mogą stanowić pierniki.</value></data>
-<data name="AdventMessage08" xml:space="preserve"><value>Zielona chwila bliskości: zapytajmy, czy ktoś woli pogawędkę, pomoc czy spokojne towarzystwo.</value></data>
+<data name="AdventMessage08" xml:space="preserve"><value>Zielona chwila bliskości: zapytajmy, czy ktoś woli pogawędkę, przytulasa, pomoc czy spokojne towarzystwo.</value></data>
 <data name="AdventMessage09" xml:space="preserve"><value>Czerwony start: jeden prezent zapakowany przed obiadem. Mały cel zaliczony, elfom spada zadanie!</value></data>
 <data name="AdventMessage10" xml:space="preserve"><value>Niebieska kontrola pierniczków: minuta dłużej w piekarniku i mamy świąteczne skamieliny!</value></data>
 <data name="AdventMessage11" xml:space="preserve"><value>Żółta wyobraźnia melduje: karton po prezencie jest teraz statkiem kosmicznym dla elfów.</value></data>
@@ -193,9 +193,9 @@
 <data name="AdventMessage17" xml:space="preserve"><value>Czerwony cel dnia: odnaleźć taśmę klejącą przed elfami. Start… teraz! Można też poprosić o pomoc.</value></data>
 <data name="AdventMessage18" xml:space="preserve"><value>Niebieska kontrola jakości sprawdza świąteczny sweter: renifery są w komplecie, metka już nie.</value></data>
 <data name="AdventMessage19" xml:space="preserve"><value>Żółta opowieść na wieczór: Mikołaj zgubił mapę, a piernik został nawigatorem. Co może pójść nie tak?</value></data>
-<data name="AdventMessage20" xml:space="preserve"><value>Zielony gest troski: zamiast zgadywać, zapytajmy „co byłoby teraz pomocne?” — bez presji.</value></data>
+<data name="AdventMessage20" xml:space="preserve"><value>Zielony gest troski: zamiast zgadywać, zapytajmy „czego byś potrzebował?” — bez presji.</value></data>
 <data name="AdventMessage21" xml:space="preserve"><value>Świąteczna opowieść: jak Czerwony Gwiazdor przetrwa zimę u boku Zielonej jak choinka partnerki? Tego nie wie nawet Rudolf — ale wspólny plan i kakao to dobry początek. Zerknijmy w kolory!</value></data>
 <data name="AdventMessage22" xml:space="preserve"><value>Niebieski świąteczny audyt: lampki, wtyczka, gniazdko — sprawdzone? Teraz można podziwiać.</value></data>
 <data name="AdventMessage23" xml:space="preserve"><value>Żółta perspektywa proponuje prezent-niespodziankę: wspólny spacer albo historię z absurdalnym zakończeniem.</value></data>
-<data name="AdventMessage24" xml:space="preserve"><value>Zielone życzenie: niech przy stole będzie miejsce na różne perspektywy, śmiech i dokładkę. Wesołych świąt!</value></data>
+<data name="AdventMessage24" xml:space="preserve"><value>Zielone życzenie: niech przy stole będzie miejsce na różne perspektywy, śmiech i dokładkę albo... może nikt nie przyjdzie? Schowam się pod koc i będę patrzeć na migoczące światełka. Spokojnych Świąt</value></data>
 </root>

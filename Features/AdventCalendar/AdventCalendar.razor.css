@@ -130,18 +130,22 @@
 
 .advent-day[data-perspective="Red"] article {
     border-inline-start-color: var(--app-palette-red, #fc9e8b);
+    --advent-heading-color: #8f3127;
 }
 
 .advent-day[data-perspective="Blue"] article {
     border-inline-start-color: var(--app-palette-blue, #92b2fb);
+    --advent-heading-color: #34528c;
 }
 
 .advent-day[data-perspective="Yellow"] article {
     border-inline-start-color: var(--app-palette-yellow, #fdd37d);
+    --advent-heading-color: #765000;
 }
 
 .advent-day[data-perspective="Green"] article {
     border-inline-start-color: var(--app-palette-green, #8cc8b2);
+    --advent-heading-color: #2e654b;
 }
 
 .advent-day-date {
@@ -155,6 +159,7 @@
 }
 
 .advent-day-number {
+    color: var(--advent-heading-color, var(--app-neutral-foreground-1, #242424));
     font-size: 1.6rem;
     font-weight: 750;
     line-height: 1;
@@ -170,7 +175,7 @@
 }
 
 .advent-perspective {
-    color: var(--app-neutral-foreground-2, #424242);
+    color: var(--advent-heading-color, var(--app-neutral-foreground-2, #424242));
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.04em;

@@ -181,7 +181,7 @@
 <data name="AdventMessage05" xml:space="preserve"><value>Red's three-step plan: gift, paper, bow. If glitter gets involved, that's just an extra step!</value></data>
 <data name="AdventMessage06" xml:space="preserve"><value>Blue's eye for detail checks the shopping list — fewer trips back to the shop, more time for cake.</value></data>
 <data name="AdventMessage07" xml:space="preserve"><value>A Yellow spark of an idea: a contest for the silliest reindeer face, with gingerbread people as judges.</value></data>
-<data name="AdventMessage08" xml:space="preserve"><value>A Green moment of connection: would someone like a chat, a hand, or some quiet company?</value></data>
+<data name="AdventMessage08" xml:space="preserve"><value>A Green moment of closeness: let’s ask whether someone would prefer a chat, a hug, a helping hand, or quiet company.</value></data>
 <data name="AdventMessage09" xml:space="preserve"><value>Red gets started: one present wrapped before lunch. Small goal done; the elves have one less job!</value></data>
 <data name="AdventMessage10" xml:space="preserve"><value>Blue's gingerbread quality check: one extra minute in the oven and we have holiday fossils!</value></data>
 <data name="AdventMessage11" xml:space="preserve"><value>Yellow imagination reports: the gift box is now a spaceship for elves.</value></data>
@@ -193,9 +193,9 @@
 <data name="AdventMessage17" xml:space="preserve"><value>Red's goal for today: find the tape before the elves do. Ready… go! Asking for help is allowed too.</value></data>
 <data name="AdventMessage18" xml:space="preserve"><value>Blue quality control checks the festive sweater: all reindeer accounted for; tag, not so much.</value></data>
 <data name="AdventMessage19" xml:space="preserve"><value>A Yellow bedtime story: Santa lost the map and a gingerbread person became the navigator. What could go wrong?</value></data>
-<data name="AdventMessage20" xml:space="preserve"><value>A Green gesture of care: instead of guessing, ask “what would help right now?” — no pressure.</value></data>
+<data name="AdventMessage20" xml:space="preserve"><value>A Green gesture of care: instead of guessing, let’s ask, “What would you need?” — no pressure.</value></data>
 <data name="AdventMessage21" xml:space="preserve"><value>A holiday story: how will a Red Santa make it through winter beside a partner as Green as a Christmas tree? Even Rudolph doesn't know — but a shared plan and cocoa are a good start. Let's explore the colors!</value></data>
 <data name="AdventMessage22" xml:space="preserve"><value>Blue's holiday audit: lights, plug, socket — all checked? Now enjoy the sparkle.</value></data>
 <data name="AdventMessage23" xml:space="preserve"><value>Yellow suggests a surprise gift: a walk together or a story with an absurd ending.</value></data>
-<data name="AdventMessage24" xml:space="preserve"><value>A Green wish: may there be room at the table for different perspectives, laughter, and seconds. Happy holidays!</value></data>
+<data name="AdventMessage24" xml:space="preserve"><value>A Green wish: may there be room at the table for different perspectives, laughter, and seconds — or... maybe no one will come? I’ll hide under a blanket and watch the twinkling lights. Wishing you a peaceful Christmas.</value></data>
 </root>
