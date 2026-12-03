@@ -37,10 +37,10 @@ public sealed class AdventCalendarTests
     }
 
     [Theory]
-    [InlineData("pl", "Kalendarz adwentowy 2026", "Perspektywa działania")]
-    [InlineData("en", "Advent Calendar 2026", "Action perspective")]
-    [InlineData("uk", "Адвент-календар 2026", "Перспектива дії")]
-    public async Task RendersOnlyUnlockedMessagesAndAllDays(string language, string expectedTitle, string expectedPerspective)
+    [InlineData("pl", "Kalendarz adwentowy 2026", "Czerwona · działanie", "Otwórz kwestionariusz")]
+    [InlineData("en", "Advent Calendar 2026", "Red · action", "Take the questionnaire")]
+    [InlineData("uk", "Адвент-календар 2026", "Червона · дія", "Пройти опитувальник")]
+    public async Task RendersOnlyUnlockedMessagesAndAllDays(string language, string expectedTitle, string expectedPerspective, string expectedSurveyLink)
     {
         var previousCulture = CultureInfo.CurrentCulture;
         var previousUiCulture = CultureInfo.CurrentUICulture;
@@ -65,6 +65,8 @@ public sealed class AdventCalendarTests
             Assert.Contains("advent-day advent-day-open", html);
             Assert.Contains("advent-day advent-day-locked", html);
             Assert.Equal(24, Regex.Matches(html, "class=\"advent-day ").Count);
+            Assert.Equal(3, Regex.Matches(html, "class=\"app-link-button advent-survey-link\"").Count);
+            Assert.Contains(expectedSurveyLink, html);
             var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
             Assert.Contains(resources.GetString("AdventMessage03", culture)!, html);
             Assert.DoesNotContain(resources.GetString("AdventMessage04", culture)!, html);
@@ -89,6 +91,22 @@ public sealed class AdventCalendarTests
         for (var day = 1; day <= AdventCalendarSchedule.DayCount; day++)
         {
             Assert.False(string.IsNullOrWhiteSpace(resources.GetString($"AdventMessage{day:00}", culture)));
+        }
+    }
+
+    [Fact]
+    public void EveryPolishMessageNamesItsMatchingPerspectiveColor()
+    {
+        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var culture = CultureInfo.GetCultureInfo("pl");
+        var colorRoots = new[] { "czerwon", "niebies", "żółt", "zielon" };
+
+        for (var day = 1; day <= AdventCalendarSchedule.DayCount; day++)
+        {
+            var message = resources.GetString($"AdventMessage{day:00}", culture)!;
+            var expectedColorRoot = colorRoots[(day - 1) % colorRoots.Length];
+
+            Assert.Contains(expectedColorRoot, message, StringComparison.OrdinalIgnoreCase);
         }
     }
 

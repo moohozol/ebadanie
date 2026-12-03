@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.16 - 2026-12-03
+
+- Powiązano wpisy każdego dnia z nazwanym kolorem, łącząc humor z perspektywą bez przypisywania cech konkretnym osobom.
+- Dodano widoczny przycisk do kwestionariusza dla każdego otwartego dnia oraz lokalizacje PL/EN/UK.
+
 ## 1.0.15 - 2026-12-03
 
 - Zainspirowano wybrane dni kalendarza humorem o planowaniu, sprawdzaniu szczegółów, wyobraźni i życzliwym wsparciu — bez przypisywania preferencji konkretnym osobom.
