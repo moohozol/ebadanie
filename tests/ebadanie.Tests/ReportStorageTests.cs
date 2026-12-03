@@ -5,6 +5,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Hosting;
 using Ebadanie.Features.MindColors;
 using Xunit;
 
@@ -252,6 +254,17 @@ public sealed class ReportStorageTests
         }
     }
 
+    [Fact]
+    public async Task AutomaticMigrationIsRejectedOutsideDevelopmentBeforeDatabaseAccess()
+    {
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var factory = CreateFactory(database);
+        var storage = CreateStorage(factory, TimeProvider.System, autoMigrate: true, environmentName: "Production");
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => storage.SaveAsync(CreateSnapshot()));
+        Assert.False(await database.TableExistsAsync("dbo", "__EFMigrationsHistory"));
+    }
+
     private static TestContextFactory CreateFactory(SqlServerTestDatabase database) =>
         new(new DbContextOptionsBuilder<ReportStorageContext>()
             .UseSqlServer(database.ConnectionString).Options);
@@ -268,7 +281,8 @@ public sealed class ReportStorageTests
         bool autoMigrate = false,
         string? keyName = "EbadanieStorage:EncryptionKey",
         string? keyValue = null,
-        string? legacyKeyValue = null)
+        string? legacyKeyValue = null,
+        string environmentName = "Development")
     {
         var values = new Dictionary<string, string?>
         {
@@ -284,7 +298,15 @@ public sealed class ReportStorageTests
             values["ReportStorage:EncryptionKey"] = legacyKeyValue;
         }
         var config = new ConfigurationBuilder().AddInMemoryCollection(values).Build();
-        return new ReportStorage(factory, config, clock);
+        return new ReportStorage(factory, config, clock, new TestEnvironment(environmentName));
+    }
+
+    private sealed class TestEnvironment(string environmentName) : IHostEnvironment
+    {
+        public string EnvironmentName { get; set; } = environmentName;
+        public string ApplicationName { get; set; } = "ebadanie.Tests";
+        public string ContentRootPath { get; set; } = AppContext.BaseDirectory;
+        public IFileProvider ContentRootFileProvider { get; set; } = new NullFileProvider();
     }
 
     private static SurveyReportSnapshot CreateSnapshot() => new(

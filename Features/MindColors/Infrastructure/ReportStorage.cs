@@ -3,6 +3,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using Ebadanie.Data;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,7 +12,8 @@ namespace Ebadanie.Features.MindColors;
 public sealed class ReportStorage(
     IDbContextFactory<ReportStorageContext> contexts,
     IConfiguration configuration,
-    TimeProvider clock)
+    TimeProvider clock,
+    IHostEnvironment environment)
 {
     private const int TokenBytes = 32;
     private const string EncryptionKeySetting = "EbadanieStorage:EncryptionKey";
@@ -21,12 +23,13 @@ public sealed class ReportStorage(
     {
         ArgumentNullException.ThrowIfNull(snapshot);
         var key = GetEncryptionKey();
+        var autoMigrate = GetAutoMigrateSetting();
         var token = WebEncoders.Base64UrlEncode(RandomNumberGenerator.GetBytes(TokenBytes));
         var hash = Hash(token);
         var payload = Encrypt(JsonSerializer.SerializeToUtf8Bytes(snapshot), key, hash);
         var now = clock.GetUtcNow();
         await using var db = await contexts.CreateDbContextAsync(cancellationToken);
-        if (configuration.GetValue<bool>("Database:AutoMigrate"))
+        if (autoMigrate)
         {
             await db.Database.MigrateAsync(cancellationToken);
         }
@@ -53,8 +56,9 @@ public sealed class ReportStorage(
         }
 
         var key = GetEncryptionKey();
+        var autoMigrate = GetAutoMigrateSetting();
         await using var db = await contexts.CreateDbContextAsync(cancellationToken);
-        if (configuration.GetValue<bool>("Database:AutoMigrate"))
+        if (autoMigrate)
         {
             await db.Database.MigrateAsync(cancellationToken);
         }
@@ -96,6 +100,16 @@ public sealed class ReportStorage(
 
         throw new InvalidOperationException(
             $"{EncryptionKeySetting} (or legacy {LegacyEncryptionKeySetting}) must be a persistent, secret 32-byte Base64 key.");
+    }
+
+    private bool GetAutoMigrateSetting()
+    {
+        var autoMigrate = configuration.GetValue<bool>("Database:AutoMigrate");
+        DatabaseStartupPolicy.ValidateStartupOperations(
+            environment.EnvironmentName,
+            resetOnStartup: false,
+            autoMigrate: autoMigrate);
+        return autoMigrate;
     }
 
     private static string Hash(string token) => Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(token)));

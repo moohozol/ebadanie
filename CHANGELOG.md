@@ -49,6 +49,8 @@
 
 - Dodano responsywny, dostępny kalendarz adwentowy w językach PL/EN/UK z automatycznym otwieraniem dni według czasu Europe/Warsaw.
 - Dodano tymczasowe świąteczne teksty, wyraźne oznaczenia dni zablokowanych, dostęp z menu i strony głównej oraz informację, że blokada nie zapewnia poufności treści.
+- Zablokowano reset bazy i automatyczne migracje przy starcie poza środowiskiem Development; zdalny reset testowy nie jest obsługiwany.
+- Wyłączono reset developerskiej bazy przy starcie domyślnie; jawnie włączony reset nadal jest ograniczony do LocalDB `EbadanieLocal`.
 
 ## 1.0.13 - 2026-12-02
 

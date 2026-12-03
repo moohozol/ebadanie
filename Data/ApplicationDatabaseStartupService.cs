@@ -15,6 +15,7 @@ public sealed class ApplicationDatabaseStartupService(
     {
         var reset = configuration.GetValue<bool>("Database:ResetOnStartup");
         var autoMigrate = configuration.GetValue<bool>("Database:AutoMigrate");
+        DatabaseStartupPolicy.ValidateStartupOperations(environment.EnvironmentName, reset, autoMigrate);
         if (!reset && !autoMigrate)
         {
             return;
@@ -24,7 +25,7 @@ public sealed class ApplicationDatabaseStartupService(
         {
             var connection = configuration.GetConnectionString("Ebadanie")
                 ?? throw new InvalidOperationException("The Ebadanie connection string must be configured.");
-            var targets = TestDatabaseResetPolicy.ResolveTargets(
+            var targets = DatabaseStartupPolicy.ResolveResetTargets(
                 environment.EnvironmentName,
                 configuration["Database:Provider"] ?? "SqlServer",
                 connection,
