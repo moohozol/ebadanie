@@ -175,6 +175,7 @@
 <data name="AdventCalendarHeading" xml:space="preserve"><value>Otwórz grudniowe okienka</value></data>
 <data name="AdventProgress" xml:space="preserve"><value>Otwarte dni: {0} z 24</value></data>
 <data name="AdventTimeZone" xml:space="preserve"><value>Daty według czasu Europe/Warsaw</value></data>
+<data name="AdventColorsQuestionnaireLink" xml:space="preserve"><value>Poznaj Kolory umysłu, a kartki nabiorą sensu</value></data>
 <data name="AdventDaysLabel" xml:space="preserve"><value>Dni kalendarza adwentowego</value></data>
 <data name="AdventOpenCalendar" xml:space="preserve"><value>Otwórz kalendarz</value></data>
 <data name="AdventDayLabel" xml:space="preserve"><value>Dzień {0}, {1}</value></data>

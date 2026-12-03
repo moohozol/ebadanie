@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.27 - 2026-12-03
+
+- Dodano obok informacji o strefie czasowej przycisk do kwestionariusza Kolorów umysłu, z krótkim hasłem o lepszym rozumieniu kartek.
+
 ## 1.0.26 - 2026-12-03
 
 - Ułożono kafelki strony głównej pionowo, z kalendarzem adwentowym na górze; dodano choinkę i poprawiono szerokość tekstu.

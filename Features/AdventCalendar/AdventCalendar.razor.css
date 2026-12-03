@@ -81,6 +81,19 @@
     font-size: 0.9rem;
 }
 
+.advent-calendar-actions {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.advent-colors-link {
+    max-width: 100%;
+}
+
 .advent-days {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
@@ -193,6 +206,11 @@
     .advent-calendar-heading {
         align-items: start;
         flex-direction: column;
+    }
+
+    .advent-calendar-actions {
+        align-self: stretch;
+        justify-content: flex-start;
     }
 
     .advent-day article {

@@ -24,7 +24,15 @@
                 <h2 id="advent-calendar-heading">@L["AdventCalendarHeading"]</h2>
                 <p>@L["AdventProgress", _unlockedDays]</p>
             </div>
-            <span class="advent-timezone">@L["AdventTimeZone"]</span>
+            <div class="advent-calendar-actions">
+                <span class="advent-timezone">@L["AdventTimeZone"]</span>
+                @if (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "pl")
+                {
+                    <a class="app-link-button advent-colors-link" href="/mindcolors">
+                        @L["AdventColorsQuestionnaireLink"] <span aria-hidden="true">→</span>
+                    </a>
+                }
+            </div>
         </div>
 
         <ol class="advent-days" aria-label="@L["AdventDaysLabel"]">

@@ -68,6 +68,19 @@ public sealed class AdventCalendarTests
             Assert.DoesNotContain("advent-survey-link", html);
             var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
             Assert.DoesNotContain(resources.GetString("AdventTemporaryNote", culture)!, html);
+            if (language == "pl")
+            {
+                var timezoneIndex = html.IndexOf("class=\"advent-timezone\"", StringComparison.Ordinal);
+                var linkIndex = html.IndexOf("class=\"app-link-button advent-colors-link\"", StringComparison.Ordinal);
+
+                Assert.Contains(resources.GetString("AdventColorsQuestionnaireLink", culture)!, html);
+                Assert.Contains("href=\"/mindcolors\"", html);
+                Assert.True(timezoneIndex >= 0 && linkIndex > timezoneIndex);
+            }
+            else
+            {
+                Assert.DoesNotContain("advent-colors-link", html);
+            }
             Assert.Contains(resources.GetString("AdventMessage03", culture)!, html);
             Assert.DoesNotContain(resources.GetString("AdventMessage04", culture)!, html);
             Assert.Contains("Europe/Warsaw", html);
