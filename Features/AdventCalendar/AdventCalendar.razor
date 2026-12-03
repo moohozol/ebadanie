@@ -1,0 +1,119 @@
+@page "/advent-calendar"
+@attribute [AllowAnonymous]
+@implements IAsyncDisposable
+@inject TimeProvider TimeProvider
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
+
+<PageTitle>@L["AdventTitle"]</PageTitle>
+
+<main class="app-page advent-page">
+    <header class="app-page-hero advent-hero">
+        <div class="advent-hero-content">
+            <p class="advent-eyebrow">@L["AdventEyebrow"]</p>
+            <h1>@L["AdventTitle"]</h1>
+            <p class="advent-lead">@L["AdventIntro"]</p>
+        </div>
+        <div class="advent-hero-art">
+            <img class="advent-hero-tree" src="images/advent-tree.png" alt="" aria-hidden="true" />
+        </div>
+    </header>
+
+    <section class="advent-calendar-section" aria-labelledby="advent-calendar-heading">
+        <div class="advent-calendar-heading">
+            <div>
+                <h2 id="advent-calendar-heading">@L["AdventCalendarHeading"]</h2>
+                <p>@L["AdventProgress", _unlockedDays]</p>
+            </div>
+            <div class="advent-calendar-actions">
+                <span class="advent-timezone">@L["AdventTimeZone"]</span>
+                <a class="app-link-button advent-colors-link" href="/mindcolors">
+                    @L["AdventColorsQuestionnaireLink"] <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+
+        <ol class="advent-days" aria-label="@L["AdventDaysLabel"]">
+            @for (var day = 1; day <= AdventCalendarSchedule.DayCount; day++)
+            {
+                var dayNumber = day;
+                var date = new DateOnly(AdventCalendarSchedule.Year, 12, dayNumber);
+                var dateText = date.ToDateTime(TimeOnly.MinValue).ToString("d MMMM", CultureInfo.CurrentUICulture);
+                var isUnlocked = dayNumber <= _unlockedDays;
+                var perspective = GetPerspective(dayNumber);
+                <li class="advent-day @(isUnlocked ? "advent-day-open" : "advent-day-locked")" data-perspective="@perspective">
+                    <article aria-label="@L["AdventDayLabel", dayNumber, dateText]">
+                        <div class="advent-day-date">
+                            <span class="advent-day-number">@dayNumber.ToString("00")</span>
+                            <time datetime="@date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)">@dateText</time>
+                        </div>
+                        @if (isUnlocked)
+                        {
+                            <div class="advent-day-copy">
+                                <span class="advent-perspective">@L[$"AdventPerspective{perspective}"]</span>
+                                <p>@L[$"AdventMessage{dayNumber:00}"]</p>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="advent-locked-message">
+                                <span aria-hidden="true">🔒</span>
+                                <span>@L["AdventOpensOn", dateText]</span>
+                            </p>
+                        }
+                    </article>
+                </li>
+            }
+        </ol>
+    </section>
+</main>
+
+@code {
+    private int _unlockedDays;
+    private readonly CancellationTokenSource _refreshCancellation = new();
+    private Task _refreshTask = Task.CompletedTask;
+
+    protected override void OnInitialized()
+    {
+        RefreshUnlockedDays();
+        _refreshTask = RefreshAtLocalMidnightAsync(_refreshCancellation.Token);
+    }
+
+    private static string GetPerspective(int day) => ((day - 1) % 4) switch
+    {
+        0 => "Red",
+        1 => "Blue",
+        2 => "Yellow",
+        _ => "Green"
+    };
+
+    private void RefreshUnlockedDays() =>
+        _unlockedDays = AdventCalendarSchedule.GetUnlockedDayCount(TimeProvider.GetUtcNow());
+
+    private async Task RefreshAtLocalMidnightAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            while (true)
+            {
+                var delay = AdventCalendarSchedule.UntilNextLocalMidnight(TimeProvider.GetUtcNow());
+                await Task.Delay(delay, TimeProvider, cancellationToken);
+                await InvokeAsync(() =>
+                {
+                    RefreshUnlockedDays();
+                    StateHasChanged();
+                });
+            }
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await _refreshCancellation.CancelAsync();
+        await _refreshTask;
+
+        _refreshCancellation.Dispose();
+    }
+}

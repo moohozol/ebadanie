@@ -1,5 +1,80 @@
 # Changelog
 
+## 1.0.29 - 2026-12-03
+
+- Zablokowano automatyczne migracje i resety bazy danych we wszystkich środowiskach.
+
+## 1.0.28 - 2026-12-03
+
+- Dodano widoczne wskaźniki postępu zapisu raportu z kodem QR i generowania PDF, obsługę błędów oraz lokalizowane komunikaty PL/EN/UK.
+- Udostępniono link do kwestionariusza obok strefy czasowej kalendarza również w wersjach EN i UK.
+
+## 1.0.27 - 2026-12-03
+
+- Dodano obok informacji o strefie czasowej przycisk do kwestionariusza Kolorów umysłu, z krótkim hasłem o lepszym rozumieniu kartek.
+
+## 1.0.26 - 2026-12-03
+
+- Ułożono kafelki strony głównej pionowo, z kalendarzem adwentowym na górze; dodano choinkę i poprawiono szerokość tekstu.
+- W środowisku deweloperskim okienko powitalne pokazuje się raz na sesję karty; w produkcji zachowano wyświetlanie raz dziennie.
+- Usunięto dolny niebieski komunikat o tymczasowych treściach kalendarza.
+
+## 1.0.25 - 2026-12-03
+
+- Przywrócono wspólny układ aplikacji dla kalendarza adwentowego, w tym dostęp do menu i pozostałych stron.
+
+## 1.0.24 - 2026-12-03
+
+- W okienku powitalnym pozostawiono wyłącznie link do kalendarza; nawigacja nie zapisuje zgody ani potwierdzenia zapoznania się.
+
+## 1.0.23 - 2026-12-03
+
+- Zmieniono etykietę przycisku potwierdzenia na „Rozumiem”.
+
+## 1.0.22 - 2026-12-03
+
+- Dodano wyłącznie w języku polskim jawne potwierdzenie zapoznania się z informacją o cookies, zapisane lokalnie i odrębne od zgody; potwierdzenie nie blokuje dostępu do serwisu.
+
+## 1.0.21 - 2026-12-03
+
+- Uproszczono informację o plikach cookie w okienku powitalnym i usunięto pogrubienie z dalszych akapitów.
+
+## 1.0.20 - 2026-12-03
+
+- Powiększono tekst okienka powitalnego i dodano w nim tytuł „Kalendarz adwentowy 2026”.
+
+## 1.0.19 - 2026-12-03
+
+- Dodano lokalizowany, dostępny komunikat powitalny pojawiający się najwyżej raz dziennie z informacją o rzeczywistych plikach cookie; komunikat nie zbiera zgody.
+- Dodano autorską ilustrację choinki na stronie kalendarza i w komunikacie powitalnym.
+
+## 1.0.18 - 2026-12-03
+
+- Pokolorowano nazwy perspektyw i numery dni zgodnie z akcentem okienka; dobrano kontrastowe odcienie dla jasnego i ciemnego motywu.
+- Zaktualizowano treści 8, 20 i 24 grudnia zgodnie z propozycjami użytkownika i uzupełniono tłumaczenia.
+
+## 1.0.17 - 2026-12-03
+
+- Usunięto przyciski kwestionariusza z otwartych dni kalendarza.
+- Zachowano wszystkie treści, kolory oraz daty odkrywania.
+
+## 1.0.16 - 2026-12-03
+
+- Powiązano wpisy każdego dnia z nazwanym kolorem, łącząc humor z perspektywą bez przypisywania cech konkretnym osobom.
+- Zlokalizowano kalendarz w językach PL/EN/UK.
+
+## 1.0.15 - 2026-12-03
+
+- Zainspirowano wybrane dni kalendarza humorem o planowaniu, sprawdzaniu szczegółów, wyobraźni i życzliwym wsparciu — bez przypisywania preferencji konkretnym osobom.
+- Dodano dopasowane teksty PL/EN/UK; zaktualizowano wersję aplikacji.
+
+## 1.0.14 - 2026-12-03
+
+- Dodano responsywny, dostępny kalendarz adwentowy w językach PL/EN/UK z automatycznym otwieraniem dni według czasu Europe/Warsaw.
+- Dodano tymczasowe świąteczne teksty, wyraźne oznaczenia dni zablokowanych, dostęp z menu i strony głównej oraz informację, że blokada nie zapewnia poufności treści.
+- Zablokowano reset bazy i automatyczne migracje przy starcie poza środowiskiem Development; zdalny reset testowy nie jest obsługiwany.
+- Wyłączono reset developerskiej bazy przy starcie domyślnie; jawnie włączony reset nadal jest ograniczony do LocalDB `EbadanieLocal`.
+
 ## 1.0.13 - 2026-12-02
 
 - Dodano przykładowe raporty czterech kolorów z pełnymi odpowiedziami, losowymi pozostałymi rankingami i bez wpływu na bieżącą ankietę.

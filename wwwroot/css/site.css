@@ -221,6 +221,47 @@ body {
     --rz-sidebar-color: var(--app-neutral-foreground-1);
 }
 
+:root:has(#radzen-theme-link[href*="-dark"]) .advent-day[data-perspective="Red"] article {
+    --advent-heading-color: #fc9e8b;
+}
+
+:root:has(#radzen-theme-link[href*="-dark"]) .advent-day[data-perspective="Blue"] article {
+    --advent-heading-color: #92b2fb;
+}
+
+:root:has(#radzen-theme-link[href*="-dark"]) .advent-day[data-perspective="Yellow"] article {
+    --advent-heading-color: #fdd37d;
+}
+
+:root:has(#radzen-theme-link[href*="-dark"]) .advent-day[data-perspective="Green"] article {
+    --advent-heading-color: #8cc8b2;
+}
+
+.daily-welcome-dialog .rz-dialog-content {
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+@media (max-width: 700px) {
+    .rz-dialog.daily-welcome-dialog {
+        box-sizing: border-box;
+        width: calc(100vw - 1rem) !important;
+        max-width: calc(100vw - 1rem);
+        min-width: 0;
+        max-height: calc(100vh - 1rem);
+    }
+
+    .daily-welcome-dialog .rz-dialog-titlebar,
+    .daily-welcome-dialog .rz-dialog-title,
+    .daily-welcome-dialog .rz-dialog-content {
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .daily-welcome-dialog .rz-dialog-title {
+        overflow-wrap: anywhere;
+    }
+}
+
 h1,
 h2,
 h3,

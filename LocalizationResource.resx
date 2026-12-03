@@ -159,4 +159,54 @@
   <data name="ErrorTitle" xml:space="preserve"><value>Something went wrong</value></data>
   <data name="ErrorMessage" xml:space="preserve"><value>We couldn't complete your request. Please try again later. Unsaved changes may be lost.</value></data>
   <data name="RequestRejected" xml:space="preserve"><value>The request was rejected. Check the information provided and try again.</value></data>
+<data name="AdventTitle" xml:space="preserve"><value>Advent Calendar 2026</value></data>
+<data name="DailyWelcomeTitle" xml:space="preserve"><value>Cookies on the site? Gingerbread in the calendar!</value></data>
+<data name="DailyWelcomeIntro" xml:space="preserve"><value>If there are cookies on the site, there must be gingerbread too! Find them in the 2026 Advent Calendar — a new festive thought awaits each day.</value></data>
+<data name="DailyWelcomeCookieHeading" xml:space="preserve"><value>About cookies</value></data>
+<data name="DailyWelcomeCookieDetails" xml:space="preserve"><value>The service uses technical cookies.</value></data>
+<data name="DailyWelcomeStorageNotice" xml:space="preserve"><value>We store the date this window appeared in your browser's local storage so it appears at most once a day. This is not a cookie.</value></data>
+<data name="DailyWelcomeNoConsent" xml:space="preserve"><value>This explains cookies; it does not ask for consent. Choosing a navigation button does not record cookie consent.</value></data>
+<data name="DailyWelcomeNavigationLabel" xml:space="preserve"><value>Site navigation</value></data>
+<data name="DailyWelcomeCalendarLink" xml:space="preserve"><value>View the Advent Calendar</value></data>
+<data name="DailyWelcomeSurveyLink" xml:space="preserve"><value>Take the questionnaire</value></data>
+<data name="DailyWelcomeHomeLink" xml:space="preserve"><value>Home page</value></data>
+<data name="AdventEyebrow" xml:space="preserve"><value>December moments with Colors of the Mind</value></data>
+<data name="AdventIntro" xml:space="preserve"><value>24 short, festive thoughts from four Colors of the Mind perspectives — with a wink and without putting labels on anyone.</value></data>
+<data name="AdventCalendarHeading" xml:space="preserve"><value>Open a December window</value></data>
+<data name="AdventProgress" xml:space="preserve"><value>Days open: {0} of 24</value></data>
+<data name="AdventTimeZone" xml:space="preserve"><value>Dates follow Europe/Warsaw time</value></data>
+<data name="AdventColorsQuestionnaireLink" xml:space="preserve"><value>Discover Mind Colors and make sense of the calendar cards</value></data>
+<data name="AdventDaysLabel" xml:space="preserve"><value>Advent calendar days</value></data>
+<data name="AdventOpenCalendar" xml:space="preserve"><value>Open the calendar</value></data>
+<data name="AdventDayLabel" xml:space="preserve"><value>Day {0}, {1}</value></data>
+<data name="AdventOpensOn" xml:space="preserve"><value>Opens on {0}</value></data>
+<data name="AdventTemporaryNote" xml:space="preserve"><value>These are temporary suggestions that can be replaced later. The windows control what appears on this page; they do not make the text confidential, and it may be public in the repository.</value></data>
+<data name="AdventPerspectiveRed" xml:space="preserve"><value>Red · action</value></data>
+<data name="AdventPerspectiveBlue" xml:space="preserve"><value>Blue · details</value></data>
+<data name="AdventPerspectiveYellow" xml:space="preserve"><value>Yellow · possibilities</value></data>
+<data name="AdventPerspectiveGreen" xml:space="preserve"><value>Green · relationships</value></data>
+<data name="AdventMessage01" xml:space="preserve"><value>Red says: the first bauble is up — mission accomplished, Rudolph can move on to the next one!</value></data>
+<data name="AdventMessage02" xml:space="preserve"><value>Blue attention to detail asks: 2 teaspoons or 2 tablespoons? The cake would like the recipe to have the final say.</value></data>
+<data name="AdventMessage03" xml:space="preserve"><value>How do you make it to Christmas with a Yellow perspective in the duo? Even Rudolph doesn't know! Better rehearse a gingerbread karaoke.</value></data>
+<data name="AdventMessage04" xml:space="preserve"><value>Green reminds us: before the holiday rush, take a pause — tea and a quiet moment need no checklist.</value></data>
+<data name="AdventMessage05" xml:space="preserve"><value>Red's three-step plan: gift, paper, bow. If glitter gets involved, that's just an extra step!</value></data>
+<data name="AdventMessage06" xml:space="preserve"><value>Blue's eye for detail checks the shopping list — fewer trips back to the shop, more time for cake.</value></data>
+<data name="AdventMessage07" xml:space="preserve"><value>A Yellow spark of an idea: a contest for the silliest reindeer face, with gingerbread people as judges.</value></data>
+<data name="AdventMessage08" xml:space="preserve"><value>A Green moment of closeness: let’s ask whether someone would prefer a chat, a hug, a helping hand, or quiet company.</value></data>
+<data name="AdventMessage09" xml:space="preserve"><value>Red gets started: one present wrapped before lunch. Small goal done; the elves have one less job!</value></data>
+<data name="AdventMessage10" xml:space="preserve"><value>Blue's gingerbread quality check: one extra minute in the oven and we have holiday fossils!</value></data>
+<data name="AdventMessage11" xml:space="preserve"><value>Yellow imagination reports: the gift box is now a spaceship for elves.</value></data>
+<data name="AdventMessage12" xml:space="preserve"><value>Green calm belongs in the holidays too — put the list aside for five minutes; the cocoa won't disappear.</value></data>
+<data name="AdventMessage13" xml:space="preserve"><value>Red energy, holiday edition: hang the lights, flip the switch, collect a well-earned “ta-da!”</value></data>
+<data name="AdventMessage14" xml:space="preserve"><value>Blue detective asks: where are the scissors? The answer is usually hiding under the wrapping paper.</value></data>
+<data name="AdventMessage15" xml:space="preserve"><value>A Yellow flash: what if Santa left a voice note reviewing the cookies? Rudolph gives them five carrots.</value></data>
+<data name="AdventMessage16" xml:space="preserve"><value>Green makes room: at the table, in the conversation, and for seconds — everyone brings something of their own.</value></data>
+<data name="AdventMessage17" xml:space="preserve"><value>Red's goal for today: find the tape before the elves do. Ready… go! Asking for help is allowed too.</value></data>
+<data name="AdventMessage18" xml:space="preserve"><value>Blue quality control checks the festive sweater: all reindeer accounted for; tag, not so much.</value></data>
+<data name="AdventMessage19" xml:space="preserve"><value>A Yellow bedtime story: Santa lost the map and a gingerbread person became the navigator. What could go wrong?</value></data>
+<data name="AdventMessage20" xml:space="preserve"><value>A Green gesture of care: instead of guessing, let’s ask, “What would you need?” — no pressure.</value></data>
+<data name="AdventMessage21" xml:space="preserve"><value>A holiday story: how will a Red Santa make it through winter beside a partner as Green as a Christmas tree? Even Rudolph doesn't know — but a shared plan and cocoa are a good start. Let's explore the colors!</value></data>
+<data name="AdventMessage22" xml:space="preserve"><value>Blue's holiday audit: lights, plug, socket — all checked? Now enjoy the sparkle.</value></data>
+<data name="AdventMessage23" xml:space="preserve"><value>Yellow suggests a surprise gift: a walk together or a story with an absurd ending.</value></data>
+<data name="AdventMessage24" xml:space="preserve"><value>A Green wish: may there be room at the table for different perspectives, laughter, and seconds — or... maybe no one will come? I’ll hide under a blanket and watch the twinkling lights. Wishing you a peaceful Christmas.</value></data>
 </root>

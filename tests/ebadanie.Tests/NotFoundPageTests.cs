@@ -87,12 +87,51 @@ public sealed class NotFoundPageTests
         }
     }
 
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public async Task UnknownRouteReturnsLocalized404AndHomeIsAccessibleAnonymously(bool autoMigrate)
+    [Fact]
+    public async Task StartupRejectsAutomaticDatabaseOperationsBeforeDatabaseAccess()
     {
-        await using var database = await SqlServerTestDatabase.CreateAsync();
+        foreach (var (settingName, expectedError) in new[]
+        {
+            ("Database__AutoMigrate", "Automatic database migrations are disabled"),
+            ("Database__ResetOnStartup", "Startup database resets are disabled")
+        })
+        {
+            var startInfo = new ProcessStartInfo("dotnet")
+            {
+                WorkingDirectory = AppContext.BaseDirectory,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true
+            };
+            startInfo.ArgumentList.Add(typeof(NotFoundPage).Assembly.Location);
+            startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = "Development";
+            startInfo.Environment[settingName] = "true";
+
+            using var process = Process.Start(startInfo)!;
+            var output = process.StandardOutput.ReadToEndAsync();
+            var errors = process.StandardError.ReadToEndAsync();
+            try
+            {
+                using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+                await process.WaitForExitAsync(timeout.Token);
+
+                Assert.NotEqual(0, process.ExitCode);
+                Assert.Contains(expectedError, await errors);
+            }
+            finally
+            {
+                if (!process.HasExited)
+                    process.Kill(entireProcessTree: true);
+                await process.WaitForExitAsync();
+                await Task.WhenAll(output, errors);
+            }
+        }
+    }
+
+    [Fact]
+    public async Task UnknownRouteReturnsLocalized404AndHomeIsAccessibleAnonymously()
+    {
         var listener = new TcpListener(IPAddress.Loopback, 0);
         listener.Start();
         var port = ((IPEndPoint)listener.LocalEndpoint).Port;
@@ -111,9 +150,9 @@ public sealed class NotFoundPageTests
         startInfo.ArgumentList.Add($"http://127.0.0.1:{port}");
         startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = "Development";
         startInfo.Environment["Database__Provider"] = "SqlServer";
-        startInfo.Environment["Database__AutoMigrate"] = autoMigrate.ToString();
+        startInfo.Environment["Database__AutoMigrate"] = "false";
         startInfo.Environment["Database__ResetOnStartup"] = "false";
-        startInfo.Environment["ConnectionStrings__Ebadanie"] = database.ConnectionString;
+        startInfo.Environment["ConnectionStrings__Ebadanie"] = "Server=localhost;Database=notused;Integrated Security=true;TrustServerCertificate=true";
         startInfo.Environment["AzureAd__TenantId"] = "";
         startInfo.Environment["AzureAd__ClientId"] = "";
         startInfo.Environment["AzureAd__ClientSecret"] = "";
@@ -144,7 +183,6 @@ public sealed class NotFoundPageTests
                 }
             }
 
-            Assert.Equal(autoMigrate, await database.TableExistsAsync("dbo", "AspNetUsers"));
             using var request = new HttpRequestMessage(HttpMethod.Get, "/missing-page?example=1");
             request.Headers.AcceptLanguage.ParseAdd("en");
             using var response = await client.SendAsync(request, timeout.Token);

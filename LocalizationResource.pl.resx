@@ -159,4 +159,54 @@
   <data name="ErrorTitle" xml:space="preserve"><value>Coś poszło nie tak</value></data>
   <data name="ErrorMessage" xml:space="preserve"><value>Nie udało się wykonać tej operacji. Spróbuj ponownie później. Niezapisane zmiany mogą zostać utracone.</value></data>
   <data name="RequestRejected" xml:space="preserve"><value>Operacja została odrzucona. Sprawdź podane informacje i spróbuj ponownie.</value></data>
+<data name="AdventTitle" xml:space="preserve"><value>Kalendarz adwentowy 2026</value></data>
+<data name="DailyWelcomeTitle" xml:space="preserve"><value>Ciasteczka w serwisie? Pierniczki w kalendarzu!</value></data>
+<data name="DailyWelcomeIntro" xml:space="preserve"><value>Skoro w serwisie są ciasteczka, muszą być też pierniczki! Szukaj ich w Kalendarzu adwentowym 2026 — codziennie czeka tam nowa świąteczna myśl.</value></data>
+<data name="DailyWelcomeCookieHeading" xml:space="preserve"><value>Informacja o plikach cookie</value></data>
+<data name="DailyWelcomeCookieDetails" xml:space="preserve"><value>Serwis używa technicznych plików cookie.</value></data>
+<data name="DailyWelcomeStorageNotice" xml:space="preserve"><value>Datę wyświetlenia tego okienka zapisujemy lokalnie w pamięci przeglądarki, aby pojawiało się najwyżej raz dziennie. To nie jest plik cookie.</value></data>
+<data name="DailyWelcomeNoConsent" xml:space="preserve"><value>To informacja, a nie prośba o zgodę na pliki cookie. Kliknięcie przycisku nawigacyjnego nie zapisuje potwierdzenia ani zgody.</value></data>
+<data name="DailyWelcomeNavigationLabel" xml:space="preserve"><value>Nawigacja po serwisie</value></data>
+<data name="DailyWelcomeCalendarLink" xml:space="preserve"><value>Zobacz kalendarz adwentowy</value></data>
+<data name="DailyWelcomeSurveyLink" xml:space="preserve"><value>Przejdź do kwestionariusza</value></data>
+<data name="DailyWelcomeHomeLink" xml:space="preserve"><value>Strona główna</value></data>
+<data name="AdventEyebrow" xml:space="preserve"><value>Grudniowe spotkania z Kolorami umysłu</value></data>
+<data name="AdventIntro" xml:space="preserve"><value>24 krótkie, świąteczne myśli z czterech perspektyw Kolorów umysłu — z przymrużeniem oka i bez przypinania komukolwiek etykiet.</value></data>
+<data name="AdventCalendarHeading" xml:space="preserve"><value>Otwórz grudniowe okienka</value></data>
+<data name="AdventProgress" xml:space="preserve"><value>Otwarte dni: {0} z 24</value></data>
+<data name="AdventTimeZone" xml:space="preserve"><value>Daty według czasu Europe/Warsaw</value></data>
+<data name="AdventColorsQuestionnaireLink" xml:space="preserve"><value>Poznaj Kolory umysłu, a kartki nabiorą sensu</value></data>
+<data name="AdventDaysLabel" xml:space="preserve"><value>Dni kalendarza adwentowego</value></data>
+<data name="AdventOpenCalendar" xml:space="preserve"><value>Otwórz kalendarz</value></data>
+<data name="AdventDayLabel" xml:space="preserve"><value>Dzień {0}, {1}</value></data>
+<data name="AdventOpensOn" xml:space="preserve"><value>Otworzy się {0}</value></data>
+<data name="AdventTemporaryNote" xml:space="preserve"><value>To tymczasowe propozycje, które można później łatwo podmienić. Okienka sterują tym, co widać na stronie — nie zapewniają poufności tekstów, które mogą być publiczne w repozytorium.</value></data>
+<data name="AdventPerspectiveRed" xml:space="preserve"><value>Czerwona · działanie</value></data>
+<data name="AdventPerspectiveBlue" xml:space="preserve"><value>Niebieska · szczegóły</value></data>
+<data name="AdventPerspectiveYellow" xml:space="preserve"><value>Żółta · możliwości</value></data>
+<data name="AdventPerspectiveGreen" xml:space="preserve"><value>Zielona · relacje</value></data>
+<data name="AdventMessage01" xml:space="preserve"><value>Czerwony sygnał startu: pierwsza bombka już wisi — misja wykonana, Rudolf może ruszać dalej!</value></data>
+<data name="AdventMessage02" xml:space="preserve"><value>Niebieska dokładność pyta: 2 łyżeczki czy 2 łyżki? Makowiec woli, gdy przepis ma ostatnie słowo.</value></data>
+<data name="AdventMessage03" xml:space="preserve"><value>Jak dotrwać do świąt z Żółtą perspektywą w duecie? Tego chyba nawet Rudolf nie wie! Na wszelki wypadek szykujmy piernikowe karaoke.</value></data>
+<data name="AdventMessage04" xml:space="preserve"><value>Zielona perspektywa przypomina: przed świątecznym biegiem warto zrobić pauzę — herbata i spokój nie wymagają listy.</value></data>
+<data name="AdventMessage05" xml:space="preserve"><value>Czerwony plan w trzech krokach: prezent, papier, kokarda. Gdy wpadnie brokat, to tylko dodatkowy etap!</value></data>
+<data name="AdventMessage06" xml:space="preserve"><value>Niebieskie oko do szczegółów sprawdza listę zakupów — mniej powrotów do sklepu, więcej czasu na makowiec.</value></data>
+<data name="AdventMessage07" xml:space="preserve"><value>Żółta iskra pomysłu: konkurs na najdziwniejszą minę renifera — jury mogą stanowić pierniki.</value></data>
+<data name="AdventMessage08" xml:space="preserve"><value>Zielona chwila bliskości: zapytajmy, czy ktoś woli pogawędkę, przytulasa, pomoc czy spokojne towarzystwo.</value></data>
+<data name="AdventMessage09" xml:space="preserve"><value>Czerwony start: jeden prezent zapakowany przed obiadem. Mały cel zaliczony, elfom spada zadanie!</value></data>
+<data name="AdventMessage10" xml:space="preserve"><value>Niebieska kontrola pierniczków: minuta dłużej w piekarniku i mamy świąteczne skamieliny!</value></data>
+<data name="AdventMessage11" xml:space="preserve"><value>Żółta wyobraźnia melduje: karton po prezencie jest teraz statkiem kosmicznym dla elfów.</value></data>
+<data name="AdventMessage12" xml:space="preserve"><value>Zielony spokój też świętuje — odłóżmy listę na pięć minut; kakao nie zniknie.</value></data>
+<data name="AdventMessage13" xml:space="preserve"><value>Czerwona energia w trybie świątecznym: rozwiesić lampki, nacisnąć włącznik, zebrać zasłużone „ta-da!”</value></data>
+<data name="AdventMessage14" xml:space="preserve"><value>Niebieski detektyw pyta: gdzie są nożyczki? Odpowiedź zwykle kryje się pod papierem do pakowania.</value></data>
+<data name="AdventMessage15" xml:space="preserve"><value>Żółty błysk: a gdyby Mikołaj zostawił głosówkę z recenzją ciastek? Rudolf przyznaje pięć marchewek.</value></data>
+<data name="AdventMessage16" xml:space="preserve"><value>Zielona perspektywa robi miejsce: przy stole, w rozmowie i na dokładkę — każdy wnosi coś swojego.</value></data>
+<data name="AdventMessage17" xml:space="preserve"><value>Czerwony cel dnia: odnaleźć taśmę klejącą przed elfami. Start… teraz! Można też poprosić o pomoc.</value></data>
+<data name="AdventMessage18" xml:space="preserve"><value>Niebieska kontrola jakości sprawdza świąteczny sweter: renifery są w komplecie, metka już nie.</value></data>
+<data name="AdventMessage19" xml:space="preserve"><value>Żółta opowieść na wieczór: Mikołaj zgubił mapę, a piernik został nawigatorem. Co może pójść nie tak?</value></data>
+<data name="AdventMessage20" xml:space="preserve"><value>Zielony gest troski: zamiast zgadywać, zapytajmy „czego byś potrzebował?” — bez presji.</value></data>
+<data name="AdventMessage21" xml:space="preserve"><value>Świąteczna opowieść: jak Czerwony Gwiazdor przetrwa zimę u boku Zielonej jak choinka partnerki? Tego nie wie nawet Rudolf — ale wspólny plan i kakao to dobry początek. Zerknijmy w kolory!</value></data>
+<data name="AdventMessage22" xml:space="preserve"><value>Niebieski świąteczny audyt: lampki, wtyczka, gniazdko — sprawdzone? Teraz można podziwiać.</value></data>
+<data name="AdventMessage23" xml:space="preserve"><value>Żółta perspektywa proponuje prezent-niespodziankę: wspólny spacer albo historię z absurdalnym zakończeniem.</value></data>
+<data name="AdventMessage24" xml:space="preserve"><value>Zielone życzenie: niech przy stole będzie miejsce na różne perspektywy, śmiech i dokładkę albo... może nikt nie przyjdzie? Schowam się pod koc i będę patrzeć na migoczące światełka. Spokojnych Świąt</value></data>
 </root>

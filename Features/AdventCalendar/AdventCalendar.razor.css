@@ -1,0 +1,219 @@
+.advent-page {
+    --advent-holly: #37684f;
+}
+
+.advent-hero {
+    align-items: center;
+    padding: clamp(1.5rem, 5vw, 3.25rem);
+    border: 1px solid var(--app-glass-border, var(--rz-border-color, #d1d1d1));
+    border-radius: var(--app-radius-card, 16px);
+    background:
+        radial-gradient(circle at 88% 18%, rgb(252 158 139 / 24%), transparent 26%),
+        radial-gradient(circle at 8% 90%, rgb(140 200 178 / 22%), transparent 32%),
+        var(--app-glass-surface, var(--rz-base-background-color));
+}
+
+.advent-hero-content {
+    min-width: 0;
+}
+
+.advent-eyebrow {
+    margin: 0 0 0.5rem;
+    color: var(--app-brand-foreground, #34528c);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.advent-hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.35rem);
+    line-height: 1.12;
+}
+
+.advent-lead {
+    max-width: 48rem;
+    margin: 1rem 0 0;
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    line-height: 1.6;
+}
+
+.advent-hero-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 11rem;
+}
+
+.advent-hero-tree {
+    display: block;
+    width: min(100%, 24rem);
+    height: clamp(13rem, 32vw, 22rem);
+    object-fit: contain;
+}
+
+.advent-calendar-section {
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.advent-calendar-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.advent-calendar-heading h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.advent-calendar-heading p {
+    margin: 0.35rem 0 0;
+}
+
+.advent-timezone {
+    flex: 0 0 auto;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--app-neutral-stroke-1, #d1d1d1);
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+.advent-calendar-actions {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.advent-colors-link {
+    max-width: 100%;
+}
+
+.advent-days {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.advent-day article {
+    display: flex;
+    min-height: 8rem;
+    height: 100%;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--app-neutral-stroke-1, #d1d1d1);
+    border-inline-start: 0.35rem solid var(--app-neutral-stroke-1, #d1d1d1);
+    border-radius: var(--app-radius-medium, 8px);
+    background: var(--app-glass-surface, var(--rz-base-background-color));
+    box-shadow: var(--app-glass-shadow, none);
+}
+
+.advent-day[data-perspective="Red"] article {
+    border-inline-start-color: var(--app-palette-red, #fc9e8b);
+    --advent-heading-color: #8f3127;
+}
+
+.advent-day[data-perspective="Blue"] article {
+    border-inline-start-color: var(--app-palette-blue, #92b2fb);
+    --advent-heading-color: #34528c;
+}
+
+.advent-day[data-perspective="Yellow"] article {
+    border-inline-start-color: var(--app-palette-yellow, #fdd37d);
+    --advent-heading-color: #765000;
+}
+
+.advent-day[data-perspective="Green"] article {
+    border-inline-start-color: var(--app-palette-green, #8cc8b2);
+    --advent-heading-color: #2e654b;
+}
+
+.advent-day-date {
+    display: flex;
+    min-width: 4.2rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    text-align: center;
+}
+
+.advent-day-number {
+    color: var(--advent-heading-color, var(--app-neutral-foreground-1, #242424));
+    font-size: 1.6rem;
+    font-weight: 750;
+    line-height: 1;
+}
+
+.advent-day-date time {
+    font-size: 0.8rem;
+}
+
+.advent-day-copy {
+    align-self: center;
+    min-width: 0;
+}
+
+.advent-perspective {
+    color: var(--advent-heading-color, var(--app-neutral-foreground-2, #424242));
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.advent-day-copy p {
+    margin: 0.3rem 0 0;
+    line-height: 1.5;
+}
+
+.advent-day-locked article {
+    color: var(--app-neutral-foreground-2, #424242);
+    background: var(--app-neutral-background-3, #f5f5f5);
+}
+
+.advent-locked-message {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    align-self: center;
+    margin: 0;
+    line-height: 1.45;
+}
+
+@media (max-width: 600px) {
+    .advent-hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .advent-hero-art {
+        min-height: 9rem;
+    }
+
+    .advent-hero-tree {
+        width: min(100%, 15rem);
+        height: clamp(10rem, 46vw, 15rem);
+    }
+
+    .advent-calendar-heading {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .advent-calendar-actions {
+        align-self: stretch;
+        justify-content: flex-start;
+    }
+
+    .advent-day article {
+        min-height: 7rem;
+    }
+}

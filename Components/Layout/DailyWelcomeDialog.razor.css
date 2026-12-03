@@ -1,0 +1,90 @@
+.daily-welcome-content {
+    display: grid;
+    grid-template-columns: minmax(10rem, 0.8fr) minmax(0, 1.5fr);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+    font-size: 1.0625rem;
+}
+
+.daily-welcome-heading {
+    margin: 0 0 0.65rem;
+    font-size: clamp(1.25rem, 5vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.daily-welcome-art {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--app-radius-card, 16px);
+    background: radial-gradient(ellipse at center, var(--app-brand-subtle, #f2f5ff), transparent 72%);
+}
+
+.daily-welcome-art img {
+    display: block;
+    width: 100%;
+    height: clamp(14rem, 38vw, 22rem);
+    object-fit: contain;
+}
+
+.daily-welcome-copy {
+    min-width: 0;
+}
+
+.daily-welcome-intro {
+    margin: 0 0 1rem;
+    font-size: 1.15rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.daily-welcome-cookie-info {
+    margin-bottom: 1rem;
+    padding: 0.9rem 1rem;
+    border-inline-start: 0.3rem solid var(--app-palette-blue, #92b2fb);
+    border-radius: var(--app-radius-small, 4px);
+    background: var(--app-neutral-background-3, #f5f5f5);
+}
+
+.daily-welcome-cookie-info h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+}
+
+.daily-welcome-cookie-info p {
+    margin: 0.45rem 0 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.daily-welcome-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+@media (max-width: 700px) {
+    .daily-welcome-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.5rem;
+    }
+
+    .daily-welcome-art img {
+        width: auto;
+        height: 11rem;
+        max-width: 100%;
+    }
+
+    .daily-welcome-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .daily-welcome-actions .app-link-button {
+        justify-content: center;
+        width: 100%;
+    }
+}

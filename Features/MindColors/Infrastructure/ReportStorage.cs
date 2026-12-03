@@ -3,6 +3,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using Ebadanie.Data;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,17 +21,13 @@ public sealed class ReportStorage(
     public async Task<string> SaveAsync(SurveyReportSnapshot snapshot, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
+        ValidateNoAutomaticDatabaseOperations();
         var key = GetEncryptionKey();
         var token = WebEncoders.Base64UrlEncode(RandomNumberGenerator.GetBytes(TokenBytes));
         var hash = Hash(token);
         var payload = Encrypt(JsonSerializer.SerializeToUtf8Bytes(snapshot), key, hash);
         var now = clock.GetUtcNow();
         await using var db = await contexts.CreateDbContextAsync(cancellationToken);
-        if (configuration.GetValue<bool>("Database:AutoMigrate"))
-        {
-            await db.Database.MigrateAsync(cancellationToken);
-        }
-
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         await db.Reports.Where(report => report.ExpiresTicks <= now.UtcTicks).ExecuteDeleteAsync(cancellationToken);
         db.Reports.Add(new StoredSurveyReport
@@ -52,12 +49,9 @@ public sealed class ReportStorage(
             return null;
         }
 
+        ValidateNoAutomaticDatabaseOperations();
         var key = GetEncryptionKey();
         await using var db = await contexts.CreateDbContextAsync(cancellationToken);
-        if (configuration.GetValue<bool>("Database:AutoMigrate"))
-        {
-            await db.Database.MigrateAsync(cancellationToken);
-        }
 
         var hash = Hash(token);
         var now = clock.GetUtcNow().UtcTicks;
@@ -96,6 +90,13 @@ public sealed class ReportStorage(
 
         throw new InvalidOperationException(
             $"{EncryptionKeySetting} (or legacy {LegacyEncryptionKeySetting}) must be a persistent, secret 32-byte Base64 key.");
+    }
+
+    private void ValidateNoAutomaticDatabaseOperations()
+    {
+        DatabaseStartupPolicy.ValidateStartupOperations(
+            configuration.GetValue<bool>("Database:ResetOnStartup"),
+            configuration.GetValue<bool>("Database:AutoMigrate"));
     }
 
     private static string Hash(string token) => Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(token)));
