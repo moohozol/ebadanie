@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.32 - 2026-12-03
+
+- Przeniesiono link i kod QR na sam koniec raportu PDF oraz rozdzielono kafelki tematów do autorefleksji w wersji webowej i PDF.
+
 ## 1.0.31 - 2026-12-03
 
 - Rozszerzono polskie raporty MindColors o końcowe wskazówki do autorefleksji i pastelowe bloki tematów przy opisach kolorów, także w eksporcie PDF i przykładach.

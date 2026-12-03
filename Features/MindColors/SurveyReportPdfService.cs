@@ -286,8 +286,7 @@ public sealed class SurveyReportPdfService
             }
         }
 
-        AddCallToAction(section, report.CallToAction);
-        AddReportReflection(section, report.Reflection);
+        AddFinalBlocks(section, report);
 
         var renderer = new PdfDocumentRenderer
         {
@@ -369,7 +368,7 @@ public sealed class SurveyReportPdfService
         }
     }
 
-    private static void AddReflectionPrompts(
+    internal static void AddReflectionPrompts(
         Section section,
         SurveyReportPdfRecommendation recommendation)
     {
@@ -382,7 +381,9 @@ public sealed class SurveyReportPdfService
         var heading = section.AddParagraph(recommendation.ReflectionPromptsTitle, StyleNames.Heading2);
         heading.Format.SpaceBefore = Unit.FromPoint(8);
         var table = section.AddTable();
-        table.Borders.Visible = false;
+        table.Borders.Visible = true;
+        table.Borders.Color = DocColor.Parse("White");
+        table.Borders.Width = Unit.FromPoint(4);
         table.LeftPadding = Unit.FromPoint(4);
         table.RightPadding = Unit.FromPoint(4);
         for (var index = 0; index < 3; index++)
@@ -498,10 +499,17 @@ public sealed class SurveyReportPdfService
         }
     }
 
+    internal static void AddFinalBlocks(Section section, SurveyReportPdfModel report)
+    {
+        AddReportReflection(section, report.Reflection);
+        AddCallToAction(section, report.CallToAction);
+    }
+
     private static void AddCallToAction(Section section, string callToAction)
     {
         var table = section.AddTable();
         table.Borders.Visible = false;
+        table.KeepTogether = true;
         table.AddColumn(Unit.FromCentimeter(13.5));
         table.AddColumn(Unit.FromCentimeter(2.5));
         var row = table.AddRow();
