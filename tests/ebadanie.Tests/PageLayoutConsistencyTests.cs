@@ -55,6 +55,24 @@ public sealed class PageLayoutConsistencyTests
     }
 
     [Fact]
+    public void ReportReflectionUsesTheFullAvailableWidth()
+    {
+        var root = FindRepositoryRoot();
+        var styles = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "SurveyReport.razor.css"));
+        var section = Regex.Match(styles, @"(?s)\.survey-report-reflection\s*\{([^}]*)\}");
+        var paragraphs = Regex.Match(styles, @"(?s)\.survey-report-reflection p\s*\{([^}]*)\}");
+
+        Assert.True(section.Success);
+        Assert.Contains("box-sizing: border-box", section.Groups[1].Value);
+        Assert.Contains("width: 100%", section.Groups[1].Value);
+        Assert.True(paragraphs.Success);
+        Assert.Contains("box-sizing: border-box", paragraphs.Groups[1].Value);
+        Assert.Contains("width: 100%", paragraphs.Groups[1].Value);
+        Assert.Contains("max-width: none", paragraphs.Groups[1].Value);
+        Assert.Contains("line-height: 1.65", paragraphs.Groups[1].Value);
+    }
+
+    [Fact]
     public void HomepageStacksCalendarFirstWithTreeArtworkAndReadableCopy()
     {
         var root = FindRepositoryRoot();
@@ -95,7 +113,7 @@ public sealed class PageLayoutConsistencyTests
         var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
 
         Assert.Contains("ebadanie.com v{ApplicationVersion.Current}", layout);
-        Assert.Equal("1.0.33", Ebadanie.ApplicationVersion.Current);
+        Assert.Equal("1.0.34", Ebadanie.ApplicationVersion.Current);
     }
 
     [Fact]
