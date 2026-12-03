@@ -160,6 +160,16 @@
   <data name="ErrorMessage" xml:space="preserve"><value>We couldn't complete your request. Please try again later. Unsaved changes may be lost.</value></data>
   <data name="RequestRejected" xml:space="preserve"><value>The request was rejected. Check the information provided and try again.</value></data>
 <data name="AdventTitle" xml:space="preserve"><value>Advent Calendar 2026</value></data>
+<data name="DailyWelcomeTitle" xml:space="preserve"><value>Cookies on the site? Gingerbread in the calendar!</value></data>
+<data name="DailyWelcomeIntro" xml:space="preserve"><value>If there are cookies on the site, there must be gingerbread too! Find them in the 2026 Advent Calendar — a new festive thought awaits each day.</value></data>
+<data name="DailyWelcomeCookieHeading" xml:space="preserve"><value>About cookies</value></data>
+<data name="DailyWelcomeCookieDetails" xml:space="preserve"><value>The service uses technical cookies: “MindColorsTheme” remembers your theme for one year, “.AspNetCore.Culture” stores your chosen language, and “.AspNetCore.Cookies” maintains a signed-in session (up to one hour). Short-lived security cookies may also be used during sign-in.</value></data>
+<data name="DailyWelcomeStorageNotice" xml:space="preserve"><value>We store the date this window appeared in your browser's local storage so it appears at most once a day. This is not a cookie.</value></data>
+<data name="DailyWelcomeNoConsent" xml:space="preserve"><value>This explains cookies; it does not ask for consent. Choosing a navigation button does not record cookie consent.</value></data>
+<data name="DailyWelcomeNavigationLabel" xml:space="preserve"><value>Site navigation</value></data>
+<data name="DailyWelcomeCalendarLink" xml:space="preserve"><value>View the Advent Calendar</value></data>
+<data name="DailyWelcomeSurveyLink" xml:space="preserve"><value>Take the questionnaire</value></data>
+<data name="DailyWelcomeHomeLink" xml:space="preserve"><value>Home page</value></data>
 <data name="AdventEyebrow" xml:space="preserve"><value>December moments with Colors of the Mind</value></data>
 <data name="AdventIntro" xml:space="preserve"><value>24 short, festive thoughts from four Colors of the Mind perspectives — with a wink and without putting labels on anyone.</value></data>
 <data name="AdventCalendarHeading" xml:space="preserve"><value>Open a December window</value></data>

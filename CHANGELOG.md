@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.19 - 2026-12-03
+
+- Dodano lokalizowany, dostępny komunikat powitalny pojawiający się najwyżej raz dziennie z informacją o rzeczywistych plikach cookie; komunikat nie zbiera zgody.
+- Dodano autorską ilustrację choinki na stronie kalendarza i w komunikacie powitalnym.
+
 ## 1.0.18 - 2026-12-03
 
 - Pokolorowano nazwy perspektyw i numery dni zgodnie z akcentem okienka; dobrano kontrastowe odcienie dla jasnego i ciemnego motywu.

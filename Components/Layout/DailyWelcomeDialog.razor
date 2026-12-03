@@ -1,0 +1,35 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
+@inject DialogService DialogService
+
+<div class="daily-welcome-content">
+    <div class="daily-welcome-art" aria-hidden="true">
+        <img src="images/advent-tree.png" alt="" />
+    </div>
+
+    <div class="daily-welcome-copy">
+        <p class="daily-welcome-intro">@L["DailyWelcomeIntro"]</p>
+
+        <section class="daily-welcome-cookie-info" aria-labelledby="daily-welcome-cookie-heading">
+            <h2 id="daily-welcome-cookie-heading">@L["DailyWelcomeCookieHeading"]</h2>
+            <p>@L["DailyWelcomeCookieDetails"]</p>
+            <p>@L["DailyWelcomeStorageNotice"]</p>
+            <p class="daily-welcome-no-consent">@L["DailyWelcomeNoConsent"]</p>
+        </section>
+
+        <nav class="daily-welcome-actions" aria-label="@L["DailyWelcomeNavigationLabel"]">
+            <a class="app-link-button daily-welcome-primary" href="/advent-calendar" @onclick="DismissDialog">
+                @L["DailyWelcomeCalendarLink"]
+            </a>
+            <a class="app-link-button daily-welcome-secondary" href="/mindcolors" @onclick="DismissDialog">
+                @L["DailyWelcomeSurveyLink"]
+            </a>
+            <a class="app-link-button daily-welcome-secondary" href="/" @onclick="DismissDialog">
+                @L["DailyWelcomeHomeLink"]
+            </a>
+        </nav>
+    </div>
+</div>
+
+@code {
+    private void DismissDialog() => DialogService.Close();
+}

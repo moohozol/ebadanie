@@ -39,42 +39,17 @@
 }
 
 .advent-hero-art {
-    position: relative;
-    display: grid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     min-height: 11rem;
-    place-items: center;
-    color: var(--advent-holly);
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
 }
 
-.advent-hero-art span:not(.advent-hero-number) {
-    position: absolute;
-}
-
-.advent-hero-art span:nth-child(1) {
-    top: 10%;
-    left: 18%;
-}
-
-.advent-hero-art span:nth-child(2) {
-    top: 24%;
-    right: 12%;
-}
-
-.advent-hero-art span:nth-child(3) {
-    right: 22%;
-    bottom: 8%;
-}
-
-.advent-hero-number {
-    display: grid;
-    width: 8rem;
-    height: 8rem;
-    place-items: center;
-    border: 2px solid currentColor;
-    border-radius: 50%;
-    font-size: 4rem;
-    font-weight: 750;
+.advent-hero-tree {
+    display: block;
+    width: min(100%, 24rem);
+    height: clamp(13rem, 32vw, 22rem);
+    object-fit: contain;
 }
 
 .advent-calendar-section {
@@ -220,13 +195,12 @@
     }
 
     .advent-hero-art {
-        min-height: 7rem;
+        min-height: 9rem;
     }
 
-    .advent-hero-number {
-        width: 5.5rem;
-        height: 5.5rem;
-        font-size: 2.75rem;
+    .advent-hero-tree {
+        width: min(100%, 15rem);
+        height: clamp(10rem, 46vw, 15rem);
     }
 
     .advent-calendar-heading {

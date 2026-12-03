@@ -1,0 +1,37 @@
+@inject IJSRuntime JSRuntime
+@inject DialogService DialogService
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
+@inject ILogger<DailyWelcomeStartup> Logger
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        bool shouldShow;
+        try
+        {
+            shouldShow = await JSRuntime.InvokeAsync<bool>("ebadanieDailyWelcome.shouldShowToday");
+        }
+        catch (JSException exception)
+        {
+            Logger.LogWarning(exception, "Could not read the daily welcome state from browser storage.");
+            return;
+        }
+
+        if (!shouldShow)
+            return;
+
+        await DialogService.OpenAsync<DailyWelcomeDialog>(
+            L["DailyWelcomeTitle"],
+            options: new DialogOptions
+            {
+                Width = "min(94vw, 58rem)",
+                CssClass = "daily-welcome-dialog",
+                CloseDialogOnOverlayClick = false,
+                CloseDialogOnEsc = true,
+                AutoFocusFirstElement = true
+            });
+    }
+}

@@ -237,6 +237,10 @@ body {
     --advent-heading-color: #8cc8b2;
 }
 
+.daily-welcome-dialog .rz-dialog-content {
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
 h1,
 h2,
 h3,

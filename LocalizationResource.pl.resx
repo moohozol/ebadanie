@@ -160,6 +160,16 @@
   <data name="ErrorMessage" xml:space="preserve"><value>Nie udało się wykonać tej operacji. Spróbuj ponownie później. Niezapisane zmiany mogą zostać utracone.</value></data>
   <data name="RequestRejected" xml:space="preserve"><value>Operacja została odrzucona. Sprawdź podane informacje i spróbuj ponownie.</value></data>
 <data name="AdventTitle" xml:space="preserve"><value>Kalendarz adwentowy 2026</value></data>
+<data name="DailyWelcomeTitle" xml:space="preserve"><value>Ciasteczka w serwisie? Pierniczki w kalendarzu!</value></data>
+<data name="DailyWelcomeIntro" xml:space="preserve"><value>Skoro w serwisie są ciasteczka, muszą być też pierniczki! Szukaj ich w Kalendarzu adwentowym 2026 — codziennie czeka tam nowa świąteczna myśl.</value></data>
+<data name="DailyWelcomeCookieHeading" xml:space="preserve"><value>Informacja o plikach cookie</value></data>
+<data name="DailyWelcomeCookieDetails" xml:space="preserve"><value>Serwis używa technicznych plików cookie: „MindColorsTheme” pamięta motyw przez rok, „.AspNetCore.Culture” wybrany język, a „.AspNetCore.Cookies” utrzymuje zalogowaną sesję (maks. 1 godz.). Podczas logowania mogą pojawić się też krótkotrwałe pliki bezpieczeństwa.</value></data>
+<data name="DailyWelcomeStorageNotice" xml:space="preserve"><value>Datę wyświetlenia tego okienka zapisujemy lokalnie w pamięci przeglądarki, aby pojawiało się najwyżej raz dziennie. To nie jest plik cookie.</value></data>
+<data name="DailyWelcomeNoConsent" xml:space="preserve"><value>To informacja o plikach cookie, a nie prośba o zgodę. Wybór przycisku nawigacji nie zapisuje zgody.</value></data>
+<data name="DailyWelcomeNavigationLabel" xml:space="preserve"><value>Nawigacja po serwisie</value></data>
+<data name="DailyWelcomeCalendarLink" xml:space="preserve"><value>Zobacz kalendarz adwentowy</value></data>
+<data name="DailyWelcomeSurveyLink" xml:space="preserve"><value>Przejdź do kwestionariusza</value></data>
+<data name="DailyWelcomeHomeLink" xml:space="preserve"><value>Strona główna</value></data>
 <data name="AdventEyebrow" xml:space="preserve"><value>Grudniowe spotkania z Kolorami umysłu</value></data>
 <data name="AdventIntro" xml:space="preserve"><value>24 krótkie, świąteczne myśli z czterech perspektyw Kolorów umysłu — z przymrużeniem oka i bez przypinania komukolwiek etykiet.</value></data>
 <data name="AdventCalendarHeading" xml:space="preserve"><value>Otwórz grudniowe okienka</value></data>
