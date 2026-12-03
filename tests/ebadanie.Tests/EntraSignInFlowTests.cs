@@ -115,10 +115,18 @@ public sealed class EntraSignInFlowTests
         }
 
         Assert.True(response.StatusCode == HttpStatusCode.Redirect, await response.Content.ReadAsStringAsync());
-        Assert.Equal(scenario == "open-redirect" ? "/" : "/whoami", response.Headers.Location?.OriginalString);
+        var cultureRedirect = new Uri(client.BaseAddress!, response.Headers.Location!);
+        Assert.Equal("/Culture/SetCulture", cultureRedirect.AbsolutePath);
+        var restoreParameters = QueryHelpers.ParseQuery(cultureRedirect.Query);
+        Assert.Equal("pl", restoreParameters["culture"].ToString());
+        Assert.Equal(scenario == "open-redirect" ? "/" : "/whoami", restoreParameters["redirectUri"].ToString());
         Assert.NotEmpty(sessionCookie);
+        using var restoreCulture = await client.GetAsync(cultureRedirect);
+        Assert.Equal(HttpStatusCode.Redirect, restoreCulture.StatusCode);
+        var cultureCookie = CookieHeader(restoreCulture, $"{CookieRequestCultureProvider.DefaultCookieName}=");
+        Assert.NotEmpty(cultureCookie);
         using var who = new HttpRequestMessage(HttpMethod.Get, "/whoami");
-        who.Headers.TryAddWithoutValidation("Cookie", sessionCookie);
+        who.Headers.TryAddWithoutValidation("Cookie", $"{sessionCookie}; {cultureCookie}");
         using var whoResponse = await client.SendAsync(who);
         Assert.Equal("member-with-role", await whoResponse.Content.ReadAsStringAsync());
 
@@ -158,6 +166,7 @@ public sealed class EntraSignInFlowTests
     [InlineData("en", "pl", "en", false)]
     [InlineData("uk", "en", "uk", false)]
     [InlineData(null, "en", "en", false)]
+    [InlineData(null, "fr", "pl", false)]
     [InlineData(null, null, "pl", false)]
     [InlineData("pl", "en", "pl", true)]
     public async Task LoginAndLogoutPreserveRequestLanguage(
@@ -213,8 +222,7 @@ public sealed class EntraSignInFlowTests
         await app.StartAsync();
         using var client = app.GetTestClient();
         client.BaseAddress = new Uri(legacyWww ? "https://www.ebadanie.com/" : "https://ebadanie.com/");
-        var cultureCookie = selectedLanguage is null ? "" :
-            $"{CookieRequestCultureProvider.DefaultCookieName}={Uri.EscapeDataString(CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(selectedLanguage)))}";
+        var cultureCookie = "";
 
         async Task<HttpResponseMessage> SendAsync(HttpMethod method, string path, string cookies, HttpContent? content = null)
         {
@@ -224,6 +232,17 @@ public sealed class EntraSignInFlowTests
             if (browserLanguage is not null)
                 request.Headers.TryAddWithoutValidation("Accept-Language", browserLanguage);
             return await client.SendAsync(request);
+        }
+
+        if (selectedLanguage is not null)
+        {
+            using var setCulture = await SendAsync(HttpMethod.Get,
+                $"/Culture/SetCulture?culture={Uri.EscapeDataString(selectedLanguage)}&redirectUri=%2Fwhoami", "");
+            Assert.Equal(HttpStatusCode.Redirect, setCulture.StatusCode);
+            var cultureSetCookie = Assert.Single(setCulture.Headers.GetValues("Set-Cookie"),
+                value => value.StartsWith($"{CookieRequestCultureProvider.DefaultCookieName}=", StringComparison.Ordinal));
+            Assert.Contains("path=/", cultureSetCookie, StringComparison.OrdinalIgnoreCase);
+            cultureCookie = CookieHeader(setCulture, $"{CookieRequestCultureProvider.DefaultCookieName}=");
         }
 
         using var before = await SendAsync(HttpMethod.Get, "/whoami", cultureCookie);
@@ -243,9 +262,19 @@ public sealed class EntraSignInFlowTests
                 ["state"] = parameters["state"].ToString()
             }));
         Assert.Equal(HttpStatusCode.Redirect, callback.StatusCode);
-        Assert.Equal("/whoami", callback.Headers.Location?.OriginalString);
+        var cultureRedirect = new Uri(client.BaseAddress!, callback.Headers.Location!);
+        Assert.Equal("/Culture/SetCulture", cultureRedirect.AbsolutePath);
+        var restoreParameters = QueryHelpers.ParseQuery(cultureRedirect.Query);
+        Assert.Equal(expectedLanguage, restoreParameters["culture"].ToString());
+        Assert.Equal("/whoami", restoreParameters["redirectUri"].ToString());
         var sessionCookie = CookieHeader(callback, ".AspNetCore.Cookies=");
         Assert.NotEmpty(sessionCookie);
+
+        using var restoreCulture = await SendAsync(HttpMethod.Get, cultureRedirect.PathAndQuery, sessionCookie);
+        Assert.Equal(HttpStatusCode.Redirect, restoreCulture.StatusCode);
+        Assert.Equal("/whoami", restoreCulture.Headers.Location?.OriginalString);
+        cultureCookie = CookieHeader(restoreCulture, $"{CookieRequestCultureProvider.DefaultCookieName}=");
+        Assert.NotEmpty(cultureCookie);
         using var afterLogin = await SendAsync(HttpMethod.Get, "/whoami", $"{cultureCookie}; {sessionCookie}");
         Assert.Equal($"{expectedLanguage}:True", await afterLogin.Content.ReadAsStringAsync());
 
