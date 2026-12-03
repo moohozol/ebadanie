@@ -81,6 +81,7 @@ public static class SurveyDataLoader
 
         var colorNames = new Dictionary<SurveyColor, string>();
         var introductionStories = new Dictionary<SurveyColor, string>();
+        var colorReflectionPrompts = new Dictionary<SurveyColor, IReadOnlyList<string>>();
         foreach (var color in contentDocument.Colors)
         {
             if (!Enum.TryParse<SurveyColor>(color.Id, ignoreCase: false, out var parsedColor) ||
@@ -92,11 +93,50 @@ public static class SurveyDataLoader
             {
                 throw new InvalidDataException($"MindColors JSON file '{filePath}' has an invalid color entry '{color.Id}'.");
             }
+
+            if (color.ReflectionPrompts is { Count: > 0 })
+            {
+                if (color.ReflectionPrompts.Any(string.IsNullOrWhiteSpace))
+                {
+                    throw new InvalidDataException(
+                        $"MindColors JSON file '{filePath}' has an invalid reflection prompt for color '{color.Id}'.");
+                }
+
+                colorReflectionPrompts.Add(parsedColor,
+                    Array.AsReadOnly(color.ReflectionPrompts.ToArray()));
+            }
         }
 
         if (colorNames.Count != Enum.GetValues<SurveyColor>().Length)
         {
             throw new InvalidDataException($"MindColors JSON file '{filePath}' must define each supported color exactly once.");
+        }
+
+        var reflectionDocument = contentDocument.Reflection;
+        SurveyReportReflection? reportReflection = null;
+        if (reflectionDocument is not null)
+        {
+            if (string.IsNullOrWhiteSpace(reflectionDocument.Title) ||
+                reflectionDocument.Paragraphs is null ||
+                reflectionDocument.Paragraphs.Count == 0 ||
+                reflectionDocument.Paragraphs.Any(string.IsNullOrWhiteSpace) ||
+                string.IsNullOrWhiteSpace(reflectionDocument.ColorPromptsTitle))
+            {
+                throw new InvalidDataException(
+                    $"MindColors JSON file '{filePath}' has invalid report reflection content.");
+            }
+
+            reportReflection = new SurveyReportReflection(
+                reflectionDocument.Title,
+                Array.AsReadOnly(reflectionDocument.Paragraphs.ToArray()),
+                reflectionDocument.ColorPromptsTitle);
+        }
+
+        if (colorReflectionPrompts.Count != 0 &&
+            (colorReflectionPrompts.Count != colorNames.Count || reportReflection is null))
+        {
+            throw new InvalidDataException(
+                $"MindColors JSON file '{filePath}' must provide reflection prompts and report content for every color.");
         }
 
         var bookReference = contentDocument.BookReference;
@@ -129,6 +169,8 @@ public static class SurveyDataLoader
             recommendationDescriptions,
             new ReadOnlyDictionary<SurveyColor, string>(colorNames),
             new ReadOnlyDictionary<SurveyColor, string>(introductionStories),
+            new ReadOnlyDictionary<SurveyColor, IReadOnlyList<string>>(colorReflectionPrompts),
+            reportReflection,
             new SurveyBookReference(
                 bookReference.Inspiration,
                 bookReference.AuthorYear,
@@ -167,6 +209,7 @@ public static class SurveyDataLoader
         public Dictionary<string, string>? TraitTexts { get; init; }
         public Dictionary<string, Dictionary<string, string>>? RecommendationDescriptions { get; init; }
         public List<ColorDocument>? Colors { get; init; }
+        public SurveyReportReflectionDocument? Reflection { get; init; }
         public BookReferenceDocument? BookReference { get; init; }
         public Dictionary<string, string>? PageTexts { get; init; }
     }
@@ -188,6 +231,14 @@ public static class SurveyDataLoader
         public string Id { get; init; } = "";
         public string Name { get; init; } = "";
         public string IntroductionStory { get; init; } = "";
+        public List<string>? ReflectionPrompts { get; init; }
+    }
+
+    private sealed class SurveyReportReflectionDocument
+    {
+        public string Title { get; init; } = "";
+        public List<string>? Paragraphs { get; init; }
+        public string ColorPromptsTitle { get; init; } = "";
     }
 
     private sealed class BookReferenceDocument

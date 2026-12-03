@@ -262,8 +262,54 @@
     margin-top: 1.25rem;
 }
 
+.survey-reflection-prompts-title {
+    margin-top: 1.25rem;
+}
+
+.survey-reflection-prompts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: 0.5rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.survey-reflection-prompts li {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid color-mix(in srgb, rgb(var(--blob-color)) 45%, var(--rz-border-color, #d0d7de));
+    border-radius: var(--app-radius-medium, 8px);
+    background: color-mix(in srgb, rgb(var(--blob-color)) 18%, var(--app-surface-background, #fff));
+    line-height: 1.3;
+    text-align: center;
+}
+
 .survey-recommendation li::marker {
     color: var(--profile-accent);
+}
+
+.survey-report-reflection {
+    margin: 2rem 0;
+    padding: 1.25rem;
+    border: 1px solid var(--rz-border-color, #d0d7de);
+    border-radius: var(--app-radius-card, 16px);
+    background: color-mix(in srgb, var(--rz-primary-lighter, #e8f0f8) 35%, var(--app-surface-background, #fff));
+    box-shadow: var(--app-glass-shadow);
+}
+
+.survey-report-reflection h2 {
+    margin: 0 0 1rem;
+    font-size: 1.4rem;
+}
+
+.survey-report-reflection p {
+    max-width: 75ch;
+    margin: 0.8rem 0 0;
+    line-height: 1.65;
 }
 
 .survey-scores {

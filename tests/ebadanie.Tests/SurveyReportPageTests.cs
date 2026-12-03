@@ -99,6 +99,14 @@ public sealed class SurveyReportPageTests
             Assert.Contains(definition.TraitTexts[redTrait.Id], html);
             Assert.Contains(definition.RecommendationDescriptions["competing"]["4"], html);
             Assert.DoesNotContain(definition.RecommendationDescriptions["competing"]["3"], html);
+            if (definition.ReportReflection is { } reflection)
+            {
+                Assert.Contains(reflection.Title, html);
+                Assert.All(reflection.Paragraphs, paragraph => Assert.Contains(paragraph, html));
+                Assert.Contains(reflection.ColorPromptsTitle, html);
+                Assert.All(definition.ColorReflectionPrompts[SurveyColor.Red],
+                    prompt => Assert.Contains(prompt, html));
+            }
         }
         finally
         {

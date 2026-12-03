@@ -68,6 +68,14 @@ public sealed class SurveyIntroductionPageTests
                 Assert.Contains($"href=\"mindcolors/report?example={color}\"", html);
                 Assert.Contains(exampleReportLabel, html);
                 Assert.Contains($"aria-label=\"{exampleReportLabel}\"", html);
+                if (definition.ReportReflection is { } reflection)
+                {
+                    Assert.Contains(reflection.ColorPromptsTitle, html);
+                    foreach (var prompt in definition.ColorReflectionPrompts[color])
+                    {
+                        Assert.Contains(prompt, html);
+                    }
+                }
             }
             Assert.NotNull(definition.BookReference);
             Assert.Contains(definition.BookReference.Title, html);

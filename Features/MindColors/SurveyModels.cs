@@ -30,6 +30,11 @@ public sealed record SurveyBookReference(
     string Publication,
     string Url);
 
+public sealed record SurveyReportReflection(
+    string Title,
+    IReadOnlyList<string> Paragraphs,
+    string ColorPromptsTitle);
+
 public sealed record MindColorsPageContent(
     string Language,
     SurveyDefinition Definition,
@@ -38,6 +43,8 @@ public sealed record MindColorsPageContent(
     IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> RecommendationDescriptions,
     IReadOnlyDictionary<SurveyColor, string> ColorNames,
     IReadOnlyDictionary<SurveyColor, string> ColorIntroductionStories,
+    IReadOnlyDictionary<SurveyColor, IReadOnlyList<string>> ColorReflectionPrompts,
+    SurveyReportReflection? ReportReflection,
     SurveyBookReference BookReference,
     IReadOnlyDictionary<string, string> PageTexts);
 

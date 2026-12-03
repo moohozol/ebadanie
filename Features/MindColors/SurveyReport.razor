@@ -225,6 +225,17 @@
                             </ul>
                         </div>
                     </div>
+                    @if (_content?.ReportReflection is { } reflection &&
+                         _content.ColorReflectionPrompts.TryGetValue(recommendation.Color, out var prompts))
+                    {
+                        <h4 class="survey-reflection-prompts-title">@reflection.ColorPromptsTitle</h4>
+                        <ul class="survey-reflection-prompts" aria-label="@reflection.ColorPromptsTitle">
+                            @foreach (var prompt in prompts)
+                            {
+                                <li>@prompt</li>
+                            }
+                        </ul>
+                    }
                     <h4>@L["SurveyRecommendationDescriptions"]</h4>
                     @foreach (var trait in recommendation.Traits)
                     {
@@ -233,6 +244,16 @@
                 </article>
             }
         </section>
+        @if (_content?.ReportReflection is { } reportReflection)
+        {
+            <section class="survey-report-reflection" aria-labelledby="survey-report-reflection-title">
+                <h2 id="survey-report-reflection-title">@reportReflection.Title</h2>
+                @foreach (var paragraph in reportReflection.Paragraphs)
+                {
+                    <p>@paragraph</p>
+                }
+            </section>
+        }
     }
 </main>
 

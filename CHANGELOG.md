@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.31 - 2026-12-03
+
+- Rozszerzono polskie raporty MindColors o końcowe wskazówki do autorefleksji i pastelowe bloki tematów przy opisach kolorów, także w eksporcie PDF i przykładach.
+
 ## 1.0.30 - 2026-12-03
 
 - Zastąpiono komunikaty postępu zapisu raportu i generowania PDF szarymi wskaźnikami, zachowując dostępne opisy dla czytników ekranu.

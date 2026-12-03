@@ -23,7 +23,13 @@ public sealed record SurveyReportPdfRecommendation(
     SurveyColor Color,
     string ColorName,
     string TraitsHeading,
-    IReadOnlyList<SurveyRecommendationTrait> Traits);
+    IReadOnlyList<SurveyRecommendationTrait> Traits,
+    string? ReflectionPromptsTitle = null,
+    IReadOnlyList<string>? ReflectionPrompts = null);
+
+public sealed record SurveyReportPdfReflection(
+    string Title,
+    IReadOnlyList<string> Paragraphs);
 
 public sealed record SurveyReportPdfModel(
     string Language,
@@ -38,7 +44,8 @@ public sealed record SurveyReportPdfModel(
     string DescriptionsTitle,
     string CallToAction,
     IReadOnlyList<SurveyReportPdfScore> Scores,
-    IReadOnlyList<SurveyReportPdfRecommendation> Recommendations);
+    IReadOnlyList<SurveyReportPdfRecommendation> Recommendations,
+    SurveyReportPdfReflection? Reflection = null);
 
 public static class SurveyReportPdfModelFactory
 {
@@ -113,7 +120,11 @@ public static class SurveyReportPdfModelFactory
             recommendation.Weight == 4
                 ? localizer["SurveyRecommendationDominantTraits"].Value
                 : localizer["SurveyRecommendationTraits", recommendation.Weight].Value,
-            recommendation.Traits)).ToArray();
+            recommendation.Traits,
+            content.ReportReflection?.ColorPromptsTitle,
+            content.ColorReflectionPrompts.TryGetValue(recommendation.Color, out var prompts)
+                ? prompts
+                : null)).ToArray();
 
         var dominantSummary = result.DominantColor is SurveyColor dominantColor
             ? localizer["SurveyDominantColor", GetColorName(dominantColor)].Value
@@ -132,7 +143,10 @@ public static class SurveyReportPdfModelFactory
             localizer["SurveyRecommendationDescriptions"].Value,
             localizer["SurveyReportPdfCallToAction"].Value,
             scores,
-            reportRecommendations);
+            reportRecommendations,
+            content.ReportReflection is { } reflection
+                ? new SurveyReportPdfReflection(reflection.Title, reflection.Paragraphs)
+                : null);
     }
 
     private static IReadOnlyList<SurveyRecommendation> RestoreRecommendations(
@@ -261,6 +275,7 @@ public sealed class SurveyReportPdfService
             colorHeading.Format.Font.Color = GetHeadingColor(recommendation.Color);
             colorHeading.Format.KeepWithNext = true;
             AddRecommendationTraits(section, recommendation);
+            AddReflectionPrompts(section, recommendation);
 
             section.AddParagraph(report.DescriptionsTitle, StyleNames.Heading2);
             foreach (var trait in recommendation.Traits)
@@ -272,6 +287,7 @@ public sealed class SurveyReportPdfService
         }
 
         AddCallToAction(section, report.CallToAction);
+        AddReportReflection(section, report.Reflection);
 
         var renderer = new PdfDocumentRenderer
         {
@@ -338,6 +354,7 @@ public sealed class SurveyReportPdfService
                 count++;
             }
         }
+
         else
         {
             var heading = section.AddParagraph(recommendation.TraitsHeading);
@@ -349,6 +366,48 @@ public sealed class SurveyReportPdfService
             var paragraph = section.AddParagraph();
             paragraph.Format.LeftIndent = Unit.FromCentimeter(0.3);
             AddTrait(paragraph, trait.Text);
+        }
+    }
+
+    private static void AddReflectionPrompts(
+        Section section,
+        SurveyReportPdfRecommendation recommendation)
+    {
+        if (string.IsNullOrWhiteSpace(recommendation.ReflectionPromptsTitle) ||
+            recommendation.ReflectionPrompts is not { Count: > 0 })
+        {
+            return;
+        }
+
+        var heading = section.AddParagraph(recommendation.ReflectionPromptsTitle, StyleNames.Heading2);
+        heading.Format.SpaceBefore = Unit.FromPoint(8);
+        var table = section.AddTable();
+        table.Borders.Visible = false;
+        table.LeftPadding = Unit.FromPoint(4);
+        table.RightPadding = Unit.FromPoint(4);
+        for (var index = 0; index < 3; index++)
+        {
+            table.AddColumn(Unit.FromCentimeter(5.4));
+        }
+
+        for (var index = 0; index < recommendation.ReflectionPrompts.Count; index += 3)
+        {
+            var row = table.AddRow();
+            row.VerticalAlignment = VerticalAlignment.Center;
+            for (var columnIndex = 0; columnIndex < 3; columnIndex++)
+            {
+                var cell = row.Cells[columnIndex];
+                cell.Shading.Color = GetLightColor(recommendation.Color);
+                var text = index + columnIndex < recommendation.ReflectionPrompts.Count
+                    ? recommendation.ReflectionPrompts[index + columnIndex]
+                    : "";
+                var paragraph = cell.AddParagraph(text);
+                paragraph.Format.Alignment = ParagraphAlignment.Center;
+                paragraph.Format.Font.Bold = true;
+                paragraph.Format.Font.Color = GetHeadingColor(recommendation.Color);
+                paragraph.Format.SpaceBefore = Unit.FromPoint(5);
+                paragraph.Format.SpaceAfter = Unit.FromPoint(5);
+            }
         }
     }
 
@@ -421,6 +480,24 @@ public sealed class SurveyReportPdfService
         }
     }
 
+    private static void AddReportReflection(
+        Section section,
+        SurveyReportPdfReflection? reflection)
+    {
+        if (reflection is null)
+        {
+            return;
+        }
+
+        var heading = section.AddParagraph(reflection.Title, StyleNames.Heading1);
+        heading.Format.SpaceBefore = Unit.FromPoint(18);
+        foreach (var text in reflection.Paragraphs)
+        {
+            var paragraph = section.AddParagraph(text);
+            paragraph.Format.SpaceAfter = Unit.FromPoint(7);
+        }
+    }
+
     private static void AddCallToAction(Section section, string callToAction)
     {
         var table = section.AddTable();
@@ -480,6 +557,15 @@ public sealed class SurveyReportPdfService
     {
         var (red, green, blue) = SurveyColorPalette.GetBarColor(color);
         return DocColor.FromRgb(red, green, blue);
+    }
+
+    private static DocColor GetLightColor(SurveyColor color)
+    {
+        var (red, green, blue) = SurveyColorPalette.GetBarColor(color);
+        return DocColor.FromRgb(
+            (byte)(red + (255 - red) * 0.82),
+            (byte)(green + (255 - green) * 0.82),
+            (byte)(blue + (255 - blue) * 0.82));
     }
 
     private static DocColor GetHeadingColor(SurveyColor color) => color switch
