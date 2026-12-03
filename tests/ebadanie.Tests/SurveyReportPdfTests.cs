@@ -1,5 +1,7 @@
 using System.Text;
 using Ebadanie.Features.MindColors;
+using MigraDoc.DocumentObjectModel;
+using MigraDoc.DocumentObjectModel.Tables;
 using PdfSharp.Pdf.IO;
 using Xunit;
 
@@ -42,6 +44,8 @@ public sealed class SurveyReportPdfTests
         Assert.Equal(current.Scores.Select(score => score.ColorName), restoredWithoutOptionalFields.Scores.Select(score => score.ColorName));
         Assert.Equal(current.Recommendations.Count, restoredWithoutOptionalFields.Recommendations.Count);
         Assert.All(current.Scores, score => Assert.False(string.IsNullOrWhiteSpace(score.Level)));
+        Assert.NotNull(current.Reflection);
+        Assert.NotNull(current.Recommendations[0].ReflectionPrompts);
 
         VerifyPdf(service.Generate(current), language != "en");
         VerifyPdf(service.Generate(restored), language != "en");
@@ -77,6 +81,43 @@ public sealed class SurveyReportPdfTests
         VerifyPdf(bytes, true);
         using var document = PdfReader.Open(new MemoryStream(bytes), PdfDocumentOpenMode.Import);
         Assert.True(document.Pages.Count > 2);
+    }
+
+    [Fact]
+    public void ReflectionPrecedesAnUnsplitFinalCallToAction()
+    {
+        var report = new SurveyReportPdfModel(
+            "pl", "Kolory umysłu", "Wprowadzenie", "Wyniki", "Podsumowanie",
+            "punkty", "procent", "Wykres", "Rekomendacje", "Opisy", "Otwórz kwestionariusz",
+            [new(SurveyColor.Red, "Czerwony", 10, 50, "Poziom")],
+            [],
+            new("Jak korzystać z tego raportu", ["Pierwsza refleksja.", "Druga refleksja."]));
+        var section = new Document().AddSection();
+
+        SurveyReportPdfService.AddFinalBlocks(section, report);
+
+        var finalBlock = Assert.IsType<Table>(section.Elements[section.Elements.Count - 1]);
+        Assert.True(finalBlock.KeepTogether);
+        Assert.IsType<Paragraph>(section.Elements[section.Elements.Count - 2]);
+    }
+
+    [Fact]
+    public void ReflectionPromptTilesHaveVisibleSeparators()
+    {
+        var recommendation = new SurveyReportPdfRecommendation(
+            SurveyColor.Red,
+            "Czerwony",
+            "Cechy",
+            [],
+            "Tematy do autorefleksji",
+            ["działanie", "cel", "tempo", "niezależność", "granice", "ryzyko"]);
+        var section = new Document().AddSection();
+
+        SurveyReportPdfService.AddReflectionPrompts(section, recommendation);
+
+        var table = Assert.IsType<Table>(section.Elements[section.Elements.Count - 1]);
+        Assert.True(table.Borders.Visible);
+        Assert.True(table.Borders.Width.Point >= 4);
     }
 
     private static void VerifyPdf(byte[] bytes, bool expectUnicode)

@@ -35,6 +35,11 @@ public sealed class SurveyContentTests
         Assert.Equal(Enum.GetValues<SurveyColor>().Length, content.ColorNames.Count);
         Assert.Equal(Enum.GetValues<SurveyColor>().Length, content.ColorIntroductionStories.Count);
         Assert.Equal(60, content.RecommendationDescriptions.Count);
+        Assert.NotNull(content.ReportReflection);
+        Assert.NotEmpty(content.ReportReflection.Paragraphs);
+        Assert.Equal(Enum.GetValues<SurveyColor>().Length, content.ColorReflectionPrompts.Count);
+        Assert.All(content.ColorReflectionPrompts.Values, prompts =>
+            Assert.All(prompts, prompt => Assert.False(string.IsNullOrWhiteSpace(prompt))));
         var english = await MindColorsTestContent.Provider.LoadAsync("en");
         Assert.Equal(english.PageTexts.Keys.Order(StringComparer.Ordinal),
             content.PageTexts.Keys.Order(StringComparer.Ordinal));
@@ -116,6 +121,9 @@ public sealed class SurveyContentTests
             ((IDictionary<string, IReadOnlyDictionary<string, string>>)content.RecommendationDescriptions)
                 .Add("extra", weights));
         Assert.Throws<NotSupportedException>(() => ((IDictionary<string, string>)weights).Add("5", "text"));
+        var polish = await MindColorsTestContent.Provider.LoadAsync("pl");
+        Assert.Throws<NotSupportedException>(() =>
+            ((IList<string>)polish.ColorReflectionPrompts[SurveyColor.Red]).Add("extra"));
     }
 
     [Fact]

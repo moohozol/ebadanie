@@ -631,24 +631,66 @@
       {
         "Id": "Red",
         "Name": "Czerwony",
-        "IntroductionStory": "„Gdy pojawia się wyzwanie, czuję przypływ energii. Lubię wygrywać i mierzyć się z innymi, lecz jeszcze bardziej cieszy mnie cel, który udało się osiągnąć. Myślę o wyniku i szukam skutecznej drogi, a kiedy pojawia się problem, wolę go rozwiązać niż długo mu się przyglądać. Decyzje podejmuję szybko, czasem ryzykuję. Chętnie biorę ster i prowadzę innych, mówię stanowczo, co trzeba zrobić. Lubię działać niezależnie i mieć sytuację pod kontrolą; zdarza mi się sprawdzać każdy etap. Moja ambicja pomaga mi ruszyć naprzód, choć uczę się zatrzymać i zostawić innym przestrzeń, zanim mój głos zdominuje rozmowę.”"
+        "IntroductionStory": "„Gdy pojawia się wyzwanie, czuję przypływ energii. Lubię wygrywać i mierzyć się z innymi, lecz jeszcze bardziej cieszy mnie cel, który udało się osiągnąć. Myślę o wyniku i szukam skutecznej drogi, a kiedy pojawia się problem, wolę go rozwiązać niż długo mu się przyglądać. Decyzje podejmuję szybko, czasem ryzykuję. Chętnie biorę ster i prowadzę innych, mówię stanowczo, co trzeba zrobić. Lubię działać niezależnie i mieć sytuację pod kontrolą; zdarza mi się sprawdzać każdy etap. Moja ambicja pomaga mi ruszyć naprzód, choć uczę się zatrzymać i zostawić innym przestrzeń, zanim mój głos zdominuje rozmowę.”",
+        "ReflectionPrompts": [
+          "działanie i decyzje",
+          "cel i rezultat",
+          "tempo",
+          "niezależność",
+          "stawianie granic",
+          "gotowość na ryzyko"
+        ]
       },
       {
         "Id": "Blue",
         "Name": "Niebieski",
-        "IntroductionStory": "„Zanim zacznę, porządkuję myśli i dzielę zadanie na kroki. Dobrze mi się pracuje w samotności, kiedy mogę spokojnie przeanalizować fakty. Szukam logicznych zależności, konkretów i możliwie obiektywnego obrazu; pytam też, co może się nie udać. Bywam krytyczny i ostrożny, bo wolę zauważyć błąd wcześniej. Zasady dają mi oparcie, a systematyczność i konsekwencja pomagają dotrzymać słowa. Staram się mówić prawdę, nawet gdy nie jest wygodna. Dbam o dokładność, czasem tak bardzo, że trudno mi uznać pracę za skończoną. Wtedy przypominam sobie, że staranność nie wymaga doskonałości.”"
+        "IntroductionStory": "„Zanim zacznę, porządkuję myśli i dzielę zadanie na kroki. Dobrze mi się pracuje w samotności, kiedy mogę spokojnie przeanalizować fakty. Szukam logicznych zależności, konkretów i możliwie obiektywnego obrazu; pytam też, co może się nie udać. Bywam krytyczny i ostrożny, bo wolę zauważyć błąd wcześniej. Zasady dają mi oparcie, a systematyczność i konsekwencja pomagają dotrzymać słowa. Staram się mówić prawdę, nawet gdy nie jest wygodna. Dbam o dokładność, czasem tak bardzo, że trudno mi uznać pracę za skończoną. Wtedy przypominam sobie, że staranność nie wymaga doskonałości.”",
+        "ReflectionPrompts": [
+          "analiza i logika",
+          "dokładność",
+          "porządek",
+          "uwaga na ryzyko",
+          "spójność zasad",
+          "sprawdzanie faktów"
+        ]
       },
       {
         "Id": "Yellow",
         "Name": "Żółty",
-        "IntroductionStory": "„W rozmowie pomysły przychodzą mi jeden po drugim. Lubię ludzi, chętnie opowiadam, żartuję i z entuzjazmem zapraszam innych do wspólnej przygody. Zwykle dostrzegam możliwości i ufam, że znajdzie się jakieś wyjście. Czasem wystarczy przeczucie, bym spontanicznie spróbował czegoś nowego. Otwieram drzwi nieznajomym, a uśmiechem i słowem potrafię przekonać ich do pomysłu. Cieszy mnie, gdy moja energia kogoś inspiruje. Rutyna szybko mnie nudzi, więc zostawiam za sobą trochę chaosu i niedokończonych wątków. Uczę się wracać do nich, nie tracąc radości odkrywania.”"
+        "IntroductionStory": "„W rozmowie pomysły przychodzą mi jeden po drugim. Lubię ludzi, chętnie opowiadam, żartuję i z entuzjazmem zapraszam innych do wspólnej przygody. Zwykle dostrzegam możliwości i ufam, że znajdzie się jakieś wyjście. Czasem wystarczy przeczucie, bym spontanicznie spróbował czegoś nowego. Otwieram drzwi nieznajomym, a uśmiechem i słowem potrafię przekonać ich do pomysłu. Cieszy mnie, gdy moja energia kogoś inspiruje. Rutyna szybko mnie nudzi, więc zostawiam za sobą trochę chaosu i niedokończonych wątków. Uczę się wracać do nich, nie tracąc radości odkrywania.”",
+        "ReflectionPrompts": [
+          "kontakt i rozmowa",
+          "pomysły",
+          "entuzjazm",
+          "spontaniczność",
+          "elastyczność",
+          "budowanie relacji"
+        ]
       },
       {
         "Id": "Green",
         "Name": "Zielony",
-        "IntroductionStory": "„Najpierw słucham. Chcę zrozumieć, co druga osoba przeżywa, i znaleźć słowa, które jej nie zranią. Bliscy przyjaciele są dla mnie ważni; lubię być obok, życzliwie wspierać i współpracować, także w codziennych obowiązkach. Spokój i poczucie bezpieczeństwa pomagają mi działać, dlatego do zmian podchodzę powoli. Gdy pojawia się napięcie, szukam porozumienia i czasem ustępuję, by uniknąć konfliktu. Potrafię przy tym zachować opanowanie i wyrozumiałość, choć nie zawsze łatwo powiedzieć, czego sam potrzebuję. Uczę się, że troska o innych może iść w parze z troską o własny głos.”"
+        "IntroductionStory": "„Najpierw słucham. Chcę zrozumieć, co druga osoba przeżywa, i znaleźć słowa, które jej nie zranią. Bliscy przyjaciele są dla mnie ważni; lubię być obok, życzliwie wspierać i współpracować, także w codziennych obowiązkach. Spokój i poczucie bezpieczeństwa pomagają mi działać, dlatego do zmian podchodzę powoli. Gdy pojawia się napięcie, szukam porozumienia i czasem ustępuję, by uniknąć konfliktu. Potrafię przy tym zachować opanowanie i wyrozumiałość, choć nie zawsze łatwo powiedzieć, czego sam potrzebuję. Uczę się, że troska o innych może iść w parze z troską o własny głos.”",
+        "ReflectionPrompts": [
+          "słuchanie",
+          "współpraca",
+          "spokój",
+          "wyrozumiałość",
+          "bezpieczeństwo",
+          "porozumienie"
+        ]
       }
     ],
+    "reflection": {
+      "Title": "Jak korzystać z tego raportu",
+      "ColorPromptsTitle": "Tematy do autorefleksji",
+      "Paragraphs": [
+        "Kwestionariusz porządkuje Twoje wybory w 15 zestawach cech. Raport pokazuje układ odpowiedzi z tego wypełnienia i może pomóc w rozmowie o tym, jak działasz i komunikujesz się z innymi. Nie jest diagnozą, trafnym psychometrycznie pomiarem ani oceną możliwości zawodowych.",
+        "Procenty i kolory opisują względne preferencje w tym ćwiczeniu. Nie są normą populacyjną, trwałą etykietą ani miarą wartości człowieka. Ten sam wybór może wyglądać inaczej zależnie od sytuacji, chwili, kontekstu i rozumienia poszczególnych słów.",
+        "Wszystkie cztery perspektywy są równoważne. Każda z nich może dostrzegać inne informacje i cennie wspierać działanie zespołu. Wynik warto porównać z własnym doświadczeniem: co pasuje, co nie pasuje, a co zależy od okoliczności?",
+        "Traktuj opis jako zaproszenie do rozmowy, a nie źródło pewników o Tobie lub innych. Sprawdź swoje założenia, zapytaj o punkt widzenia drugiej osoby i słuchaj odpowiedzi. Wybierz jeden mały sposób działania lub komunikacji, który chcesz świadomie wypróbować."
+      ]
+    },
     "bookReference": {
       "Inspiration": "Inspiracją do powstania narzędzia jest książka Thomasa Eriksona:",
       "AuthorYear": "Erikson, T. (2024).",
