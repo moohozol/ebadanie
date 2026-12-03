@@ -6,6 +6,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Ebadanie.Features.Account;
+using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
@@ -30,6 +31,18 @@ public sealed class EntraSignInFlowTests
     private const string Tenant = "11111111-1111-1111-1111-111111111111";
     private const string Client = "22222222-2222-2222-2222-222222222222";
     private const string Issuer = "https://login.microsoftonline.com/" + Tenant + "/v2.0";
+
+    [Fact]
+    public void LoginUrlPreservesTheCurrentLocalPage()
+    {
+        var navigation = new TestNavigationManager(
+            "https://ebadanie.com/",
+            "https://ebadanie.com/mindcolors/report/open?source=header#results");
+
+        Assert.Equal(
+            "/Account/Login?returnUrl=%2Fmindcolors%2Freport%2Fopen%3Fsource%3Dheader%23results",
+            LoginNavigation.GetUrl(navigation));
+    }
 
     [Theory]
     [InlineData("member", true)]
@@ -319,6 +332,11 @@ public sealed class EntraSignInFlowTests
     {
         public DateTimeOffset Now { get; set; } = DateTimeOffset.UtcNow;
         public override DateTimeOffset GetUtcNow() => Now;
+    }
+
+    private sealed class TestNavigationManager : NavigationManager
+    {
+        public TestNavigationManager(string baseUri, string uri) => Initialize(baseUri, uri);
     }
 
     private sealed class FakeTokenEndpoint(string scenario, SecurityKey signingKey, SecurityKey otherKey) : HttpMessageHandler
