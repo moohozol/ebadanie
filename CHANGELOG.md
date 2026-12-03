@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.15 - 2026-12-03
+
+- Zainspirowano wybrane dni kalendarza humorem o planowaniu, sprawdzaniu szczegółów, wyobraźni i życzliwym wsparciu — bez przypisywania preferencji konkretnym osobom.
+- Dodano dopasowane teksty PL/EN/UK; zaktualizowano wersję aplikacji.
+
 ## 1.0.14 - 2026-12-03
 
 - Dodano responsywny, dostępny kalendarz adwentowy w językach PL/EN/UK z automatycznym otwieraniem dni według czasu Europe/Warsaw.

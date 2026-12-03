@@ -174,10 +174,10 @@
 <data name="AdventPerspectiveBlue" xml:space="preserve"><value>Perspektywa szczegółu</value></data>
 <data name="AdventPerspectiveYellow" xml:space="preserve"><value>Perspektywa możliwości</value></data>
 <data name="AdventPerspectiveGreen" xml:space="preserve"><value>Perspektywa relacji</value></data>
-<data name="AdventMessage01" xml:space="preserve"><value>Jedna mała decyzja: gdzie zawiesić pierwszą bombkę? Choinka czeka na świąteczny plan minimum!</value></data>
-<data name="AdventMessage02" xml:space="preserve"><value>Lista zakupów już gotowa? Piernikowe składniki lubią, gdy każdy ma swoje miejsce.</value></data>
-<data name="AdventMessage03" xml:space="preserve"><value>A gdyby tak lampki ułożyć w kształt renifera? Święta to świetny czas na pomysły z błyskiem.</value></data>
-<data name="AdventMessage04" xml:space="preserve"><value>Najcieplejsza ozdoba? Miejsce przy stole dla kogoś, z kim dawno nie było okazji porozmawiać.</value></data>
+<data name="AdventMessage01" xml:space="preserve"><value>Świąteczna misja nr 1: zawiesić pierwszą bombkę. Cel osiągnięty? Renifer już odhacza punkt!</value></data>
+<data name="AdventMessage02" xml:space="preserve"><value>W przepisie są 2 łyżeczki cynamonu, nie 2 łyżki. Mały szczegół, wielki spokój — sprawdźmy!</value></data>
+<data name="AdventMessage03" xml:space="preserve"><value>Pomysł na chwilę? Konkurs na najdziwniejszą minę renifera — jury mogą stanowić pierniki.</value></data>
+<data name="AdventMessage04" xml:space="preserve"><value>Przedświąteczna pauza: herbata i spokojny kąt, w czyimś towarzystwie albo w ciszy — jak przyjemniej.</value></data>
 <data name="AdventMessage05" xml:space="preserve"><value>Prezent zapakowany, kokarda zawiązana — można odhaczyć małe „zrobione!” i odetchnąć.</value></data>
 <data name="AdventMessage06" xml:space="preserve"><value>Świąteczny przepis mówi „szczypta cynamonu”. Ile to szczypta? Łyżeczka i ciekawość są mile widziane.</value></data>
 <data name="AdventMessage07" xml:space="preserve"><value>Wśród grudniowych planów zostawmy okienko na niespodziankę — nie każda dobra chwila ma harmonogram.</value></data>
@@ -194,8 +194,8 @@
 <data name="AdventMessage18" xml:space="preserve"><value>Świąteczne śledztwo: skąd ten dodatkowy guzik przy pierniku? Warto obejrzeć dowody, zanim zniknie.</value></data>
 <data name="AdventMessage19" xml:space="preserve"><value>Pomysł na wspólny wieczór: każdy dopowiada jedno zdanie do historii o Mikołaju, który zgubił mapę.</value></data>
 <data name="AdventMessage20" xml:space="preserve"><value>Przedświąteczna pomoc nie musi być wielka: czasem wystarczy posłuchać i zapytać, czego potrzeba.</value></data>
-<data name="AdventMessage21" xml:space="preserve"><value>Do świąt został już krótki odcinek. Wybierzmy najbliższy krok, nie całą górę prezentów naraz.</value></data>
-<data name="AdventMessage22" xml:space="preserve"><value>Choinka stoi, lampki świecą — czy kabel na pewno nie został pod dywanem? Kontrola daje spokój.</value></data>
-<data name="AdventMessage23" xml:space="preserve"><value>Ostatni prezent może być doświadczeniem: wspólny spacer, opowieść albo chwila bez pośpiechu.</value></data>
-<data name="AdventMessage24" xml:space="preserve"><value>Wesołych świąt! Niech przy stole znajdzie się miejsce na różne pomysły, śmiech i dokładkę.</value></data>
+<data name="AdventMessage21" xml:space="preserve"><value>Plan w trzech krokach: prezent, papier, kokarda. Gdy życie dorzuci brokat, aktualizujemy plan i jedziemy dalej!</value></data>
+<data name="AdventMessage22" xml:space="preserve"><value>Dwie listy zakupów? Porównajmy je przed wyjściem — mniej kursów, więcej czasu na makowiec.</value></data>
+<data name="AdventMessage23" xml:space="preserve"><value>A gdyby renifer prowadził świąteczny podcast? Odcinek pierwszy: gdzie zniknęły pierniczki?</value></data>
+<data name="AdventMessage24" xml:space="preserve"><value>Najżyczliwszy plan? Pomóc, posłuchać albo pobyć obok — zapytajmy, co dziś będzie miłe.</value></data>
 </root>

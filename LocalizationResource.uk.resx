@@ -176,10 +176,10 @@
 <data name="AdventPerspectiveBlue" xml:space="preserve"><value>Перспектива деталей</value></data>
 <data name="AdventPerspectiveYellow" xml:space="preserve"><value>Перспектива можливостей</value></data>
 <data name="AdventPerspectiveGreen" xml:space="preserve"><value>Перспектива стосунків</value></data>
-<data name="AdventMessage01" xml:space="preserve"><value>Маленьке рішення: куди повісити першу ялинкову кульку? Ялинка чекає на святковий план — нехай і невеличкий!</value></data>
-<data name="AdventMessage02" xml:space="preserve"><value>Список покупок уже готовий? Інгредієнтам для пряників подобається, коли кожен має своє місце.</value></data>
-<data name="AdventMessage03" xml:space="preserve"><value>А якщо викласти гірлянду у формі оленя? Грудень — чудова пора для яскравих ідей.</value></data>
-<data name="AdventMessage04" xml:space="preserve"><value>Найзатишніша прикраса — місце за столом для людини, з якою давно не вдавалося поговорити.</value></data>
+<data name="AdventMessage01" xml:space="preserve"><value>Святкова місія №1: повісити першу кульку. Місію виконано? Олень уже ставить позначку!</value></data>
+<data name="AdventMessage02" xml:space="preserve"><value>У рецепті 2 чайні ложки кориці, а не 2 столові. Дрібниця — затишніше печиво. Перевірмо!</value></data>
+<data name="AdventMessage03" xml:space="preserve"><value>Ідея на хвилинку: конкурс на найкумеднішу пику оленя, а журі — пряники.</value></data>
+<data name="AdventMessage04" xml:space="preserve"><value>Передсвяткова пауза: чай і тихий куточок — у компанії чи в тиші, як приємніше.</value></data>
 <data name="AdventMessage05" xml:space="preserve"><value>Подарунок запаковано, бант зав’язано — можна поставити маленьку позначку «готово!» й перевести подих.</value></data>
 <data name="AdventMessage06" xml:space="preserve"><value>У рецепті сказано «дрібка кориці». Скільки це? Чайна ложка й трохи цікавості доречні.</value></data>
 <data name="AdventMessage07" xml:space="preserve"><value>Залишмо у грудневих планах місце для сюрпризу — не кожна гарна мить має розклад.</value></data>
@@ -196,8 +196,8 @@
 <data name="AdventMessage18" xml:space="preserve"><value>Святкова загадка: звідки в прянику зайвий ґудзик? Перевірмо докази, поки він не зник.</value></data>
 <data name="AdventMessage19" xml:space="preserve"><value>Ідея для затишного вечора: кожен додає речення до історії про Санту, який загубив мапу.</value></data>
 <data name="AdventMessage20" xml:space="preserve"><value>Допомога перед святами не мусить бути великою: іноді достатньо вислухати й запитати, що потрібно.</value></data>
-<data name="AdventMessage21" xml:space="preserve"><value>До Різдва вже зовсім близько. Оберімо наступний крок, а не всю гору подарунків одразу.</value></data>
-<data name="AdventMessage22" xml:space="preserve"><value>Ялинка стоїть, вогники сяють — а дріт точно не під килимом? Перевірка дарує спокій.</value></data>
-<data name="AdventMessage23" xml:space="preserve"><value>Останнім подарунком може стати спільна прогулянка, історія чи хвилина без поспіху.</value></data>
-<data name="AdventMessage24" xml:space="preserve"><value>Веселих свят! Нехай за столом знайдеться місце різним думкам, сміху й добавці.</value></data>
+<data name="AdventMessage21" xml:space="preserve"><value>План із трьох кроків: подарунок, папір, стрічка. Якщо життя додасть блискіток — оновимо план і рушимо далі!</value></data>
+<data name="AdventMessage22" xml:space="preserve"><value>Два списки покупок? Порівняймо їх перед виходом — менше походів, більше часу на маківник.</value></data>
+<data name="AdventMessage23" xml:space="preserve"><value>А якби олень вів святковий подкаст? Епізод перший: куди поділися всі пряники?</value></data>
+<data name="AdventMessage24" xml:space="preserve"><value>Добрий план — допомогти, вислухати або просто побути поруч. Запитаймо, що сьогодні було б приємно.</value></data>
 </root>

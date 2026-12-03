@@ -174,10 +174,10 @@
 <data name="AdventPerspectiveBlue" xml:space="preserve"><value>Detail perspective</value></data>
 <data name="AdventPerspectiveYellow" xml:space="preserve"><value>Possibility perspective</value></data>
 <data name="AdventPerspectiveGreen" xml:space="preserve"><value>Relationship perspective</value></data>
-<data name="AdventMessage01" xml:space="preserve"><value>One little decision: where should the first bauble go? The tree is ready for a festive plan, however small!</value></data>
-<data name="AdventMessage02" xml:space="preserve"><value>Shopping list ready? Gingerbread ingredients appreciate having a place of their own.</value></data>
-<data name="AdventMessage03" xml:space="preserve"><value>What if the lights made a reindeer shape? December is a fine time for bright ideas.</value></data>
-<data name="AdventMessage04" xml:space="preserve"><value>The warmest decoration might be a place at the table for someone you haven't caught up with lately.</value></data>
+<data name="AdventMessage01" xml:space="preserve"><value>Festive mission #1: hang the first bauble. Mission accomplished? The reindeer is already ticking it off!</value></data>
+<data name="AdventMessage02" xml:space="preserve"><value>The recipe says 2 teaspoons of cinnamon, not 2 tablespoons. A tiny detail, a calmer cake — let's check!</value></data>
+<data name="AdventMessage03" xml:space="preserve"><value>A little idea: a contest for the silliest reindeer face, with gingerbread people as the judges.</value></data>
+<data name="AdventMessage04" xml:space="preserve"><value>A pre-holiday pause: tea and a quiet corner, with company or in silence — whichever feels nicer.</value></data>
 <data name="AdventMessage05" xml:space="preserve"><value>Gift wrapped, bow tied — time to tick off a small “done!” and take a breath.</value></data>
 <data name="AdventMessage06" xml:space="preserve"><value>The recipe says “a pinch of cinnamon.” How much is a pinch? A teaspoon and a little curiosity are welcome.</value></data>
 <data name="AdventMessage07" xml:space="preserve"><value>Let's leave a window in the December plans for a surprise — not every good moment needs a schedule.</value></data>
@@ -194,8 +194,8 @@
 <data name="AdventMessage18" xml:space="preserve"><value>A festive mystery: how did an extra button get into the gingerbread? Check the clues before it disappears.</value></data>
 <data name="AdventMessage19" xml:space="preserve"><value>An idea for a cosy evening: each person adds one sentence to a story about Santa losing his map.</value></data>
 <data name="AdventMessage20" xml:space="preserve"><value>Help before the holidays needn't be grand: sometimes listening and asking what would help is enough.</value></data>
-<data name="AdventMessage21" xml:space="preserve"><value>Christmas is just around the corner. Choose the next step, not the whole mountain of presents at once.</value></data>
-<data name="AdventMessage22" xml:space="preserve"><value>The tree is up, the lights are on — is that cable under the rug? A quick check brings peace of mind.</value></data>
-<data name="AdventMessage23" xml:space="preserve"><value>The last gift could be an experience: a walk together, a story, or an unhurried moment.</value></data>
-<data name="AdventMessage24" xml:space="preserve"><value>Happy holidays! May your table have room for different ideas, laughter, and seconds.</value></data>
+<data name="AdventMessage21" xml:space="preserve"><value>Three-step plan: gift, paper, bow. If life adds glitter, we update the plan and keep going!</value></data>
+<data name="AdventMessage22" xml:space="preserve"><value>Two shopping lists? Let's compare them before heading out — fewer trips, more time for poppy-seed cake.</value></data>
+<data name="AdventMessage23" xml:space="preserve"><value>What if a reindeer hosted a holiday podcast? Episode one: where did all the gingerbread go?</value></data>
+<data name="AdventMessage24" xml:space="preserve"><value>A kind plan could be helping, listening, or simply being nearby — let's ask what would feel good today.</value></data>
 </root>
