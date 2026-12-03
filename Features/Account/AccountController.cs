@@ -13,7 +13,7 @@ public sealed class AccountController(IConfiguration configuration, ILogger<Acco
     [AllowAnonymous]
     [HttpGet("/login")]
     [HttpGet("/Account/Login")]
-    public async Task<IActionResult> Login(string? returnUrl = null)
+    public async Task<IActionResult> Login(string? returnUrl = null, string? culture = null)
     {
         var schemes = HttpContext.RequestServices.GetRequiredService<IAuthenticationSchemeProvider>();
         if (!EntraAuthentication.IsConfigured(configuration) ||
@@ -24,10 +24,12 @@ public sealed class AccountController(IConfiguration configuration, ILogger<Acco
         }
 
         var target = Url.IsLocalUrl(returnUrl) ? returnUrl! : "/";
-        var culture = GetSupportedCulture(CultureInfo.CurrentUICulture);
-        var cultureRedirect = $"/Culture/SetCulture?culture={Uri.EscapeDataString(culture)}" +
+        var language = GetSupportedCulture(culture);
+        var cultureRedirect = $"/Culture/SetCulture?culture={Uri.EscapeDataString(language)}" +
             $"&redirectUri={Uri.EscapeDataString(target)}";
-        return Challenge(new AuthenticationProperties { RedirectUri = cultureRedirect },
+        var properties = new AuthenticationProperties { RedirectUri = cultureRedirect };
+        properties.Items[EntraAuthentication.UiLocalesProperty] = language;
+        return Challenge(properties,
             OpenIdConnectDefaults.AuthenticationScheme);
     }
 
@@ -41,8 +43,11 @@ public sealed class AccountController(IConfiguration configuration, ILogger<Acco
             OpenIdConnectDefaults.AuthenticationScheme);
     }
 
-    private static string GetSupportedCulture(CultureInfo culture) =>
-        culture.TwoLetterISOLanguageName is "pl" or "en" or "uk"
-            ? culture.TwoLetterISOLanguageName
-            : "pl";
+    private static string GetSupportedCulture(string? culture)
+    {
+        if (culture is "pl" or "en" or "uk")
+            return culture;
+        var current = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        return current is "pl" or "en" or "uk" ? current : "pl";
+    }
 }

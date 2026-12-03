@@ -113,7 +113,7 @@ public sealed class PageLayoutConsistencyTests
         var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
 
         Assert.Contains("ebadanie.com v{ApplicationVersion.Current}", layout);
-        Assert.Equal("1.0.34", Ebadanie.ApplicationVersion.Current);
+        Assert.Equal("1.0.35", Ebadanie.ApplicationVersion.Current);
     }
 
     [Fact]
@@ -164,6 +164,8 @@ public sealed class PageLayoutConsistencyTests
         Assert.Contains(
             "href=\"@LoginUrl\" data-enhance-nav=\"false\" target=\"_self\"",
             layout);
+        Assert.Contains("LoginNavigation.GetUrl(NavigationManager)", File.ReadAllText(
+            Path.Combine(root, "Components", "Layout", "MainLayout.razor.cs")));
         Assert.Contains("target=\"_blank\" rel=\"noopener noreferrer\"", license);
         Assert.Contains("target=\"_blank\" rel=\"noopener noreferrer\"", introduction);
     }
