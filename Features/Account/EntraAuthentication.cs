@@ -10,6 +10,7 @@ namespace Ebadanie.Features.Account;
 public static class EntraAuthentication
 {
     private const string SessionExpiresClaim = "urn:ebadanie:session-expires";
+    internal const string UiLocalesProperty = "ui_locales";
 
     public static void AddEntraAuthentication(this IServiceCollection services, IConfiguration configuration)
     {
@@ -83,6 +84,16 @@ public static class EntraAuthentication
             options.TokenValidationParameters.IssuerValidator = null;
             options.TokenValidationParameters.ValidIssuer =
                 $"https://login.microsoftonline.com/{tenantId}/v2.0";
+            var redirecting = options.Events.OnRedirectToIdentityProvider;
+            options.Events.OnRedirectToIdentityProvider = async context =>
+            {
+                await redirecting(context);
+                if (context.Properties.Items.TryGetValue(UiLocalesProperty, out var culture) &&
+                    culture is "pl" or "en" or "uk")
+                {
+                    context.ProtocolMessage.UiLocales = culture;
+                }
+            };
             var previous = options.Events.OnTokenValidated;
             options.Events.OnTokenValidated = async context =>
             {

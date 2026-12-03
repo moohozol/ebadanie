@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   build:
+    outputs:
+      app-version: ${{ steps.app-version.outputs.value }}
     runs-on: ubuntu-latest
     services:
       sqlserver:
@@ -37,6 +39,10 @@ jobs:
         run: dotnet test ./ebadanie.slnx --configuration Release --no-restore
         env:
           EBADANIE_TEST_SQLSERVER: "Server=localhost,1433;User ID=sa;Password=Ebadanie_Test_Only_42!;Encrypt=False;TrustServerCertificate=True"
+
+      - name: Read app version
+        id: app-version
+        run: echo "value=$(dotnet msbuild ./ebadanie.csproj -getProperty:Version)" >> "$GITHUB_OUTPUT"
 
       - name: Publish web app
         run: dotnet publish ./ebadanie.csproj --configuration Release --no-restore --output "${{ runner.temp }}/published"
@@ -80,3 +86,39 @@ jobs:
         with:
           app-name: ebadanie
           package: ./artifact/ebadanie.zip
+
+      - name: Restart and verify deployed app
+        env:
+          EXPECTED_VERSION: ${{ needs.build.outputs.app-version }}
+        run: |
+          resource_group="$(az webapp list --query "[?name=='ebadanie'].resourceGroup | [0]" -o tsv)"
+          test -n "$resource_group"
+          az webapp restart --name ebadanie --resource-group "$resource_group"
+          azure_host="$(az webapp show --name ebadanie --resource-group "$resource_group" --query defaultHostName -o tsv)"
+
+          verify_page() {
+            url="$1"
+            for attempt in $(seq 1 24); do
+              html="$(curl --fail --silent --show-error \
+                -H "Cache-Control: no-cache" \
+                "$url/?deploy-version=$EXPECTED_VERSION")" || true
+              if printf '%s' "$html" | grep -Fq "ebadanie.com v$EXPECTED_VERSION" &&
+                 printf '%s' "$html" | grep -Fq 'data-enhance-nav="false"' &&
+                 printf '%s' "$html" | grep -Fq 'target="_self"' &&
+                 printf '%s' "$html" | grep -Fq 'returnUrl=%2F' &&
+                 printf '%s' "$html" | grep -Fq 'culture=pl'; then
+                return 0
+              fi
+              sleep 10
+            done
+            echo "Deployed page at $url does not contain app version $EXPECTED_VERSION and the OIDC same-tab link." >&2
+            return 1
+          }
+
+          verify_page "https://$azure_host"
+          verify_page "https://ebadanie.com"
+
+          headers="$(curl --silent --show-error -D - -o /dev/null \
+            'https://ebadanie.com/Account/Login?returnUrl=%2F&culture=pl')"
+          printf '%s\n' "$headers" | grep -q '^HTTP/[^ ]* 302'
+          printf '%s\n' "$headers" | grep -qi '^location: https://login.microsoftonline.com/'

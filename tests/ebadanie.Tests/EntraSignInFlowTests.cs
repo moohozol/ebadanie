@@ -40,8 +40,8 @@ public sealed class EntraSignInFlowTests
             "https://ebadanie.com/mindcolors/report/open?source=header#results");
 
         Assert.Equal(
-            "/Account/Login?returnUrl=%2Fmindcolors%2Freport%2Fopen%3Fsource%3Dheader%23results",
-            LoginNavigation.GetUrl(navigation));
+            "/Account/Login?returnUrl=%2Fmindcolors%2Freport%2Fopen%3Fsource%3Dheader%23results&culture=pl",
+            LoginNavigation.GetUrl(navigation, "pl"));
     }
 
     [Theory]
@@ -260,10 +260,12 @@ public sealed class EntraSignInFlowTests
 
         using var before = await SendAsync(HttpMethod.Get, "/whoami", cultureCookie);
         Assert.Equal($"{expectedLanguage}:False", await before.Content.ReadAsStringAsync());
-        using var challenge = await SendAsync(HttpMethod.Get, "/Account/Login?returnUrl=%2Fwhoami", cultureCookie);
+        using var challenge = await SendAsync(HttpMethod.Get,
+            $"/Account/Login?returnUrl=%2Fwhoami&culture={expectedLanguage}", cultureCookie);
         Assert.Equal(HttpStatusCode.Redirect, challenge.StatusCode);
         var parameters = QueryHelpers.ParseQuery(challenge.Headers.Location!.Query);
         Assert.Equal("form_post", parameters["response_mode"].ToString());
+        Assert.Equal(expectedLanguage, parameters["ui_locales"].ToString());
         tokenEndpoint.Nonce = parameters["nonce"].ToString();
         var correlationCookies = CookieHeader(challenge, null);
         redirectEnabled = true;
