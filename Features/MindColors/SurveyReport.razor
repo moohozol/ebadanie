@@ -77,9 +77,10 @@
                 }
                 @if (_exporting)
                 {
-                    <p class="survey-report-progress" role="status" aria-live="polite" aria-atomic="true">
-                        @L["SurveyReportPdfGenerating"]
-                    </p>
+                    <div class="survey-report-progress" role="status" aria-live="polite" aria-label="@L["SurveyReportPdfGenerating"]">
+                        <RadzenProgressBarCircular Mode="ProgressBarMode.Indeterminate" ProgressBarStyle="ProgressBarStyle.Base"
+                                                   Size="ProgressBarCircularSize.Small" ShowValue="false" aria-hidden="true" />
+                    </div>
                 }
             </div>
             <img class="survey-report-image" src="images/report-hero.png" alt="" aria-hidden="true" />
@@ -96,9 +97,10 @@
                 </div>
                 @if (_savingReport)
                 {
-                    <p class="survey-report-progress" role="status" aria-live="polite" aria-atomic="true">
-                        @L["SurveyReportSaving"]
-                    </p>
+                    <div class="survey-report-progress" role="status" aria-live="polite" aria-label="@L["SurveyReportSaving"]">
+                        <RadzenProgressBarCircular Mode="ProgressBarMode.Indeterminate" ProgressBarStyle="ProgressBarStyle.Base"
+                                                   Size="ProgressBarCircularSize.Small" ShowValue="false" aria-hidden="true" />
+                    </div>
                 }
                 @if (_saveError is not null)
                 {

@@ -50,7 +50,10 @@ public sealed class SurveyReportProgressTests
 
             var savingText = await renderer.Dispatcher.InvokeAsync(() => renderer.GetText(root));
             Assert.True(renderer.HasAttribute(root, "aria-busy", "true"));
-            Assert.Contains(expectedProgress, savingText);
+            Assert.DoesNotContain(expectedProgress, savingText);
+            Assert.True(renderer.HasAttribute(root, "aria-label", expectedProgress));
+            Assert.Single(renderer.GetProgressIndicators(root));
+            AssertIndicator(renderer.GetProgressIndicators(root)[0]);
 
             attempt.Completion.SetException(new InvalidOperationException("Expected test failure."));
             await dispatch.WaitAsync(TimeSpan.FromSeconds(5));
@@ -58,6 +61,7 @@ public sealed class SurveyReportProgressTests
             var failedText = await renderer.Dispatcher.InvokeAsync(() => renderer.GetText(root));
             Assert.Contains(content.PageTexts["SurveyReportSaveError"], failedText);
             Assert.False(renderer.HasAttribute(root, "aria-busy", "true"));
+            Assert.Empty(renderer.GetProgressIndicators(root));
         }
         finally
         {
@@ -69,7 +73,8 @@ public sealed class SurveyReportProgressTests
     [InlineData("pl")]
     [InlineData("en")]
     [InlineData("uk")]
-    public async Task PdfExportShowsProgressAndResetsAfterDownloadFailure(string language)
+    [InlineData("pl", true)]
+    public async Task PdfExportShowsProgressAndResetsAfterDownload(string language, bool succeeds = false)
     {
         var previousCulture = CultureInfo.CurrentUICulture;
         try
@@ -89,20 +94,45 @@ public sealed class SurveyReportProgressTests
             await js.DownloadStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
 
             var exportingText = await renderer.Dispatcher.InvokeAsync(() => renderer.GetText(root));
-            Assert.Contains(content.PageTexts["SurveyReportPdfGenerating"], exportingText);
+            Assert.DoesNotContain(content.PageTexts["SurveyReportPdfGenerating"], exportingText);
+            Assert.True(renderer.HasAttribute(root, "aria-label", content.PageTexts["SurveyReportPdfGenerating"]));
             Assert.True(renderer.HasAttribute(root, "aria-busy", "true"));
+            Assert.Single(renderer.GetProgressIndicators(root));
+            AssertIndicator(renderer.GetProgressIndicators(root)[0]);
 
-            js.DownloadCompletion.SetException(new JSException("Expected test failure."));
+            if (succeeds)
+            {
+                js.DownloadCompletion.SetResult();
+            }
+            else
+            {
+                js.DownloadCompletion.SetException(new JSException("Expected test failure."));
+            }
             await dispatch.WaitAsync(TimeSpan.FromSeconds(10));
 
             var failedText = await renderer.Dispatcher.InvokeAsync(() => renderer.GetText(root));
-            Assert.Contains(content.PageTexts["SurveyReportPdfExportFailed"], failedText);
+            if (succeeds)
+            {
+                Assert.DoesNotContain(content.PageTexts["SurveyReportPdfExportFailed"], failedText);
+            }
+            else
+            {
+                Assert.Contains(content.PageTexts["SurveyReportPdfExportFailed"], failedText);
+            }
             Assert.False(renderer.HasAttribute(root, "aria-busy", "true"));
+            Assert.Empty(renderer.GetProgressIndicators(root));
         }
         finally
         {
             CultureInfo.CurrentUICulture = previousCulture;
         }
+    }
+
+    private static void AssertIndicator(RadzenProgressBarCircular indicator)
+    {
+        Assert.Equal(ProgressBarMode.Indeterminate, indicator.Mode);
+        Assert.Equal(ProgressBarStyle.Base, indicator.ProgressBarStyle);
+        Assert.False(indicator.ShowValue);
     }
 
     private static SurveyFlowState CreateCompletedFlow(string language, MindColorsPageContent content)
@@ -176,6 +206,13 @@ public sealed class SurveyReportProgressTests
             string.Concat(Frames(componentId)
                 .Where(frame => frame.FrameType == RenderTreeFrameType.Text)
                 .Select(frame => frame.TextContent));
+
+        public RadzenProgressBarCircular[] GetProgressIndicators(int componentId) =>
+            Frames(componentId)
+                .Where(frame => frame.FrameType == RenderTreeFrameType.Component &&
+                    frame.ComponentType == typeof(RadzenProgressBarCircular))
+                .Select(frame => (RadzenProgressBarCircular)frame.Component)
+                .ToArray();
 
         public (ulong Id, string Name) FindComponentEvent(int root, Type componentType)
         {
