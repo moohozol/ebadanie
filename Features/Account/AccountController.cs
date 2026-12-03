@@ -1,4 +1,5 @@
 #nullable enable
+using System.Globalization;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
@@ -23,7 +24,10 @@ public sealed class AccountController(IConfiguration configuration, ILogger<Acco
         }
 
         var target = Url.IsLocalUrl(returnUrl) ? returnUrl! : "/";
-        return Challenge(new AuthenticationProperties { RedirectUri = target },
+        var culture = GetSupportedCulture(CultureInfo.CurrentUICulture);
+        var cultureRedirect = $"/Culture/SetCulture?culture={Uri.EscapeDataString(culture)}" +
+            $"&redirectUri={Uri.EscapeDataString(target)}";
+        return Challenge(new AuthenticationProperties { RedirectUri = cultureRedirect },
             OpenIdConnectDefaults.AuthenticationScheme);
     }
 
@@ -36,4 +40,9 @@ public sealed class AccountController(IConfiguration configuration, ILogger<Acco
             CookieAuthenticationDefaults.AuthenticationScheme,
             OpenIdConnectDefaults.AuthenticationScheme);
     }
+
+    private static string GetSupportedCulture(CultureInfo culture) =>
+        culture.TwoLetterISOLanguageName is "pl" or "en" or "uk"
+            ? culture.TwoLetterISOLanguageName
+            : "pl";
 }
