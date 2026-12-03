@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.30 - 2026-12-03
+
+- Zastąpiono komunikaty postępu zapisu raportu i generowania PDF szarymi wskaźnikami, zachowując dostępne opisy dla czytników ekranu.
+
 ## 1.0.29 - 2026-12-03
 
 - Zablokowano automatyczne migracje i resety bazy danych we wszystkich środowiskach.
