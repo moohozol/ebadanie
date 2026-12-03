@@ -631,24 +631,66 @@
       {
         "Id": "Red",
         "Name": "Red",
-        "IntroductionStory": "“When a challenge appears, I feel a surge of energy. I like winning and competing with others, but reaching a goal gives me even more satisfaction. I focus on results and look for an effective path; when a problem arises, I would rather solve it than study it for too long. I make decisions quickly and sometimes take risks. I gladly take the helm and lead others, speaking firmly about what needs to be done. I like working independently and keeping the situation under control; I sometimes check every stage. Ambition helps me move forward, though I am learning to pause and give others space before my voice dominates the conversation.”"
+        "IntroductionStory": "“When a challenge appears, I feel a surge of energy. I like winning and competing with others, but reaching a goal gives me even more satisfaction. I focus on results and look for an effective path; when a problem arises, I would rather solve it than study it for too long. I make decisions quickly and sometimes take risks. I gladly take the helm and lead others, speaking firmly about what needs to be done. I like working independently and keeping the situation under control; I sometimes check every stage. Ambition helps me move forward, though I am learning to pause and give others space before my voice dominates the conversation.”",
+        "ReflectionPrompts": [
+          "action and decisions",
+          "goals and results",
+          "pace",
+          "independence",
+          "setting boundaries",
+          "readiness for risk"
+        ]
       },
       {
         "Id": "Blue",
         "Name": "Blue",
-        "IntroductionStory": "“Before I begin, I organize my thoughts and break the task into steps. I like working alone, where I can analyze the facts in peace. I look for logical connections, specifics and as objective a picture as possible; I also ask what might go wrong. I can be critical and cautious because I would rather spot a mistake early. Rules give me something to rely on, while a systematic and consistent approach helps me keep my word. I try to tell the truth, even when it is uncomfortable. I care about accuracy, sometimes so much that I struggle to call the work finished. Then I remind myself that being thorough does not require perfection.”"
+        "IntroductionStory": "“Before I begin, I organize my thoughts and break the task into steps. I like working alone, where I can analyze the facts in peace. I look for logical connections, specifics and as objective a picture as possible; I also ask what might go wrong. I can be critical and cautious because I would rather spot a mistake early. Rules give me something to rely on, while a systematic and consistent approach helps me keep my word. I try to tell the truth, even when it is uncomfortable. I care about accuracy, sometimes so much that I struggle to call the work finished. Then I remind myself that being thorough does not require perfection.”",
+        "ReflectionPrompts": [
+          "analysis and logic",
+          "accuracy",
+          "order",
+          "attention to risk",
+          "consistency of rules",
+          "checking facts"
+        ]
       },
       {
         "Id": "Yellow",
         "Name": "Yellow",
-        "IntroductionStory": "“In conversation, ideas come to me one after another. I enjoy people, love telling stories and joking, and enthusiastically invite others on a shared adventure. I usually see possibilities and trust that a way forward will emerge. Sometimes a hunch is enough for me to try something new on the spur of the moment. I open the door to strangers, and with a smile and a few words I can persuade them to embrace an idea. It makes me happy when my energy inspires someone. Routine bores me quickly, so I leave a little chaos and unfinished business behind. I am learning to return to them without losing the joy of discovery.”"
+        "IntroductionStory": "“In conversation, ideas come to me one after another. I enjoy people, love telling stories and joking, and enthusiastically invite others on a shared adventure. I usually see possibilities and trust that a way forward will emerge. Sometimes a hunch is enough for me to try something new on the spur of the moment. I open the door to strangers, and with a smile and a few words I can persuade them to embrace an idea. It makes me happy when my energy inspires someone. Routine bores me quickly, so I leave a little chaos and unfinished business behind. I am learning to return to them without losing the joy of discovery.”",
+        "ReflectionPrompts": [
+          "contact and conversation",
+          "ideas",
+          "enthusiasm",
+          "spontaneity",
+          "flexibility",
+          "building relationships"
+        ]
       },
       {
         "Id": "Green",
         "Name": "Green",
-        "IntroductionStory": "“First, I listen. I want to understand what the other person is going through and find words that will not hurt them. Close friends matter to me; I like being there, offering kindness and support, and working together, even on everyday duties. Calm and a sense of security help me act, so I approach change slowly. When tension arises, I look for common ground and sometimes give way to avoid conflict. I can remain composed and understanding, though it is not always easy to say what I need myself. I am learning that caring for others can go hand in hand with caring for my own voice.”"
+        "IntroductionStory": "“First, I listen. I want to understand what the other person is going through and find words that will not hurt them. Close friends matter to me; I like being there, offering kindness and support, and working together, even on everyday duties. Calm and a sense of security help me act, so I approach change slowly. When tension arises, I look for common ground and sometimes give way to avoid conflict. I can remain composed and understanding, though it is not always easy to say what I need myself. I am learning that caring for others can go hand in hand with caring for my own voice.”",
+        "ReflectionPrompts": [
+          "listening",
+          "cooperation",
+          "calm",
+          "understanding",
+          "security",
+          "finding common ground"
+        ]
       }
     ],
+    "reflection": {
+      "Title": "How to use this report",
+      "ColorPromptsTitle": "Topics for self-reflection",
+      "Paragraphs": [
+        "The questionnaire organizes your choices across 15 sets of traits. This report shows the pattern of answers from this completion and may support a conversation about how you act and communicate with others. It is not a diagnosis, a psychometrically accurate measure, or an assessment of job capability.",
+        "Percentages and colors describe relative preferences in this exercise. They are not population norms, a lasting label, or a measure of a person’s worth. The same choice may look different depending on the situation, moment, context, and meaning you give to particular words.",
+        "All four perspectives have equal value. Each can notice different information and make a valuable contribution to a team. Compare the result with your own experience: what fits, what does not, and what depends on circumstances?",
+        "Treat the description as an invitation to conversation, not as a source of certainty about you or others. Examine your assumptions, ask for the other person’s perspective, and listen to the answer. Choose one small way of acting or communicating that you want to try deliberately."
+      ]
+    },
     "bookReference": {
       "Inspiration": "This tool was inspired by Thomas Erikson's book:",
       "AuthorYear": "Erikson, T. (2019).",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.33 - 2026-12-03
+
+- Uzupełniono angielskie i ukraińskie tłumaczenia końcowej autorefleksji oraz klocków tematów po akceptacji polskiej wersji.
+
 ## 1.0.32 - 2026-12-03
 
 - Przeniesiono link i kod QR na sam koniec raportu PDF oraz rozdzielono kafelki tematów do autorefleksji w wersji webowej i PDF.

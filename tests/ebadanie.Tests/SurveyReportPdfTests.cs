@@ -44,17 +44,8 @@ public sealed class SurveyReportPdfTests
         Assert.Equal(current.Scores.Select(score => score.ColorName), restoredWithoutOptionalFields.Scores.Select(score => score.ColorName));
         Assert.Equal(current.Recommendations.Count, restoredWithoutOptionalFields.Recommendations.Count);
         Assert.All(current.Scores, score => Assert.False(string.IsNullOrWhiteSpace(score.Level)));
-        if (language == "pl")
-        {
-            Assert.NotNull(current.Reflection);
-            Assert.NotNull(current.Recommendations[0].ReflectionPrompts);
-        }
-        else
-        {
-            Assert.Null(current.Reflection);
-            Assert.All(current.Recommendations, recommendation =>
-                Assert.Null(recommendation.ReflectionPrompts));
-        }
+        Assert.NotNull(current.Reflection);
+        Assert.NotNull(current.Recommendations[0].ReflectionPrompts);
 
         VerifyPdf(service.Generate(current), language != "en");
         VerifyPdf(service.Generate(restored), language != "en");
