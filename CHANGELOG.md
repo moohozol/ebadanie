@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.28 - 2026-12-03
+
+- Dodano widoczne wskaźniki postępu zapisu raportu z kodem QR i generowania PDF, obsługę błędów oraz lokalizowane komunikaty PL/EN/UK.
+- Udostępniono link do kwestionariusza obok strefy czasowej kalendarza również w wersjach EN i UK.
+
 ## 1.0.27 - 2026-12-03
 
 - Dodano obok informacji o strefie czasowej przycisk do kwestionariusza Kolorów umysłu, z krótkim hasłem o lepszym rozumieniu kartek.

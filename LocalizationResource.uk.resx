@@ -177,6 +177,7 @@
 <data name="AdventCalendarHeading" xml:space="preserve"><value>Відкрийте грудневі віконця</value></data>
 <data name="AdventProgress" xml:space="preserve"><value>Відкрито днів: {0} із 24</value></data>
 <data name="AdventTimeZone" xml:space="preserve"><value>Дати за часом Europe/Warsaw</value></data>
+<data name="AdventColorsQuestionnaireLink" xml:space="preserve"><value>Дізнайтеся про Кольори розуму, і картки календаря стануть зрозумілими</value></data>
 <data name="AdventDaysLabel" xml:space="preserve"><value>Дні адвент-календаря</value></data>
 <data name="AdventOpenCalendar" xml:space="preserve"><value>Відкрити календар</value></data>
 <data name="AdventDayLabel" xml:space="preserve"><value>День {0}, {1}</value></data>

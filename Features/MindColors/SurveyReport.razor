@@ -5,6 +5,10 @@
 @using Microsoft.AspNetCore.Authorization
 @using Microsoft.AspNetCore.Hosting
 @using Microsoft.JSInterop
+@using Microsoft.EntityFrameworkCore
+@using System.Data.Common
+@using System.Security.Cryptography
+@using System.Text.Json
 @using QRCoder
 @using Microsoft.AspNetCore.Components
 @inject SurveyFlowState FlowState
@@ -59,7 +63,8 @@
                 }
                 else
                 {
-                    <button type="button" class="survey-secondary-button" @onclick="ExportPdf" disabled="@_exporting">
+                    <button type="button" class="survey-secondary-button" @onclick="ExportPdf"
+                            disabled="@_exporting" aria-busy="@_exporting">
                         @L["SurveyReportDownloadPdf"]
                     </button>
                     <button type="button" class="survey-secondary-button" @onclick="RestartSurvey">
@@ -70,6 +75,12 @@
                 {
                     <p class="survey-report-export-error" role="alert">@L[_exportError]</p>
                 }
+                @if (_exporting)
+                {
+                    <p class="survey-report-progress" role="status" aria-live="polite" aria-atomic="true">
+                        @L["SurveyReportPdfGenerating"]
+                    </p>
+                }
             </div>
             <img class="survey-report-image" src="images/report-hero.png" alt="" aria-hidden="true" />
         </header>
@@ -79,10 +90,20 @@
             <section class="survey-report-access" aria-labelledby="report-save-title">
                 <h2 id="report-save-title">@L["SurveyReportSaveTitle"]</h2>
                 <p>@L["SurveyReportSaveNotice"]</p>
-                <div class="survey-save-choice">
+                <div class="survey-save-choice" aria-busy="@_savingReport">
                     <label for="report-save-choice-input">@L["SurveyReportSaveChoice"]</label>
                     <RadzenSwitch id="report-save-choice" Value="false" Change="@SaveReport" Disabled="@_loading" />
                 </div>
+                @if (_savingReport)
+                {
+                    <p class="survey-report-progress" role="status" aria-live="polite" aria-atomic="true">
+                        @L["SurveyReportSaving"]
+                    </p>
+                }
+                @if (_saveError is not null)
+                {
+                    <p class="survey-report-export-error" role="alert">@L[_saveError]</p>
+                }
             </section>
         }
 
@@ -227,6 +248,8 @@
     private string _inputCode = "";
     private string? _restoreMessage;
     private bool _loading;
+    private bool _savingReport;
+    private string? _saveError;
     private bool _exporting;
     private string? _exportError;
     private SurveyReportSnapshot? _snapshot;
@@ -252,6 +275,8 @@
         _qrImage = null;
         _reportUrl = null;
         _snapshot = null;
+        _saveError = null;
+        _exportError = null;
 
         if (ExampleColor is not null)
         {
@@ -360,6 +385,8 @@
             return;
         }
         _loading = true;
+        _savingReport = true;
+        _saveError = null;
         try
         {
             GetPublicBaseUri();
@@ -369,8 +396,21 @@
             FlowState.SetSavedReport(snapshot, code);
             ShowSnapshot(snapshot, code);
         }
+        catch (Exception exception) when (exception is ArgumentException or
+                                           CryptographicException or
+                                           DbUpdateException or
+                                           DbException or
+                                           InvalidDataException or
+                                           InvalidOperationException or
+                                           JsonException or
+                                           FormatException)
+        {
+            Logger.LogError(exception, "Could not save the MindColors report or create its access code.");
+            _saveError = "SurveyReportSaveError";
+        }
         finally
         {
+            _savingReport = false;
             _loading = false;
         }
     }
@@ -390,13 +430,19 @@
                 ? SurveyReportPdfModelFactory.FromCurrent(_reportFlow)
                 : SurveyReportPdfModelFactory.FromSnapshot(_snapshot, _content
                     ?? throw new InvalidOperationException("The report language content has not been loaded."));
-            await using var stream = new MemoryStream(PdfService.Generate(report));
+            var pdf = await Task.Run(() => PdfService.Generate(report));
+            await using var stream = new MemoryStream(pdf);
             using var streamReference = new DotNetStreamReference(stream);
             await JS.InvokeVoidAsync("mindColorsReport.downloadFileFromStream", "mindcolors-report.pdf", streamReference);
         }
-        catch (JSException exception)
+        catch (Exception exception) when (exception is JSException or
+                                           ArgumentException or
+                                           FormatException or
+                                           InvalidDataException or
+                                           InvalidOperationException or
+                                           IOException)
         {
-            Logger.LogWarning(exception, "Could not download the MindColors PDF report.");
+            Logger.LogError(exception, "Could not generate or download the MindColors PDF report.");
             _exportError = "SurveyReportPdfExportFailed";
         }
         finally
