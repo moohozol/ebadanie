@@ -1,9 +1,14 @@
 # Changelog
 
+## 1.0.17 - 2026-12-03
+
+- Usunięto przyciski kwestionariusza z otwartych dni kalendarza.
+- Zachowano wszystkie treści, kolory oraz daty odkrywania.
+
 ## 1.0.16 - 2026-12-03
 
 - Powiązano wpisy każdego dnia z nazwanym kolorem, łącząc humor z perspektywą bez przypisywania cech konkretnym osobom.
-- Dodano widoczny przycisk do kwestionariusza dla każdego otwartego dnia oraz lokalizacje PL/EN/UK.
+- Zlokalizowano kalendarz w językach PL/EN/UK.
 
 ## 1.0.15 - 2026-12-03
 

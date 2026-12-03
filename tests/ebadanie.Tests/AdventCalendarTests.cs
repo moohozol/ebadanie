@@ -37,10 +37,10 @@ public sealed class AdventCalendarTests
     }
 
     [Theory]
-    [InlineData("pl", "Kalendarz adwentowy 2026", "Czerwona · działanie", "Otwórz kwestionariusz")]
-    [InlineData("en", "Advent Calendar 2026", "Red · action", "Take the questionnaire")]
-    [InlineData("uk", "Адвент-календар 2026", "Червона · дія", "Пройти опитувальник")]
-    public async Task RendersOnlyUnlockedMessagesAndAllDays(string language, string expectedTitle, string expectedPerspective, string expectedSurveyLink)
+    [InlineData("pl", "Kalendarz adwentowy 2026", "Czerwona · działanie")]
+    [InlineData("en", "Advent Calendar 2026", "Red · action")]
+    [InlineData("uk", "Адвент-календар 2026", "Червона · дія")]
+    public async Task RendersOnlyUnlockedMessagesAndAllDays(string language, string expectedTitle, string expectedPerspective)
     {
         var previousCulture = CultureInfo.CurrentCulture;
         var previousUiCulture = CultureInfo.CurrentUICulture;
@@ -65,8 +65,7 @@ public sealed class AdventCalendarTests
             Assert.Contains("advent-day advent-day-open", html);
             Assert.Contains("advent-day advent-day-locked", html);
             Assert.Equal(24, Regex.Matches(html, "class=\"advent-day ").Count);
-            Assert.Equal(3, Regex.Matches(html, "class=\"app-link-button advent-survey-link\"").Count);
-            Assert.Contains(expectedSurveyLink, html);
+            Assert.DoesNotContain("advent-survey-link", html);
             var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
             Assert.Contains(resources.GetString("AdventMessage03", culture)!, html);
             Assert.DoesNotContain(resources.GetString("AdventMessage04", culture)!, html);

@@ -174,7 +174,6 @@
 <data name="AdventPerspectiveBlue" xml:space="preserve"><value>Blue · details</value></data>
 <data name="AdventPerspectiveYellow" xml:space="preserve"><value>Yellow · possibilities</value></data>
 <data name="AdventPerspectiveGreen" xml:space="preserve"><value>Green · relationships</value></data>
-<data name="AdventSurveyLink" xml:space="preserve"><value>Take the questionnaire</value></data>
 <data name="AdventMessage01" xml:space="preserve"><value>Red says: the first bauble is up — mission accomplished, Rudolph can move on to the next one!</value></data>
 <data name="AdventMessage02" xml:space="preserve"><value>Blue attention to detail asks: 2 teaspoons or 2 tablespoons? The cake would like the recipe to have the final say.</value></data>
 <data name="AdventMessage03" xml:space="preserve"><value>How do you make it to Christmas with a Yellow perspective in the duo? Even Rudolph doesn't know! Better rehearse a gingerbread karaoke.</value></data>

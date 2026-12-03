@@ -174,7 +174,6 @@
 <data name="AdventPerspectiveBlue" xml:space="preserve"><value>Niebieska · szczegóły</value></data>
 <data name="AdventPerspectiveYellow" xml:space="preserve"><value>Żółta · możliwości</value></data>
 <data name="AdventPerspectiveGreen" xml:space="preserve"><value>Zielona · relacje</value></data>
-<data name="AdventSurveyLink" xml:space="preserve"><value>Otwórz kwestionariusz</value></data>
 <data name="AdventMessage01" xml:space="preserve"><value>Czerwony sygnał startu: pierwsza bombka już wisi — misja wykonana, Rudolf może ruszać dalej!</value></data>
 <data name="AdventMessage02" xml:space="preserve"><value>Niebieska dokładność pyta: 2 łyżeczki czy 2 łyżki? Makowiec woli, gdy przepis ma ostatnie słowo.</value></data>
 <data name="AdventMessage03" xml:space="preserve"><value>Jak dotrwać do świąt z Żółtą perspektywą w duecie? Tego chyba nawet Rudolf nie wie! Na wszelki wypadek szykujmy piernikowe karaoke.</value></data>

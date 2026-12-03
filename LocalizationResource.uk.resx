@@ -176,7 +176,6 @@
 <data name="AdventPerspectiveBlue" xml:space="preserve"><value>Синя · деталі</value></data>
 <data name="AdventPerspectiveYellow" xml:space="preserve"><value>Жовта · можливості</value></data>
 <data name="AdventPerspectiveGreen" xml:space="preserve"><value>Зелена · стосунки</value></data>
-<data name="AdventSurveyLink" xml:space="preserve"><value>Пройти опитувальник</value></data>
 <data name="AdventMessage01" xml:space="preserve"><value>Червона команда: перша кулька вже на ялинці — місію виконано, Рудольф може рушати далі!</value></data>
 <data name="AdventMessage02" xml:space="preserve"><value>Синя уважність до деталей питає: 2 чайні чи 2 столові ложки? Нехай рецепт скаже останнє слово.</value></data>
 <data name="AdventMessage03" xml:space="preserve"><value>Як дочекатися свят із Жовтою перспективою в дуеті? Цього не знає навіть Рудольф! Про всяк випадок готуймо пряникове караоке.</value></data>
