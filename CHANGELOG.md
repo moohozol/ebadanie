@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.26 - 2026-12-03
+
+- Ułożono kafelki strony głównej pionowo, z kalendarzem adwentowym na górze; dodano choinkę i poprawiono szerokość tekstu.
+- W środowisku deweloperskim okienko powitalne pokazuje się raz na sesję karty; w produkcji zachowano wyświetlanie raz dziennie.
+- Usunięto dolny niebieski komunikat o tymczasowych treściach kalendarza.
+
 ## 1.0.25 - 2026-12-03
 
 - Przywrócono wspólny układ aplikacji dla kalendarza adwentowego, w tym dostęp do menu i pozostałych stron.

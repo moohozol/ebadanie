@@ -176,19 +176,6 @@
     line-height: 1.45;
 }
 
-.advent-note {
-    margin-top: 1.25rem;
-    padding: 1rem 1.25rem;
-    border-inline-start: 0.3rem solid var(--app-status-info, #005a9e);
-    border-radius: var(--app-radius-small, 4px);
-    background: var(--app-status-info-soft, #eff6fc);
-}
-
-.advent-note p {
-    margin: 0;
-    line-height: 1.55;
-}
-
 @media (max-width: 600px) {
     .advent-hero {
         grid-template-columns: minmax(0, 1fr);

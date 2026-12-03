@@ -67,6 +67,7 @@ public sealed class AdventCalendarTests
             Assert.Equal(24, Regex.Matches(html, "class=\"advent-day ").Count);
             Assert.DoesNotContain("advent-survey-link", html);
             var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
+            Assert.DoesNotContain(resources.GetString("AdventTemporaryNote", culture)!, html);
             Assert.Contains(resources.GetString("AdventMessage03", culture)!, html);
             Assert.DoesNotContain(resources.GetString("AdventMessage04", culture)!, html);
             Assert.Contains("Europe/Warsaw", html);

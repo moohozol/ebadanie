@@ -2,6 +2,7 @@
 @inject DialogService DialogService
 @inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
 @inject ILogger<DailyWelcomeStartup> Logger
+@inject IWebHostEnvironment Environment
 
 @code {
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -12,11 +13,13 @@
         bool shouldShow;
         try
         {
-            shouldShow = await JSRuntime.InvokeAsync<bool>("ebadanieDailyWelcome.shouldShowToday");
+            shouldShow = await JSRuntime.InvokeAsync<bool>(
+                "ebadanieDailyWelcome.shouldShow",
+                Environment.IsDevelopment());
         }
         catch (JSException exception)
         {
-            Logger.LogWarning(exception, "Could not read the daily welcome state from browser storage.");
+            Logger.LogWarning(exception, "Could not read the welcome state from browser storage.");
             return;
         }
 

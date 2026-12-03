@@ -55,13 +55,47 @@ public sealed class PageLayoutConsistencyTests
     }
 
     [Fact]
+    public void HomepageStacksCalendarFirstWithTreeArtworkAndReadableCopy()
+    {
+        var root = FindRepositoryRoot();
+        var home = File.ReadAllText(Path.Combine(root, "Components", "Pages", "Index.razor"));
+        var styles = File.ReadAllText(Path.Combine(root, "Components", "Pages", "Index.razor.css"));
+        var calendarImage = home.IndexOf("src=\"images/advent-tree.png\"", StringComparison.Ordinal);
+        var calendarTitle = home.IndexOf("@L[\"AdventTitle\"]", StringComparison.Ordinal);
+        var surveyTitle = home.IndexOf("@L[\"HomeSurveyTitle\"]", StringComparison.Ordinal);
+        var cardGrid = Regex.Match(styles, @"(?s)\.home-questionnaire-grid\s*\{([^}]*)\}");
+
+        Assert.True(calendarImage >= 0 && calendarImage < calendarTitle);
+        Assert.True(calendarTitle >= 0 && calendarTitle < surveyTitle);
+        Assert.True(cardGrid.Success);
+        Assert.Contains("grid-template-columns: minmax(0, 1fr)", cardGrid.Groups[1].Value);
+    }
+
+    [Fact]
+    public void DevelopmentWelcomeUsesSessionStorageWhileProductionKeepsDailyStorage()
+    {
+        var root = FindRepositoryRoot();
+        var startup = File.ReadAllText(Path.Combine(root, "Components", "Layout", "DailyWelcomeStartup.razor"));
+        var script = File.ReadAllText(Path.Combine(root, "wwwroot", "js", "daily-welcome.js"));
+        var developmentBranch = Regex.Match(script, @"(?s)if \(isDevelopment\)\s*\{(.*?)\n\s*\}");
+
+        Assert.Contains("Environment.IsDevelopment()", startup);
+        Assert.Contains("ebadanieDailyWelcome.shouldShow", startup);
+        Assert.True(developmentBranch.Success);
+        Assert.Contains("window.sessionStorage", developmentBranch.Groups[1].Value);
+        Assert.DoesNotContain("window.localStorage", developmentBranch.Groups[1].Value);
+        Assert.Contains("window.localStorage.getItem(key) === today", script);
+        Assert.Contains("window.localStorage.setItem(key, today)", script);
+    }
+
+    [Fact]
     public void SidebarFooterUsesTheProjectAssemblyVersion()
     {
         var root = FindRepositoryRoot();
         var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
 
         Assert.Contains("ebadanie.com v{ApplicationVersion.Current}", layout);
-        Assert.Equal("1.0.25", Ebadanie.ApplicationVersion.Current);
+        Assert.Equal("1.0.26", Ebadanie.ApplicationVersion.Current);
     }
 
     [Fact]
