@@ -14,7 +14,7 @@ Według przekazanego zrzutu z Azure Portal aplikacja `ebadanie` ma system Linux,
 
 > Aplikacja używa wyłącznie SQL Server; Identity, dane aplikacji i raporty korzystają z jednego `ConnectionStrings:Ebadanie`. Workflow wdraża bezpośrednio na domyślny slot `ebadanie` i nie modyfikuje App Settings. Przed wdrożeniem sprawdź tożsamość, serwer, bazę oraz ustawienia `ConnectionStrings__Ebadanie`, klucza szyfrowania i `ReportStorage__PublicBaseUrl`; testy wymagające zmian danych wykonuj wyłącznie w izolowanym środowisku testowym. Nie ujawniaj ani nie generuj ponownie istniejącego klucza szyfrującego.
 >
-> Reset bazy i automatyczne migracje są odrzucane poza `Development` przed połączeniem z bazą; zdalny reset testowy nie jest obsługiwany. W produkcji pozostaw `Database__ResetOnStartup` i `Database__AutoMigrate` wyłączone. Zmiany schematu wymagają osobnego, sprawdzonego skryptu migracji; przy zwykłym starcie aplikacja nie seeduje ani nie resetuje danych raportów.
+> Automatyczne resety i migracje są wyłączone w kodzie we wszystkich środowiskach; ustawienie odpowiedniej flagi na `true` zatrzymuje start lub operację przed dostępem do bazy. W Azure pozostaw `Database__ResetOnStartup` i `Database__AutoMigrate` wyłączone. Zmiany schematu wymagają osobnego, sprawdzonego skryptu migracji; aplikacja nie uruchamia seedowania.
 
 Wdrożenie z `main` trafia bezpośrednio na działającą aplikację. Plan F1 nie zapewnia slotów wdrożeniowych do testowego wdrożenia i zamiany (swap), więc najpierw uruchamiane są testy, ale samo wdrożenie może zrestartować aplikację. Ręczne uruchomienie z gałęzi innej niż `main` zakończy część budującą, lecz wdrożenie zostanie pominięte.
 

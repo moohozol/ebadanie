@@ -12,8 +12,7 @@ namespace Ebadanie.Features.MindColors;
 public sealed class ReportStorage(
     IDbContextFactory<ReportStorageContext> contexts,
     IConfiguration configuration,
-    TimeProvider clock,
-    IHostEnvironment environment)
+    TimeProvider clock)
 {
     private const int TokenBytes = 32;
     private const string EncryptionKeySetting = "EbadanieStorage:EncryptionKey";
@@ -22,18 +21,13 @@ public sealed class ReportStorage(
     public async Task<string> SaveAsync(SurveyReportSnapshot snapshot, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
+        ValidateNoAutomaticDatabaseOperations();
         var key = GetEncryptionKey();
-        var autoMigrate = GetAutoMigrateSetting();
         var token = WebEncoders.Base64UrlEncode(RandomNumberGenerator.GetBytes(TokenBytes));
         var hash = Hash(token);
         var payload = Encrypt(JsonSerializer.SerializeToUtf8Bytes(snapshot), key, hash);
         var now = clock.GetUtcNow();
         await using var db = await contexts.CreateDbContextAsync(cancellationToken);
-        if (autoMigrate)
-        {
-            await db.Database.MigrateAsync(cancellationToken);
-        }
-
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         await db.Reports.Where(report => report.ExpiresTicks <= now.UtcTicks).ExecuteDeleteAsync(cancellationToken);
         db.Reports.Add(new StoredSurveyReport
@@ -55,13 +49,9 @@ public sealed class ReportStorage(
             return null;
         }
 
+        ValidateNoAutomaticDatabaseOperations();
         var key = GetEncryptionKey();
-        var autoMigrate = GetAutoMigrateSetting();
         await using var db = await contexts.CreateDbContextAsync(cancellationToken);
-        if (autoMigrate)
-        {
-            await db.Database.MigrateAsync(cancellationToken);
-        }
 
         var hash = Hash(token);
         var now = clock.GetUtcNow().UtcTicks;
@@ -102,14 +92,11 @@ public sealed class ReportStorage(
             $"{EncryptionKeySetting} (or legacy {LegacyEncryptionKeySetting}) must be a persistent, secret 32-byte Base64 key.");
     }
 
-    private bool GetAutoMigrateSetting()
+    private void ValidateNoAutomaticDatabaseOperations()
     {
-        var autoMigrate = configuration.GetValue<bool>("Database:AutoMigrate");
         DatabaseStartupPolicy.ValidateStartupOperations(
-            environment.EnvironmentName,
-            resetOnStartup: false,
-            autoMigrate: autoMigrate);
-        return autoMigrate;
+            configuration.GetValue<bool>("Database:ResetOnStartup"),
+            configuration.GetValue<bool>("Database:AutoMigrate"));
     }
 
     private static string Hash(string token) => Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(token)));

@@ -5,8 +5,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.FileProviders;
-using Microsoft.Extensions.Hosting;
 using Ebadanie.Features.MindColors;
 using Xunit;
 
@@ -231,38 +229,30 @@ public sealed class ReportStorageTests
         await Assert.ThrowsAsync<AuthenticationTagMismatchException>(() => storage.LoadAsync(firstCode));
     }
 
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task AutomaticMigrationRequiresExplicitOptIn(bool autoMigrate)
+    [Fact]
+    public async Task SaveWithoutAutomaticMigrationDoesNotCreateSchema()
     {
         await using var database = await SqlServerTestDatabase.CreateAsync();
         var factory = CreateFactory(database);
-        var storage = CreateStorage(factory, TimeProvider.System, autoMigrate);
+        var storage = CreateStorage(factory, TimeProvider.System);
 
-        if (autoMigrate)
-        {
-            var code = await storage.SaveAsync(CreateSnapshot());
-            Assert.NotNull(await storage.LoadAsync(code));
-        }
-        else
-        {
-            await Assert.ThrowsAsync<SqlException>(() => storage.SaveAsync(CreateSnapshot()));
-            await Assert.ThrowsAsync<SqlException>(() => storage.LoadAsync(new string('A', 43)));
-            Assert.False(await database.TableExistsAsync("dbo", "__EFMigrationsHistory"));
-            Assert.False(await database.TableExistsAsync("MindColors", "Reports"));
-        }
+        await Assert.ThrowsAsync<SqlException>(() => storage.SaveAsync(CreateSnapshot()));
+        await Assert.ThrowsAsync<SqlException>(() => storage.LoadAsync(new string('A', 43)));
+        Assert.False(await database.TableExistsAsync("dbo", "__EFMigrationsHistory"));
+        Assert.False(await database.TableExistsAsync("MindColors", "Reports"));
     }
 
     [Fact]
-    public async Task AutomaticMigrationIsRejectedOutsideDevelopmentBeforeDatabaseAccess()
+    public async Task AutomaticMigrationIsRejectedBeforeContextCreation()
     {
-        await using var database = await SqlServerTestDatabase.CreateAsync();
-        var factory = CreateFactory(database);
-        var storage = CreateStorage(factory, TimeProvider.System, autoMigrate: true, environmentName: "Production");
+        var factory = new TrackingContextFactory();
+        var storage = CreateStorage(factory, TimeProvider.System, autoMigrate: true);
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => storage.SaveAsync(CreateSnapshot()));
-        Assert.False(await database.TableExistsAsync("dbo", "__EFMigrationsHistory"));
+        var exception = await Assert.ThrowsAsync<InvalidOperationException>(
+            () => storage.SaveAsync(CreateSnapshot()));
+
+        Assert.Contains("Automatic database migrations are disabled", exception.Message, StringComparison.Ordinal);
+        Assert.Equal(0, factory.CreateCount);
     }
 
     private static TestContextFactory CreateFactory(SqlServerTestDatabase database) =>
@@ -281,13 +271,13 @@ public sealed class ReportStorageTests
         bool autoMigrate = false,
         string? keyName = "EbadanieStorage:EncryptionKey",
         string? keyValue = null,
-        string? legacyKeyValue = null,
-        string environmentName = "Development")
+        string? legacyKeyValue = null)
     {
         var values = new Dictionary<string, string?>
         {
             ["Database:AutoMigrate"] = autoMigrate.ToString()
         };
+
         var defaultKey = Convert.ToBase64String(Enumerable.Range(0, 32).Select(value => (byte)value).ToArray());
         if (keyName is not null)
         {
@@ -298,15 +288,7 @@ public sealed class ReportStorageTests
             values["ReportStorage:EncryptionKey"] = legacyKeyValue;
         }
         var config = new ConfigurationBuilder().AddInMemoryCollection(values).Build();
-        return new ReportStorage(factory, config, clock, new TestEnvironment(environmentName));
-    }
-
-    private sealed class TestEnvironment(string environmentName) : IHostEnvironment
-    {
-        public string EnvironmentName { get; set; } = environmentName;
-        public string ApplicationName { get; set; } = "ebadanie.Tests";
-        public string ContentRootPath { get; set; } = AppContext.BaseDirectory;
-        public IFileProvider ContentRootFileProvider { get; set; } = new NullFileProvider();
+        return new ReportStorage(factory, config, clock);
     }
 
     private static SurveyReportSnapshot CreateSnapshot() => new(
@@ -325,5 +307,22 @@ public sealed class ReportStorageTests
     private sealed class TestContextFactory(DbContextOptions<ReportStorageContext> options) : IDbContextFactory<ReportStorageContext>
     {
         public ReportStorageContext CreateDbContext() => new(options);
+    }
+
+    private sealed class TrackingContextFactory : IDbContextFactory<ReportStorageContext>
+    {
+        public int CreateCount { get; private set; }
+
+        public ReportStorageContext CreateDbContext()
+        {
+            CreateCount++;
+            throw new InvalidOperationException("The database context should not be created.");
+        }
+
+        public Task<ReportStorageContext> CreateDbContextAsync(CancellationToken cancellationToken = default)
+        {
+            CreateCount++;
+            throw new InvalidOperationException("The database context should not be created.");
+        }
     }
 }

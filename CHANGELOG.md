@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.29 - 2026-12-03
+
+- Zablokowano automatyczne migracje i resety bazy danych we wszystkich środowiskach.
+
 ## 1.0.28 - 2026-12-03
 
 - Dodano widoczne wskaźniki postępu zapisu raportu z kodem QR i generowania PDF, obsługę błędów oraz lokalizowane komunikaty PL/EN/UK.

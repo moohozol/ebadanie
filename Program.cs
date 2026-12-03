@@ -19,6 +19,9 @@ using Ebadanie.Features.Account;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddJsonFile("application.json", optional: false, reloadOnChange: true);
+DatabaseStartupPolicy.ValidateStartupOperations(
+    builder.Configuration.GetValue<bool>("Database:ResetOnStartup"),
+    builder.Configuration.GetValue<bool>("Database:AutoMigrate"));
 builder.Host.UseSerilog((context, services, loggerConfiguration) => loggerConfiguration
     .ReadFrom.Configuration(context.Configuration)
     .ReadFrom.Services(services)
@@ -69,7 +72,6 @@ builder.Services.AddAuthorization();
 builder.Services.AddScoped<AuthenticationStateProvider, EntraAuthenticationStateProvider>();
 builder.Services.AddScoped<Ebadanie.SecurityService>();
 builder.Services.AddDbContext<ApplicationIdentityDbContext>(ConfigureApplicationDatabase);
-builder.Services.AddHostedService<ApplicationDatabaseStartupService>();
 builder.Services.AddControllers().AddOData(o =>
 {
     var oDataBuilder = new ODataConventionModelBuilder();
