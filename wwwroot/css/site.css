@@ -241,6 +241,27 @@ body {
     padding: clamp(1rem, 3vw, 2rem);
 }
 
+@media (max-width: 700px) {
+    .rz-dialog.daily-welcome-dialog {
+        box-sizing: border-box;
+        width: calc(100vw - 1rem) !important;
+        max-width: calc(100vw - 1rem);
+        min-width: 0;
+        max-height: calc(100vh - 1rem);
+    }
+
+    .daily-welcome-dialog .rz-dialog-titlebar,
+    .daily-welcome-dialog .rz-dialog-title,
+    .daily-welcome-dialog .rz-dialog-content {
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .daily-welcome-dialog .rz-dialog-title {
+        overflow-wrap: anywhere;
+    }
+}
+
 h1,
 h2,
 h3,

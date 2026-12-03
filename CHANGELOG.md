@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.0.24 - 2026-12-03
+
+- W okienku powitalnym pozostawiono wyłącznie link do kalendarza; nawigacja nie zapisuje zgody ani potwierdzenia zapoznania się.
+
+## 1.0.23 - 2026-12-03
+
+- Zmieniono etykietę przycisku potwierdzenia na „Rozumiem”.
+
+## 1.0.22 - 2026-12-03
+
+- Dodano wyłącznie w języku polskim jawne potwierdzenie zapoznania się z informacją o cookies, zapisane lokalnie i odrębne od zgody; potwierdzenie nie blokuje dostępu do serwisu.
+
+## 1.0.21 - 2026-12-03
+
+- Uproszczono informację o plikach cookie w okienku powitalnym i usunięto pogrubienie z dalszych akapitów.
+
+## 1.0.20 - 2026-12-03
+
+- Powiększono tekst okienka powitalnego i dodano w nim tytuł „Kalendarz adwentowy 2026”.
+
 ## 1.0.19 - 2026-12-03
 
 - Dodano lokalizowany, dostępny komunikat powitalny pojawiający się najwyżej raz dziennie z informacją o rzeczywistych plikach cookie; komunikat nie zbiera zgody.

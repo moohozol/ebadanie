@@ -165,7 +165,7 @@
 <data name="DailyWelcomeTitle" xml:space="preserve"><value>На сайті є куки? У календарі — пряники!</value></data>
 <data name="DailyWelcomeIntro" xml:space="preserve"><value>Якщо на сайті є куки, то мають бути й імбирні пряники! Шукаймо їх в адвент-календарі 2026 — щодня там чекає нова святкова думка.</value></data>
 <data name="DailyWelcomeCookieHeading" xml:space="preserve"><value>Інформація про файли cookie</value></data>
-<data name="DailyWelcomeCookieDetails" xml:space="preserve"><value>Сайт використовує технічні файли cookie: «MindColorsTheme» запам’ятовує тему на один рік, «.AspNetCore.Culture» — вибрану мову, а «.AspNetCore.Cookies» підтримує сеанс входу (до однієї години). Під час входу можуть також використовуватися короткочасні файли cookie безпеки.</value></data>
+<data name="DailyWelcomeCookieDetails" xml:space="preserve"><value>Сервіс використовує технічні файли cookie.</value></data>
 <data name="DailyWelcomeStorageNotice" xml:space="preserve"><value>Дату показу цього віконця зберігаємо локально в пам’яті браузера, щоб показувати його не частіше одного разу на день. Це не файл cookie.</value></data>
 <data name="DailyWelcomeNoConsent" xml:space="preserve"><value>Це інформація про файли cookie, а не запит на згоду. Натискання кнопки переходу не зберігає згоду на файли cookie.</value></data>
 <data name="DailyWelcomeNavigationLabel" xml:space="preserve"><value>Навігація сайтом</value></data>

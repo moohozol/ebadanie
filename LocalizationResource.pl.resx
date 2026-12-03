@@ -163,9 +163,9 @@
 <data name="DailyWelcomeTitle" xml:space="preserve"><value>Ciasteczka w serwisie? Pierniczki w kalendarzu!</value></data>
 <data name="DailyWelcomeIntro" xml:space="preserve"><value>Skoro w serwisie są ciasteczka, muszą być też pierniczki! Szukaj ich w Kalendarzu adwentowym 2026 — codziennie czeka tam nowa świąteczna myśl.</value></data>
 <data name="DailyWelcomeCookieHeading" xml:space="preserve"><value>Informacja o plikach cookie</value></data>
-<data name="DailyWelcomeCookieDetails" xml:space="preserve"><value>Serwis używa technicznych plików cookie: „MindColorsTheme” pamięta motyw przez rok, „.AspNetCore.Culture” wybrany język, a „.AspNetCore.Cookies” utrzymuje zalogowaną sesję (maks. 1 godz.). Podczas logowania mogą pojawić się też krótkotrwałe pliki bezpieczeństwa.</value></data>
+<data name="DailyWelcomeCookieDetails" xml:space="preserve"><value>Serwis używa technicznych plików cookie.</value></data>
 <data name="DailyWelcomeStorageNotice" xml:space="preserve"><value>Datę wyświetlenia tego okienka zapisujemy lokalnie w pamięci przeglądarki, aby pojawiało się najwyżej raz dziennie. To nie jest plik cookie.</value></data>
-<data name="DailyWelcomeNoConsent" xml:space="preserve"><value>To informacja o plikach cookie, a nie prośba o zgodę. Wybór przycisku nawigacji nie zapisuje zgody.</value></data>
+<data name="DailyWelcomeNoConsent" xml:space="preserve"><value>To informacja, a nie prośba o zgodę na pliki cookie. Kliknięcie przycisku nawigacyjnego nie zapisuje potwierdzenia ani zgody.</value></data>
 <data name="DailyWelcomeNavigationLabel" xml:space="preserve"><value>Nawigacja po serwisie</value></data>
 <data name="DailyWelcomeCalendarLink" xml:space="preserve"><value>Zobacz kalendarz adwentowy</value></data>
 <data name="DailyWelcomeSurveyLink" xml:space="preserve"><value>Przejdź do kwestionariusza</value></data>

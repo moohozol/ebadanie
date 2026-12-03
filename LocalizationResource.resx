@@ -163,7 +163,7 @@
 <data name="DailyWelcomeTitle" xml:space="preserve"><value>Cookies on the site? Gingerbread in the calendar!</value></data>
 <data name="DailyWelcomeIntro" xml:space="preserve"><value>If there are cookies on the site, there must be gingerbread too! Find them in the 2026 Advent Calendar — a new festive thought awaits each day.</value></data>
 <data name="DailyWelcomeCookieHeading" xml:space="preserve"><value>About cookies</value></data>
-<data name="DailyWelcomeCookieDetails" xml:space="preserve"><value>The service uses technical cookies: “MindColorsTheme” remembers your theme for one year, “.AspNetCore.Culture” stores your chosen language, and “.AspNetCore.Cookies” maintains a signed-in session (up to one hour). Short-lived security cookies may also be used during sign-in.</value></data>
+<data name="DailyWelcomeCookieDetails" xml:space="preserve"><value>The service uses technical cookies.</value></data>
 <data name="DailyWelcomeStorageNotice" xml:space="preserve"><value>We store the date this window appeared in your browser's local storage so it appears at most once a day. This is not a cookie.</value></data>
 <data name="DailyWelcomeNoConsent" xml:space="preserve"><value>This explains cookies; it does not ask for consent. Choosing a navigation button does not record cookie consent.</value></data>
 <data name="DailyWelcomeNavigationLabel" xml:space="preserve"><value>Site navigation</value></data>
