@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.0.43 - 2026-12-04
+
+- Poprawiono odświeżanie listy po dodaniu zaproszenia i komunikaty o błędach oraz aktywnych filtrach.
+- Ujednolicono zaokrąglenia kontrolek i tabeli, poprawiono szerokość wyszukiwania oraz kolory komunikatów.
+- Dodano angielskie i ukraińskie tłumaczenia planowania, zaproszeń i powiązanych komunikatów.
+
+## 1.0.42 - 2026-12-04
+
+- Rozszerzono wyszukiwanie planowania o daty UTC utworzenia, ukończenia i ważności kodu oraz identyfikator dostępnego raportu.
+
+## 1.0.41 - 2026-12-04
+
+- Dodano wyszukiwanie na żywo w tabeli planowania badań oraz zwiększono odstęp pod filtrami.
+- Zmieniono ilustrację planowania i umieszczono ją po lewej stronie hero na szerszych ekranach.
+
+## 1.0.40 - 2026-12-04
+
+- Ujednolicono wygląd nagłówka i przycisku na stronie planowania oraz dodano ilustrację planowania badań.
+- Zastąpiono wybór statusu kontrolką Radzen, zachowując współpracę z tabelą i jej stronicowaniem.
+
+## 1.0.39 - 2026-12-04
+
+- Dodano izolowany profil LocalDB dla planowania badań i instrukcję jawnej migracji oraz weryfikacji bazy.
+- Sprawdzono odwrócenie migracji planowania na osobnej bazie testowej z zachowaniem istniejącego raportu.
+
+## 1.0.38 - 2026-12-04
+
+- Dodano planowanie badań MindColors dla zalogowanych pracowników: zaproszenia e-mail, bezpieczne linki, statusy i podgląd ukończonych raportów.
+- Dodano roczną retencję danych zaproszeń i powiązanych raportów oraz migrację przygotowaną do osobnego, kontrolowanego wykonania.
+
 ## 1.0.37 - 2026-12-04
 
 - Dodano angielskie i ukraińskie tłumaczenia modalu odblokowanych kartek kalendarza adwentowego.

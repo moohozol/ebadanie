@@ -3,6 +3,7 @@
 @attribute [AllowAnonymous]
 @using System.Globalization
 @using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.Authorization
 @using Microsoft.AspNetCore.Hosting
 @using Microsoft.JSInterop
 @using Microsoft.EntityFrameworkCore
@@ -19,9 +20,16 @@
 @inject IJSRuntime JS
 @inject ILogger<SurveyReport> Logger
 @inject SurveyReportPdfService PdfService
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> SharedL
 
-<PageTitle>@L["SurveyReportTitle"]</PageTitle>
+<PageTitle>@(L is null ? SharedL["PlanningReportLoading"].Value : L["SurveyReportTitle"].Value)</PageTitle>
 
+@if (L is null)
+{
+    <p role="status">@SharedL["PlanningReportLoading"]</p>
+}
+else
+{
 <main class="app-page survey-report-page">
     @if (_result is null)
     {
@@ -67,6 +75,10 @@
                             disabled="@_exporting" aria-busy="@_exporting">
                         @L["SurveyReportDownloadPdf"]
                     </button>
+                    @if (FlowState.PlannedReportId is not null)
+                    {
+                        <p>@SharedL["PlanningReportPrint"]</p>
+                    }
                     <button type="button" class="survey-secondary-button" @onclick="RestartSurvey">
                         @L["SurveyRestart"]
                     </button>
@@ -86,7 +98,7 @@
             <img class="survey-report-image" src="images/report-hero.png" alt="" aria-hidden="true" />
         </header>
 
-        @if (!_isExample && _accessCode is null && FlowState.Result is not null)
+        @if (!_isExample && _snapshot is null && _accessCode is null && FlowState.Result is not null)
         {
             <section class="survey-report-access" aria-labelledby="report-save-title">
                 <h2 id="report-save-title">@L["SurveyReportSaveTitle"]</h2>
@@ -256,6 +268,7 @@
         }
     }
 </main>
+}
 
 @code {
     #nullable enable
@@ -320,7 +333,27 @@
         }
 
         _reportFlow = FlowState;
-        var snapshot = FlowState.SavedReport;
+        SurveyReportSnapshot? snapshot = FlowState.SavedReport;
+        if (FlowState.PlannedReportId is Guid plannedId)
+        {
+            try
+            {
+                var user = (await Services.GetRequiredService<AuthenticationStateProvider>().GetAuthenticationStateAsync()).User;
+                snapshot = await Services.GetRequiredService<PlanningService>().LoadReportAsync(user, plannedId);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                FlowState.ForgetSavedReport();
+                Navigation.NavigateTo("/mindcolors/planning");
+                return;
+            }
+            if (snapshot is null)
+            {
+                FlowState.ForgetSavedReport();
+                Navigation.NavigateTo("/mindcolors/planning");
+                return;
+            }
+        }
         var language = snapshot?.Language
             ?? (FlowState.HasStarted ? FlowState.PageContent.Language : CultureInfo.CurrentUICulture.Name);
         var content = await DefinitionProvider.LoadAsync(language);
@@ -334,7 +367,7 @@
             return;
         }
 
-        if (FlowState.Result is { } result)
+        if (FlowState.InvitationToken is null && FlowState.Result is { } result)
         {
             SetCurrentReport(FlowState);
         }
@@ -392,6 +425,7 @@
             var content = await DefinitionProvider.LoadAsync(snapshot.Language);
             _content = content;
             L = new SurveyJsonLocalizer(content.PageTexts, _reportCulture);
+            FlowState.ForgetSavedReport();
             ShowSnapshot(snapshot, code);
             _inputCode = "";
         }
@@ -449,6 +483,12 @@
         _exportError = null;
         try
         {
+            if (FlowState.PlannedReportId is Guid plannedId)
+            {
+                var user = (await Services.GetRequiredService<AuthenticationStateProvider>().GetAuthenticationStateAsync()).User;
+                _snapshot = await Services.GetRequiredService<PlanningService>().LoadReportAsync(user, plannedId)
+                    ?? throw new InvalidOperationException("The planned report is no longer available.");
+            }
             var report = _snapshot is null
                 ? SurveyReportPdfModelFactory.FromCurrent(_reportFlow)
                 : SurveyReportPdfModelFactory.FromSnapshot(_snapshot, _content
@@ -458,7 +498,7 @@
             using var streamReference = new DotNetStreamReference(stream);
             await JS.InvokeVoidAsync("mindColorsReport.downloadFileFromStream", "mindcolors-report.pdf", streamReference);
         }
-        catch (Exception exception) when (exception is JSException or
+        catch (Exception exception) when (exception is JSException or UnauthorizedAccessException or DbException or DbUpdateException or
                                            ArgumentException or
                                            FormatException or
                                            InvalidDataException or

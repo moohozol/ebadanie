@@ -213,4 +213,62 @@
 <data name="AdventMessage22" xml:space="preserve"><value>Niebieski świąteczny audyt: lampki, wtyczka, gniazdko — sprawdzone? Teraz można podziwiać.</value></data>
 <data name="AdventMessage23" xml:space="preserve"><value>Żółta perspektywa proponuje prezent-niespodziankę: wspólny spacer albo historię z absurdalnym zakończeniem.</value></data>
 <data name="AdventMessage24" xml:space="preserve"><value>Zielone życzenie: niech przy stole będzie miejsce na różne perspektywy, śmiech i dokładkę albo... może nikt nie przyjdzie? Schowam się pod koc i będę patrzeć na migoczące światełka. Spokojnych Świąt</value></data>
+  <data name="PlanningTitle" xml:space="preserve"><value>Planowanie badań</value></data>
+  <data name="PlanningLead" xml:space="preserve"><value>Zaplanuj badania MindColors, wyślij zaproszenia i wróć do ukończonych raportów.</value></data>
+  <data name="PlanningAccess" xml:space="preserve"><value>Wszyscy zalogowani pracownicy firmy mają dostęp do tej listy i ukończonych raportów.</value></data>
+  <data name="PlanningNew" xml:space="preserve"><value>Nowe zaproszenie</value></data>
+  <data name="PlanningEdit" xml:space="preserve"><value>Edytuj zaproszenie</value></data>
+  <data name="PlanningProject" xml:space="preserve"><value>Projekt</value></data>
+  <data name="PlanningEmail" xml:space="preserve"><value>E-mail respondenta</value></data>
+  <data name="PlanningSave" xml:space="preserve"><value>Zapisz</value></data>
+  <data name="PlanningCancel" xml:space="preserve"><value>Anuluj</value></data>
+  <data name="PlanningInvitations" xml:space="preserve"><value>Zaproszenia</value></data>
+  <data name="PlanningSearchInfo" xml:space="preserve"><value>Wyszukiwanie obejmuje daty UTC utworzenia, ukończenia i ważności kodu oraz ID dostępnego raportu. Data wysłania nie jest zapisywana.</value></data>
+  <data name="PlanningStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="PlanningSearch" xml:space="preserve"><value>Szukaj</value></data>
+  <data name="PlanningSearchPlaceholder" xml:space="preserve"><value>Szukaj w rekordach, po dacie lub ID raportu</value></data>
+  <data name="PlanningAdministrator" xml:space="preserve"><value>Administrator</value></data>
+  <data name="PlanningCode" xml:space="preserve"><value>Kod kwestionariusza</value></data>
+  <data name="PlanningOperations" xml:space="preserve"><value>Operacje</value></data>
+  <data name="PlanningSend" xml:space="preserve"><value>Wyślij zaproszenie</value></data>
+  <data name="PlanningOpenReport" xml:space="preserve"><value>Podejrzyj raport</value></data>
+  <data name="PlanningEditAction" xml:space="preserve"><value>Edytuj</value></data>
+  <data name="PlanningDelete" xml:space="preserve"><value>Usuń</value></data>
+  <data name="PlanningAll" xml:space="preserve"><value>Wszystkie</value></data>
+  <data name="PlanningPending" xml:space="preserve"><value>Oczekujące</value></data>
+  <data name="PlanningCompleted" xml:space="preserve"><value>Ukończone</value></data>
+  <data name="PlanningUsed" xml:space="preserve"><value>Wykorzystany</value></data>
+  <data name="PlanningNotSent" xml:space="preserve"><value>Nie wysłano</value></data>
+  <data name="PlanningExpired" xml:space="preserve"><value>Wygasł</value></data>
+  <data name="PlanningSavedEdit" xml:space="preserve"><value>Zapisano zmiany. Poprzedni link zaproszenia nie jest już aktywny.</value></data>
+  <data name="PlanningAdded" xml:space="preserve"><value>Dodano zaproszenie.</value></data>
+  <data name="PlanningAddedFiltered" xml:space="preserve"><value>Dodano zaproszenie, ale nie jest widoczne przez aktywne filtry. Zmień filtry, aby je zobaczyć.</value></data>
+  <data name="PlanningMailAccepted" xml:space="preserve"><value>Zaproszenie zostało przyjęte do wysłania. Dostarczenie wiadomości zależy od poczty.</value></data>
+  <data name="PlanningDeleteConfirm" xml:space="preserve"><value>Usunięcie ukończonego zaproszenia usunie także powiązany raport. Czy na pewno chcesz kontynuować?</value></data>
+  <data name="PlanningDeleteTitle" xml:space="preserve"><value>Potwierdź usunięcie</value></data>
+  <data name="PlanningDeleted" xml:space="preserve"><value>Usunięto zaproszenie.</value></data>
+  <data name="PlanningFailure" xml:space="preserve"><value>Nie udało się wykonać operacji. Sprawdź dane, ważność sesji lub spróbuj ponownie później. Numer zgłoszenia: {0}.</value></data>
+  <data name="PlanningValidation" xml:space="preserve"><value>Podaj poprawną nazwę projektu i adres e-mail respondenta.</value></data>
+  <data name="PlanningRefreshFailed" xml:space="preserve"><value>Zaproszenie zapisano, ale nie udało się odświeżyć listy. Nie dodawaj go ponownie. Numer zgłoszenia: {0}.</value></data>
+  <data name="PlanningMissingTable" xml:space="preserve"><value>W lokalnej bazie brakuje tabeli planowania. Sprawdź profil połączenia i zastosuj migrację do właściwej bazy lokalnej.</value></data>
+  <data name="InvitationTitle" xml:space="preserve"><value>Zaproszenie do MindColors</value></data>
+  <data name="InvitationChecking" xml:space="preserve"><value>Sprawdzanie zaproszenia...</value></data>
+  <data name="InvitationConsent" xml:space="preserve"><value>Wypełnienie kwestionariusza spowoduje zapisanie Twoich odpowiedzi i raportu oraz powiązanie ich z zaproszeniem. Raport będzie dostępny wszystkim zalogowanym pracownikom firmy.</value></data>
+  <data name="InvitationRetention" xml:space="preserve"><value>Dane zaproszenia i raport są usuwane automatycznie po roku; administrator może usunąć je wcześniej. Jeśli nie chcesz udostępnić raportu, nie rozpoczynaj badania.</value></data>
+  <data name="InvitationStart" xml:space="preserve"><value>Rozumiem i rozpoczynam</value></data>
+  <data name="InvitationInvalid" xml:space="preserve"><value>Zaproszenie jest nieprawidłowe, wygasło lub zostało już wykorzystane.</value></data>
+  <data name="InvitationCheckFailed" xml:space="preserve"><value>Nie udało się sprawdzić zaproszenia. Spróbuj ponownie później.</value></data>
+  <data name="InvitationSurveyPrivacy" xml:space="preserve"><value>To badanie jest powiązane z zaproszeniem. Po ukończeniu odpowiedzi i raport zostaną zapisane oraz udostępnione zalogowanym pracownikom firmy.</value></data>
+  <data name="InvitationSurveyCancel" xml:space="preserve"><value>Zrezygnuj z zaproszenia</value></data>
+  <data name="InvitationReportInvalid" xml:space="preserve"><value>Zaproszenie jest nieprawidłowe, wygasło lub zostało już wykorzystane. Raport nie został zapisany.</value></data>
+  <data name="InvitationReportSaveFailed" xml:space="preserve"><value>Nie udało się zapisać raportu. Spróbuj ponownie.</value></data>
+  <data name="PlanningReportLoading" xml:space="preserve"><value>Ładowanie raportu...</value></data>
+  <data name="PlanningReportPrint" xml:space="preserve"><value>Raport możesz wydrukować po pobraniu pliku PDF.</value></data>
+  <data name="InvitationMailSubject" xml:space="preserve"><value>Zaproszenie do kwestionariusza MindColors</value></data>
+  <data name="InvitationMailBody" xml:space="preserve"><value>Zapraszamy do wypełnienia kwestionariusza MindColors.
+
+Otwórz link, zapoznaj się z informacją o udostępnieniu raportu i postępuj zgodnie z instrukcją na stronie:
+{0}
+
+Link jest ważny do 7 dni od wygenerowania. Ponowne wysłanie nie przedłuża jego ważności. Po wypełnieniu raport będzie dostępny zalogowanym pracownikom firmy.</value></data>
 </root>

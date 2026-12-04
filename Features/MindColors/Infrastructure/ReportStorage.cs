@@ -42,6 +42,35 @@ public sealed class ReportStorage(
         return token;
     }
 
+    internal StoredSurveyReport CreateForPlanning(SurveyReportSnapshot snapshot)
+    {
+        ArgumentNullException.ThrowIfNull(snapshot);
+        ValidateNoAutomaticDatabaseOperations();
+        var hash = Hash(WebEncoders.Base64UrlEncode(RandomNumberGenerator.GetBytes(TokenBytes)));
+        return new StoredSurveyReport
+        {
+            Id = Guid.NewGuid(),
+            AccessHash = hash,
+            ExpiresTicks = clock.GetUtcNow().AddYears(1).UtcTicks,
+            Payload = Encrypt(JsonSerializer.SerializeToUtf8Bytes(snapshot), GetEncryptionKey(), hash)
+        };
+    }
+
+    internal async Task<SurveyReportSnapshot?> LoadForPlanningAsync(Guid invitationId, CancellationToken cancellationToken = default)
+    {
+        ValidateNoAutomaticDatabaseOperations();
+        await using var db = await contexts.CreateDbContextAsync(cancellationToken);
+        var now = clock.GetUtcNow().UtcTicks;
+        var report = await (from invitation in db.PlannedSurveys.AsNoTracking()
+                            join item in db.Reports.AsNoTracking() on invitation.ReportId equals item.Id
+                            where invitation.Id == invitationId && invitation.CompletedTicks != null &&
+                                  item.ExpiresTicks > now
+                            select item).SingleOrDefaultAsync(cancellationToken);
+        return report is null ? null :
+            JsonSerializer.Deserialize<SurveyReportSnapshot>(Decrypt(report.Payload, GetEncryptionKey(), report.AccessHash))
+            ?? throw new InvalidDataException("The saved report is empty.");
+    }
+
     public async Task<SurveyReportSnapshot?> LoadAsync(string token, CancellationToken cancellationToken = default)
     {
         if (!ReportAccessInput.IsCode(token))

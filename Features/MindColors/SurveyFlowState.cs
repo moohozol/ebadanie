@@ -10,6 +10,8 @@ public sealed class SurveyFlowState
 
     public SurveyReportSnapshot? SavedReport { get; private set; }
     public string? ReportAccessCode { get; private set; }
+    public string? InvitationToken { get; private set; }
+    public Guid? PlannedReportId { get; private set; }
     public bool HasStarted => _pageContent is not null;
 
     public SurveyDefinition Definition =>
@@ -50,25 +52,44 @@ public sealed class SurveyFlowState
         _cultureName = cultureName;
         _pageContent = pageContent;
         _session = new SurveySession(pageContent.Definition);
-        SavedReport = null;
-        ReportAccessCode = null;
+        ForgetSavedReport();
     }
 
-    public void SetSavedReport(SurveyReportSnapshot report, string accessCode)
+    public void SetSavedReport(SurveyReportSnapshot report, string? accessCode)
     {
         SavedReport = report;
         ReportAccessCode = accessCode;
+        PlannedReportId = null;
     }
 
     public void ForgetSavedReport()
     {
         SavedReport = null;
         ReportAccessCode = null;
+        PlannedReportId = null;
     }
 
     public void Restart()
     {
         _session = new SurveySession(Definition);
         ForgetSavedReport();
+    }
+
+    public void StartInvitation(string token)
+    {
+        _cultureName = null;
+        _pageContent = null;
+        _session = null;
+        ForgetSavedReport();
+        InvitationToken = token;
+    }
+
+    public void ClearInvitation() => InvitationToken = null;
+
+    public void SetPlanningReport(Guid id)
+    {
+        ForgetSavedReport();
+        ClearInvitation();
+        PlannedReportId = id;
     }
 }

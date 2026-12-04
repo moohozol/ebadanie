@@ -1,0 +1,90 @@
+@page "/mindcolors/invitation"
+@attribute [AllowAnonymous]
+@using System.Data.Common
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
+@inject PlanningService Planning
+@inject SurveyFlowState FlowState
+@inject NavigationManager Navigation
+@inject ILogger<Invitation> Logger
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
+
+<PageTitle>@L["InvitationTitle"]</PageTitle>
+<main class="app-page">
+    <header class="app-page-hero">
+        <div>
+            <h1>@L["InvitationTitle"]</h1>
+            @if (_checking)
+            {
+                <p role="status">@L["InvitationChecking"]</p>
+            }
+            else if (_valid)
+            {
+                <p>@L["InvitationConsent"]</p>
+                <p>@L["InvitationRetention"]</p>
+                <button class="app-link-button" type="button" disabled="@_starting" @onclick="Start">@L["InvitationStart"]</button>
+            }
+            else
+            {
+                <p role="alert">@L[_messageKey]</p>
+            }
+        </div>
+        <img src="images/personality-hero.png" alt="" aria-hidden="true" style="width:min(100%, 34rem); height:auto" />
+    </header>
+</main>
+
+@code {
+    #nullable enable
+    private string? _token;
+    private bool _checking = true;
+    private bool _starting;
+    private bool _valid;
+    private string _messageKey = "InvitationInvalid";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            _token = await JS.InvokeAsync<string?>("mindColorsReport.takeInvitation");
+            _valid = _token is not null && await Planning.IsValidInvitationAsync(_token);
+        }
+        catch (Exception exception) when (exception is JSException or DbException or DbUpdateException or InvalidOperationException)
+        {
+            Logger.LogError("Could not check a MindColors invitation ({ErrorType}).", exception.GetType().Name);
+            _messageKey = "InvitationCheckFailed";
+        }
+        finally
+        {
+            _checking = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task Start()
+    {
+        if (_starting || _token is null) return;
+        _starting = true;
+        try
+        {
+            if (!await Planning.IsValidInvitationAsync(_token))
+            {
+                _valid = false;
+                return;
+            }
+            FlowState.StartInvitation(_token);
+            Navigation.NavigateTo("/mindcolors");
+        }
+        catch (Exception exception) when (exception is DbException or DbUpdateException or InvalidOperationException)
+        {
+            Logger.LogError("Could not start a MindColors invitation ({ErrorType}).", exception.GetType().Name);
+            _valid = false;
+            _messageKey = "InvitationCheckFailed";
+        }
+        finally
+        {
+            _starting = false;
+        }
+    }
+}

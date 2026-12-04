@@ -21,6 +21,9 @@
 :root {
     font-size: var(--rz-root-font-size);
     --app-heading-font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --app-hero-heading-size: clamp(2.15rem, 5vw, 3.25rem);
+    --app-hero-heading-weight: 300;
+    --app-hero-heading-line-height: 1.12;
     --app-radius-small: 4px;
     --app-radius-medium: 8px;
     --app-radius-large: 12px;
@@ -336,6 +339,14 @@ a:focus {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     padding-bottom: 2.5rem;
+}
+
+.app-page-hero h1 {
+    margin: 0 0 1rem;
+    font-family: var(--app-heading-font-family);
+    font-size: var(--app-hero-heading-size);
+    font-weight: var(--app-hero-heading-weight);
+    line-height: var(--app-hero-heading-line-height);
 }
 
 .app-link-button {

@@ -5,7 +5,7 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 ## Funkcje
 
 - Opcjonalne logowanie członków jednej organizacji przez Microsoft Entra ID; role aplikacji pochodzą z tokenu. Dotychczasowe formularze kont lokalnych oraz zarządzanie lokalnymi użytkownikami i rolami są wyłączone.
-- Istniejące tabele Identity pozostają w SQL Server; migracje są automatyczne lokalnie, a poza Development wykonywane osobno.
+- Istniejące tabele Identity pozostają w SQL Server; migracje są wykonywane jawnie w każdym środowisku.
 - Interfejs po polsku (domyślnie), angielsku i ukraińsku. Tłumaczenia angielskie i ukraińskie są robocze.
 - Logowanie Serilog do konsoli oraz ujednolicony format błędów API `Result<T>`.
 - Eksport arkuszy Excel przez Open XML SDK oraz raportów MindColors do PDF w języku ankiety. Raport PDF zawiera wyniki, wykres, rekomendacje oraz publiczne wezwanie do działania z linkiem i kodem QR do kwestionariusza; używa A4 pionowo z marginesami 2 cm.
@@ -42,7 +42,7 @@ Kod backendu jest organizowany według **Vertical Slice Architecture**: każdy o
 - Polskie opisy cech dla ocen 4 i 3 pochodzą z arkusza „Opis”; tłumaczenia angielskie i ukraińskie są robocze. Dane i tłumaczenia stron MindColors są ładowane wyłącznie z JSON, bez tabel ani zapytań do bazy treści. `.resx` pozostaje źródłem tekstów pozostałej części aplikacji.
 - Pozostałe obszary to `Account`, `Culture`, `Exports`, `Reports` i `Uploads`.
 - Nowe funkcjonalności biznesowe dodawaj jako osobne podfoldery w `Features/` zamiast rozbudowywać generyczne warstwy serwisów/repozytoriów.
-- Obecne strony i kwestionariusz są dostępne anonimowo. Zasoby wymagające logowania oraz konkretne role zostaną ustalone później; `Components/Routes.razor` obsługuje metadane autoryzacji przyszłych komponentów.
+- Strony publiczne i kwestionariusz są anonimowe; planowanie badań i dostęp do powiązanych ukończonych raportów wymagają aktywnej sesji członka organizacji.
 - Nieoczekiwane błędy interfejsu i żądań HTTP są logowane, a użytkownik widzi ogólny komunikat bez danych technicznych; nieoczekiwane błędy interakcji Blazor zastępują menu ekranem błędu. Błąd startu bazy przed uruchomieniem serwera jest dostępny wyłącznie w logach procesu, ponieważ aplikacja nie nasłuchuje jeszcze żądań. Błędy po rozpoczęciu odpowiedzi HTTP nie mogą zmienić jej statusu.
 - Modele, konteksty EF Core, lokalizacja i infrastruktura pozostają współdzielonymi elementami aplikacji. Lokalne endpointy kont i OData użytkowników oraz ról nie są dostępne.
 
@@ -64,7 +64,7 @@ dotnet run --project .\ebadanie.csproj
 
 Testy: `dotnet test .\tests\ebadanie.Tests\ebadanie.Tests.csproj` oraz, dla obsługi schowka, `node --test .\tests\ebadanie.Tests\report-access.test.cjs` (wymaga Node.js).
 
-W środowisku Development oraz dla zalogowanych użytkowników w pozostałych środowiskach dostępne są skróty do potwierdzenia wszystkich zestawów i wygenerowania losowych odpowiedzi. Generator zatwierdza odpowiedzi i otwiera raport bez automatycznego zapisu. Skróty nie wymagają roli aplikacji.
+W środowisku Development oraz dla zalogowanych użytkowników w pozostałych środowiskach dostępne są skróty do potwierdzenia wszystkich zestawów i wygenerowania losowych odpowiedzi. Dla publicznej ankiety generator otwiera raport bez automatycznego zapisu; ankieta z zaproszenia zapisuje raport po ukończeniu. Skróty nie wymagają roli aplikacji.
 
 Zapisany raport można otworzyć kodem dostępu, skopiowanym linkiem z tej witryny lub kodem QR. Kod, link i QR zapewniają dostęp do raportu każdemu, kto je posiada, dlatego należy przechowywać je bezpiecznie.
 
@@ -81,7 +81,7 @@ Ustawienia aplikacji znajdują się w `appsettings.json`, `appsettings.Developme
 | `ReportStorage:PublicBaseUrl` | Publiczny bazowy adres HTTPS zakończony `/`, wymagany poza Development przed zapisem raportu oraz do tworzenia linku i QR; w Development domyślnie bieżący adres aplikacji. |
 | `AzureAd:TenantId`, `AzureAd:ClientId`, `AzureAd:ClientSecret` | Identyfikatory jednej dzierżawy i osobnej rejestracji logowania oraz jej sekret, przechowywany poza repozytorium. Bez kompletnej konfiguracji strony publiczne działają, a próba logowania zwraca 503. |
 | `DataProtection:KeyVaultKeyUri` | Poza Development wymagany bezwersyjny URI klucza Key Vault do szyfrowania kluczy Data Protection. Brak lub błąd konfiguracji uniemożliwia start całej aplikacji. |
-| `ContactSmtp:TenantId`, `ContactSmtp:ClientId`, `ContactSmtp:ManagedIdentityClientId`, `ContactSmtp:Mailbox` | Formularz kontaktowy: identyfikatory dzierżawy, aplikacji Entra i przypisanej tożsamości zarządzanej oraz główny adres skrzynki nadawczej Exchange Online. Brak lub błąd konfiguracji uniemożliwia wysyłkę. |
+| `ContactSmtp:TenantId`, `ContactSmtp:ClientId`, `ContactSmtp:ManagedIdentityClientId`, `ContactSmtp:Mailbox` | Poczta kontaktowa i zaproszenia: identyfikatory dzierżawy, aplikacji Entra i przypisanej tożsamości zarządzanej oraz główny adres skrzynki nadawczej Exchange Online. Brak lub błąd konfiguracji uniemożliwia wysyłkę. |
 | `Serilog` | Poziomy logowania, wzbogacanie kontekstem i wyjście do konsoli. |
 
 Nowe klucze tłumaczeń interfejsu pozostałych części aplikacji dodawaj do `LocalizationResource.resx` (angielski), `LocalizationResource.pl.resx` (polski) i `LocalizationResource.uk.resx` (ukraiński). Cała treść stron MindColors należy do ich JSON. Teksty wbudowanych kontrolek Radzen znajdują się w `ApplicationRadzenLocalizer.cs`.
@@ -128,9 +128,44 @@ Pliki `Features/MindColors/Data/mindcolors.pl.json`, `mindcolors.en.json` i `min
 
 Zwiększaj właściwość `Version` w `ebadanie.csproj` i dodawaj wpis dla tej wersji w `CHANGELOG.md`. Stopka menu bocznego pobiera numer z wersji zestawu, więc nie wymaga ręcznej synchronizacji.
 
+### Planowanie badań w Visual Studio i LocalDB
+
+Otwórz `ebadanie.csproj` w Visual Studio, wybierz profil **ebadanie.PlanningLocal** i uruchom projekt. Profil używa rzeczywistej aplikacji, logowania Entra i nadawcy SMTP, a nie fikcyjnego konta ani poczty; kieruje na `https://localhost:5001/mindcolors/planning` i ustawia bazę `(localdb)\MSSQLLocalDB`, `EbadaniePlanningLocal`. Inne profile nie mają tego ustawienia. Przed uruchomieniem sprawdź, czy `application.json` nie nadpisuje `ConnectionStrings:Ebadanie` ani ustawień `Database` (w repozytorium jest pusty); plik jest wczytywany po zmiennych środowiskowych. Nie wskazuj produkcyjnej bazy ani produkcyjnych sekretów.
+
+Schemat nowej, nieistniejącej lokalnie bazy przygotuj **jawnie**, w PowerShell w katalogu projektu. Wymaga SQL Server LocalDB, `sqlcmd` oraz narzędzia `dotnet ef` zgodnego z wersją projektu. Jeżeli baza już istnieje, poniższa kontrola przerywa operację — nie usuwaj jej i nie uruchamiaj migracji ponownie bez ustalenia, jakie dane zawiera. W przygotowanym środowisku, w którym migracje już wykonano, przejdź bezpośrednio do uruchomienia projektu.
+
+```powershell
+$exists = (sqlcmd -S '(localdb)\MSSQLLocalDB' -E -b -h -1 -Q "SET NOCOUNT ON; SELECT CASE WHEN DB_ID(N'EbadaniePlanningLocal') IS NULL THEN 'ABSENT' ELSE 'PRESENT' END;").Trim()
+if ($LASTEXITCODE -ne 0 -or $exists -ne 'ABSENT') { throw 'Baza istnieje lub nie można sprawdzić jej stanu; przerwano.' }
+$env:ASPNETCORE_ENVIRONMENT = 'Development'
+$env:Database__AutoMigrate = 'false'
+$env:Database__ResetOnStartup = 'false'
+$connection = 'Server=(localdb)\MSSQLLocalDB;Database=EbadaniePlanningLocal;Integrated Security=true;TrustServerCertificate=true'
+dotnet ef database update --context ApplicationIdentityDbContext --connection $connection
+if ($LASTEXITCODE -ne 0) { throw 'Migracja Identity nie powiodła się.' }
+dotnet ef database update --context ReportStorageContext --connection $connection
+if ($LASTEXITCODE -ne 0) { throw 'Migracja MindColors nie powiodła się.' }
+dotnet run --project .\ebadanie.csproj --launch-profile ebadanie.PlanningLocal
+```
+
+W razie potrzeby zaufaj lokalnemu certyfikatowi HTTPS za pomocą `dotnet dev-certs https --trust`. Do logowania wymagane są lokalnie skonfigurowane `AzureAd` oraz dopuszczony adres `https://localhost:5001/signin-oidc`. Do zapisu raportów wymagany jest trwały klucz opisany poniżej; istniejącego klucza nie należy zmieniać ani generować ponownie. Ponowne wysyłanie zaproszeń wymaga także zachowania lokalnych kluczy ASP.NET Data Protection.
+
+Do rzeczywistej wysyłki wymagane są ustawienia `ContactSmtp` oraz dostępna przypisana tożsamość zarządzana Exchange. Samo ustawienie profilu nie zapewnia jej na lokalnym Windows; w takim przypadku wysyłka zgłosi błąd. Nie kieruj testowych wiadomości do rzeczywistych respondentów bez odpowiedniej konfiguracji i zgody.
+
+W SSMS wybierz **Windows Authentication**, serwer `(localdb)\MSSQLLocalDB`, a następnie bazę `EbadaniePlanningLocal`. W **Tables** znajdują się m.in. `MindColors.PlannedSurveys`, `MindColors.Reports`, tabele `dbo.AspNet*` i `dbo.__EFMigrationsHistory`. Metadane kolumn można obejrzeć bez odczytu danych:
+
+```sql
+SELECT TABLE_SCHEMA, TABLE_NAME, COLUMN_NAME, DATA_TYPE, IS_NULLABLE
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = 'MindColors'
+ORDER BY TABLE_NAME, ORDINAL_POSITION;
+```
+
+Migracja `20261204070000_CreatePlannedSurveys` dodaje tylko tabelę planowania oraz indeksy i relację do istniejącej tabeli raportów. Jej `Down` **usuwa całą tabelę planowania i jej dane**: nie stosuj rollbacku na bazie z rzeczywistymi wpisami. Test Up/Down/Up wykonuje się wyłącznie na nowej, izolowanej bazie testowej. Migracja produkcyjna wymaga osobnego przeglądu, kopii zapasowej i akceptacji; nie jest wykonywana przy starcie.
+
 ### Lokalne zapisywanie raportów
 
-W Development aplikacja przy każdym starcie usuwa i odtwarza wyłącznie bazę LocalDB `EbadanieLocal`, po czym migruje schemat Identity i raportów. Treść MindColors jest wczytywana z JSON do pamięci procesu, niezależnie od bazy. Usuwane są lokalne konta i zapisane raporty. Reset dotyczy jednej jawnie dozwolonej bazy i nie wpływa na inne bazy. Aplikacja nie obsługuje plikowych baz danych. Istniejąca tabela raportów `dbo.Reports` jest przenoszona do `MindColors.Reports` przez migrację; kolejny reset Development odtworzy pusty schemat. Raporty nie są zapisywane bez zgody użytkownika. Jeśli masz już lokalny klucz `ReportStorage:EncryptionKey`, przenieś go bez wyświetlania ani generowania nowej wartości, wykonując poniższy skrypt w PowerShell:
+Przy starcie aplikacja nie resetuje, nie tworzy ani nie migruje bazy, także w Development. Schemat przygotowuje się wyłącznie jawną, sprawdzoną procedurą. Treść MindColors jest wczytywana z JSON do pamięci procesu. Publiczny raport zapisuje się po wyborze użytkownika; ukończenie ankiety z zaproszenia zapisuje go po uprzedniej informacji o udostępnieniu. Instrukcja odizolowanego uruchomienia planowania i przeglądu bazy znajduje się powyżej. Jeśli masz już lokalny klucz `ReportStorage:EncryptionKey`, możesz przenieść go bez wyświetlania ani generowania nowej wartości, wykonując poniższy skrypt w PowerShell:
 
 ```powershell
 $secretFile = Join-Path $env:APPDATA 'Microsoft\UserSecrets\ebadanie-local-reports\secrets.json'

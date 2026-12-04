@@ -55,6 +55,71 @@ public sealed class PageLayoutConsistencyTests
     }
 
     [Fact]
+    public void PlanningAndHomeHeroHeadingsUseTheSameTypography()
+    {
+        var root = FindRepositoryRoot();
+        var sharedStyles = File.ReadAllText(Path.Combine(root, "wwwroot", "css", "site.css"));
+        var home = File.ReadAllText(Path.Combine(root, "Components", "Pages", "Index.razor"));
+        var planning = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "Planning", "Planning.razor"));
+        var homeStyles = File.ReadAllText(Path.Combine(root, "Components", "Pages", "Index.razor.css"));
+        var planningStyles = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "Planning", "Planning.razor.css"));
+        var heading = Regex.Match(sharedStyles, @"(?s)\.app-page-hero h1\s*\{([^}]*)\}");
+
+        Assert.Contains("app-page-hero home-hero", home);
+        Assert.Contains("app-page-hero planning-hero", planning);
+        Assert.True(heading.Success);
+        Assert.Contains("font-family: var(--app-heading-font-family)", heading.Groups[1].Value);
+        Assert.Contains("font-size: var(--app-hero-heading-size)", heading.Groups[1].Value);
+        Assert.Contains("font-weight: var(--app-hero-heading-weight)", heading.Groups[1].Value);
+        Assert.Contains("line-height: var(--app-hero-heading-line-height)", heading.Groups[1].Value);
+        Assert.DoesNotMatch(@"\.home-hero\s+h1\s*\{", homeStyles);
+        Assert.DoesNotMatch(@"\.planning-hero\s+h1\s*\{", planningStyles);
+    }
+
+    [Fact]
+    public void PlanningHeroUsesHomeImageFirstDesktopLayoutAndMobileStack()
+    {
+        var root = FindRepositoryRoot();
+        var page = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "Planning", "Planning.razor"));
+        var styles = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "Planning", "Planning.razor.css"));
+        var shared = File.ReadAllText(Path.Combine(root, "wwwroot", "css", "site.css"));
+        var desktop = Regex.Match(styles, @"(?s)@media \(min-width: 768px\)\s*\{\s*\.planning-hero img\s*\{([^}]*)\}\s*\.planning-hero-content\s*\{([^}]*)\}");
+
+        Assert.Contains("class=\"planning-hero-content\"", page);
+        Assert.True(page.IndexOf("planning-hero-content", StringComparison.Ordinal) <
+                    page.IndexOf("images/planning-hero.png", StringComparison.Ordinal));
+        Assert.True(desktop.Success);
+        Assert.Contains("grid-column: 1", desktop.Groups[1].Value);
+        Assert.Contains("grid-column: 2", desktop.Groups[2].Value);
+        Assert.Contains("grid-row: 1", desktop.Groups[1].Value);
+        Assert.Contains("grid-row: 1", desktop.Groups[2].Value);
+        Assert.Matches(@"(?s)\.app-page-hero\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\);", shared);
+    }
+
+    [Fact]
+    public void PlanningControlsAndGridUseSharedRadiiAndResponsiveSearch()
+    {
+        var root = FindRepositoryRoot();
+        var page = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "Planning", "Planning.razor"));
+        var styles = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "Planning", "Planning.razor.css"));
+
+        Assert.Contains("class=\"planning-status-filter\"", page);
+        Assert.Contains("class=\"planning-search-filter\"", page);
+        Assert.Matches(@"(?s)\.planning-search-filter\s*\{[^}]*flex:\s*1 1 20rem;", styles);
+        Assert.Matches(@"(?s)\.planning-search-filter ::deep \.planning-search\s*\{[^}]*flex:\s*1 1 0;", styles);
+        Assert.Matches(@"(?s)@media \(max-width: 575px\).*?\.planning-search-filter ::deep \.planning-search\s*\{[^}]*width:\s*100%;", styles);
+        Assert.Matches(@"(?s)\.planning-page ::deep \.rz-textbox,.*?\.planning-page ::deep \.rz-dropdown,.*?\.planning-page ::deep \.rz-data-grid\s*\{[^}]*border-radius:\s*var\(--app-radius-medium", styles);
+        Assert.Contains(".planning-page ::deep .rz-data-grid-data", styles);
+        Assert.Contains(".planning-page ::deep .rz-textbox:not(:disabled):hover", styles);
+        Assert.Contains(".planning-page ::deep .rz-textbox:focus-visible", styles);
+        Assert.Contains("var(--app-focus-ring)", styles);
+        Assert.Contains("var(--app-status-danger)", styles);
+        Assert.Contains("var(--app-status-warning)", styles);
+        Assert.Contains("var(--app-status-success)", styles);
+        Assert.Contains("aria-hidden=\"true\"", page);
+    }
+
+    [Fact]
     public void ReportReflectionUsesTheFullAvailableWidth()
     {
         var root = FindRepositoryRoot();
@@ -113,7 +178,7 @@ public sealed class PageLayoutConsistencyTests
         var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
 
         Assert.Contains("ebadanie.com v{ApplicationVersion.Current}", layout);
-        Assert.Equal("1.0.37", Ebadanie.ApplicationVersion.Current);
+        Assert.Equal("1.0.43", Ebadanie.ApplicationVersion.Current);
     }
 
     [Fact]

@@ -53,3 +53,18 @@ test("direct report links retrieve the fragment and remove it from browser histo
     assert.equal(context.window.mindColorsReport.takeCode(), null);
     assert.equal(replaced, undefined);
 });
+
+test("invitation links remove their secret fragment from browser history", () => {
+    let replaced;
+    const context = {
+        window: { location: { hash: "#invitation=private-code", pathname: "/mindcolors/invitation", search: "" } },
+        history: { state: null, replaceState: (state, title, url) => { replaced = url; } }
+    };
+    vm.runInNewContext(
+        fs.readFileSync(path.join(__dirname, "..", "..", "wwwroot", "js", "report-access.js"), "utf8"),
+        context);
+    assert.equal(context.window.mindColorsReport.takeInvitation(), "private-code");
+    assert.equal(replaced, "/mindcolors/invitation");
+    context.window.location.hash = "#other=private-code";
+    assert.equal(context.window.mindColorsReport.takeInvitation(), null);
+});

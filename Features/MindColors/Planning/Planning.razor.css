@@ -1,0 +1,145 @@
+.planning-hero img {
+    display: block;
+    width: min(100%, 34rem);
+    height: auto;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .planning-hero img {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .planning-hero-content {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+.planning-form, .planning-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+}
+
+.planning-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+}
+
+.planning-status-filter, .planning-search-filter {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-width: 0;
+}
+
+.planning-search-filter {
+    flex: 1 1 20rem;
+}
+
+.planning-search-filter ::deep .planning-search {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+}
+
+.planning-page ::deep .rz-textbox,
+.planning-page ::deep .rz-dropdown,
+.planning-page ::deep .rz-data-grid {
+    border-radius: var(--app-radius-medium, 8px);
+}
+
+.planning-page ::deep .rz-data-grid-data {
+    border-radius: var(--app-radius-medium, 8px) var(--app-radius-medium, 8px) 0 0;
+}
+
+.planning-page ::deep .rz-textbox:not(:disabled):hover {
+    border-color: var(--app-brand-foreground);
+}
+
+.planning-page ::deep .rz-textbox:focus {
+    border-color: var(--app-brand-background);
+    box-shadow: 0 0 0 3px var(--app-brand-subtle);
+}
+
+.planning-page ::deep .rz-textbox:focus-visible {
+    outline: 3px solid var(--app-focus-ring);
+    outline-offset: 2px;
+}
+
+.planning-message {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+}
+
+.planning-message-error {
+    color: var(--app-status-danger);
+}
+
+.planning-message-validation {
+    color: var(--app-status-warning);
+}
+
+.planning-message-success {
+    color: var(--app-status-success);
+}
+
+@media (max-width: 575px) {
+    .planning-status-filter, .planning-search-filter {
+        flex: 1 1 100%;
+    }
+
+    .planning-status-filter ::deep .rz-dropdown {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .planning-search-filter {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: .4rem;
+    }
+
+    .planning-search-filter ::deep .planning-search {
+        width: 100%;
+    }
+}
+
+.planning-form .app-link-button {
+    border: 0;
+    cursor: pointer;
+}
+
+.planning-form .app-link-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.planning-page section {
+    margin-top: 2rem;
+}
+
+.planning-page code {
+    overflow-wrap: anywhere;
+}
+
+.planning-actions button {
+    padding: .4rem .65rem;
+    border: 1px solid var(--rz-border-color, #b8c5d5);
+    border-radius: var(--app-radius-medium, 8px);
+    color: var(--app-brand-foreground, #34528c);
+    background: var(--rz-base-background-color, #fff);
+    cursor: pointer;
+}
+
+.planning-actions button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}

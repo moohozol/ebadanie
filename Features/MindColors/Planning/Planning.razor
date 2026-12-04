@@ -1,0 +1,382 @@
+@page "/mindcolors/planning"
+@attribute [Authorize]
+@implements IDisposable
+@using System.Data.Common
+@using System.Globalization
+@using System.Net.Sockets
+@using System.Security.Cryptography
+@using Azure
+@using MailKit
+@using MailKit.Net.Smtp
+@using Microsoft.Data.SqlClient
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.EntityFrameworkCore
+@inject PlanningService PlanningService
+@inject IInvitationMailSender MailSender
+@inject AuthenticationStateProvider Auth
+@inject NavigationManager Navigation
+@inject IConfiguration Configuration
+@inject IWebHostEnvironment Environment
+@inject TimeProvider TimeProvider
+@inject DialogService Dialog
+@inject ILogger<Planning> Logger
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
+
+<PageTitle>@L["PlanningTitle"]</PageTitle>
+<main class="app-page planning-page">
+    <header class="app-page-hero planning-hero">
+        <div class="planning-hero-content">
+            <h1>@L["PlanningTitle"]</h1>
+            <p>@L["PlanningLead"]</p>
+            <p>@L["PlanningAccess"]</p>
+        </div>
+        <img src="images/planning-hero.png" alt="" aria-hidden="true" />
+    </header>
+    <section aria-labelledby="planning-form-title">
+        <h2 id="planning-form-title">@L[_editing is null ? "PlanningNew" : "PlanningEdit"]</h2>
+        <div class="planning-form">
+            <label for="planning-project">@L["PlanningProject"]</label>
+            <RadzenTextBox id="planning-project" @bind-Value="_project" MaxLength="256" />
+            <label for="planning-email">@L["PlanningEmail"]</label>
+            <RadzenTextBox id="planning-email" @bind-Value="_email" MaxLength="254" />
+            <button id="planning-save" type="button" class="app-link-button" disabled="@_busy" @onclick="Save">@L["PlanningSave"]</button>
+            @if (_editing is not null)
+            {
+                <button type="button" class="app-link-button" disabled="@_busy" @onclick="CancelEdit">@L["PlanningCancel"]</button>
+            }
+        </div>
+    </section>
+    @if (_message is not null)
+    {
+        <p class="planning-message planning-message-@_messageKind" role="@(_error ? "alert" : "status")">
+            <RadzenIcon Icon="@(_messageKind == "validation" ? "warning" : _error ? "error_outline" : "check_circle")" aria-hidden="true" />
+            <span>@_message</span>
+        </p>
+    }
+    <section aria-label="@L["PlanningInvitations"]">
+        <p>@L["PlanningSearchInfo"]</p>
+        <div class="planning-filters">
+            <div class="planning-status-filter">
+                <label id="planning-status-label">@L["PlanningStatus"]</label>
+                <RadzenDropDown TValue="string" @bind-Value="_status" Data="@StatusOptions"
+                                TextProperty="Text" ValueProperty="Value" Change="@OnStatusChanged"
+                                aria-labelledby="planning-status-label" InputAttributes="@StatusInputAttributes" />
+            </div>
+            <div class="planning-search-filter">
+                <label for="planning-search">@L["PlanningSearch"]</label>
+                <RadzenTextBox id="planning-search" class="planning-search" @bind-Value="_search"
+                               Immediate="true" Change="@OnSearchChanged" MaxLength="2048" autocomplete="off"
+                               Placeholder="@L["PlanningSearchPlaceholder"]" />
+            </div>
+        </div>
+        <RadzenDataGrid @ref="_grid" TItem="PlannedSurvey" Data="@_filteredRows" AllowFiltering="true" AllowSorting="true" AllowPaging="true" PageSize="10">
+            <Columns>
+                <RadzenDataGridColumn TItem="PlannedSurvey" Property="AdministratorName" Title="@L["PlanningAdministrator"]" />
+                <RadzenDataGridColumn TItem="PlannedSurvey" Property="Project" Title="@L["PlanningProject"]" />
+                <RadzenDataGridColumn TItem="PlannedSurvey" Property="Email" Title="@L["PlanningEmail"]" />
+                <RadzenDataGridColumn TItem="PlannedSurvey" Title="@L["PlanningCode"]" Sortable="false" Filterable="false">
+                    <Template Context="row"><code>@Code(row)</code></Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="PlannedSurvey" Property="CompletedTicks" Title="@L["PlanningStatus"]" Filterable="false">
+                    <Template Context="row">@StatusText(row)</Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="PlannedSurvey" Title="@L["PlanningOperations"]" Sortable="false" Filterable="false">
+                    <Template Context="row">
+                        <div class="planning-actions">
+                            <button type="button" disabled="@(_busy || row.CompletedTicks is not null)" @onclick="() => Send(row)">@L["PlanningSend"]</button>
+                            <button type="button" disabled="@(_busy || !IsReportAvailable(row))" @onclick="() => OpenReport(row)">@L["PlanningOpenReport"]</button>
+                            <button type="button" disabled="@(_busy || row.CompletedTicks is not null)" @onclick="() => Edit(row)">@L["PlanningEditAction"]</button>
+                            <button type="button" disabled="@_busy" @onclick="() => Delete(row)">@L["PlanningDelete"]</button>
+                        </div>
+                    </Template>
+                </RadzenDataGridColumn>
+            </Columns>
+        </RadzenDataGrid>
+    </section>
+</main>
+
+@code {
+    #nullable enable
+    private List<PlannedSurvey> _rows = [];
+    private readonly List<PlannedSurvey> _filteredRows = [];
+    private Guid? _editing;
+    private string _project = "";
+    private string _email = "";
+    private string? _message;
+    private bool _error;
+    private string _messageKind = "success";
+    private bool _busy;
+    private string _status = "all";
+    private string _search = "";
+    private CancellationTokenSource? _searchDebounce;
+    private bool _disposed;
+    private RadzenDataGrid<PlannedSurvey>? _grid;
+    private System.Security.Claims.ClaimsPrincipal? _user;
+    private StatusOption[] StatusOptions =>
+    [
+        new(L["PlanningAll"], "all"),
+        new(L["PlanningPending"], "pending"),
+        new(L["PlanningCompleted"], "completed")
+    ];
+    private static readonly IReadOnlyDictionary<string, object> StatusInputAttributes =
+        new Dictionary<string, object> { ["aria-labelledby"] = "planning-status-label" };
+    private sealed record StatusOption(string Text, string Value);
+
+    private string StatusText(PlannedSurvey row) =>
+        L[row.CompletedTicks is null ? "PlanningPending" : "PlanningCompleted"];
+
+    private static bool MatchesDate(long? ticks, string term)
+    {
+        if (ticks is not long value || value < DateTime.MinValue.Ticks || value > DateTime.MaxValue.Ticks)
+            return false;
+
+        var date = new DateTime(value, DateTimeKind.Utc);
+        string[] formats = ["dd.MM.yyyy", "d.M.yyyy", "yyyy-MM-dd", "dd'/'MM'/'yyyy", "d'/'M'/'yyyy",
+            "yyyy'/'MM'/'dd", "d MMMM yyyy"];
+        if (formats.Any(format => date.ToString(format + " HH:mm:ss", CultureInfo.CurrentUICulture)
+                .Contains(term, StringComparison.OrdinalIgnoreCase)) ||
+            formats.Any(format => date.ToString(format + " HH:mm:ss", CultureInfo.GetCultureInfo("pl-PL"))
+                .Contains(term, StringComparison.OrdinalIgnoreCase)) ||
+            date.ToString("O", CultureInfo.InvariantCulture).Contains(term, StringComparison.OrdinalIgnoreCase))
+            return true;
+
+        if (!term.All(c => char.IsAsciiDigit(c) || c is '.' or '/' or '-' or ':' or ' ') ||
+            !term.Any(char.IsAsciiDigit))
+            return false;
+        var digits = new string(term.Where(char.IsAsciiDigit).ToArray());
+        string[] numericFormats = ["ddMMyyyyHHmmss", "dMyyyyHHmmss", "yyyyMMddHHmmss",
+            "yyyyMdHHmmss", "MMddyyyyHHmmss", "MdyyyyHHmmss"];
+        return numericFormats.Any(format => date.ToString(format, CultureInfo.InvariantCulture).Contains(digits, StringComparison.Ordinal));
+    }
+
+    private void ApplyStatusFilter()
+    {
+        var term = _search.Trim();
+        if (Uri.TryCreate(term, UriKind.Absolute, out var link) &&
+            link.Fragment.StartsWith("#invitation=", StringComparison.Ordinal))
+        {
+            var token = link.Fragment["#invitation=".Length..];
+            if (ReportAccessInput.IsCode(token)) term = token;
+        }
+
+        var rows = _status switch
+        {
+            "pending" => _rows.Where(row => row.CompletedTicks is null),
+            "completed" => _rows.Where(row => row.CompletedTicks is not null),
+            _ => _rows.AsEnumerable()
+        };
+        var matches = rows.Where(row => term.Length == 0 ||
+            row.AdministratorName.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+            row.Project.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+            row.Email.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+            StatusText(row).Contains(term, StringComparison.OrdinalIgnoreCase) ||
+            Code(row).Contains(term, StringComparison.OrdinalIgnoreCase) ||
+            MatchesDate(row.CreatedTicks, term) ||
+            MatchesDate(row.CompletedTicks, term) ||
+            MatchesDate(row.TokenExpiresTicks, term) ||
+            (IsReportAvailable(row) && row.ReportId!.Value.ToString().Contains(term, StringComparison.OrdinalIgnoreCase))).ToList();
+        _filteredRows.Clear();
+        _filteredRows.AddRange(matches);
+    }
+
+    private async Task OnStatusChanged(object? _)
+    {
+        await UpdateFilter();
+    }
+
+    private async Task OnSearchChanged(string _)
+    {
+        var cancellation = new CancellationTokenSource();
+        var previous = _searchDebounce;
+        _searchDebounce = cancellation;
+        previous?.Cancel();
+        try
+        {
+            await Task.Delay(250, cancellation.Token);
+            if (!_disposed && !cancellation.IsCancellationRequested) await UpdateFilter();
+        }
+        catch (OperationCanceledException) when (cancellation.IsCancellationRequested) { }
+        finally
+        {
+            if (_searchDebounce == cancellation) _searchDebounce = null;
+            cancellation.Dispose();
+        }
+    }
+
+    private async Task UpdateFilter()
+    {
+        try
+        {
+            ApplyStatusFilter();
+            if (_grid is not null) await _grid.FirstPage(true);
+        }
+        catch (Exception exception) when (exception is UnauthorizedAccessException or CryptographicException or InvalidOperationException)
+        {
+            ReportFailure(exception);
+        }
+    }
+
+    public void Dispose()
+    {
+        _disposed = true;
+        _searchDebounce?.Cancel();
+    }
+
+    private bool IsReportAvailable(PlannedSurvey row) =>
+        row.ReportId is not null && row.CompletedTicks is long completed &&
+        completed > TimeProvider.GetUtcNow().AddYears(-1).UtcTicks;
+
+    protected override async Task OnInitializedAsync() => await Execute(Refresh);
+
+    private async Task Refresh()
+    {
+#pragma warning disable BL0013
+        _user = (await Auth.GetAuthenticationStateAsync()).User;
+#pragma warning restore BL0013
+        _rows = await PlanningService.ListAsync(_user);
+        ApplyStatusFilter();
+        if (_grid is not null) await _grid.FirstPage(true);
+    }
+
+    private string Code(PlannedSurvey row) =>
+        row.CompletedTicks is not null ? L["PlanningUsed"] :
+        _user is null ? "—" : PlanningService.GetCode(_user, row) ??
+        L[row.TokenExpiresTicks is null ? "PlanningNotSent" : "PlanningExpired"];
+
+    private void Edit(PlannedSurvey row)
+    {
+        _editing = row.Id;
+        _project = row.Project;
+        _email = row.Email;
+    }
+
+    private void CancelEdit()
+    {
+        _editing = null;
+        _project = "";
+        _email = "";
+    }
+
+    private async Task Save() => await Execute(async () =>
+    {
+        var user = (await Auth.GetAuthenticationStateAsync()).User;
+        Guid? createdId = null;
+        if (_editing is Guid id)
+        {
+            if (!await PlanningService.UpdateAsync(user, id, _project, _email))
+                throw new InvalidOperationException("The invitation is no longer editable.");
+            _message = L["PlanningSavedEdit"];
+        }
+        else
+        {
+            createdId = await PlanningService.CreateAsync(user, _project, _email);
+            _message = L["PlanningAdded"];
+        }
+        CancelEdit();
+        try
+        {
+            await Refresh();
+        }
+        catch (Exception exception) when (createdId is not null &&
+            exception is UnauthorizedAccessException or CryptographicException or DbException or DbUpdateException or InvalidOperationException)
+        {
+            ReportFailure(exception, created: true);
+            return;
+        }
+        if (createdId is Guid newId && _grid is not null)
+        {
+            var index = _grid.View.ToList().FindIndex(row => row.Id == newId);
+            if (index >= 0)
+                await _grid.GoToPage(index / _grid.PageSize);
+            else
+                _message = L["PlanningAddedFiltered"];
+        }
+    });
+
+    private async Task Send(PlannedSurvey row) => await Execute(async () =>
+    {
+        var user = (await Auth.GetAuthenticationStateAsync()).User;
+        var invitation = await PlanningService.GetInvitationAsync(user, row.Id)
+            ?? throw new InvalidOperationException("The invitation is no longer available.");
+        var baseUri = ReportAccessInput.GetPublicBaseUri(Configuration["ReportStorage:PublicBaseUrl"],
+            new Uri(Navigation.BaseUri), Environment);
+        var link = new Uri(new Uri(baseUri, "mindcolors/invitation"), "#invitation=" + invitation.Token);
+        await MailSender.SendAsync(invitation.Email, link, CancellationToken.None);
+        _message = L["PlanningMailAccepted"];
+        await Refresh();
+    });
+
+    private async Task OpenReport(PlannedSurvey row) => await Execute(async () =>
+    {
+        var user = (await Auth.GetAuthenticationStateAsync()).User;
+        var snapshot = await PlanningService.LoadReportAsync(user, row.Id);
+        if (snapshot is null)
+            throw new InvalidOperationException("The report is not available.");
+        var flow = Services.GetRequiredService<SurveyFlowState>();
+        flow.SetPlanningReport(row.Id);
+        Navigation.NavigateTo("/mindcolors/report");
+    });
+
+    [Inject] private IServiceProvider Services { get; set; } = null!;
+
+    private async Task Delete(PlannedSurvey row)
+    {
+        var confirmedCompleted = row.CompletedTicks is not null &&
+            await Dialog.Confirm(L["PlanningDeleteConfirm"],
+                L["PlanningDeleteTitle"], new ConfirmOptions { OkButtonText = L["PlanningDelete"], CancelButtonText = L["PlanningCancel"] }) == true;
+        if (row.CompletedTicks is not null && !confirmedCompleted) return;
+        await Execute(async () =>
+        {
+            var user = (await Auth.GetAuthenticationStateAsync()).User;
+            if (!await PlanningService.DeleteAsync(user, row.Id, confirmedCompleted))
+                throw new InvalidOperationException("The invitation is no longer available.");
+            if (_editing == row.Id) CancelEdit();
+            _message = L["PlanningDeleted"];
+            await Refresh();
+        });
+    }
+
+    private async Task Execute(Func<Task> action)
+    {
+        if (_busy) return;
+        _busy = true;
+        _error = false;
+        _messageKind = "success";
+        _message = null;
+        try { await action(); }
+        catch (Exception exception) when (exception is ArgumentException or UnauthorizedAccessException or
+            InvalidOperationException or CryptographicException or DbException or DbUpdateException or
+            IOException or SocketException or TimeoutException or OperationCanceledException or RequestFailedException or
+            ServiceNotConnectedException or ServiceNotAuthenticatedException or SmtpCommandException or SmtpProtocolException or
+            MailKit.Security.AuthenticationException or MailKit.Security.SslHandshakeException or
+            System.Security.Authentication.AuthenticationException or Azure.Identity.AuthenticationFailedException or NotSupportedException)
+        {
+            ReportFailure(exception);
+        }
+        finally { _busy = false; }
+    }
+
+    private void ReportFailure(Exception exception, bool created = false)
+    {
+        var sql = exception as SqlException ?? exception.InnerException as SqlException;
+        var category = exception switch
+        {
+            ArgumentException => "validation",
+            UnauthorizedAccessException => "authorization",
+            DbUpdateException => "database-write",
+            DbException => "database",
+            _ => "operation"
+        };
+        var reference = Guid.NewGuid().ToString("N");
+        Logger.LogError("MindColors planning operation failed. Reference: {Reference}; category: {Category}; error type: {ErrorType}; SQL number: {SqlNumber}.",
+            reference, category, exception.GetType().Name, sql?.Number);
+        _error = true;
+        _messageKind = category == "validation" ? "validation" : "error";
+        _message = created ? L["PlanningRefreshFailed", reference] :
+            category == "validation" ? L["PlanningValidation"] : L["PlanningFailure", reference];
+        if (Environment.IsDevelopment() && sql is { Number: 208 } &&
+            sql.Server.StartsWith(@"(localdb)\", StringComparison.OrdinalIgnoreCase) &&
+            sql.Message.Contains("MindColors.PlannedSurveys", StringComparison.OrdinalIgnoreCase))
+            _message += " " + L["PlanningMissingTable"];
+    }
+}

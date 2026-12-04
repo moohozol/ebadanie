@@ -5,6 +5,9 @@
 @using Microsoft.AspNetCore.Hosting
 @using Microsoft.AspNetCore.Authorization
 @using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.EntityFrameworkCore
+@using System.Data.Common
+@using System.Security.Cryptography
 @using Radzen.Blazor
 @inject MindColorsPageContentProvider DefinitionProvider
 @inject SurveyFlowState FlowState
@@ -13,6 +16,9 @@
 @inject AuthenticationStateProvider AuthenticationStateProvider
 @inject IConfiguration Configuration
 @inject TimeProvider TimeProvider
+@inject IServiceProvider Services
+@inject ILogger<Survey> Logger
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> SharedL
 
 <PageTitle>@L["SurveyTitle"]</PageTitle>
 
@@ -36,8 +42,19 @@
         <p class="survey-instruction">@L["SurveyIntro"] @L["SurveyRule"]</p>
         <p class="survey-privacy">
             <RadzenIcon Icon="lock_outline" aria-hidden="true" />
-            <span>@L["SurveyPrivacyNotice"]</span>
+            @if (FlowState.InvitationToken is null)
+            {
+                <span>@L["SurveyPrivacyNotice"]</span>
+            }
+            else
+            {
+                <span>@SharedL["InvitationSurveyPrivacy"]</span>
+            }
         </p>
+        @if (FlowState.InvitationToken is not null)
+        {
+            <button type="button" class="survey-dev-button" @onclick="CancelInvitation">@SharedL["InvitationSurveyCancel"]</button>
+        }
     </header>
 
     <section class="survey-progress" aria-live="polite">
@@ -121,7 +138,7 @@
     <div class="survey-report-actions">
         <button type="button"
                 class="survey-confirm-button"
-                disabled="@(!IsReportAvailable)"
+                disabled="@(!IsReportAvailable || _completing)"
                 @onclick="GoToReport">
             @L[IsReportAvailable ? "SurveyViewReport" : "SurveyCompleteAllTraits"]
         </button>
@@ -139,15 +156,22 @@
                 @L["SurveyGenerateRandomDevelopment"]
             </button>
         }
+        @if (_completionMessage is not null)
+        {
+            <p role="alert">@_completionMessage</p>
+        }
     </div>
 </main>
 
 @code {
+    #nullable enable
     private readonly List<SurveyRowState> _rows = [];
     private SurveyJsonLocalizer L = null!;
     private SurveySession _session = null!;
     private int _confirmedCount;
     private bool _shortcutsAvailable;
+    private bool _completing;
+    private string? _completionMessage;
     [CascadingParameter] private Task<AuthenticationState> AuthenticationStateTask { get; set; } = null!;
     private bool IsReportAvailable => FlowState.Result is not null;
 
@@ -191,7 +215,7 @@
 
     private void ReorderTrait(SurveyRowState entry, RadzenDropZoneItemEventArgs<SurveyTraitView> args)
     {
-        if (args.FromZone != args.ToZone || args.ToItem is null || ReferenceEquals(args.Item, args.ToItem))
+        if (args.FromZone != args.ToZone || args.Item is null || args.ToItem is null || ReferenceEquals(args.Item, args.ToItem))
         {
             return;
         }
@@ -266,16 +290,42 @@
             entry.IsConfirmed = answer.IsConfirmed;
         }
         UpdateResult();
-        GoToReport();
+        await GoToReport();
     }
 
-    private void GoToReport()
+    private async Task GoToReport()
     {
-        if (IsReportAvailable)
+        if (!IsReportAvailable || _completing) return;
+        if (FlowState.InvitationToken is { } token)
         {
-            Navigation.NavigateTo("/mindcolors/report");
+            _completing = true;
+            _completionMessage = null;
+            try
+            {
+                var snapshot = SurveyReportSnapshot.Create(FlowState);
+                if (!await Services.GetRequiredService<PlanningService>().CompleteAsync(token, snapshot))
+                {
+                    _completionMessage = SharedL["InvitationReportInvalid"];
+                    return;
+                }
+                FlowState.SetSavedReport(snapshot, null);
+                FlowState.ClearInvitation();
+            }
+            catch (Exception exception) when (exception is DbException or DbUpdateException or CryptographicException or InvalidOperationException)
+            {
+                Logger.LogError("Could not save an invited MindColors report ({ErrorType}).", exception.GetType().Name);
+                _completionMessage = SharedL["InvitationReportSaveFailed"];
+                return;
+            }
+            finally
+            {
+                _completing = false;
+            }
         }
+        Navigation.NavigateTo("/mindcolors/report");
     }
+
+    private void CancelInvitation() => Navigation.NavigateTo("/mindcolors", forceLoad: true);
 
     private sealed class SurveyRowState
     {
