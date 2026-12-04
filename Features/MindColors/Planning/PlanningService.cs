@@ -39,7 +39,7 @@ public sealed class PlanningService(
     public string? GetCode(ClaimsPrincipal user, PlannedSurvey entry)
     {
         Authorize(user);
-        if (entry.CompletedTicks is not null || entry.TokenExpiresTicks is not long expires ||
+        if (entry.TokenExpiresTicks is not long expires ||
             expires <= clock.GetUtcNow().UtcTicks ||
             entry.ProtectedToken is null)
             return null;
@@ -96,13 +96,13 @@ public sealed class PlanningService(
         return true;
     }
 
-    public async Task<(string Email, string Token)?> GetInvitationAsync(ClaimsPrincipal user, Guid id)
+    public async Task<(string Email, string Token)?> GetInvitationAsync(ClaimsPrincipal user, Guid id, bool confirmedCorrection = false)
     {
         Authorize(user);
         await using var db = await contexts.CreateDbContextAsync();
         await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
-        var entry = await db.PlannedSurveys.SingleOrDefaultAsync(x => x.Id == id && x.CompletedTicks == null);
-        if (entry is null)
+        var entry = await db.PlannedSurveys.SingleOrDefaultAsync(x => x.Id == id);
+        if (entry is null || (entry.CompletedTicks is not null && !confirmedCorrection))
             return null;
         var now = clock.GetUtcNow();
         string token;
@@ -128,7 +128,7 @@ public sealed class PlanningService(
         var hash = Hash(token);
         var now = clock.GetUtcNow().UtcTicks;
         return await db.PlannedSurveys.AsNoTracking().AnyAsync(x =>
-            x.TokenHash == hash && x.TokenExpiresTicks > now && x.CompletedTicks == null);
+            x.TokenHash == hash && x.TokenExpiresTicks > now);
     }
 
     public async Task<bool> CompleteAsync(string token, SurveyReportSnapshot snapshot)
@@ -140,13 +140,13 @@ public sealed class PlanningService(
         var hash = Hash(token);
         var now = clock.GetUtcNow().UtcTicks;
         var id = await db.PlannedSurveys.AsNoTracking().Where(x =>
-            x.TokenHash == hash && x.TokenExpiresTicks > now && x.CompletedTicks == null)
+            x.TokenHash == hash && x.TokenExpiresTicks > now)
             .Select(x => (Guid?)x.Id).SingleOrDefaultAsync();
         if (id is null)
             return false;
         var report = reports.CreateForPlanning(snapshot);
         var affected = await db.PlannedSurveys
-            .Where(x => x.Id == id && x.TokenHash == hash && x.TokenExpiresTicks > now && x.CompletedTicks == null)
+            .Where(x => x.Id == id && x.TokenHash == hash && x.TokenExpiresTicks > now)
             .ExecuteUpdateAsync(setters => setters.SetProperty(x => x.CompletedTicks, now)
                 .SetProperty(x => x.TokenHash, (string?)null)
                 .SetProperty(x => x.ProtectedToken, (string?)null)

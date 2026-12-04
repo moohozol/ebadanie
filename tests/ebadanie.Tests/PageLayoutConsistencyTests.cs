@@ -6,6 +6,55 @@ namespace Ebadanie.Tests;
 public sealed class PageLayoutConsistencyTests
 {
     [Fact]
+    public void CompletedInvitationCanBeSentAgainOnlyAfterConfirmation()
+    {
+        var root = FindRepositoryRoot();
+        var page = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "Planning", "Planning.razor"));
+        Assert.Contains("disabled=\"@_busy\" @onclick=\"() => Send(row)\"", page);
+        Assert.Contains("if (row.CompletedTicks is not null)", page);
+        Assert.Contains("Dialog.Confirm(L[\"PlanningCorrectionConfirm\"]", page);
+        Assert.Contains("if (!confirmedCorrection) return;", page);
+        Assert.Contains("GetInvitationAsync(user, row.Id, confirmedCorrection)", page);
+    }
+
+    [Fact]
+    public void PlannedReportPrintNoteHasSpacingBelowPdfButtonAtAllWidths()
+    {
+        var root = FindRepositoryRoot();
+        var page = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "SurveyReport.razor"));
+        var styles = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "SurveyReport.razor.css"));
+        Assert.Matches(@"(?s)@onclick=""ExportPdf"".*?@if \(FlowState\.PlannedReportId is not null\).*?<p class=""survey-report-print-note"">@SharedL\[""PlanningReportPrint""\]</p>", page);
+        Assert.Matches(@"(?s)\.survey-report-intro p\.survey-report-print-note\s*\{\s*margin-top:\s*1rem;\s*\}", styles);
+        Assert.DoesNotMatch(@"(?s)@media[^{]*\{[^}]*\.survey-report-intro p\.survey-report-print-note", styles);
+    }
+
+    [Fact]
+    public void InvitationStartUsesSharedButtonWithNativeButtonStates()
+    {
+        var root = FindRepositoryRoot();
+        var page = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "Planning", "Invitation.razor"));
+        var styles = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "Planning", "Invitation.razor.css"));
+        Assert.Contains("class=\"app-link-button invitation-start\" type=\"button\" disabled=\"@_starting\" @onclick=\"Start\"", page);
+        Assert.Matches(@"(?s)\.invitation-start\s*\{[^}]*border:\s*0;[^}]*cursor:\s*pointer;", styles);
+        Assert.Matches(@"(?s)\.invitation-start:disabled\s*\{[^}]*opacity:\s*\.5;[^}]*cursor:\s*not-allowed;", styles);
+    }
+
+    [Fact]
+    public void InvitationCancellationUsesAccessibleDangerButtonAndConfirmation()
+    {
+        var root = FindRepositoryRoot();
+        var page = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "Survey.razor"));
+        var styles = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "Survey.razor.css"));
+        Assert.Contains("class=\"app-link-button survey-cancel-invitation\" @onclick=\"CancelInvitation\"", page);
+        Assert.Contains("await Dialog.Confirm(SharedL[\"InvitationSurveyCancelConfirm\"]", page);
+        Assert.Contains("== true)", page);
+        Assert.Contains("Navigation.NavigateTo(\"/mindcolors\", forceLoad: true)", page);
+        Assert.Matches(@"(?s)\.survey-cancel-invitation\s*\{[^}]*max-width:\s*100%;[^}]*margin-top:\s*1rem;[^}]*color:\s*#fff;[^}]*background:\s*#b42318;", styles);
+        Assert.Contains(".survey-cancel-invitation:hover,", styles);
+        Assert.Contains(".survey-cancel-invitation:focus", styles);
+    }
+
+    [Fact]
     public void PublicPagesShareAContentWidthAndStartingSpacing()
     {
         var root = FindRepositoryRoot();
@@ -178,7 +227,7 @@ public sealed class PageLayoutConsistencyTests
         var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
 
         Assert.Contains("ebadanie.com v{ApplicationVersion.Current}", layout);
-        Assert.Equal("1.0.43", Ebadanie.ApplicationVersion.Current);
+        Assert.Equal("1.0.44", Ebadanie.ApplicationVersion.Current);
     }
 
     [Fact]

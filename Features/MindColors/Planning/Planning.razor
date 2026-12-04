@@ -15,7 +15,6 @@
 @inject IInvitationMailSender MailSender
 @inject AuthenticationStateProvider Auth
 @inject NavigationManager Navigation
-@inject IConfiguration Configuration
 @inject IWebHostEnvironment Environment
 @inject TimeProvider TimeProvider
 @inject DialogService Dialog
@@ -83,7 +82,7 @@
                 <RadzenDataGridColumn TItem="PlannedSurvey" Title="@L["PlanningOperations"]" Sortable="false" Filterable="false">
                     <Template Context="row">
                         <div class="planning-actions">
-                            <button type="button" disabled="@(_busy || row.CompletedTicks is not null)" @onclick="() => Send(row)">@L["PlanningSend"]</button>
+                            <button type="button" disabled="@_busy" @onclick="() => Send(row)">@L["PlanningSend"]</button>
                             <button type="button" disabled="@(_busy || !IsReportAvailable(row))" @onclick="() => OpenReport(row)">@L["PlanningOpenReport"]</button>
                             <button type="button" disabled="@(_busy || row.CompletedTicks is not null)" @onclick="() => Edit(row)">@L["PlanningEditAction"]</button>
                             <button type="button" disabled="@_busy" @onclick="() => Delete(row)">@L["PlanningDelete"]</button>
@@ -239,9 +238,9 @@
     }
 
     private string Code(PlannedSurvey row) =>
-        row.CompletedTicks is not null ? L["PlanningUsed"] :
         _user is null ? "—" : PlanningService.GetCode(_user, row) ??
-        L[row.TokenExpiresTicks is null ? "PlanningNotSent" : "PlanningExpired"];
+        L[row.TokenExpiresTicks is not null ? "PlanningExpired" :
+            row.CompletedTicks is not null ? "PlanningUsed" : "PlanningNotSent"];
 
     private void Edit(PlannedSurvey row)
     {
@@ -293,18 +292,26 @@
         }
     });
 
-    private async Task Send(PlannedSurvey row) => await Execute(async () =>
+    private async Task Send(PlannedSurvey row)
     {
-        var user = (await Auth.GetAuthenticationStateAsync()).User;
-        var invitation = await PlanningService.GetInvitationAsync(user, row.Id)
-            ?? throw new InvalidOperationException("The invitation is no longer available.");
-        var baseUri = ReportAccessInput.GetPublicBaseUri(Configuration["ReportStorage:PublicBaseUrl"],
-            new Uri(Navigation.BaseUri), Environment);
-        var link = new Uri(new Uri(baseUri, "mindcolors/invitation"), "#invitation=" + invitation.Token);
-        await MailSender.SendAsync(invitation.Email, link, CancellationToken.None);
-        _message = L["PlanningMailAccepted"];
-        await Refresh();
-    });
+        var confirmedCorrection = false;
+        if (row.CompletedTicks is not null)
+        {
+            confirmedCorrection = await Dialog.Confirm(L["PlanningCorrectionConfirm"], L["PlanningCorrectionTitle"],
+                new ConfirmOptions { OkButtonText = L["PlanningSend"], CancelButtonText = L["PlanningCancel"] }) == true;
+            if (!confirmedCorrection) return;
+        }
+        await Execute(async () =>
+        {
+            var user = (await Auth.GetAuthenticationStateAsync()).User;
+            var invitation = await PlanningService.GetInvitationAsync(user, row.Id, confirmedCorrection)
+                ?? throw new InvalidOperationException("The invitation is no longer available.");
+            var link = InvitationLink.Create(new Uri(Navigation.BaseUri), Environment, invitation.Token);
+            await MailSender.SendAsync(invitation.Email, link, CancellationToken.None);
+            _message = L["PlanningMailAccepted"];
+            await Refresh();
+        });
+    }
 
     private async Task OpenReport(PlannedSurvey row) => await Execute(async () =>
     {

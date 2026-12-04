@@ -233,6 +233,8 @@
   <data name="PlanningCode" xml:space="preserve"><value>Код анкети</value></data>
   <data name="PlanningOperations" xml:space="preserve"><value>Дії</value></data>
   <data name="PlanningSend" xml:space="preserve"><value>Надіслати запрошення</value></data>
+  <data name="PlanningCorrectionTitle" xml:space="preserve"><value>Повторне заповнення анкети</value></data>
+  <data name="PlanningCorrectionConfirm" xml:space="preserve"><value>Надіслати запрошення заповнити анкету повторно? Поточний звіт залишатиметься доступним до завершення нової анкети, яка його замінить.</value></data>
   <data name="PlanningOpenReport" xml:space="preserve"><value>Переглянути звіт</value></data>
   <data name="PlanningEditAction" xml:space="preserve"><value>Редагувати</value></data>
   <data name="PlanningDelete" xml:space="preserve"><value>Видалити</value></data>
@@ -262,6 +264,7 @@
   <data name="InvitationCheckFailed" xml:space="preserve"><value>Не вдалося перевірити запрошення. Спробуйте пізніше.</value></data>
   <data name="InvitationSurveyPrivacy" xml:space="preserve"><value>Це дослідження пов’язане із запрошенням. Після завершення відповіді та звіт будуть збережені й доступні авторизованим працівникам компанії.</value></data>
   <data name="InvitationSurveyCancel" xml:space="preserve"><value>Відмовитися від запрошення</value></data>
+  <data name="InvitationSurveyCancelConfirm" xml:space="preserve"><value>Ви впевнені, що хочете відмовитися від запрошення? Ваші відповіді не буде збережено.</value></data>
   <data name="InvitationReportInvalid" xml:space="preserve"><value>Запрошення недійсне, термін його дії минув або його вже використано. Звіт не збережено.</value></data>
   <data name="InvitationReportSaveFailed" xml:space="preserve"><value>Не вдалося зберегти звіт. Спробуйте ще раз.</value></data>
   <data name="PlanningReportLoading" xml:space="preserve"><value>Завантаження звіту...</value></data>

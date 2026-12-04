@@ -231,6 +231,8 @@
   <data name="PlanningCode" xml:space="preserve"><value>Survey code</value></data>
   <data name="PlanningOperations" xml:space="preserve"><value>Actions</value></data>
   <data name="PlanningSend" xml:space="preserve"><value>Send invitation</value></data>
+  <data name="PlanningCorrectionTitle" xml:space="preserve"><value>Retake questionnaire</value></data>
+  <data name="PlanningCorrectionConfirm" xml:space="preserve"><value>Send an invitation to retake the questionnaire? The current report remains available until the new questionnaire is completed and replaces it.</value></data>
   <data name="PlanningOpenReport" xml:space="preserve"><value>Preview report</value></data>
   <data name="PlanningEditAction" xml:space="preserve"><value>Edit</value></data>
   <data name="PlanningDelete" xml:space="preserve"><value>Delete</value></data>
@@ -260,6 +262,7 @@
   <data name="InvitationCheckFailed" xml:space="preserve"><value>Could not check the invitation. Please try again later.</value></data>
   <data name="InvitationSurveyPrivacy" xml:space="preserve"><value>This survey is linked to an invitation. On completion, your answers and report will be saved and shared with signed-in company employees.</value></data>
   <data name="InvitationSurveyCancel" xml:space="preserve"><value>Cancel invitation</value></data>
+  <data name="InvitationSurveyCancelConfirm" xml:space="preserve"><value>Are you sure you want to cancel the invitation? Your answers will not be saved.</value></data>
   <data name="InvitationReportInvalid" xml:space="preserve"><value>The invitation is invalid, expired or already used. The report was not saved.</value></data>
   <data name="InvitationReportSaveFailed" xml:space="preserve"><value>Could not save the report. Please try again.</value></data>
   <data name="PlanningReportLoading" xml:space="preserve"><value>Loading report...</value></data>

@@ -1,0 +1,9 @@
+.invitation-start {
+    border: 0;
+    cursor: pointer;
+}
+
+.invitation-start:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
