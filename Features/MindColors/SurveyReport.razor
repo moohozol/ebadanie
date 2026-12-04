@@ -77,7 +77,7 @@ else
                     </button>
                     @if (FlowState.PlannedReportId is not null)
                     {
-                        <p>@SharedL["PlanningReportPrint"]</p>
+                        <p class="survey-report-print-note">@SharedL["PlanningReportPrint"]</p>
                     }
                     <button type="button" class="survey-secondary-button" @onclick="RestartSurvey">
                         @L["SurveyRestart"]

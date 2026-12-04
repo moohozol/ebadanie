@@ -93,6 +93,69 @@ public sealed class PlanningTests
     }
 
     [Fact]
+    public async Task CompletedInvitationCanBeRetakenWithoutLosingReportUntilReplacement()
+    {
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var fixture = await Fixture.CreateAsync(database);
+        var admin = fixture.User("Admin");
+        var id = await fixture.Service.CreateAsync(admin, "Projekt", "person@example.test");
+        var originalToken = (await fixture.Service.GetInvitationAsync(admin, id))!.Value.Token;
+        Assert.True(await fixture.Service.CompleteAsync(originalToken, Snapshot()));
+        var originalEntry = Assert.Single(await fixture.Service.ListAsync(admin));
+        var originalReport = Assert.IsType<Guid>(originalEntry.ReportId);
+
+        fixture.Clock.Now = fixture.Clock.Now.AddDays(1);
+        Assert.Null(await fixture.Service.GetInvitationAsync(admin, id));
+        var correction = (await fixture.Service.GetInvitationAsync(admin, id, true))!.Value.Token;
+        Assert.NotEqual(originalToken, correction);
+        Assert.Equal(correction, (await fixture.Service.GetInvitationAsync(admin, id, true))!.Value.Token);
+        var pendingCorrection = Assert.Single(await fixture.Service.ListAsync(admin));
+        Assert.Equal(originalEntry.CompletedTicks, pendingCorrection.CompletedTicks);
+        Assert.Equal(originalReport, pendingCorrection.ReportId);
+        Assert.Equal(correction, fixture.Service.GetCode(admin, pendingCorrection));
+        Assert.Equal("pl", (await fixture.Service.LoadReportAsync(admin, id))!.Language);
+
+        fixture.Clock.Now = fixture.Clock.Now.AddDays(7);
+        Assert.False(await fixture.Service.IsValidInvitationAsync(correction));
+        Assert.False(await fixture.Service.CompleteAsync(correction, Snapshot()));
+        Assert.Equal(originalReport, Assert.Single(await fixture.Service.ListAsync(admin)).ReportId);
+        var renewed = (await fixture.Service.GetInvitationAsync(admin, id, true))!.Value.Token;
+        Assert.NotEqual(correction, renewed);
+        var brokenConfiguration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["EbadanieStorage:EncryptionKey"] = "invalid"
+        }).Build();
+        var brokenService = new PlanningService(fixture.Factory,
+            new ReportStorage(fixture.Factory, brokenConfiguration, fixture.Clock),
+            new EphemeralDataProtectionProvider(), brokenConfiguration, fixture.Clock);
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            brokenService.CompleteAsync(renewed, Snapshot()));
+        Assert.True(await fixture.Service.IsValidInvitationAsync(renewed));
+        Assert.Equal(originalReport, Assert.Single(await fixture.Service.ListAsync(admin)).ReportId);
+        var results = await Task.WhenAll(
+            fixture.Service.CompleteAsync(renewed, Snapshot() with { Language = "en" }),
+            fixture.Service.CompleteAsync(renewed, Snapshot() with { Language = "en" }));
+        Assert.Single(results, x => x);
+        Assert.False(await fixture.Service.IsValidInvitationAsync(renewed));
+        var updated = Assert.Single(await fixture.Service.ListAsync(admin));
+        Assert.NotEqual(originalReport, updated.ReportId);
+        Assert.Equal("en", (await fixture.Service.LoadReportAsync(admin, id))!.Language);
+        await using (var db = fixture.Factory.CreateDbContext())
+        {
+            Assert.Equal(2, await db.Reports.CountAsync());
+            Assert.Single(await db.PlannedSurveys.Where(x => x.ReportId == updated.ReportId).ToListAsync());
+        }
+
+        fixture.Clock.Now = new DateTimeOffset(2027, 12, 4, 0, 0, 0, TimeSpan.Zero);
+        await PlanningRetentionService.RemoveExpiredAsync(fixture.Factory, fixture.Clock.Now);
+        await using (var db = fixture.Factory.CreateDbContext())
+        {
+            Assert.False(await db.Reports.AnyAsync(x => x.Id == originalReport));
+            Assert.True(await db.Reports.AnyAsync(x => x.Id == updated.ReportId));
+        }
+    }
+
+    [Fact]
     public async Task ConcurrentCompletionCreatesOnlyOneLinkedReport()
     {
         await using var database = await SqlServerTestDatabase.CreateAsync();

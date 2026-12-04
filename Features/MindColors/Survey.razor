@@ -17,6 +17,7 @@
 @inject IConfiguration Configuration
 @inject TimeProvider TimeProvider
 @inject IServiceProvider Services
+@inject DialogService Dialog
 @inject ILogger<Survey> Logger
 @inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> SharedL
 
@@ -53,7 +54,7 @@
         </p>
         @if (FlowState.InvitationToken is not null)
         {
-            <button type="button" class="survey-dev-button" @onclick="CancelInvitation">@SharedL["InvitationSurveyCancel"]</button>
+            <button type="button" class="app-link-button survey-cancel-invitation" @onclick="CancelInvitation">@SharedL["InvitationSurveyCancel"]</button>
         }
     </header>
 
@@ -325,7 +326,12 @@
         Navigation.NavigateTo("/mindcolors/report");
     }
 
-    private void CancelInvitation() => Navigation.NavigateTo("/mindcolors", forceLoad: true);
+    private async Task CancelInvitation()
+    {
+        if (await Dialog.Confirm(SharedL["InvitationSurveyCancelConfirm"], SharedL["InvitationSurveyCancel"],
+                new ConfirmOptions { OkButtonText = SharedL["InvitationSurveyCancel"], CancelButtonText = SharedL["Cancel"] }) == true)
+            Navigation.NavigateTo("/mindcolors", forceLoad: true);
+    }
 
     private sealed class SurveyRowState
     {

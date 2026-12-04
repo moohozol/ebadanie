@@ -97,6 +97,22 @@
     flex: 0 0 auto;
 }
 
+.survey-cancel-invitation {
+    max-width: 100%;
+    margin-top: 1rem;
+    border: 0;
+    color: #fff;
+    background: #b42318;
+    cursor: pointer;
+    text-align: left;
+}
+
+.survey-cancel-invitation:hover,
+.survey-cancel-invitation:focus {
+    color: #fff;
+    background: #8c1d16;
+}
+
 .survey-progress {
     display: grid;
     gap: 0.5rem;

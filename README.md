@@ -84,6 +84,10 @@ Ustawienia aplikacji znajdują się w `appsettings.json`, `appsettings.Developme
 | `ContactSmtp:TenantId`, `ContactSmtp:ClientId`, `ContactSmtp:ManagedIdentityClientId`, `ContactSmtp:Mailbox` | Poczta kontaktowa i zaproszenia: identyfikatory dzierżawy, aplikacji Entra i przypisanej tożsamości zarządzanej oraz główny adres skrzynki nadawczej Exchange Online. Brak lub błąd konfiguracji uniemożliwia wysyłkę. |
 | `Serilog` | Poziomy logowania, wzbogacanie kontekstem i wyjście do konsoli. |
 
+Linki zaproszeń są wysyłane z adresem `https://ebadanie.com`, niezależnie od hosta żądania i `ReportStorage:PublicBaseUrl`; w Development na `localhost` używany jest lokalny adres aplikacji.
+
+Ukończone zaproszenie można ponownie wysłać po potwierdzeniu korekty. Dotychczasowy raport pozostaje dostępny do ukończenia nowej ankiety; następnie przypisanie wskazuje nowy raport, a poprzedni jest przechowywany do upływu swojego okresu retencji.
+
 Nowe klucze tłumaczeń interfejsu pozostałych części aplikacji dodawaj do `LocalizationResource.resx` (angielski), `LocalizationResource.pl.resx` (polski) i `LocalizationResource.uk.resx` (ukraiński). Cała treść stron MindColors należy do ich JSON. Teksty wbudowanych kontrolek Radzen znajdują się w `ApplicationRadzenLocalizer.cs`.
 
 ### Logowanie Microsoft Entra
@@ -214,7 +218,7 @@ $rng.Dispose()
 dotnet user-secrets set "EbadanieStorage:EncryptionKey" ([Convert]::ToBase64String($bytes))
 ```
 
-User Secrets nie szyfruje danych i służy wyłącznie do lokalnego programowania. Nie uruchamiaj tego polecenia ponownie dla istniejących raportów. Odpowiedzi, wynik i treść rekomendacji są szyfrowane AES-GCM; w bazie przechowywany jest skrót losowego kodu, a nie sam kod. Kod i QR dają dostęp każdemu, kto je posiada. Raport przestaje być dostępny po roku; wygasłe rekordy są usuwane przy kolejnym zapisie, więc fizyczne usunięcie może nastąpić później. Kopie zapasowe również wymagają odrębnej polityki retencji.
+User Secrets nie szyfruje danych i służy wyłącznie do lokalnego programowania. Nie uruchamiaj tego polecenia ponownie dla istniejących raportów. Odpowiedzi, wynik i treść rekomendacji są szyfrowane AES-GCM; w bazie przechowywany jest skrót losowego kodu, a nie sam kod. Kod i QR dają dostęp każdemu, kto je posiada. Raport przestaje być dostępny po roku; wygasłe rekordy są usuwane przy kolejnym zapisie lub przez codzienne zadanie retencji, więc fizyczne usunięcie może nastąpić później. Kopie zapasowe również wymagają odrębnej polityki retencji.
 
 W Azure skonfiguruj wspólne połączenie do trwałej bazy SQL Server i stabilny klucz raportów zabezpieczony np. odwołaniem do Azure Key Vault. Ogranicz dostęp do bazy, klucza oraz kopii; przed wdrożeniem sprawdź migracje, uprawnienia, odzyskiwanie i koszty. Ustawienia App Service nie są zmieniane przez workflow wdrożeniowy.
 
@@ -266,7 +270,7 @@ Poniższa procedura dotyczy nowej bazy `ebadanie`, współdzielonej przez Identi
 
    Wartości podane jako **App settings** stosują podwójne podkreślenie. Jeśli korzystasz z sekcji Connection strings portalu, użyj nazwy `Ebadanie` i typu SQLAzure. Identity, dane aplikacji i raporty korzystają z tego samego serwera i bazy. `Database__ResetOnStartup` i `Database__AutoMigrate` muszą pozostać `false` (lub być pominięte) we wszystkich środowiskach; kod blokuje automatyczne resety i migracje niezależnie od środowiska. Zmiany schematu wymagają osobnej, przejrzanej procedury. Obecne Azure używa obsługiwanej starszej nazwy `ReportStorage__EncryptionKey` z referencją do Key Vault; pozostaje ona bez zmian do kolejnego dużego refaktoru, gdy docelowo zostanie ujednolicona na `EbadanieStorage__EncryptionKey`. Zmiana nazwy musi zachować dokładnie tę samą referencję i wartość sekretu; nie generuj ani nie rotuj klucza. Jeśli obie nazwy są ustawione, muszą mieć identyczne wartości. Workflow wdrożeniowy nie zmienia konfiguracji Azure. W Key Vault reference App Service używa domyślnie system-assigned identity; sprawdź w portalu status rozwiązania referencji bez ujawniania jej wartości. Wydziel środowiska/sloty i klucze.
 
-7. Po wdrożeniu, przed dopuszczeniem użytkowników, sprawdź logowanie i role oraz zapis testowego raportu po zgodzie, odtworzenie kodem i QR po restarcie i błąd braku dostępu; potwierdź, że bez zgody nie powstaje rekord. Sprawdź także, czy strony MindColors ładują się z JSON i działają dla obsługiwanych języków. Zweryfikuj kopie bazy i odtworzenie również z właściwą wersją sekretu. Wygasłe raporty nie są dostępne po roku, lecz fizyczne usunięcie następuje dopiero przy następnym zapisie; kopie wymagają osobnej polityki retencji.
+7. Po wdrożeniu, przed dopuszczeniem użytkowników, sprawdź logowanie i role oraz zapis testowego raportu po zgodzie, odtworzenie kodem i QR po restarcie i błąd braku dostępu; potwierdź, że bez zgody nie powstaje rekord. Sprawdź także, czy strony MindColors ładują się z JSON i działają dla obsługiwanych języków. Zweryfikuj kopie bazy i odtworzenie również z właściwą wersją sekretu. Wygasłe raporty nie są dostępne po roku, a fizyczne usunięcie następuje przy następnym zapisie lub przez codzienne zadanie retencji; kopie wymagają osobnej polityki retencji.
 
 Dokumentacja: [migracje EF Core](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying), [managed identity i Azure SQL](https://learn.microsoft.com/en-us/azure/app-service/tutorial-connect-msi-azure-database), [uwierzytelnianie SqlClient](https://learn.microsoft.com/en-us/sql/connect/ado-net/sql/azure-active-directory-authentication), [referencje Key Vault](https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references).
 

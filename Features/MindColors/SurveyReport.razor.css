@@ -26,6 +26,10 @@
     line-height: 1.5;
 }
 
+.survey-report-intro p.survey-report-print-note {
+    margin-top: 1rem;
+}
+
 .survey-report-intro .survey-example-notice {
     margin: 0 0 1rem;
     padding: 0.75rem 1rem;

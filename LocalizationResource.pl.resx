@@ -231,6 +231,8 @@
   <data name="PlanningCode" xml:space="preserve"><value>Kod kwestionariusza</value></data>
   <data name="PlanningOperations" xml:space="preserve"><value>Operacje</value></data>
   <data name="PlanningSend" xml:space="preserve"><value>Wyślij zaproszenie</value></data>
+  <data name="PlanningCorrectionTitle" xml:space="preserve"><value>Ponowne wypełnienie ankiety</value></data>
+  <data name="PlanningCorrectionConfirm" xml:space="preserve"><value>Wysłać zaproszenie do ponownego wypełnienia? Obecny raport pozostanie dostępny do czasu ukończenia nowej ankiety, która go zastąpi.</value></data>
   <data name="PlanningOpenReport" xml:space="preserve"><value>Podejrzyj raport</value></data>
   <data name="PlanningEditAction" xml:space="preserve"><value>Edytuj</value></data>
   <data name="PlanningDelete" xml:space="preserve"><value>Usuń</value></data>
@@ -260,6 +262,7 @@
   <data name="InvitationCheckFailed" xml:space="preserve"><value>Nie udało się sprawdzić zaproszenia. Spróbuj ponownie później.</value></data>
   <data name="InvitationSurveyPrivacy" xml:space="preserve"><value>To badanie jest powiązane z zaproszeniem. Po ukończeniu odpowiedzi i raport zostaną zapisane oraz udostępnione zalogowanym pracownikom firmy.</value></data>
   <data name="InvitationSurveyCancel" xml:space="preserve"><value>Zrezygnuj z zaproszenia</value></data>
+  <data name="InvitationSurveyCancelConfirm" xml:space="preserve"><value>Czy na pewno chcesz zrezygnować z zaproszenia? Twoje odpowiedzi nie zostaną zapisane.</value></data>
   <data name="InvitationReportInvalid" xml:space="preserve"><value>Zaproszenie jest nieprawidłowe, wygasło lub zostało już wykorzystane. Raport nie został zapisany.</value></data>
   <data name="InvitationReportSaveFailed" xml:space="preserve"><value>Nie udało się zapisać raportu. Spróbuj ponownie.</value></data>
   <data name="PlanningReportLoading" xml:space="preserve"><value>Ładowanie raportu...</value></data>

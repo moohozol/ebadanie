@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.44 - 2026-12-04
+
+- Poprawiono adresy zaproszeń e-mail na kanoniczną domenę ebadanie.com, zachowując lokalne adresy podczas developmentu.
+- Ujednolicono wygląd przycisków rozpoczęcia i rezygnacji z zaproszenia.
+- Zwiększono odstęp komunikatu o drukowaniu od przycisku pobierania PDF.
+- Umożliwiono ponowne zaproszenie po ukończeniu ankiety i zastąpienie raportu po zakończeniu korekty.
+
 ## 1.0.43 - 2026-12-04
 
 - Poprawiono odświeżanie listy po dodaniu zaproszenia i komunikaty o błędach oraz aktywnych filtrach.

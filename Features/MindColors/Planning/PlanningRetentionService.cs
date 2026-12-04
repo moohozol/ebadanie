@@ -41,6 +41,8 @@ public sealed class PlanningRetentionService(
         await db.Reports.Where(report => expired.Any(x => x.ReportId == report.Id))
             .ExecuteDeleteAsync(cancellationToken);
         await expired.ExecuteDeleteAsync(cancellationToken);
+        await db.Reports.Where(report => report.ExpiresTicks <= now.UtcTicks)
+            .ExecuteDeleteAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
     }
 }
