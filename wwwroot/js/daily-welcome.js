@@ -1,5 +1,13 @@
+const invitationEntry = window.location.pathname.replace(/\/+$/, "").toLowerCase() === "/mindcolors/invitation" &&
+    window.location.hash.startsWith("#invitation=") &&
+    window.location.hash.length > "#invitation=".length;
+
 window.ebadanieDailyWelcome = {
     shouldShow: function (isDevelopment) {
+        if (invitationEntry) {
+            return false;
+        }
+
         const key = "ebadanie.daily-welcome.last-shown";
 
         if (isDevelopment) {

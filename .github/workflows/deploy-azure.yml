@@ -40,6 +40,9 @@ jobs:
         env:
           EBADANIE_TEST_SQLSERVER: "Server=localhost,1433;User ID=sa;Password=Ebadanie_Test_Only_42!;Encrypt=False;TrustServerCertificate=True"
 
+      - name: Run browser script tests
+        run: node --test ./tests/ebadanie.Tests/*.test.cjs
+
       - name: Read app version
         id: app-version
         run: echo "value=$(dotnet msbuild ./ebadanie.csproj -getProperty:Version)" >> "$GITHUB_OUTPUT"
