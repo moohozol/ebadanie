@@ -82,6 +82,41 @@ public sealed class ReportStorageTests
     }
 
     [Fact]
+    public async Task PlanningMigrationRoundTripPreservesExistingReports()
+    {
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var factory = CreateFactory(database);
+        const string previous = "20261201180000_MoveReportsToMindColorsSchema";
+        const string planning = "20261204070000_CreatePlannedSurveys";
+        await using (var db = factory.CreateDbContext())
+            await db.GetService<IMigrator>().MigrateAsync(previous);
+
+        var reportId = Guid.NewGuid();
+        byte[] payload = [4, 5, 6];
+        await database.ExecuteAsync(
+            "INSERT INTO MindColors.Reports (Id, AccessHash, ExpiresTicks, Payload) VALUES (@id, @hash, @expiry, @payload);",
+            new SqlParameter("@id", reportId), new SqlParameter("@hash", new string('B', 64)),
+            new SqlParameter("@expiry", 42L), new SqlParameter("@payload", payload));
+        await using (var db = factory.CreateDbContext())
+            await db.GetService<IMigrator>().MigrateAsync(planning);
+        Assert.True(await database.TableExistsAsync("MindColors", "PlannedSurveys"));
+        await using (var db = factory.CreateDbContext())
+            Assert.Equal(payload, (await db.Reports.SingleAsync(x => x.Id == reportId)).Payload);
+
+        await using (var db = factory.CreateDbContext())
+            await db.GetService<IMigrator>().MigrateAsync(previous);
+        Assert.False(await database.TableExistsAsync("MindColors", "PlannedSurveys"));
+        await using (var db = factory.CreateDbContext())
+            Assert.Equal(payload, (await db.Reports.SingleAsync(x => x.Id == reportId)).Payload);
+
+        await using (var db = factory.CreateDbContext())
+            await db.GetService<IMigrator>().MigrateAsync(planning);
+        Assert.True(await database.TableExistsAsync("MindColors", "PlannedSurveys"));
+        await using (var db = factory.CreateDbContext())
+            Assert.Equal(payload, (await db.Reports.SingleAsync(x => x.Id == reportId)).Payload);
+    }
+
+    [Fact]
     public async Task LegacyDefaultSchemaReportsTableBlocksInitialMigrationUntilRemoved()
     {
         await using var database = await SqlServerTestDatabase.CreateAsync();

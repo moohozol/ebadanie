@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.39 - 2026-12-04
+
+- Dodano izolowany profil LocalDB dla planowania badań i instrukcję jawnej migracji oraz weryfikacji bazy.
+- Sprawdzono odwrócenie migracji planowania na osobnej bazie testowej z zachowaniem istniejącego raportu.
+
 ## 1.0.38 - 2026-12-04
 
 - Dodano planowanie badań MindColors dla zalogowanych pracowników: zaproszenia e-mail, bezpieczne linki, statusy i podgląd ukończonych raportów.

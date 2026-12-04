@@ -17,6 +17,19 @@
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
     },
+    "ebadanie.PlanningLocal": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "launchUrl": "mindcolors/planning",
+      "applicationUrl": "https://localhost:5001;http://localhost:5000",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ConnectionStrings__Ebadanie": "Server=(localdb)\\MSSQLLocalDB;Database=EbadaniePlanningLocal;Integrated Security=true;TrustServerCertificate=true",
+        "Database__AutoMigrate": "false",
+        "Database__ResetOnStartup": "false"
+      }
+    },
     "IIS Express": {
       "commandName": "IISExpress",
       "launchBrowser": true,
