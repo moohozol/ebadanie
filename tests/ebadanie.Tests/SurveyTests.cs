@@ -268,6 +268,39 @@ public sealed class SurveyTests
         Assert.Throws<NotSupportedException>(() => ((IList<string>)stored).Add("unexpected"));
     }
 
+    [Theory]
+    [InlineData(0, 3, new[] { 1, 2, 3, 0 })]
+    [InlineData(3, 0, new[] { 3, 0, 1, 2 })]
+    [InlineData(1, 3, new[] { 0, 2, 3, 1 })]
+    [InlineData(2, 0, new[] { 2, 0, 1, 3 })]
+    public void ReorderingToEitherEdgePreservesSavedRankingAndPoints(int source, int target, int[] expected)
+    {
+        var definition = Load("pl");
+        var session = new SurveySession(definition);
+        var firstRow = definition.Rows[0];
+        var original = firstRow.Traits.Select(trait => trait.Id).ToArray();
+        var ranking = original.ToList();
+
+        Survey.MoveToIndex(ranking, source, target);
+        Assert.Equal(expected.Select(index => original[index]), ranking);
+
+        foreach (var row in definition.Rows)
+        {
+            session.SetRanking(row.Id, row == firstRow ? ranking : row.Traits.Select(trait => trait.Id).ToArray());
+            session.ConfirmRow(row.Id);
+        }
+
+        Assert.Equal(ranking, session.GetAnswer(firstRow.Id).RankedTraitIds);
+        var result = session.CalculateResult();
+        foreach (var trait in firstRow.Traits)
+        {
+            var otherRowsPoints = definition.Rows.Skip(1).Sum(row =>
+                SurveyAnswerRules.GetPointsForRank(row.Traits.ToList().FindIndex(item => item.Color == trait.Color)));
+            Assert.Equal(otherRowsPoints + SurveyAnswerRules.GetPointsForRank(ranking.IndexOf(trait.Id)),
+                result.Scores.Single(score => score.Color == trait.Color).Points);
+        }
+    }
+
     [Fact]
     public void ScoringRejectsMalformedAnswersThatBypassTheSession()
     {

@@ -10,6 +10,7 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 - Logowanie Serilog do konsoli oraz ujednolicony format błędów API `Result<T>`.
 - Eksport arkuszy Excel przez Open XML SDK oraz raportów MindColors do PDF w języku ankiety. Raport PDF zawiera wyniki, wykres, rekomendacje oraz publiczne wezwanie do działania z linkiem i kodem QR do kwestionariusza; używa A4 pionowo z marginesami 2 cm.
 - Anonimowy kwestionariusz kolorów osobowości: raport pozostaje w sesji, chyba że użytkownik zdecyduje się go zapisać. Zapisany raport można otworzyć kodem dostępu lub kodem QR przez rok.
+- Cechy można układać przez przeciąganie na wybraną pozycję lub przyciskami strzałek; po przesunięciu fokus pozostaje przy tej samej cesze. Kolejność wyznacza punkty od 4 do 1.
 - Wejście przez link zaproszenia pomija startowe okno kalendarza bez zużywania jego dziennego limitu (w Development: limitu sesji); przy zwykłym wejściu okno działa jak dotychczas. Przycisk opisu metody w kwestionariuszu jest tymczasowo ukryty, a strona opisu pozostaje dostępna w nawigacji.
 - Wersja aplikacji widoczna w stopce menu bocznego jest pobierana z wersji zestawu ustawionej we właściwości `Version` pliku projektu.
 - Paleta MindColors jest dostępna w szablonie jako zmienne CSS `--app-palette-red`, `--app-palette-blue`, `--app-palette-yellow` i `--app-palette-green`, zgodne z kolorami słupków PDF. Są to kolory dekoracyjne, niezależne od kolorów stanów; tekst i elementy interaktywne wymagają dobrania kontrastujących kolorów.

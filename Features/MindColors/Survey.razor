@@ -89,13 +89,14 @@
                             @{
                                 var currentIndex = entry.Traits.IndexOf(trait);
                             }
-                            <div class="survey-trait" role="listitem">
+                            <div @key="trait.Id" class="survey-trait" role="listitem">
                                 <span class="survey-trait-icon" aria-hidden="true">
                                     <RadzenIcon Icon="format_list_bulleted" />
                                 </span>
                                 <span class="survey-trait-text">@trait.Text</span>
                                 <div class="survey-move-controls">
                                     <button type="button"
+                                            @ref="trait.UpButton"
                                             class="survey-move-button"
                                             aria-label="@L["SurveyMoveUp", trait.Text]"
                                             disabled="@(currentIndex == 0)"
@@ -103,6 +104,7 @@
                                         <RadzenIcon Icon="keyboard_arrow_up" aria-hidden="true" />
                                     </button>
                                     <button type="button"
+                                            @ref="trait.DownButton"
                                             class="survey-move-button"
                                             aria-label="@L["SurveyMoveDown", trait.Text]"
                                             disabled="@(currentIndex == entry.Traits.Count - 1)"
@@ -172,6 +174,8 @@
     private bool _shortcutsAvailable;
     private bool _completing;
     private string? _completionMessage;
+    private SurveyTraitView? _focusTrait;
+    private bool _focusUp;
     [CascadingParameter] private Task<AuthenticationState> AuthenticationStateTask { get; set; } = null!;
     private bool IsReportAvailable => FlowState.Result is not null;
 
@@ -196,6 +200,15 @@
 
     private static bool SelectTraitForZone(SurveyTraitView trait, RadzenDropZone<SurveyTraitView> zone) => true;
 
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusTrait is { } trait)
+        {
+            _focusTrait = null;
+            await (_focusUp ? trait.UpButton : trait.DownButton).FocusAsync();
+        }
+    }
+
     private void MoveTrait(SurveyRowState entry, int traitIndex, int offset)
     {
         var targetIndex = traitIndex + offset;
@@ -207,6 +220,8 @@
         (entry.Traits[traitIndex], entry.Traits[targetIndex]) =
             (entry.Traits[targetIndex], entry.Traits[traitIndex]);
 
+        _focusTrait = entry.Traits[targetIndex];
+        _focusUp = targetIndex == entry.Traits.Count - 1 || (targetIndex > 0 && offset < 0);
         FlowState.ForgetSavedReport();
         _session.SetRanking(entry.Definition.Id, entry.Traits.Select(trait => trait.Id).ToArray());
         entry.IsConfirmed = _session.GetAnswer(entry.Definition.Id).IsConfirmed;
@@ -227,13 +242,19 @@
             return;
         }
 
-        entry.Traits.RemoveAt(sourceIndex);
-        entry.Traits.Insert(entry.Traits.IndexOf(args.ToItem), args.Item);
+        MoveToIndex(entry.Traits, sourceIndex, targetIndex);
 
         FlowState.ForgetSavedReport();
         _session.SetRanking(entry.Definition.Id, entry.Traits.Select(trait => trait.Id).ToArray());
         entry.IsConfirmed = _session.GetAnswer(entry.Definition.Id).IsConfirmed;
         UpdateResult();
+    }
+
+    internal static void MoveToIndex<T>(List<T> items, int sourceIndex, int targetIndex)
+    {
+        var item = items[sourceIndex];
+        items.RemoveAt(sourceIndex);
+        items.Insert(targetIndex, item);
     }
 
     private void ConfirmRow(SurveyRowState entry)
@@ -356,5 +377,9 @@
         public bool IsConfirmed { get; set; }
     }
 
-    private sealed record SurveyTraitView(string Id, SurveyColor Color, string Text);
+    private sealed record SurveyTraitView(string Id, SurveyColor Color, string Text)
+    {
+        public ElementReference UpButton { get; set; }
+        public ElementReference DownButton { get; set; }
+    }
 }
