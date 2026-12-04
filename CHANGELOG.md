@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.45 - 2026-12-04
+
+- Pominięto startowe okno kalendarza przy wejściu przez link zaproszenia bez zmiany limitu dziennego lub sesyjnego.
+- Tymczasowo ukryto przycisk opisu metody w kwestionariuszu, zachowując stronę opisu w nawigacji.
+
 ## 1.0.44 - 2026-12-04
 
 - Poprawiono adresy zaproszeń e-mail na kanoniczną domenę ebadanie.com, zachowując lokalne adresy podczas developmentu.

@@ -155,10 +155,10 @@ public sealed class SurveyIntroductionPageTests
     }
 
     [Theory]
-    [InlineData("pl", "Poznaj opisy kolorów")]
-    [InlineData("en", "Explore the color descriptions")]
-    [InlineData("uk", "Ознайомитися з описами кольорів")]
-    public async Task SurveyHeroLinksToLocalizedIntroduction(string language, string linkText)
+    [InlineData("pl")]
+    [InlineData("en")]
+    [InlineData("uk")]
+    public async Task SurveyHeroDoesNotShowIntroductionLink(string language)
     {
         var previousCulture = CultureInfo.CurrentUICulture;
         try
@@ -183,8 +183,10 @@ public sealed class SurveyIntroductionPageTests
 
             Assert.Contains("class=\"app-page survey-page\"", html);
             Assert.Contains("class=\"app-page-hero survey-hero\"", html);
-            Assert.Contains("class=\"app-link-button survey-introduction-link\" href=\"mindcolors/introduction\"", html);
-            Assert.Contains(linkText, html);
+            Assert.DoesNotContain("survey-introduction-link", html);
+            Assert.DoesNotContain("href=\"mindcolors/introduction\"", html);
+            Assert.Contains("survey-progress", html);
+            Assert.Contains("survey-report-actions", html);
         }
         finally
         {

@@ -10,6 +10,7 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 - Logowanie Serilog do konsoli oraz ujednolicony format błędów API `Result<T>`.
 - Eksport arkuszy Excel przez Open XML SDK oraz raportów MindColors do PDF w języku ankiety. Raport PDF zawiera wyniki, wykres, rekomendacje oraz publiczne wezwanie do działania z linkiem i kodem QR do kwestionariusza; używa A4 pionowo z marginesami 2 cm.
 - Anonimowy kwestionariusz kolorów osobowości: raport pozostaje w sesji, chyba że użytkownik zdecyduje się go zapisać. Zapisany raport można otworzyć kodem dostępu lub kodem QR przez rok.
+- Wejście przez link zaproszenia pomija startowe okno kalendarza bez zużywania jego dziennego limitu (w Development: limitu sesji); przy zwykłym wejściu okno działa jak dotychczas. Przycisk opisu metody w kwestionariuszu jest tymczasowo ukryty, a strona opisu pozostaje dostępna w nawigacji.
 - Wersja aplikacji widoczna w stopce menu bocznego jest pobierana z wersji zestawu ustawionej we właściwości `Version` pliku projektu.
 - Paleta MindColors jest dostępna w szablonie jako zmienne CSS `--app-palette-red`, `--app-palette-blue`, `--app-palette-yellow` i `--app-palette-green`, zgodne z kolorami słupków PDF. Są to kolory dekoracyjne, niezależne od kolorów stanów; tekst i elementy interaktywne wymagają dobrania kontrastujących kolorów.
 
@@ -62,7 +63,7 @@ dotnet build
 dotnet run --project .\ebadanie.csproj
 ```
 
-Testy: `dotnet test .\tests\ebadanie.Tests\ebadanie.Tests.csproj` oraz, dla obsługi schowka, `node --test .\tests\ebadanie.Tests\report-access.test.cjs` (wymaga Node.js).
+Testy: `dotnet test .\tests\ebadanie.Tests\ebadanie.Tests.csproj` oraz `node --test .\tests\ebadanie.Tests\*.test.cjs` (wymaga Node.js; testy schowka i okna powitalnego).
 
 W środowisku Development oraz dla zalogowanych użytkowników w pozostałych środowiskach dostępne są skróty do potwierdzenia wszystkich zestawów i wygenerowania losowych odpowiedzi. Dla publicznej ankiety generator otwiera raport bez automatycznego zapisu; ankieta z zaproszenia zapisuje raport po ukończeniu. Skróty nie wymagają roli aplikacji.
 
