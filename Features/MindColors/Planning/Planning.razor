@@ -2,6 +2,7 @@
 @attribute [Authorize]
 @implements IDisposable
 @using System.Data.Common
+@using System.Globalization
 @using System.Net.Sockets
 @using System.Security.Cryptography
 @using Azure
@@ -48,6 +49,7 @@
         <p role="@(_error ? "alert" : "status")">@_message</p>
     }
     <section aria-label="Zaproszenia">
+        <p>Wyszukiwanie obejmuje daty UTC utworzenia, ukończenia i ważności kodu oraz ID dostępnego raportu. Data wysłania nie jest zapisywana.</p>
         <div class="planning-filters">
             <label id="planning-status-label">Status</label>
             <RadzenDropDown TValue="string" @bind-Value="_status" Data="@StatusOptions"
@@ -56,7 +58,7 @@
             <label for="planning-search">Szukaj</label>
             <RadzenTextBox id="planning-search" class="planning-search" @bind-Value="_search"
                            Immediate="true" Change="@OnSearchChanged" MaxLength="2048" autocomplete="off"
-                           Placeholder="Administrator, projekt, e-mail, status, kod lub link" />
+                           Placeholder="Szukaj w rekordach, po dacie lub ID raportu" />
         </div>
         <RadzenDataGrid @ref="_grid" TItem="PlannedSurvey" Data="@_filteredRows" AllowFiltering="true" AllowSorting="true" AllowPaging="true" PageSize="10">
             <Columns>
@@ -113,6 +115,29 @@
     private static string StatusText(PlannedSurvey row) =>
         row.CompletedTicks is null ? "Oczekujące" : "Ukończone";
 
+    private static bool MatchesDate(long? ticks, string term)
+    {
+        if (ticks is not long value || value < DateTime.MinValue.Ticks || value > DateTime.MaxValue.Ticks)
+            return false;
+
+        var date = new DateTime(value, DateTimeKind.Utc);
+        string[] formats = ["dd.MM.yyyy", "d.M.yyyy", "yyyy-MM-dd", "dd'/'MM'/'yyyy", "d'/'M'/'yyyy",
+            "yyyy'/'MM'/'dd", "d MMMM yyyy"];
+        var culture = CultureInfo.GetCultureInfo("pl-PL");
+        if (formats.Any(format => date.ToString(format + " HH:mm:ss", culture)
+                .Contains(term, StringComparison.OrdinalIgnoreCase)) ||
+            date.ToString("O", CultureInfo.InvariantCulture).Contains(term, StringComparison.OrdinalIgnoreCase))
+            return true;
+
+        if (!term.All(c => char.IsAsciiDigit(c) || c is '.' or '/' or '-' or ':' or ' ') ||
+            !term.Any(char.IsAsciiDigit))
+            return false;
+        var digits = new string(term.Where(char.IsAsciiDigit).ToArray());
+        string[] numericFormats = ["ddMMyyyyHHmmss", "dMyyyyHHmmss", "yyyyMMddHHmmss",
+            "yyyyMdHHmmss", "MMddyyyyHHmmss", "MdyyyyHHmmss"];
+        return numericFormats.Any(format => date.ToString(format, CultureInfo.InvariantCulture).Contains(digits, StringComparison.Ordinal));
+    }
+
     private void ApplyStatusFilter()
     {
         var term = _search.Trim();
@@ -134,7 +159,11 @@
             row.Project.Contains(term, StringComparison.OrdinalIgnoreCase) ||
             row.Email.Contains(term, StringComparison.OrdinalIgnoreCase) ||
             StatusText(row).Contains(term, StringComparison.OrdinalIgnoreCase) ||
-            Code(row).Contains(term, StringComparison.OrdinalIgnoreCase)).ToList();
+            Code(row).Contains(term, StringComparison.OrdinalIgnoreCase) ||
+            MatchesDate(row.CreatedTicks, term) ||
+            MatchesDate(row.CompletedTicks, term) ||
+            MatchesDate(row.TokenExpiresTicks, term) ||
+            (IsReportAvailable(row) && row.ReportId!.Value.ToString().Contains(term, StringComparison.OrdinalIgnoreCase))).ToList();
         _filteredRows.Clear();
         _filteredRows.AddRange(matches);
     }

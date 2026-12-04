@@ -224,7 +224,7 @@ public sealed class PlanningTests
         Assert.Contains("images/planning-hero.png", html);
         Assert.Contains("aria-labelledby=\"planning-status-label\"", html);
         Assert.Contains("id=\"planning-search\"", html);
-        Assert.Contains("Administrator, projekt, e-mail, status, kod lub link", html);
+        Assert.Contains("Szukaj w rekordach, po dacie lub ID raportu", html);
         Assert.Contains("class=\"app-link-button\"", html);
         Assert.Matches("<button[^>]*disabled[^>]*>\\s*Podejrzyj raport", html);
     }
@@ -314,13 +314,16 @@ public sealed class PlanningTests
         var firstAdmin = fixture.User("Alicja Nowak");
         var secondAdmin = fixture.User("Tomasz Kowalski");
         await fixture.Service.CreateAsync(firstAdmin, "Projekt Alfa", "alfa@example.test");
+        fixture.Clock.Now = fixture.Clock.Now.AddDays(1);
         await fixture.Service.CreateAsync(secondAdmin, "Projekt Beta", "beta@example.test");
         var entries = await fixture.Service.ListAsync(firstAdmin);
         var firstId = entries.Single(row => row.Project == "Projekt Alfa").Id;
         var secondId = entries.Single(row => row.Project == "Projekt Beta").Id;
         var activeCode = (await fixture.Service.GetInvitationAsync(firstAdmin, firstId))!.Value.Token;
         var completedCode = (await fixture.Service.GetInvitationAsync(secondAdmin, secondId))!.Value.Token;
+        fixture.Clock.Now = fixture.Clock.Now.AddDays(1);
         Assert.True(await fixture.Service.CompleteAsync(completedCode, Snapshot()));
+        var reportId = (await fixture.Service.ListAsync(firstAdmin)).Single(row => row.Id == secondId).ReportId!.Value;
 
         await using var services = new ServiceCollection()
             .AddLogging().AddLocalization().AddRadzenComponents()
@@ -339,13 +342,15 @@ public sealed class PlanningTests
             var root = await renderer.RenderPage();
             var grid = renderer.Grid(root);
             foreach (var term in new[] { "alicja", "ALFA", "alfa@example.test", "oczekujące", activeCode[..10],
-                         $"https://example.test/mindcolors/invitation#invitation={activeCode}" })
+                         $"https://example.test/mindcolors/invitation#invitation={activeCode}",
+                         "04.12.2026", "2026-12-04", "2026.12.04", "12/4/2026", "4 grudnia 2026", "2026-12-12" })
             {
                 await renderer.Search(root, term);
                 Assert.Equal("Projekt Alfa", Assert.Single(grid.View).Project);
             }
 
-            foreach (var term in new[] { "kowalski", "beta@example.test", "ukończone", "wykorzystany" })
+            foreach (var term in new[] { "kowalski", "beta@example.test", "ukończone", "wykorzystany",
+                         "05/12/2026", "2026-12-06", "6.12.2026 00:00", reportId.ToString().ToUpperInvariant() })
             {
                 await renderer.Search(root, term);
                 Assert.Equal("Projekt Beta", Assert.Single(grid.View).Project);
@@ -366,6 +371,43 @@ public sealed class PlanningTests
             Assert.Equal("Projekt Beta", Assert.Single(grid.View).Project);
             await renderer.Search(root, "  ");
             Assert.Equal(2, grid.View.Count());
+        });
+    }
+
+    [Fact]
+    public async Task LiveSearchMatchesUnsentAndExpiredCodeStates()
+    {
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var fixture = await Fixture.CreateAsync(database);
+        var admin = fixture.User("Admin");
+        await fixture.Service.CreateAsync(admin, "Niewysłane", "unsent@example.test");
+        await fixture.Service.CreateAsync(admin, "Wygasłe", "expired@example.test");
+        var expiredId = (await fixture.Service.ListAsync(admin)).Single(row => row.Project == "Wygasłe").Id;
+        var expiredCode = (await fixture.Service.GetInvitationAsync(admin, expiredId))!.Value.Token;
+        fixture.Clock.Now = fixture.Clock.Now.AddDays(8);
+
+        await using var services = new ServiceCollection()
+            .AddLogging().AddLocalization().AddRadzenComponents()
+            .AddSingleton(fixture.Service)
+            .AddSingleton<IInvitationMailSender, FakeMailSender>()
+            .AddSingleton<AuthenticationStateProvider>(new FixedAuth(admin))
+            .AddSingleton<NavigationManager, TestNavigation>()
+            .AddSingleton<IConfiguration>(new ConfigurationBuilder().Build())
+            .AddSingleton<TimeProvider>(fixture.Clock)
+            .AddSingleton<IWebHostEnvironment, TestEnvironment>()
+            .AddSingleton<IJSRuntime, InteractiveTestJsRuntime>()
+            .BuildServiceProvider();
+        await using var renderer = new PlanningEventRenderer(services, services.GetRequiredService<ILoggerFactory>());
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var root = await renderer.RenderPage();
+            var grid = renderer.Grid(root);
+            await renderer.Search(root, "nie wysłano");
+            Assert.Equal("Niewysłane", Assert.Single(grid.View).Project);
+            await renderer.Search(root, "wygasł");
+            Assert.Equal("Wygasłe", Assert.Single(grid.View).Project);
+            await renderer.Search(root, expiredCode);
+            Assert.Empty(grid.View);
         });
     }
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.42 - 2026-12-04
+
+- Rozszerzono wyszukiwanie planowania o daty UTC utworzenia, ukończenia i ważności kodu oraz identyfikator dostępnego raportu.
+
 ## 1.0.41 - 2026-12-04
 
 - Dodano wyszukiwanie na żywo w tabeli planowania badań oraz zwiększono odstęp pod filtrami.
