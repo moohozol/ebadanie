@@ -14,6 +14,7 @@ using Microsoft.AspNetCore.Components.RenderTree;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Hosting;
+using SqlConnectionStringBuilder = Microsoft.Data.SqlClient.SqlConnectionStringBuilder;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
@@ -495,7 +496,9 @@ public sealed class PlanningTests
         var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
             (await renderer.RenderComponentAsync<PlanningPage>()).ToHtmlString()));
         Assert.Contains("Nie udało się wykonać operacji.", html);
-        if (development)
+        var localDb = new SqlConnectionStringBuilder(database.ConnectionString).DataSource
+            .StartsWith(@"(localdb)\", StringComparison.OrdinalIgnoreCase);
+        if (development && localDb)
             Assert.Contains("W lokalnej bazie brakuje tabeli planowania.", html);
         else
             Assert.DoesNotContain("W lokalnej bazie brakuje tabeli planowania.", html);
