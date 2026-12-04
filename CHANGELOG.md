@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.37 - 2026-12-04
+
+- Dodano angielskie i ukraińskie tłumaczenia modalu odblokowanych kartek kalendarza adwentowego.
+
 ## 1.0.36 - 2026-12-04
 
 - Dodano dostępny modal powiększający odblokowane kartki kalendarza, z datą, perspektywą, treścią, choinką i przyciskiem zamknięcia oraz obsługą klawiatury.

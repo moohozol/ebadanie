@@ -169,6 +169,26 @@ public sealed class AdventCalendarTests
         }
     }
 
+    [Theory]
+    [InlineData("pl", "Otwórz kartkę: dzień {0}, {1}", "Kartka z kalendarza — {0}", "Kartka {0}", "Zamknij")]
+    [InlineData("en", "Open calendar card: day {0}, {1}", "Advent calendar card — {0}", "Card {0}", "Close")]
+    [InlineData("uk", "Відкрити картку: день {0}, {1}", "Картка адвент-календаря — {0}", "Картка {0}", "Закрити")]
+    public void ProvidesCalendarDialogTextInEverySupportedLanguage(
+        string language,
+        string expectedOpenLabel,
+        string expectedTitle,
+        string expectedCardNumber,
+        string expectedClose)
+    {
+        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var culture = CultureInfo.GetCultureInfo(language);
+
+        Assert.Equal(expectedOpenLabel, resources.GetString("AdventCardOpenLabel", culture));
+        Assert.Equal(expectedTitle, resources.GetString("AdventCardDialogTitle", culture));
+        Assert.Equal(expectedCardNumber, resources.GetString("AdventCardNumber", culture));
+        Assert.Equal(expectedClose, resources.GetString("AdventCardClose", culture));
+    }
+
     [Fact]
     public void EveryPolishMessageNamesItsMatchingPerspectiveColor()
     {

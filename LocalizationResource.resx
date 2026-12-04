@@ -180,10 +180,10 @@
 <data name="AdventOpenCalendar" xml:space="preserve"><value>Open the calendar</value></data>
 <data name="AdventDayLabel" xml:space="preserve"><value>Day {0}, {1}</value></data>
 <data name="AdventOpensOn" xml:space="preserve"><value>Opens on {0}</value></data>
-<data name="AdventCardOpenLabel" xml:space="preserve"><value>Otwórz kartkę: dzień {0}, {1}</value></data>
-<data name="AdventCardDialogTitle" xml:space="preserve"><value>Kartka z kalendarza — {0}</value></data>
-<data name="AdventCardNumber" xml:space="preserve"><value>Kartka {0}</value></data>
-<data name="AdventCardClose" xml:space="preserve"><value>Zamknij</value></data>
+<data name="AdventCardOpenLabel" xml:space="preserve"><value>Open calendar card: day {0}, {1}</value></data>
+<data name="AdventCardDialogTitle" xml:space="preserve"><value>Advent calendar card — {0}</value></data>
+<data name="AdventCardNumber" xml:space="preserve"><value>Card {0}</value></data>
+<data name="AdventCardClose" xml:space="preserve"><value>Close</value></data>
 <data name="AdventTemporaryNote" xml:space="preserve"><value>These are temporary suggestions that can be replaced later. The windows control what appears on this page; they do not make the text confidential, and it may be public in the repository.</value></data>
 <data name="AdventPerspectiveRed" xml:space="preserve"><value>Red · action</value></data>
 <data name="AdventPerspectiveBlue" xml:space="preserve"><value>Blue · details</value></data>
