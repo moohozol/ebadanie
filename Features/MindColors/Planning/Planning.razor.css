@@ -1,7 +1,20 @@
 .planning-hero img {
+    display: block;
     width: min(100%, 34rem);
     height: auto;
     margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .planning-hero img {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .planning-hero-content {
+        grid-column: 2;
+        grid-row: 1;
+    }
 }
 
 .planning-form, .planning-actions {
@@ -9,6 +22,18 @@
     flex-wrap: wrap;
     align-items: center;
     gap: .75rem;
+}
+
+.planning-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+}
+
+.planning-filters ::deep .planning-search {
+    width: min(100%, 28rem);
 }
 
 .planning-form .app-link-button {

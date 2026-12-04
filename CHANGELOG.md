@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.41 - 2026-12-04
+
+- Dodano wyszukiwanie na żywo w tabeli planowania badań oraz zwiększono odstęp pod filtrami.
+- Zmieniono ilustrację planowania i umieszczono ją po lewej stronie hero na szerszych ekranach.
+
 ## 1.0.40 - 2026-12-04
 
 - Ujednolicono wygląd nagłówka i przycisku na stronie planowania oraz dodano ilustrację planowania badań.

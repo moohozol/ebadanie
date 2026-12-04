@@ -223,6 +223,8 @@ public sealed class PlanningTests
         Assert.Contains("Oczekujące", html);
         Assert.Contains("images/planning-hero.png", html);
         Assert.Contains("aria-labelledby=\"planning-status-label\"", html);
+        Assert.Contains("id=\"planning-search\"", html);
+        Assert.Contains("Administrator, projekt, e-mail, status, kod lub link", html);
         Assert.Contains("class=\"app-link-button\"", html);
         Assert.Matches("<button[^>]*disabled[^>]*>\\s*Podejrzyj raport", html);
     }
@@ -293,6 +295,77 @@ public sealed class PlanningTests
                 grid.View.Select(row => row.Project));
             await renderer.SelectStatus(root, "all");
             Assert.Equal(11, grid.View.Count());
+            await grid.GoToPage(1);
+            Assert.Equal(1, grid.CurrentPage);
+            await renderer.Search(root, "Projekt 01");
+            Assert.Equal(0, grid.CurrentPage);
+            Assert.Equal(2, grid.View.Count());
+            await renderer.Search(root, "");
+            Assert.Equal(11, grid.View.Count());
+            Assert.Equal("Projekt 09", grid.View.First().Project);
+        });
+    }
+
+    [Fact]
+    public async Task LiveSearchMatchesVisibleFieldsCodesAndInvitationLinks()
+    {
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var fixture = await Fixture.CreateAsync(database);
+        var firstAdmin = fixture.User("Alicja Nowak");
+        var secondAdmin = fixture.User("Tomasz Kowalski");
+        await fixture.Service.CreateAsync(firstAdmin, "Projekt Alfa", "alfa@example.test");
+        await fixture.Service.CreateAsync(secondAdmin, "Projekt Beta", "beta@example.test");
+        var entries = await fixture.Service.ListAsync(firstAdmin);
+        var firstId = entries.Single(row => row.Project == "Projekt Alfa").Id;
+        var secondId = entries.Single(row => row.Project == "Projekt Beta").Id;
+        var activeCode = (await fixture.Service.GetInvitationAsync(firstAdmin, firstId))!.Value.Token;
+        var completedCode = (await fixture.Service.GetInvitationAsync(secondAdmin, secondId))!.Value.Token;
+        Assert.True(await fixture.Service.CompleteAsync(completedCode, Snapshot()));
+
+        await using var services = new ServiceCollection()
+            .AddLogging().AddLocalization().AddRadzenComponents()
+            .AddSingleton(fixture.Service)
+            .AddSingleton<IInvitationMailSender, FakeMailSender>()
+            .AddSingleton<AuthenticationStateProvider>(new FixedAuth(firstAdmin))
+            .AddSingleton<NavigationManager, TestNavigation>()
+            .AddSingleton<IConfiguration>(new ConfigurationBuilder().Build())
+            .AddSingleton<TimeProvider>(fixture.Clock)
+            .AddSingleton<IWebHostEnvironment, TestEnvironment>()
+            .AddSingleton<IJSRuntime, InteractiveTestJsRuntime>()
+            .BuildServiceProvider();
+        await using var renderer = new PlanningEventRenderer(services, services.GetRequiredService<ILoggerFactory>());
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var root = await renderer.RenderPage();
+            var grid = renderer.Grid(root);
+            foreach (var term in new[] { "alicja", "ALFA", "alfa@example.test", "oczekujące", activeCode[..10],
+                         $"https://example.test/mindcolors/invitation#invitation={activeCode}" })
+            {
+                await renderer.Search(root, term);
+                Assert.Equal("Projekt Alfa", Assert.Single(grid.View).Project);
+            }
+
+            foreach (var term in new[] { "kowalski", "beta@example.test", "ukończone", "wykorzystany" })
+            {
+                await renderer.Search(root, term);
+                Assert.Equal("Projekt Beta", Assert.Single(grid.View).Project);
+            }
+
+            await renderer.Search(root, completedCode);
+            Assert.Empty(grid.View);
+            await renderer.Search(root, "ukończone");
+            await renderer.SelectStatus(root, "pending");
+            Assert.Empty(grid.View);
+            await renderer.SelectStatus(root, "all");
+            Assert.Equal("Projekt Beta", Assert.Single(grid.View).Project);
+
+            var previous = renderer.Search(root, "alfa");
+            await Task.Delay(25);
+            var latest = renderer.Search(root, "beta");
+            await Task.WhenAll(previous, latest);
+            Assert.Equal("Projekt Beta", Assert.Single(grid.View).Project);
+            await renderer.Search(root, "  ");
+            Assert.Equal(2, grid.View.Count());
         });
     }
 
@@ -325,6 +398,20 @@ public sealed class PlanningTests
             var dropdown = StatusDropdown(root);
             await dropdown.ValueChanged.InvokeAsync(value);
             await dropdown.Change.InvokeAsync(value);
+        }
+
+        public async Task Search(int root, string value)
+        {
+            var input = GetCurrentRenderTreeFrames(root).Array
+                .First(frame => frame.FrameType == RenderTreeFrameType.Component &&
+                    frame.Component is RadzenTextBox textBox &&
+                    textBox.Attributes?.TryGetValue("id", out var id) == true &&
+                    Equals(id, "planning-search"));
+            var frames = GetCurrentRenderTreeFrames(input.ComponentId);
+            var handler = frames.Array.Take(frames.Count)
+                .Single(frame => frame.FrameType == RenderTreeFrameType.Attribute && frame.AttributeName == "oninput")
+                .AttributeEventHandlerId;
+            await DispatchEventAsync(handler, null, new ChangeEventArgs { Value = value });
         }
 
         protected override Task UpdateDisplayAsync(in RenderBatch renderBatch) => Task.CompletedTask;

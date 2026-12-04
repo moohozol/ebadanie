@@ -77,6 +77,26 @@ public sealed class PageLayoutConsistencyTests
     }
 
     [Fact]
+    public void PlanningHeroUsesHomeImageFirstDesktopLayoutAndMobileStack()
+    {
+        var root = FindRepositoryRoot();
+        var page = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "Planning", "Planning.razor"));
+        var styles = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "Planning", "Planning.razor.css"));
+        var shared = File.ReadAllText(Path.Combine(root, "wwwroot", "css", "site.css"));
+        var desktop = Regex.Match(styles, @"(?s)@media \(min-width: 768px\)\s*\{\s*\.planning-hero img\s*\{([^}]*)\}\s*\.planning-hero-content\s*\{([^}]*)\}");
+
+        Assert.Contains("class=\"planning-hero-content\"", page);
+        Assert.True(page.IndexOf("planning-hero-content", StringComparison.Ordinal) <
+                    page.IndexOf("images/planning-hero.png", StringComparison.Ordinal));
+        Assert.True(desktop.Success);
+        Assert.Contains("grid-column: 1", desktop.Groups[1].Value);
+        Assert.Contains("grid-column: 2", desktop.Groups[2].Value);
+        Assert.Contains("grid-row: 1", desktop.Groups[1].Value);
+        Assert.Contains("grid-row: 1", desktop.Groups[2].Value);
+        Assert.Matches(@"(?s)\.app-page-hero\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\);", shared);
+    }
+
+    [Fact]
     public void ReportReflectionUsesTheFullAvailableWidth()
     {
         var root = FindRepositoryRoot();
@@ -135,7 +155,7 @@ public sealed class PageLayoutConsistencyTests
         var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
 
         Assert.Contains("ebadanie.com v{ApplicationVersion.Current}", layout);
-        Assert.Equal("1.0.40", Ebadanie.ApplicationVersion.Current);
+        Assert.Equal("1.0.41", Ebadanie.ApplicationVersion.Current);
     }
 
     [Fact]

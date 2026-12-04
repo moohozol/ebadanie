@@ -1,5 +1,6 @@
 @page "/mindcolors/planning"
 @attribute [Authorize]
+@implements IDisposable
 @using System.Data.Common
 @using System.Net.Sockets
 @using System.Security.Cryptography
@@ -21,7 +22,7 @@
 <PageTitle>Planowanie badań</PageTitle>
 <main class="app-page planning-page">
     <header class="app-page-hero planning-hero">
-        <div>
+        <div class="planning-hero-content">
             <h1>Planowanie badań</h1>
             <p>Zaplanuj badania MindColors, wyślij zaproszenia i wróć do ukończonych raportów.</p>
             <p>Wszyscy zalogowani pracownicy firmy mają dostęp do tej listy i ukończonych raportów.</p>
@@ -47,10 +48,16 @@
         <p role="@(_error ? "alert" : "status")">@_message</p>
     }
     <section aria-label="Zaproszenia">
-        <label id="planning-status-label">Status</label>
-        <RadzenDropDown TValue="string" @bind-Value="_status" Data="@StatusOptions"
-                        TextProperty="Text" ValueProperty="Value" Change="@OnStatusChanged"
-                        aria-labelledby="planning-status-label" InputAttributes="@StatusInputAttributes" />
+        <div class="planning-filters">
+            <label id="planning-status-label">Status</label>
+            <RadzenDropDown TValue="string" @bind-Value="_status" Data="@StatusOptions"
+                            TextProperty="Text" ValueProperty="Value" Change="@OnStatusChanged"
+                            aria-labelledby="planning-status-label" InputAttributes="@StatusInputAttributes" />
+            <label for="planning-search">Szukaj</label>
+            <RadzenTextBox id="planning-search" class="planning-search" @bind-Value="_search"
+                           Immediate="true" Change="@OnSearchChanged" MaxLength="2048" autocomplete="off"
+                           Placeholder="Administrator, projekt, e-mail, status, kod lub link" />
+        </div>
         <RadzenDataGrid @ref="_grid" TItem="PlannedSurvey" Data="@_filteredRows" AllowFiltering="true" AllowSorting="true" AllowPaging="true" PageSize="10">
             <Columns>
                 <RadzenDataGridColumn TItem="PlannedSurvey" Property="AdministratorName" Title="Administrator" />
@@ -60,7 +67,7 @@
                     <Template Context="row"><code>@Code(row)</code></Template>
                 </RadzenDataGridColumn>
                 <RadzenDataGridColumn TItem="PlannedSurvey" Property="CompletedTicks" Title="Status" Filterable="false">
-                    <Template Context="row">@(row.CompletedTicks is null ? "Oczekujące" : "Ukończone")</Template>
+                    <Template Context="row">@StatusText(row)</Template>
                 </RadzenDataGridColumn>
                 <RadzenDataGridColumn TItem="PlannedSurvey" Title="Operacje" Sortable="false" Filterable="false">
                     <Template Context="row">
@@ -88,6 +95,9 @@
     private bool _error;
     private bool _busy;
     private string _status = "all";
+    private string _search = "";
+    private CancellationTokenSource? _searchDebounce;
+    private bool _disposed;
     private RadzenDataGrid<PlannedSurvey>? _grid;
     private System.Security.Claims.ClaimsPrincipal? _user;
     private static readonly StatusOption[] StatusOptions =
@@ -100,22 +110,76 @@
         new Dictionary<string, object> { ["aria-labelledby"] = "planning-status-label" };
     private sealed record StatusOption(string Text, string Value);
 
+    private static string StatusText(PlannedSurvey row) =>
+        row.CompletedTicks is null ? "Oczekujące" : "Ukończone";
+
     private void ApplyStatusFilter()
     {
+        var term = _search.Trim();
+        if (Uri.TryCreate(term, UriKind.Absolute, out var link) &&
+            link.Fragment.StartsWith("#invitation=", StringComparison.Ordinal))
+        {
+            var token = link.Fragment["#invitation=".Length..];
+            if (ReportAccessInput.IsCode(token)) term = token;
+        }
+
         var rows = _status switch
         {
             "pending" => _rows.Where(row => row.CompletedTicks is null),
             "completed" => _rows.Where(row => row.CompletedTicks is not null),
             _ => _rows.AsEnumerable()
         };
+        var matches = rows.Where(row => term.Length == 0 ||
+            row.AdministratorName.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+            row.Project.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+            row.Email.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+            StatusText(row).Contains(term, StringComparison.OrdinalIgnoreCase) ||
+            Code(row).Contains(term, StringComparison.OrdinalIgnoreCase)).ToList();
         _filteredRows.Clear();
-        _filteredRows.AddRange(rows);
+        _filteredRows.AddRange(matches);
     }
 
     private async Task OnStatusChanged(object? _)
     {
-        ApplyStatusFilter();
-        if (_grid is not null) await _grid.FirstPage(true);
+        await UpdateFilter();
+    }
+
+    private async Task OnSearchChanged(string _)
+    {
+        var cancellation = new CancellationTokenSource();
+        var previous = _searchDebounce;
+        _searchDebounce = cancellation;
+        previous?.Cancel();
+        try
+        {
+            await Task.Delay(250, cancellation.Token);
+            if (!_disposed && !cancellation.IsCancellationRequested) await UpdateFilter();
+        }
+        catch (OperationCanceledException) when (cancellation.IsCancellationRequested) { }
+        finally
+        {
+            if (_searchDebounce == cancellation) _searchDebounce = null;
+            cancellation.Dispose();
+        }
+    }
+
+    private async Task UpdateFilter()
+    {
+        try
+        {
+            ApplyStatusFilter();
+            if (_grid is not null) await _grid.FirstPage(true);
+        }
+        catch (Exception exception) when (exception is UnauthorizedAccessException or CryptographicException or InvalidOperationException)
+        {
+            ReportFailure(exception);
+        }
+    }
+
+    public void Dispose()
+    {
+        _disposed = true;
+        _searchDebounce?.Cancel();
     }
 
     private bool IsReportAvailable(PlannedSurvey row) =>
@@ -228,10 +292,15 @@
             MailKit.Security.AuthenticationException or MailKit.Security.SslHandshakeException or
             System.Security.Authentication.AuthenticationException or Azure.Identity.AuthenticationFailedException or NotSupportedException)
         {
-            Logger.LogError("MindColors planning operation failed ({ErrorType}).", exception.GetType().Name);
-            _error = true;
-            _message = "Nie udało się wykonać operacji. Sprawdź dane, ważność sesji lub spróbuj ponownie później.";
+            ReportFailure(exception);
         }
         finally { _busy = false; }
+    }
+
+    private void ReportFailure(Exception exception)
+    {
+        Logger.LogError("MindColors planning operation failed ({ErrorType}).", exception.GetType().Name);
+        _error = true;
+        _message = "Nie udało się wykonać operacji. Sprawdź dane, ważność sesji lub spróbuj ponownie później.";
     }
 }
