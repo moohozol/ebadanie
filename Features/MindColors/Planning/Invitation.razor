@@ -1,0 +1,89 @@
+@page "/mindcolors/invitation"
+@attribute [AllowAnonymous]
+@using System.Data.Common
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
+@inject PlanningService Planning
+@inject SurveyFlowState FlowState
+@inject NavigationManager Navigation
+@inject ILogger<Invitation> Logger
+
+<PageTitle>Zaproszenie do MindColors</PageTitle>
+<main class="app-page">
+    <header class="app-page-hero">
+        <div>
+            <h1>Zaproszenie do MindColors</h1>
+            @if (_checking)
+            {
+                <p role="status">Sprawdzanie zaproszenia...</p>
+            }
+            else if (_valid)
+            {
+                <p>Wypełnienie kwestionariusza spowoduje zapisanie Twoich odpowiedzi i raportu oraz powiązanie ich z zaproszeniem. Raport będzie dostępny wszystkim zalogowanym pracownikom firmy.</p>
+                <p>Dane zaproszenia i raport są usuwane automatycznie po roku; administrator może usunąć je wcześniej. Jeśli nie chcesz udostępnić raportu, nie rozpoczynaj badania.</p>
+                <button class="app-link-button" type="button" disabled="@_starting" @onclick="Start">Rozumiem i rozpoczynam</button>
+            }
+            else
+            {
+                <p role="alert">@_message</p>
+            }
+        </div>
+        <img src="images/personality-hero.png" alt="" aria-hidden="true" style="width:min(100%, 34rem); height:auto" />
+    </header>
+</main>
+
+@code {
+    #nullable enable
+    private string? _token;
+    private bool _checking = true;
+    private bool _starting;
+    private bool _valid;
+    private string _message = "Zaproszenie jest nieprawidłowe, wygasło lub zostało już wykorzystane.";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            _token = await JS.InvokeAsync<string?>("mindColorsReport.takeInvitation");
+            _valid = _token is not null && await Planning.IsValidInvitationAsync(_token);
+        }
+        catch (Exception exception) when (exception is JSException or DbException or DbUpdateException or InvalidOperationException)
+        {
+            Logger.LogError("Could not check a MindColors invitation ({ErrorType}).", exception.GetType().Name);
+            _message = "Nie udało się sprawdzić zaproszenia. Spróbuj ponownie później.";
+        }
+        finally
+        {
+            _checking = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task Start()
+    {
+        if (_starting || _token is null) return;
+        _starting = true;
+        try
+        {
+            if (!await Planning.IsValidInvitationAsync(_token))
+            {
+                _valid = false;
+                return;
+            }
+            FlowState.StartInvitation(_token);
+            Navigation.NavigateTo("/mindcolors");
+        }
+        catch (Exception exception) when (exception is DbException or DbUpdateException or InvalidOperationException)
+        {
+            Logger.LogError("Could not start a MindColors invitation ({ErrorType}).", exception.GetType().Name);
+            _valid = false;
+            _message = "Nie udało się sprawdzić zaproszenia. Spróbuj ponownie później.";
+        }
+        finally
+        {
+            _starting = false;
+        }
+    }
+}

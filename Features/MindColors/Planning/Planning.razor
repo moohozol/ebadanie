@@ -1,0 +1,213 @@
+@page "/mindcolors/planning"
+@attribute [Authorize]
+@using System.Data.Common
+@using System.Net.Sockets
+@using System.Security.Cryptography
+@using Azure
+@using MailKit
+@using MailKit.Net.Smtp
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.EntityFrameworkCore
+@inject PlanningService PlanningService
+@inject IInvitationMailSender MailSender
+@inject AuthenticationStateProvider Auth
+@inject NavigationManager Navigation
+@inject IConfiguration Configuration
+@inject IWebHostEnvironment Environment
+@inject TimeProvider TimeProvider
+@inject DialogService Dialog
+@inject ILogger<Planning> Logger
+
+<PageTitle>Planowanie badań</PageTitle>
+<main class="app-page planning-page">
+    <header class="app-page-hero planning-hero">
+        <div>
+            <h1>Planowanie badań</h1>
+            <p>Zaplanuj badania MindColors, wyślij zaproszenia i wróć do ukończonych raportów.</p>
+            <p>Wszyscy zalogowani pracownicy firmy mają dostęp do tej listy i ukończonych raportów.</p>
+        </div>
+        <img src="images/conversation-hero.png" alt="" aria-hidden="true" />
+    </header>
+    <section aria-labelledby="planning-form-title">
+        <h2 id="planning-form-title">@(_editing is null ? "Nowe zaproszenie" : "Edytuj zaproszenie")</h2>
+        <div class="planning-form">
+            <label for="planning-project">Projekt</label>
+            <RadzenTextBox id="planning-project" @bind-Value="_project" MaxLength="256" />
+            <label for="planning-email">E-mail respondenta</label>
+            <RadzenTextBox id="planning-email" @bind-Value="_email" MaxLength="254" />
+            <button type="button" class="app-link-button" disabled="@_busy" @onclick="Save">Zapisz</button>
+            @if (_editing is not null)
+            {
+                <button type="button" class="app-link-button" disabled="@_busy" @onclick="CancelEdit">Anuluj</button>
+            }
+        </div>
+    </section>
+    @if (_message is not null)
+    {
+        <p role="@(_error ? "alert" : "status")">@_message</p>
+    }
+    <section aria-label="Zaproszenia">
+        <label for="planning-status">Status</label>
+        <select id="planning-status" @bind="_status">
+            <option value="all">Wszystkie</option>
+            <option value="pending">Oczekujące</option>
+            <option value="completed">Ukończone</option>
+        </select>
+        <RadzenDataGrid TItem="PlannedSurvey" Data="@FilteredRows" AllowFiltering="true" AllowSorting="true" AllowPaging="true" PageSize="10">
+            <Columns>
+                <RadzenDataGridColumn TItem="PlannedSurvey" Property="AdministratorName" Title="Administrator" />
+                <RadzenDataGridColumn TItem="PlannedSurvey" Property="Project" Title="Projekt" />
+                <RadzenDataGridColumn TItem="PlannedSurvey" Property="Email" Title="E-mail respondenta" />
+                <RadzenDataGridColumn TItem="PlannedSurvey" Title="Kod ankiety" Sortable="false" Filterable="false">
+                    <Template Context="row"><code>@Code(row)</code></Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="PlannedSurvey" Property="CompletedTicks" Title="Status" Filterable="false">
+                    <Template Context="row">@(row.CompletedTicks is null ? "Oczekujące" : "Ukończone")</Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="PlannedSurvey" Title="Operacje" Sortable="false" Filterable="false">
+                    <Template Context="row">
+                        <div class="planning-actions">
+                            <button type="button" disabled="@(_busy || row.CompletedTicks is not null)" @onclick="() => Send(row)">Wyślij zaproszenie</button>
+                            <button type="button" disabled="@(_busy || !IsReportAvailable(row))" @onclick="() => OpenReport(row)">Podejrzyj raport</button>
+                            <button type="button" disabled="@(_busy || row.CompletedTicks is not null)" @onclick="() => Edit(row)">Edytuj</button>
+                            <button type="button" disabled="@_busy" @onclick="() => Delete(row)">Usuń</button>
+                        </div>
+                    </Template>
+                </RadzenDataGridColumn>
+            </Columns>
+        </RadzenDataGrid>
+    </section>
+</main>
+
+@code {
+    #nullable enable
+    private List<PlannedSurvey> _rows = [];
+    private Guid? _editing;
+    private string _project = "";
+    private string _email = "";
+    private string? _message;
+    private bool _error;
+    private bool _busy;
+    private string _status = "all";
+    private System.Security.Claims.ClaimsPrincipal? _user;
+    private IEnumerable<PlannedSurvey> FilteredRows => _status switch
+    {
+        "pending" => _rows.Where(row => row.CompletedTicks is null),
+        "completed" => _rows.Where(row => row.CompletedTicks is not null),
+        _ => _rows
+    };
+    private bool IsReportAvailable(PlannedSurvey row) =>
+        row.ReportId is not null && row.CompletedTicks is long completed &&
+        completed > TimeProvider.GetUtcNow().AddYears(-1).UtcTicks;
+
+    protected override async Task OnInitializedAsync() => await Execute(Refresh);
+
+    private async Task Refresh()
+    {
+#pragma warning disable BL0013
+        _user = (await Auth.GetAuthenticationStateAsync()).User;
+#pragma warning restore BL0013
+        _rows = await PlanningService.ListAsync(_user);
+    }
+
+    private string Code(PlannedSurvey row) =>
+        row.CompletedTicks is not null ? "Wykorzystany" :
+        _user is null ? "—" : PlanningService.GetCode(_user, row) ??
+        (row.TokenExpiresTicks is null ? "Nie wysłano" : "Wygasł");
+
+    private void Edit(PlannedSurvey row)
+    {
+        _editing = row.Id;
+        _project = row.Project;
+        _email = row.Email;
+    }
+
+    private void CancelEdit()
+    {
+        _editing = null;
+        _project = "";
+        _email = "";
+    }
+
+    private async Task Save() => await Execute(async () =>
+    {
+        var user = (await Auth.GetAuthenticationStateAsync()).User;
+        if (_editing is Guid id)
+        {
+            if (!await PlanningService.UpdateAsync(user, id, _project, _email))
+                throw new InvalidOperationException("The invitation is no longer editable.");
+            _message = "Zapisano zmiany. Poprzedni link zaproszenia nie jest już aktywny.";
+        }
+        else
+        {
+            await PlanningService.CreateAsync(user, _project, _email);
+            _message = "Dodano zaproszenie.";
+        }
+        CancelEdit();
+        await Refresh();
+    });
+
+    private async Task Send(PlannedSurvey row) => await Execute(async () =>
+    {
+        var user = (await Auth.GetAuthenticationStateAsync()).User;
+        var invitation = await PlanningService.GetInvitationAsync(user, row.Id)
+            ?? throw new InvalidOperationException("The invitation is no longer available.");
+        var baseUri = ReportAccessInput.GetPublicBaseUri(Configuration["ReportStorage:PublicBaseUrl"],
+            new Uri(Navigation.BaseUri), Environment);
+        var link = new Uri(new Uri(baseUri, "mindcolors/invitation"), "#invitation=" + invitation.Token);
+        await MailSender.SendAsync(invitation.Email, link, CancellationToken.None);
+        _message = "Zaproszenie zostało przyjęte do wysłania. Dostarczenie wiadomości zależy od poczty.";
+        await Refresh();
+    });
+
+    private async Task OpenReport(PlannedSurvey row) => await Execute(async () =>
+    {
+        var user = (await Auth.GetAuthenticationStateAsync()).User;
+        var snapshot = await PlanningService.LoadReportAsync(user, row.Id);
+        if (snapshot is null)
+            throw new InvalidOperationException("The report is not available.");
+        var flow = Services.GetRequiredService<SurveyFlowState>();
+        flow.SetPlanningReport(row.Id);
+        Navigation.NavigateTo("/mindcolors/report");
+    });
+
+    [Inject] private IServiceProvider Services { get; set; } = null!;
+
+    private async Task Delete(PlannedSurvey row)
+    {
+        var confirmedCompleted = row.CompletedTicks is not null &&
+            await Dialog.Confirm("Usunięcie ukończonego zaproszenia usunie także powiązany raport. Czy na pewno chcesz kontynuować?",
+                "Potwierdź usunięcie", new ConfirmOptions { OkButtonText = "Usuń", CancelButtonText = "Anuluj" }) == true;
+        if (row.CompletedTicks is not null && !confirmedCompleted) return;
+        await Execute(async () =>
+        {
+            var user = (await Auth.GetAuthenticationStateAsync()).User;
+            if (!await PlanningService.DeleteAsync(user, row.Id, confirmedCompleted))
+                throw new InvalidOperationException("The invitation is no longer available.");
+            if (_editing == row.Id) CancelEdit();
+            _message = "Usunięto zaproszenie.";
+            await Refresh();
+        });
+    }
+
+    private async Task Execute(Func<Task> action)
+    {
+        if (_busy) return;
+        _busy = true;
+        _error = false;
+        _message = null;
+        try { await action(); }
+        catch (Exception exception) when (exception is ArgumentException or UnauthorizedAccessException or
+            InvalidOperationException or CryptographicException or DbException or DbUpdateException or
+            IOException or SocketException or TimeoutException or OperationCanceledException or RequestFailedException or
+            ServiceNotConnectedException or ServiceNotAuthenticatedException or SmtpCommandException or SmtpProtocolException or
+            MailKit.Security.AuthenticationException or MailKit.Security.SslHandshakeException or
+            System.Security.Authentication.AuthenticationException or Azure.Identity.AuthenticationFailedException or NotSupportedException)
+        {
+            Logger.LogError("MindColors planning operation failed ({ErrorType}).", exception.GetType().Name);
+            _error = true;
+            _message = "Nie udało się wykonać operacji. Sprawdź dane, ważność sesji lub spróbuj ponownie później.";
+        }
+        finally { _busy = false; }
+    }
+}

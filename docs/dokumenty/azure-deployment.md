@@ -16,6 +16,14 @@ Według przekazanego zrzutu z Azure Portal aplikacja `ebadanie` ma system Linux,
 >
 > Automatyczne resety i migracje są wyłączone w kodzie we wszystkich środowiskach; ustawienie odpowiedniej flagi na `true` zatrzymuje start lub operację przed dostępem do bazy. W Azure pozostaw `Database__ResetOnStartup` i `Database__AutoMigrate` wyłączone. Zmiany schematu wymagają osobnego, sprawdzonego skryptu migracji; aplikacja nie uruchamia seedowania.
 
+### Planowanie badań: migracja i retencja
+
+Migracja `20261204070000_CreatePlannedSurveys` dodaje tabelę i indeksy w schemacie `MindColors`, nie zmieniając istniejących danych raportów. **Nie uruchamiaj jej na produkcji bez osobnej akceptacji po odbiorze lokalnym.** Przed zatwierdzonym wdrożeniem sprawdź tożsamość docelowej bazy, kopię zapasową, historię migracji i zgodność schematu; jeśli stan różni się od oczekiwanego, przerwij procedurę. Przygotuj do przeglądu skrypt od istniejącej migracji `20261201180000_MoveReportsToMindColorsSchema` do nowej, np. poleceniem `dotnet ef migrations script 20261201180000_MoveReportsToMindColorsSchema 20261204070000_CreatePlannedSurveys --context ReportStorageContext --idempotent`. Generowanie skryptu nie jest jego wykonaniem. Po akceptacji operator wykonuje sprawdzony skrypt w oddzielnym, kontrolowanym kroku i weryfikuje schemat; nie włącza automatycznych migracji. Cofnięcie migracji usuwa nową tabelę i zapisane w niej zaproszenia, więc wymaga osobnego planu oraz akceptacji.
+
+Link zaproszenia jest ważny 7 dni od utworzenia; ponowne wysłanie w tym okresie używa tego samego linku i nie wydłuża ważności. Po zmianie projektu lub adresu poprzedni link jest unieważniany. SMTP potwierdza przyjęcie do wysłania, a nie dostarczenie; przy niejednoznacznym błędzie transportu ponowienie może dostarczyć wiadomość więcej niż raz. Fragment linku zawiera sekret i nie powinien trafiać do logów ani analityki.
+
+Wpis oczekujący jest usuwany po roku od utworzenia, a ukończony wpis i jego raport po roku od ukończenia; administrator może je usunąć wcześniej, a ręczne usunięcie ukończonego wpisu wymaga potwierdzenia. Zadanie retencji działa przy starcie i następnie co 24 godziny, więc fizyczne usunięcie może nastąpić później, zwłaszcza gdy aplikacja nie działa. Sam raport przestaje być dostępny po roku niezależnie od zadania retencji. Klucze Data Protection muszą przetrwać restart i być współdzielone przez instancje, aby ponowne wysłanie aktywnego zaproszenia działało.
+
 Wdrożenie z `main` trafia bezpośrednio na działającą aplikację. Plan F1 nie zapewnia slotów wdrożeniowych do testowego wdrożenia i zamiany (swap), więc najpierw uruchamiane są testy, ale samo wdrożenie może zrestartować aplikację. Ręczne uruchomienie z gałęzi innej niż `main` zakończy część budującą, lecz wdrożenie zostanie pominięte.
 
 ### Ustawienia aplikacji przekazane 2 grudnia 2026

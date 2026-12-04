@@ -60,6 +60,9 @@ var databaseConnection = builder.Configuration.GetConnectionString("Ebadanie")
 builder.Services.AddDbContextFactory<ReportStorageContext>(options =>
     options.UseSqlServer(databaseConnection));
 builder.Services.AddScoped<ReportStorage>();
+builder.Services.AddScoped<PlanningService>();
+builder.Services.AddScoped<IInvitationMailSender, InvitationMailSender>();
+builder.Services.AddHostedService<PlanningRetentionService>();
 builder.Services.AddSingleton<SurveyReportPdfService>();
 builder.Services.AddScoped<Ebadanie.EbadanieService>();
 void ConfigureApplicationDatabase(DbContextOptionsBuilder options) =>
@@ -109,7 +112,9 @@ app.Use(async (context, next) =>
     if (context.Request.Path.Equals("/mindcolors/report", StringComparison.OrdinalIgnoreCase) ||
         context.Request.Path.Equals("/survey/report", StringComparison.OrdinalIgnoreCase) ||
         context.Request.Path.Equals("/mindcolors/report/open", StringComparison.OrdinalIgnoreCase) ||
-        context.Request.Path.Equals("/survey/report/open", StringComparison.OrdinalIgnoreCase))
+        context.Request.Path.Equals("/survey/report/open", StringComparison.OrdinalIgnoreCase) ||
+        context.Request.Path.Equals("/mindcolors/invitation", StringComparison.OrdinalIgnoreCase) ||
+        context.Request.Path.Equals("/mindcolors/planning", StringComparison.OrdinalIgnoreCase))
     {
         context.Response.Headers.CacheControl = "no-store";
         context.Response.Headers["Referrer-Policy"] = "no-referrer";

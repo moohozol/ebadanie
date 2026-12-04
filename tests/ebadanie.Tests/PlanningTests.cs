@@ -1,0 +1,361 @@
+using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
+using Ebadanie.Features.Contact;
+using Ebadanie.Features.MindColors;
+using PlanningPage = Ebadanie.Features.MindColors.Planning.Planning;
+using System.Net;
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Components.Web;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Logging;
+using Microsoft.JSInterop;
+using MimeKit;
+using Radzen;
+using Xunit;
+
+namespace Ebadanie.Tests;
+
+public sealed class PlanningTests
+{
+    [Fact]
+    public async Task InvitationIsReusableForResendButCompletesOnlyOnceAndProtectsReport()
+    {
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var fixture = await Fixture.CreateAsync(database);
+        var admin = fixture.User("Pierwszy");
+        var colleague = fixture.User("Drugi");
+        await fixture.Service.CreateAsync(admin, "Projekt", "osoba@example.test");
+        var id = (await fixture.Service.ListAsync(colleague)).Single().Id;
+        var first = (await fixture.Service.GetInvitationAsync(admin, id))!.Value;
+        var second = (await fixture.Service.GetInvitationAsync(colleague, id))!.Value;
+        Assert.Equal(first.Token, second.Token);
+        Assert.Equal(43, first.Token.Length);
+        Assert.True(await fixture.Service.IsValidInvitationAsync(first.Token));
+        Assert.False(await fixture.Service.IsValidInvitationAsync(new string('A', 43)));
+        Assert.Null(await fixture.Service.LoadReportAsync(admin, id));
+
+        await using (var db = fixture.Factory.CreateDbContext())
+        {
+            var stored = await db.PlannedSurveys.SingleAsync();
+            Assert.NotEqual(first.Token, stored.TokenHash);
+            Assert.DoesNotContain(first.Token, stored.ProtectedToken!);
+        }
+
+        Assert.True(await fixture.Service.CompleteAsync(first.Token, Snapshot()));
+        Assert.False(await fixture.Service.CompleteAsync(first.Token, Snapshot()));
+        Assert.False(await fixture.Service.IsValidInvitationAsync(first.Token));
+        Assert.NotNull(await fixture.Service.LoadReportAsync(colleague, id));
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(
+            () => fixture.Service.LoadReportAsync(new ClaimsPrincipal(), id));
+        Assert.Null(await fixture.Service.LoadReportAsync(admin, Guid.NewGuid()));
+        Assert.False(await fixture.Service.DeleteAsync(admin, id, false));
+        Assert.True(await fixture.Service.DeleteAsync(colleague, id, true));
+        Assert.Null(await fixture.Service.LoadReportAsync(admin, id));
+        await using (var db = fixture.Factory.CreateDbContext())
+            Assert.Empty(await db.Reports.ToListAsync());
+    }
+
+    [Fact]
+    public async Task ExpiryAndEditsInvalidateOldInvitationAndGenerateDistinctTokens()
+    {
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var fixture = await Fixture.CreateAsync(database);
+        var admin = fixture.User("Admin");
+        await fixture.Service.CreateAsync(admin, "Projekt", "osoba@example.test");
+        var id = (await fixture.Service.ListAsync(admin)).Single().Id;
+        var first = (await fixture.Service.GetInvitationAsync(admin, id))!.Value.Token;
+        fixture.Clock.Now = fixture.Clock.Now.AddDays(7);
+        Assert.False(await fixture.Service.IsValidInvitationAsync(first));
+        Assert.False(await fixture.Service.CompleteAsync(first, Snapshot()));
+        var second = (await fixture.Service.GetInvitationAsync(admin, id))!.Value.Token;
+        Assert.NotEqual(first, second);
+        Assert.True(await fixture.Service.UpdateAsync(admin, id, "Inny", "inna@example.test"));
+        Assert.False(await fixture.Service.IsValidInvitationAsync(second));
+        var third = (await fixture.Service.GetInvitationAsync(admin, id))!.Value;
+        Assert.NotEqual(second, third.Token);
+        Assert.Equal("inna@example.test", third.Email);
+    }
+
+    [Fact]
+    public async Task ConcurrentCompletionCreatesOnlyOneLinkedReport()
+    {
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var fixture = await Fixture.CreateAsync(database);
+        var admin = fixture.User("Admin");
+        await fixture.Service.CreateAsync(admin, "Projekt", "osoba@example.test");
+        var id = (await fixture.Service.ListAsync(admin)).Single().Id;
+        var token = (await fixture.Service.GetInvitationAsync(admin, id))!.Value.Token;
+        var results = await Task.WhenAll(
+            fixture.Service.CompleteAsync(token, Snapshot()),
+            fixture.Service.CompleteAsync(token, Snapshot()));
+        Assert.Single(results, x => x);
+        await using var db = fixture.Factory.CreateDbContext();
+        Assert.Equal(1, await db.Reports.CountAsync());
+        Assert.NotNull((await db.PlannedSurveys.SingleAsync()).ReportId);
+    }
+
+    [Fact]
+    public async Task FailedReportEncryptionDoesNotConsumeInvitation()
+    {
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var fixture = await Fixture.CreateAsync(database);
+        var admin = fixture.User("Admin");
+        await fixture.Service.CreateAsync(admin, "Projekt", "osoba@example.test");
+        var id = (await fixture.Service.ListAsync(admin)).Single().Id;
+        var token = (await fixture.Service.GetInvitationAsync(admin, id))!.Value.Token;
+        var badConfiguration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["EbadanieStorage:EncryptionKey"] = "invalid"
+        }).Build();
+        var brokenStorage = new ReportStorage(fixture.Factory, badConfiguration, fixture.Clock);
+        var brokenService = new PlanningService(fixture.Factory, brokenStorage,
+            new EphemeralDataProtectionProvider(), badConfiguration, fixture.Clock);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => brokenService.CompleteAsync(token, Snapshot()));
+        Assert.True(await fixture.Service.IsValidInvitationAsync(token));
+        Assert.Null(await fixture.Service.LoadReportAsync(admin, id));
+        await using var db = fixture.Factory.CreateDbContext();
+        Assert.Empty(await db.Reports.ToListAsync());
+    }
+
+    [Fact]
+    public async Task RetentionRemovesOnlyExpiredInvitationsAndTheirReports()
+    {
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var fixture = await Fixture.CreateAsync(database);
+        var admin = fixture.User("Admin");
+        await fixture.Service.CreateAsync(admin, "Stary", "stary@example.test");
+        var oldId = (await fixture.Service.ListAsync(admin)).Single().Id;
+        var token = (await fixture.Service.GetInvitationAsync(admin, oldId))!.Value.Token;
+        Assert.True(await fixture.Service.CompleteAsync(token, Snapshot()));
+        fixture.Clock.Now = fixture.Clock.Now.AddYears(1);
+        await fixture.Service.CreateAsync(admin, "Nowy", "nowy@example.test");
+        await PlanningRetentionService.RemoveExpiredAsync(fixture.Factory, fixture.Clock.Now);
+        var remaining = await fixture.Service.ListAsync(admin);
+        Assert.Equal("Nowy", Assert.Single(remaining).Project);
+        await using var db = fixture.Factory.CreateDbContext();
+        Assert.Empty(await db.Reports.ToListAsync());
+    }
+
+    [Fact]
+    public async Task ListOrdersByAdministratorProjectAndPendingBeforeCompleted()
+    {
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var fixture = await Fixture.CreateAsync(database);
+        var a = fixture.User("A");
+        var b = fixture.User("B");
+        await fixture.Service.CreateAsync(b, "A", "b@example.test");
+        await fixture.Service.CreateAsync(a, "B", "a-b@example.test");
+        await fixture.Service.CreateAsync(a, "A", "completed@example.test");
+        var completed = (await fixture.Service.ListAsync(a)).Single(x => x.Email == "completed@example.test");
+        var token = (await fixture.Service.GetInvitationAsync(a, completed.Id))!.Value.Token;
+        Assert.True(await fixture.Service.CompleteAsync(token, Snapshot()));
+        await fixture.Service.CreateAsync(a, "A", "pending@example.test");
+        Assert.Equal(new[] { "pending@example.test", "completed@example.test", "a-b@example.test", "b@example.test" },
+            (await fixture.Service.ListAsync(b)).Select(x => x.Email));
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => fixture.Service.ListAsync(new ClaimsPrincipal()));
+        await Assert.ThrowsAsync<ArgumentException>(() => fixture.Service.CreateAsync(a, "A", "x@example.test\r\nBcc: other@example.test"));
+        fixture.Clock.Now = fixture.Clock.Now.AddYears(1);
+        Assert.Null(await fixture.Service.LoadReportAsync(a, completed.Id));
+    }
+
+    [Fact]
+    public async Task InvitationMailUsesFakeTransportAndIncludesOnlyItsIntendedRecipientAndLink()
+    {
+        var transport = new FakeTransport();
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["ContactSmtp:Mailbox"] = "sender@example.test"
+        }).Build();
+        var sender = new InvitationMailSender(configuration, new FakeTokenProvider(), transport);
+        var link = new Uri("https://example.test/mindcolors/invitation#invitation=abc");
+        await sender.SendAsync("person@example.test", link, CancellationToken.None);
+        var message = Assert.IsType<MimeMessage>(transport.Message);
+        Assert.Equal("person@example.test", Assert.Single(message.To.Mailboxes).Address);
+        Assert.Contains(link.AbsoluteUri, message.TextBody);
+        Assert.Contains("7 dni", message.TextBody);
+        Assert.Equal("fake", transport.Token);
+    }
+
+    [Fact]
+    public async Task InvitationMailDoesNotHideDeliveryFailure()
+    {
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["ContactSmtp:Mailbox"] = "sender@example.test"
+        }).Build();
+        var sender = new InvitationMailSender(configuration, new FakeTokenProvider(), new FailingTransport());
+        await Assert.ThrowsAsync<IOException>(() =>
+            sender.SendAsync("person@example.test", new Uri("https://example.test/"), CancellationToken.None));
+    }
+
+    [Fact]
+    public async Task PlanningUiRequiresAuthorizationAndDisablesPendingReport()
+    {
+        Assert.True(Attribute.IsDefined(typeof(PlanningPage), typeof(Microsoft.AspNetCore.Authorization.AuthorizeAttribute)));
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var fixture = await Fixture.CreateAsync(database);
+        var admin = fixture.User("Admin");
+        await fixture.Service.CreateAsync(admin, "Projekt", "osoba@example.test");
+        await using var services = new ServiceCollection()
+            .AddLogging().AddLocalization().AddRadzenComponents()
+            .AddSingleton(fixture.Service)
+            .AddSingleton<IInvitationMailSender, FakeMailSender>()
+            .AddSingleton<AuthenticationStateProvider>(new FixedAuth(admin))
+            .AddSingleton<NavigationManager, TestNavigation>()
+            .AddSingleton<IConfiguration>(new ConfigurationBuilder().Build())
+                .AddSingleton<TimeProvider>(fixture.Clock)
+            .AddSingleton<IWebHostEnvironment, TestEnvironment>()
+            .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
+            .BuildServiceProvider();
+        await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+        var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
+            (await renderer.RenderComponentAsync<PlanningPage>()).ToHtmlString()));
+        Assert.Contains("Planowanie badań", html);
+        Assert.Contains("Oczekujące", html);
+        Assert.Matches("<button[^>]*disabled[^>]*>\\s*Podejrzyj raport", html);
+    }
+
+    [Fact]
+    public async Task PlanningReportRendersAfterAsynchronousAuthorizedLoad()
+    {
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var fixture = await Fixture.CreateAsync(database);
+        var admin = fixture.User("Admin");
+        await fixture.Service.CreateAsync(admin, "Projekt", "osoba@example.test");
+        var id = (await fixture.Service.ListAsync(admin)).Single().Id;
+        var token = (await fixture.Service.GetInvitationAsync(admin, id))!.Value.Token;
+        Assert.True(await fixture.Service.CompleteAsync(token, Snapshot()));
+        var flow = new SurveyFlowState();
+        flow.SetPlanningReport(id);
+        await using var services = new ServiceCollection()
+            .AddLogging().AddLocalization()
+            .AddSingleton(MindColorsTestContent.Provider)
+            .AddSingleton<SurveyReportPdfService>()
+            .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
+            .AddSingleton<TooltipService>()
+            .AddSingleton(flow)
+            .AddSingleton(fixture.Service)
+            .AddSingleton<AuthenticationStateProvider>(new FixedAuth(admin))
+            .AddSingleton<IWebHostEnvironment, TestEnvironment>()
+            .AddSingleton<NavigationManager, TestNavigation>()
+            .BuildServiceProvider();
+        await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+        var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
+            (await renderer.RenderComponentAsync<SurveyReport>()).ToHtmlString()));
+        Assert.Contains("Twoje wyniki", html);
+        Assert.Contains("Raport możesz wydrukować po pobraniu pliku PDF.", html);
+        Assert.DoesNotContain("report-save-choice", html);
+    }
+
+    private static SurveyReportSnapshot Snapshot() => new(
+        "pl", [new SurveyRowAnswer("row", ["private trait"], true)],
+        new SurveyResult([new SurveyColorScore(SurveyColor.Red, 42, 70, 1)], SurveyColor.Red),
+        new Dictionary<SurveyColor, SurveyScoreLevel> { [SurveyColor.Red] = SurveyScoreLevel.High },
+        [new SurveyRecommendation(SurveyColor.Red, 4, [new SurveyRecommendationTrait("private trait", "private description")])])
+    {
+        ColorNames = new Dictionary<SurveyColor, string> { [SurveyColor.Red] = "Czerwony" }
+    };
+
+    private sealed class Fixture
+    {
+        private const string Tenant = "11111111-1111-1111-1111-111111111111";
+        public required Factory Factory { get; init; }
+        public required TestClock Clock { get; init; }
+        public required PlanningService Service { get; init; }
+
+        public ClaimsPrincipal User(string name) => new(new ClaimsIdentity(
+        [
+            new Claim("tid", Tenant), new Claim("acct", "0"), new Claim("oid", name),
+            new Claim(ClaimTypes.Name, name),
+            new Claim("urn:ebadanie:session-expires", Clock.Now.AddYears(3).ToUnixTimeSeconds().ToString())
+        ], "test"));
+
+        public static async Task<Fixture> CreateAsync(SqlServerTestDatabase database)
+        {
+            var factory = new Factory(new DbContextOptionsBuilder<ReportStorageContext>()
+                .UseSqlServer(database.ConnectionString).Options);
+            await using (var db = factory.CreateDbContext())
+                await db.Database.MigrateAsync();
+            var clock = new TestClock { Now = new DateTimeOffset(2026, 12, 4, 0, 0, 0, TimeSpan.Zero) };
+            var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["AzureAd:TenantId"] = Tenant,
+                ["AzureAd:ClientId"] = "22222222-2222-2222-2222-222222222222",
+                ["AzureAd:ClientSecret"] = "test",
+                ["EbadanieStorage:EncryptionKey"] = Convert.ToBase64String(Enumerable.Range(0, 32).Select(x => (byte)x).ToArray())
+            }).Build();
+            var reports = new ReportStorage(factory, config, clock);
+            return new Fixture
+            {
+                Factory = factory, Clock = clock,
+                Service = new PlanningService(factory, reports, new EphemeralDataProtectionProvider(), config, clock)
+            };
+        }
+    }
+
+    private sealed class Factory(DbContextOptions<ReportStorageContext> options) : IDbContextFactory<ReportStorageContext>
+    {
+        public ReportStorageContext CreateDbContext() => new(options);
+    }
+
+    private sealed class TestClock : TimeProvider
+    {
+        public DateTimeOffset Now { get; set; }
+        public override DateTimeOffset GetUtcNow() => Now;
+    }
+
+    private sealed class FakeTokenProvider : IContactTokenProvider
+    {
+        public Task<string> GetTokenAsync(CancellationToken cancellationToken) => Task.FromResult("fake");
+    }
+
+    private sealed class FakeTransport : IContactSmtpTransport
+    {
+        public MimeMessage? Message { get; private set; }
+        public string? Token { get; private set; }
+        public Task SendAsync(MimeMessage message, string mailbox, string token, CancellationToken cancellationToken)
+        {
+            Message = message;
+            Token = token;
+            return Task.CompletedTask;
+        }
+    }
+
+    private sealed class FakeMailSender : IInvitationMailSender
+    {
+        public Task SendAsync(string email, Uri link, CancellationToken cancellationToken) => Task.CompletedTask;
+    }
+
+    private sealed class FailingTransport : IContactSmtpTransport
+    {
+        public Task SendAsync(MimeMessage message, string mailbox, string token, CancellationToken cancellationToken) =>
+            throw new IOException("fake failure");
+    }
+
+    private sealed class FixedAuth(ClaimsPrincipal user) : AuthenticationStateProvider
+    {
+        public override Task<AuthenticationState> GetAuthenticationStateAsync() => Task.FromResult(new AuthenticationState(user));
+    }
+
+    private sealed class TestNavigation : NavigationManager
+    {
+        public TestNavigation() => Initialize("http://localhost/", "http://localhost/mindcolors/planning");
+    }
+
+    private sealed class TestEnvironment : IWebHostEnvironment
+    {
+        public string ApplicationName { get; set; } = "ebadanie";
+        public IFileProvider WebRootFileProvider { get; set; } = new NullFileProvider();
+        public string WebRootPath { get; set; } = "";
+        public string EnvironmentName { get; set; } = "Development";
+        public string ContentRootPath { get; set; } = AppContext.BaseDirectory;
+        public IFileProvider ContentRootFileProvider { get; set; } = new NullFileProvider();
+    }
+}

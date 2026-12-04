@@ -1,0 +1,34 @@
+.planning-hero img {
+    width: min(100%, 34rem);
+    height: auto;
+    margin: 0 auto;
+}
+
+.planning-form, .planning-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+}
+
+.planning-page section {
+    margin-top: 2rem;
+}
+
+.planning-page code {
+    overflow-wrap: anywhere;
+}
+
+.planning-actions button {
+    padding: .4rem .65rem;
+    border: 1px solid var(--rz-border-color, #b8c5d5);
+    border-radius: .4rem;
+    color: var(--app-brand-foreground, #34528c);
+    background: var(--rz-base-background-color, #fff);
+    cursor: pointer;
+}
+
+.planning-actions button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}

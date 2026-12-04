@@ -113,7 +113,7 @@ public sealed class PageLayoutConsistencyTests
         var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
 
         Assert.Contains("ebadanie.com v{ApplicationVersion.Current}", layout);
-        Assert.Equal("1.0.37", Ebadanie.ApplicationVersion.Current);
+        Assert.Equal("1.0.38", Ebadanie.ApplicationVersion.Current);
     }
 
     [Fact]

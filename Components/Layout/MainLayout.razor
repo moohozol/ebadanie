@@ -51,6 +51,11 @@
                     <RadzenPanelMenuItem Text="@(L["SidebarColorDescription"])" Path="mindcolors/introduction" Icon="article" Match="NavLinkMatch.All" />
                     <RadzenPanelMenuItem Text="@(L["SidebarQuestionnaire"])" Path="mindcolors" Icon="assignment" Match="NavLinkMatch.All" />
                     <RadzenPanelMenuItem Text="@(L["SidebarSavedReport"])" Path="mindcolors/report/open" Icon="manage_search" Match="NavLinkMatch.All" />
+                    <AuthorizeView>
+                        <Authorized>
+                            <RadzenPanelMenuItem Text="Planowanie badań" Path="mindcolors/planning" Icon="event_note" Match="NavLinkMatch.All" />
+                        </Authorized>
+                    </AuthorizeView>
                 </RadzenPanelMenuItem>
                 <RadzenPanelMenuItem Text="@(L["SidebarAbout"])" Icon="people" Expanded="true">
                     <RadzenPanelMenuItem Text="@(L["SidebarAboutPage"])" Path="about" Icon="people" Match="NavLinkMatch.All" />

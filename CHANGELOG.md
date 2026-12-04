@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.38 - 2026-12-04
+
+- Dodano planowanie badań MindColors dla zalogowanych pracowników: zaproszenia e-mail, bezpieczne linki, statusy i podgląd ukończonych raportów.
+- Dodano roczną retencję danych zaproszeń i powiązanych raportów oraz migrację przygotowaną do osobnego, kontrolowanego wykonania.
+
 ## 1.0.37 - 2026-12-04
 
 - Dodano angielskie i ukraińskie tłumaczenia modalu odblokowanych kartek kalendarza adwentowego.
