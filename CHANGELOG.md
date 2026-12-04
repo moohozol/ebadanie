@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.46 - 2026-12-04
+
+- Poprawiono przeciąganie cech na koniec zestawu oraz zachowanie fokusu przy wielokrotnym przesuwaniu strzałkami.
+
 ## 1.0.45 - 2026-12-04
 
 - Pominięto startowe okno kalendarza przy wejściu przez link zaproszenia bez zmiany limitu dziennego lub sesyjnego.
