@@ -182,6 +182,10 @@
 <data name="AdventOpenCalendar" xml:space="preserve"><value>Відкрити календар</value></data>
 <data name="AdventDayLabel" xml:space="preserve"><value>День {0}, {1}</value></data>
 <data name="AdventOpensOn" xml:space="preserve"><value>Відкриється {0}</value></data>
+<data name="AdventCardOpenLabel" xml:space="preserve"><value>Otwórz kartkę: dzień {0}, {1}</value></data>
+<data name="AdventCardDialogTitle" xml:space="preserve"><value>Kartka z kalendarza — {0}</value></data>
+<data name="AdventCardNumber" xml:space="preserve"><value>Kartka {0}</value></data>
+<data name="AdventCardClose" xml:space="preserve"><value>Zamknij</value></data>
 <data name="AdventTemporaryNote" xml:space="preserve"><value>Це тимчасові пропозиції, які згодом легко замінити. Віконця керують тим, що видно на сторінці, але не забезпечують конфіденційності текстів — вони можуть бути публічними в репозиторії.</value></data>
 <data name="AdventPerspectiveRed" xml:space="preserve"><value>Червона · дія</value></data>
 <data name="AdventPerspectiveBlue" xml:space="preserve"><value>Синя · деталі</value></data>

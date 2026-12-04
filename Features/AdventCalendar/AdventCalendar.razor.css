@@ -103,8 +103,9 @@
     list-style: none;
 }
 
-.advent-day article {
+.advent-day-card {
     display: flex;
+    width: 100%;
     min-height: 8rem;
     height: 100%;
     gap: 1rem;
@@ -114,24 +115,41 @@
     border-radius: var(--app-radius-medium, 8px);
     background: var(--app-glass-surface, var(--rz-base-background-color));
     box-shadow: var(--app-glass-shadow, none);
+    color: inherit;
+    font: inherit;
+    text-align: start;
 }
 
-.advent-day[data-perspective="Red"] article {
+.advent-day-trigger {
+    cursor: pointer;
+}
+
+.advent-day-trigger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1.25rem rgb(15 23 42 / 16%);
+}
+
+.advent-day-trigger:focus-visible {
+    outline: 3px solid var(--app-focus-ring, #0078d4);
+    outline-offset: 3px;
+}
+
+.advent-day[data-perspective="Red"] .advent-day-card {
     border-inline-start-color: var(--app-palette-red, #fc9e8b);
     --advent-heading-color: #8f3127;
 }
 
-.advent-day[data-perspective="Blue"] article {
+.advent-day[data-perspective="Blue"] .advent-day-card {
     border-inline-start-color: var(--app-palette-blue, #92b2fb);
     --advent-heading-color: #34528c;
 }
 
-.advent-day[data-perspective="Yellow"] article {
+.advent-day[data-perspective="Yellow"] .advent-day-card {
     border-inline-start-color: var(--app-palette-yellow, #fdd37d);
     --advent-heading-color: #765000;
 }
 
-.advent-day[data-perspective="Green"] article {
+.advent-day[data-perspective="Green"] .advent-day-card {
     border-inline-start-color: var(--app-palette-green, #8cc8b2);
     --advent-heading-color: #2e654b;
 }
@@ -158,6 +176,7 @@
 }
 
 .advent-day-copy {
+    display: block;
     align-self: center;
     min-width: 0;
 }
@@ -170,12 +189,13 @@
     text-transform: uppercase;
 }
 
-.advent-day-copy p {
+.advent-message {
+    display: block;
     margin: 0.3rem 0 0;
     line-height: 1.5;
 }
 
-.advent-day-locked article {
+.advent-day-locked .advent-day-card {
     color: var(--app-neutral-foreground-2, #424242);
     background: var(--app-neutral-background-3, #f5f5f5);
 }
@@ -213,7 +233,7 @@
         justify-content: flex-start;
     }
 
-    .advent-day article {
+    .advent-day-card {
         min-height: 7rem;
     }
 }

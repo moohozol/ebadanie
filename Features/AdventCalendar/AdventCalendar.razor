@@ -1,6 +1,7 @@
 @page "/advent-calendar"
 @attribute [AllowAnonymous]
 @implements IAsyncDisposable
+@inject DialogService DialogService
 @inject TimeProvider TimeProvider
 @inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
 
@@ -41,26 +42,36 @@
                 var isUnlocked = dayNumber <= _unlockedDays;
                 var perspective = GetPerspective(dayNumber);
                 <li class="advent-day @(isUnlocked ? "advent-day-open" : "advent-day-locked")" data-perspective="@perspective">
-                    <article aria-label="@L["AdventDayLabel", dayNumber, dateText]">
-                        <div class="advent-day-date">
-                            <span class="advent-day-number">@dayNumber.ToString("00")</span>
-                            <time datetime="@date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)">@dateText</time>
-                        </div>
-                        @if (isUnlocked)
-                        {
-                            <div class="advent-day-copy">
+                    @if (isUnlocked)
+                    {
+                        <button type="button"
+                                class="advent-day-card advent-day-trigger"
+                                aria-label="@L["AdventCardOpenLabel", dayNumber, dateText]"
+                                aria-haspopup="dialog"
+                                @onclick="() => OpenDayAsync(dayNumber, date, perspective)">
+                            <span class="advent-day-date">
+                                <span class="advent-day-number">@dayNumber.ToString("00")</span>
+                                <time datetime="@date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)">@dateText</time>
+                            </span>
+                            <span class="advent-day-copy">
                                 <span class="advent-perspective">@L[$"AdventPerspective{perspective}"]</span>
-                                <p>@L[$"AdventMessage{dayNumber:00}"]</p>
-                            </div>
-                        }
-                        else
-                        {
+                                <span class="advent-message">@L[$"AdventMessage{dayNumber:00}"]</span>
+                            </span>
+                        </button>
+                    }
+                    else
+                    {
+                        <article class="advent-day-card" aria-label="@L["AdventDayLabel", dayNumber, dateText]">
+                            <span class="advent-day-date">
+                                <span class="advent-day-number">@dayNumber.ToString("00")</span>
+                                <time datetime="@date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)">@dateText</time>
+                            </span>
                             <p class="advent-locked-message">
                                 <span aria-hidden="true">🔒</span>
                                 <span>@L["AdventOpensOn", dateText]</span>
                             </p>
-                        }
-                    </article>
+                        </article>
+                    }
                 </li>
             }
         </ol>
@@ -85,6 +96,31 @@
         2 => "Yellow",
         _ => "Green"
     };
+
+    private async Task OpenDayAsync(int dayNumber, DateOnly date, string perspective)
+    {
+        if (dayNumber > _unlockedDays)
+            return;
+
+        var dateText = date.ToDateTime(TimeOnly.MinValue).ToString("d MMMM", CultureInfo.CurrentUICulture);
+        await DialogService.OpenAsync<AdventCalendarDayDialog>(
+            L["AdventCardDialogTitle", dateText],
+            new Dictionary<string, object>
+            {
+                [nameof(AdventCalendarDayDialog.DayNumber)] = dayNumber,
+                [nameof(AdventCalendarDayDialog.Date)] = date,
+                [nameof(AdventCalendarDayDialog.Perspective)] = perspective
+            },
+            new DialogOptions
+            {
+                Width = "min(94vw, 58rem)",
+                CssClass = "daily-welcome-dialog advent-card-dialog",
+                CloseDialogOnOverlayClick = false,
+                CloseDialogOnEsc = true,
+                AutoFocusFirstElement = true,
+                CloseAriaLabel = L["AdventCardClose"]
+            });
+    }
 
     private void RefreshUnlockedDays() =>
         _unlockedDays = AdventCalendarSchedule.GetUnlockedDayCount(TimeProvider.GetUtcNow());

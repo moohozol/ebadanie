@@ -180,6 +180,10 @@
 <data name="AdventOpenCalendar" xml:space="preserve"><value>Otwórz kalendarz</value></data>
 <data name="AdventDayLabel" xml:space="preserve"><value>Dzień {0}, {1}</value></data>
 <data name="AdventOpensOn" xml:space="preserve"><value>Otworzy się {0}</value></data>
+<data name="AdventCardOpenLabel" xml:space="preserve"><value>Otwórz kartkę: dzień {0}, {1}</value></data>
+<data name="AdventCardDialogTitle" xml:space="preserve"><value>Kartka z kalendarza — {0}</value></data>
+<data name="AdventCardNumber" xml:space="preserve"><value>Kartka {0}</value></data>
+<data name="AdventCardClose" xml:space="preserve"><value>Zamknij</value></data>
 <data name="AdventTemporaryNote" xml:space="preserve"><value>To tymczasowe propozycje, które można później łatwo podmienić. Okienka sterują tym, co widać na stronie — nie zapewniają poufności tekstów, które mogą być publiczne w repozytorium.</value></data>
 <data name="AdventPerspectiveRed" xml:space="preserve"><value>Czerwona · działanie</value></data>
 <data name="AdventPerspectiveBlue" xml:space="preserve"><value>Niebieska · szczegóły</value></data>
