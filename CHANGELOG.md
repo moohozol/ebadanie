@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.43 - 2026-12-04
+
+- Poprawiono odświeżanie listy po dodaniu zaproszenia i komunikaty o błędach oraz aktywnych filtrach.
+- Ujednolicono zaokrąglenia kontrolek i tabeli, poprawiono szerokość wyszukiwania oraz kolory komunikatów.
+- Dodano angielskie i ukraińskie tłumaczenia planowania, zaproszeń i powiązanych komunikatów.
+
 ## 1.0.42 - 2026-12-04
 
 - Rozszerzono wyszukiwanie planowania o daty UTC utworzenia, ukończenia i ważności kodu oraz identyfikator dostępnego raportu.

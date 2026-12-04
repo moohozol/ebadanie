@@ -213,4 +213,62 @@
 <data name="AdventMessage22" xml:space="preserve"><value>Blue's holiday audit: lights, plug, socket — all checked? Now enjoy the sparkle.</value></data>
 <data name="AdventMessage23" xml:space="preserve"><value>Yellow suggests a surprise gift: a walk together or a story with an absurd ending.</value></data>
 <data name="AdventMessage24" xml:space="preserve"><value>A Green wish: may there be room at the table for different perspectives, laughter, and seconds — or... maybe no one will come? I’ll hide under a blanket and watch the twinkling lights. Wishing you a peaceful Christmas.</value></data>
+  <data name="PlanningTitle" xml:space="preserve"><value>Survey planning</value></data>
+  <data name="PlanningLead" xml:space="preserve"><value>Plan MindColors surveys, send invitations and return to completed reports.</value></data>
+  <data name="PlanningAccess" xml:space="preserve"><value>All signed-in company employees can access this list and completed reports.</value></data>
+  <data name="PlanningNew" xml:space="preserve"><value>New invitation</value></data>
+  <data name="PlanningEdit" xml:space="preserve"><value>Edit invitation</value></data>
+  <data name="PlanningProject" xml:space="preserve"><value>Project</value></data>
+  <data name="PlanningEmail" xml:space="preserve"><value>Respondent email</value></data>
+  <data name="PlanningSave" xml:space="preserve"><value>Save</value></data>
+  <data name="PlanningCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="PlanningInvitations" xml:space="preserve"><value>Invitations</value></data>
+  <data name="PlanningSearchInfo" xml:space="preserve"><value>Search includes UTC creation, completion and code expiry dates and the ID of an available report. The send date is not stored.</value></data>
+  <data name="PlanningStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="PlanningSearch" xml:space="preserve"><value>Search</value></data>
+  <data name="PlanningSearchPlaceholder" xml:space="preserve"><value>Search records, dates or report ID</value></data>
+  <data name="PlanningAdministrator" xml:space="preserve"><value>Administrator</value></data>
+  <data name="PlanningCode" xml:space="preserve"><value>Survey code</value></data>
+  <data name="PlanningOperations" xml:space="preserve"><value>Actions</value></data>
+  <data name="PlanningSend" xml:space="preserve"><value>Send invitation</value></data>
+  <data name="PlanningOpenReport" xml:space="preserve"><value>Preview report</value></data>
+  <data name="PlanningEditAction" xml:space="preserve"><value>Edit</value></data>
+  <data name="PlanningDelete" xml:space="preserve"><value>Delete</value></data>
+  <data name="PlanningAll" xml:space="preserve"><value>All</value></data>
+  <data name="PlanningPending" xml:space="preserve"><value>Pending</value></data>
+  <data name="PlanningCompleted" xml:space="preserve"><value>Completed</value></data>
+  <data name="PlanningUsed" xml:space="preserve"><value>Used</value></data>
+  <data name="PlanningNotSent" xml:space="preserve"><value>Not sent</value></data>
+  <data name="PlanningExpired" xml:space="preserve"><value>Expired</value></data>
+  <data name="PlanningSavedEdit" xml:space="preserve"><value>Changes saved. The previous invitation link is no longer active.</value></data>
+  <data name="PlanningAdded" xml:space="preserve"><value>Invitation added.</value></data>
+  <data name="PlanningAddedFiltered" xml:space="preserve"><value>Invitation added, but it is hidden by active filters. Change the filters to see it.</value></data>
+  <data name="PlanningMailAccepted" xml:space="preserve"><value>The invitation was accepted for sending. Delivery depends on the mail service.</value></data>
+  <data name="PlanningDeleteConfirm" xml:space="preserve"><value>Deleting a completed invitation also deletes its associated report. Are you sure you want to continue?</value></data>
+  <data name="PlanningDeleteTitle" xml:space="preserve"><value>Confirm deletion</value></data>
+  <data name="PlanningDeleted" xml:space="preserve"><value>Invitation deleted.</value></data>
+  <data name="PlanningFailure" xml:space="preserve"><value>The operation could not be completed. Check the data and your session, or try again later. Reference: {0}.</value></data>
+  <data name="PlanningValidation" xml:space="preserve"><value>Enter a valid project name and respondent email address.</value></data>
+  <data name="PlanningRefreshFailed" xml:space="preserve"><value>The invitation was saved, but the list could not be refreshed. Do not add it again. Reference: {0}.</value></data>
+  <data name="PlanningMissingTable" xml:space="preserve"><value>The local database is missing the planning table. Check the connection profile and apply the migration to the correct local database.</value></data>
+  <data name="InvitationTitle" xml:space="preserve"><value>MindColors invitation</value></data>
+  <data name="InvitationChecking" xml:space="preserve"><value>Checking invitation...</value></data>
+  <data name="InvitationConsent" xml:space="preserve"><value>Completing the questionnaire will save your answers and report and link them to the invitation. All signed-in company employees will be able to access the report.</value></data>
+  <data name="InvitationRetention" xml:space="preserve"><value>Invitation data and the report are automatically deleted after one year; an administrator may delete them earlier. If you do not want to share your report, do not start the survey.</value></data>
+  <data name="InvitationStart" xml:space="preserve"><value>I understand and want to begin</value></data>
+  <data name="InvitationInvalid" xml:space="preserve"><value>The invitation is invalid, expired or has already been used.</value></data>
+  <data name="InvitationCheckFailed" xml:space="preserve"><value>Could not check the invitation. Please try again later.</value></data>
+  <data name="InvitationSurveyPrivacy" xml:space="preserve"><value>This survey is linked to an invitation. On completion, your answers and report will be saved and shared with signed-in company employees.</value></data>
+  <data name="InvitationSurveyCancel" xml:space="preserve"><value>Cancel invitation</value></data>
+  <data name="InvitationReportInvalid" xml:space="preserve"><value>The invitation is invalid, expired or already used. The report was not saved.</value></data>
+  <data name="InvitationReportSaveFailed" xml:space="preserve"><value>Could not save the report. Please try again.</value></data>
+  <data name="PlanningReportLoading" xml:space="preserve"><value>Loading report...</value></data>
+  <data name="PlanningReportPrint" xml:space="preserve"><value>You can print the report after downloading the PDF.</value></data>
+  <data name="InvitationMailSubject" xml:space="preserve"><value>Invitation to the MindColors questionnaire</value></data>
+  <data name="InvitationMailBody" xml:space="preserve"><value>You are invited to complete the MindColors questionnaire.
+
+Open the link, read the information about sharing your report, and follow the instructions on the page:
+{0}
+
+The link is valid for up to 7 days after it is generated. Resending does not extend its validity. Once completed, the report will be available to signed-in company employees.</value></data>
 </root>

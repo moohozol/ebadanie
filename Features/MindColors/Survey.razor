@@ -18,6 +18,7 @@
 @inject TimeProvider TimeProvider
 @inject IServiceProvider Services
 @inject ILogger<Survey> Logger
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> SharedL
 
 <PageTitle>@L["SurveyTitle"]</PageTitle>
 
@@ -47,12 +48,12 @@
             }
             else
             {
-                <span>To badanie jest powiązane z zaproszeniem. Po ukończeniu odpowiedzi i raport zostaną zapisane oraz udostępnione zalogowanym pracownikom firmy.</span>
+                <span>@SharedL["InvitationSurveyPrivacy"]</span>
             }
         </p>
         @if (FlowState.InvitationToken is not null)
         {
-            <button type="button" class="survey-dev-button" @onclick="CancelInvitation">Zrezygnuj z zaproszenia</button>
+            <button type="button" class="survey-dev-button" @onclick="CancelInvitation">@SharedL["InvitationSurveyCancel"]</button>
         }
     </header>
 
@@ -304,7 +305,7 @@
                 var snapshot = SurveyReportSnapshot.Create(FlowState);
                 if (!await Services.GetRequiredService<PlanningService>().CompleteAsync(token, snapshot))
                 {
-                    _completionMessage = "Zaproszenie jest nieprawidłowe, wygasło lub zostało już wykorzystane. Raport nie został zapisany.";
+                    _completionMessage = SharedL["InvitationReportInvalid"];
                     return;
                 }
                 FlowState.SetSavedReport(snapshot, null);
@@ -313,7 +314,7 @@
             catch (Exception exception) when (exception is DbException or DbUpdateException or CryptographicException or InvalidOperationException)
             {
                 Logger.LogError("Could not save an invited MindColors report ({ErrorType}).", exception.GetType().Name);
-                _completionMessage = "Nie udało się zapisać raportu. Spróbuj ponownie.";
+                _completionMessage = SharedL["InvitationReportSaveFailed"];
                 return;
             }
             finally

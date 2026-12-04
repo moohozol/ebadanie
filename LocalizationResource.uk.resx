@@ -215,4 +215,62 @@
 <data name="AdventMessage22" xml:space="preserve"><value>Синій святковий аудит: гірлянда, вилка, розетка — перевірено? Тепер можна милуватися сяйвом.</value></data>
 <data name="AdventMessage23" xml:space="preserve"><value>Жовта перспектива пропонує подарунок-сюрприз: спільну прогулянку або історію з абсурдним фіналом.</value></data>
 <data name="AdventMessage24" xml:space="preserve"><value>Зелене побажання: нехай за столом буде місце для різних перспектив, сміху й добавки — або... може, ніхто не прийде? Сховаюся під ковдрою й дивитимуся на мерехтливі вогники. Спокійних свят.</value></data>
+  <data name="PlanningTitle" xml:space="preserve"><value>Планування досліджень</value></data>
+  <data name="PlanningLead" xml:space="preserve"><value>Плануйте дослідження MindColors, надсилайте запрошення та переглядайте завершені звіти.</value></data>
+  <data name="PlanningAccess" xml:space="preserve"><value>Усі авторизовані працівники компанії мають доступ до цього списку та завершених звітів.</value></data>
+  <data name="PlanningNew" xml:space="preserve"><value>Нове запрошення</value></data>
+  <data name="PlanningEdit" xml:space="preserve"><value>Редагувати запрошення</value></data>
+  <data name="PlanningProject" xml:space="preserve"><value>Проєкт</value></data>
+  <data name="PlanningEmail" xml:space="preserve"><value>Електронна пошта учасника</value></data>
+  <data name="PlanningSave" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="PlanningCancel" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="PlanningInvitations" xml:space="preserve"><value>Запрошення</value></data>
+  <data name="PlanningSearchInfo" xml:space="preserve"><value>Пошук охоплює дати створення, завершення та дії коду за UTC, а також ID доступного звіту. Дата надсилання не зберігається.</value></data>
+  <data name="PlanningStatus" xml:space="preserve"><value>Статус</value></data>
+  <data name="PlanningSearch" xml:space="preserve"><value>Пошук</value></data>
+  <data name="PlanningSearchPlaceholder" xml:space="preserve"><value>Пошук у записах, за датою або ID звіту</value></data>
+  <data name="PlanningAdministrator" xml:space="preserve"><value>Адміністратор</value></data>
+  <data name="PlanningCode" xml:space="preserve"><value>Код анкети</value></data>
+  <data name="PlanningOperations" xml:space="preserve"><value>Дії</value></data>
+  <data name="PlanningSend" xml:space="preserve"><value>Надіслати запрошення</value></data>
+  <data name="PlanningOpenReport" xml:space="preserve"><value>Переглянути звіт</value></data>
+  <data name="PlanningEditAction" xml:space="preserve"><value>Редагувати</value></data>
+  <data name="PlanningDelete" xml:space="preserve"><value>Видалити</value></data>
+  <data name="PlanningAll" xml:space="preserve"><value>Усі</value></data>
+  <data name="PlanningPending" xml:space="preserve"><value>Очікується</value></data>
+  <data name="PlanningCompleted" xml:space="preserve"><value>Завершено</value></data>
+  <data name="PlanningUsed" xml:space="preserve"><value>Використано</value></data>
+  <data name="PlanningNotSent" xml:space="preserve"><value>Не надіслано</value></data>
+  <data name="PlanningExpired" xml:space="preserve"><value>Термін минув</value></data>
+  <data name="PlanningSavedEdit" xml:space="preserve"><value>Зміни збережено. Попереднє посилання на запрошення більше не діє.</value></data>
+  <data name="PlanningAdded" xml:space="preserve"><value>Запрошення додано.</value></data>
+  <data name="PlanningAddedFiltered" xml:space="preserve"><value>Запрошення додано, але його приховано активними фільтрами. Змініть фільтри, щоб побачити його.</value></data>
+  <data name="PlanningMailAccepted" xml:space="preserve"><value>Запрошення прийнято до надсилання. Доставка залежить від поштової служби.</value></data>
+  <data name="PlanningDeleteConfirm" xml:space="preserve"><value>Видалення завершеного запрошення також видалить пов’язаний звіт. Ви впевнені, що хочете продовжити?</value></data>
+  <data name="PlanningDeleteTitle" xml:space="preserve"><value>Підтвердьте видалення</value></data>
+  <data name="PlanningDeleted" xml:space="preserve"><value>Запрошення видалено.</value></data>
+  <data name="PlanningFailure" xml:space="preserve"><value>Не вдалося виконати операцію. Перевірте дані та сеанс або повторіть спробу пізніше. Номер звернення: {0}.</value></data>
+  <data name="PlanningValidation" xml:space="preserve"><value>Введіть коректну назву проєкту та електронну адресу учасника.</value></data>
+  <data name="PlanningRefreshFailed" xml:space="preserve"><value>Запрошення збережено, але не вдалося оновити список. Не додавайте його повторно. Номер звернення: {0}.</value></data>
+  <data name="PlanningMissingTable" xml:space="preserve"><value>У локальній базі даних відсутня таблиця планування. Перевірте профіль підключення та застосуйте міграцію до правильної локальної бази даних.</value></data>
+  <data name="InvitationTitle" xml:space="preserve"><value>Запрошення до MindColors</value></data>
+  <data name="InvitationChecking" xml:space="preserve"><value>Перевірка запрошення...</value></data>
+  <data name="InvitationConsent" xml:space="preserve"><value>Після заповнення анкети ваші відповіді та звіт буде збережено й пов’язано із запрошенням. Звіт буде доступний усім авторизованим працівникам компанії.</value></data>
+  <data name="InvitationRetention" xml:space="preserve"><value>Дані запрошення та звіт автоматично видаляються через рік; адміністратор може видалити їх раніше. Якщо ви не хочете ділитися звітом, не починайте дослідження.</value></data>
+  <data name="InvitationStart" xml:space="preserve"><value>Я розумію та починаю</value></data>
+  <data name="InvitationInvalid" xml:space="preserve"><value>Запрошення недійсне, термін його дії минув або його вже використано.</value></data>
+  <data name="InvitationCheckFailed" xml:space="preserve"><value>Не вдалося перевірити запрошення. Спробуйте пізніше.</value></data>
+  <data name="InvitationSurveyPrivacy" xml:space="preserve"><value>Це дослідження пов’язане із запрошенням. Після завершення відповіді та звіт будуть збережені й доступні авторизованим працівникам компанії.</value></data>
+  <data name="InvitationSurveyCancel" xml:space="preserve"><value>Відмовитися від запрошення</value></data>
+  <data name="InvitationReportInvalid" xml:space="preserve"><value>Запрошення недійсне, термін його дії минув або його вже використано. Звіт не збережено.</value></data>
+  <data name="InvitationReportSaveFailed" xml:space="preserve"><value>Не вдалося зберегти звіт. Спробуйте ще раз.</value></data>
+  <data name="PlanningReportLoading" xml:space="preserve"><value>Завантаження звіту...</value></data>
+  <data name="PlanningReportPrint" xml:space="preserve"><value>Ви можете роздрукувати звіт після завантаження PDF.</value></data>
+  <data name="InvitationMailSubject" xml:space="preserve"><value>Запрошення до анкети MindColors</value></data>
+  <data name="InvitationMailBody" xml:space="preserve"><value>Запрошуємо вас заповнити анкету MindColors.
+
+Відкрийте посилання, ознайомтеся з інформацією про доступ до звіту та дотримуйтеся інструкцій на сторінці:
+{0}
+
+Посилання дійсне до 7 днів після створення. Повторне надсилання не продовжує термін його дії. Після завершення звіт буде доступний авторизованим працівникам компанії.</value></data>
 </root>

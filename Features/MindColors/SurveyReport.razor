@@ -20,12 +20,13 @@
 @inject IJSRuntime JS
 @inject ILogger<SurveyReport> Logger
 @inject SurveyReportPdfService PdfService
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> SharedL
 
-<PageTitle>@(L is null ? "Raport" : L["SurveyReportTitle"].Value)</PageTitle>
+<PageTitle>@(L is null ? SharedL["PlanningReportLoading"].Value : L["SurveyReportTitle"].Value)</PageTitle>
 
 @if (L is null)
 {
-    <p role="status">Ładowanie raportu...</p>
+    <p role="status">@SharedL["PlanningReportLoading"]</p>
 }
 else
 {
@@ -76,7 +77,7 @@ else
                     </button>
                     @if (FlowState.PlannedReportId is not null)
                     {
-                        <p>Raport możesz wydrukować po pobraniu pliku PDF.</p>
+                        <p>@SharedL["PlanningReportPrint"]</p>
                     }
                     <button type="button" class="survey-secondary-button" @onclick="RestartSurvey">
                         @L["SurveyRestart"]

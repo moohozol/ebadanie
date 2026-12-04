@@ -46,7 +46,7 @@ public sealed class PlanningService(
         return protector.Unprotect(entry.ProtectedToken);
     }
 
-    public async Task CreateAsync(ClaimsPrincipal user, string project, string email)
+    public async Task<Guid> CreateAsync(ClaimsPrincipal user, string project, string email)
     {
         Authorize(user);
         (project, email) = Validate(project, email);
@@ -57,12 +57,14 @@ public sealed class PlanningService(
             throw new InvalidOperationException("The company identity has no valid identifier or name.");
 
         await using var db = await contexts.CreateDbContextAsync();
-        db.PlannedSurveys.Add(new PlannedSurvey
+        var entry = new PlannedSurvey
         {
             Id = Guid.NewGuid(), AdministratorId = id, AdministratorName = name,
             Project = project, Email = email, CreatedTicks = clock.GetUtcNow().UtcTicks
-        });
+        };
+        db.PlannedSurveys.Add(entry);
         await db.SaveChangesAsync();
+        return entry.Id;
     }
 
     public async Task<bool> UpdateAsync(ClaimsPrincipal user, Guid id, string project, string email)

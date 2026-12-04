@@ -1,4 +1,7 @@
 using System.Security.Claims;
+using System.Globalization;
+using System.Resources;
+using System.Collections;
 using System.Security.Cryptography;
 using System.Text;
 using Ebadanie.Features.Contact;
@@ -12,10 +15,13 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Localization;
 using Microsoft.JSInterop;
 using MimeKit;
 using Radzen;
@@ -170,12 +176,15 @@ public sealed class PlanningTests
     [Fact]
     public async Task InvitationMailUsesFakeTransportAndIncludesOnlyItsIntendedRecipientAndLink()
     {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("pl");
         var transport = new FakeTransport();
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
             ["ContactSmtp:Mailbox"] = "sender@example.test"
         }).Build();
-        var sender = new InvitationMailSender(configuration, new FakeTokenProvider(), transport);
+        await using var services = new ServiceCollection().AddLogging().AddLocalization().BuildServiceProvider();
+        var sender = new InvitationMailSender(configuration, new FakeTokenProvider(), transport,
+            services.GetRequiredService<IStringLocalizer<LocalizationResource>>());
         var link = new Uri("https://example.test/mindcolors/invitation#invitation=abc");
         await sender.SendAsync("person@example.test", link, CancellationToken.None);
         var message = Assert.IsType<MimeMessage>(transport.Message);
@@ -192,7 +201,9 @@ public sealed class PlanningTests
         {
             ["ContactSmtp:Mailbox"] = "sender@example.test"
         }).Build();
-        var sender = new InvitationMailSender(configuration, new FakeTokenProvider(), new FailingTransport());
+        await using var services = new ServiceCollection().AddLogging().AddLocalization().BuildServiceProvider();
+        var sender = new InvitationMailSender(configuration, new FakeTokenProvider(), new FailingTransport(),
+            services.GetRequiredService<IStringLocalizer<LocalizationResource>>());
         await Assert.ThrowsAsync<IOException>(() =>
             sender.SendAsync("person@example.test", new Uri("https://example.test/"), CancellationToken.None));
     }
@@ -200,6 +211,7 @@ public sealed class PlanningTests
     [Fact]
     public async Task PlanningUiRequiresAuthorizationAndDisablesPendingReport()
     {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("pl");
         Assert.True(Attribute.IsDefined(typeof(PlanningPage), typeof(Microsoft.AspNetCore.Authorization.AuthorizeAttribute)));
         await using var database = await SqlServerTestDatabase.CreateAsync();
         var fixture = await Fixture.CreateAsync(database);
@@ -219,7 +231,7 @@ public sealed class PlanningTests
         await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
         var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
             (await renderer.RenderComponentAsync<PlanningPage>()).ToHtmlString()));
-        Assert.Contains("Planowanie badań", html);
+        Assert.True(html.Contains("Planowanie badań"), html);
         Assert.Contains("Oczekujące", html);
         Assert.Contains("images/planning-hero.png", html);
         Assert.Contains("aria-labelledby=\"planning-status-label\"", html);
@@ -309,6 +321,7 @@ public sealed class PlanningTests
     [Fact]
     public async Task LiveSearchMatchesVisibleFieldsCodesAndInvitationLinks()
     {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("pl");
         await using var database = await SqlServerTestDatabase.CreateAsync();
         var fixture = await Fixture.CreateAsync(database);
         var firstAdmin = fixture.User("Alicja Nowak");
@@ -377,6 +390,7 @@ public sealed class PlanningTests
     [Fact]
     public async Task LiveSearchMatchesUnsentAndExpiredCodeStates()
     {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("pl");
         await using var database = await SqlServerTestDatabase.CreateAsync();
         var fixture = await Fixture.CreateAsync(database);
         var admin = fixture.User("Admin");
@@ -409,6 +423,151 @@ public sealed class PlanningTests
             await renderer.Search(root, expiredCode);
             Assert.Empty(grid.View);
         });
+    }
+
+    [Fact]
+    public async Task SavingRefreshesGridPreservesFiltersAndShowsNewRecordOnItsPage()
+    {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("pl");
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var fixture = await Fixture.CreateAsync(database);
+        var admin = fixture.User("Admin");
+        for (var i = 0; i < 12; i++)
+            await fixture.Service.CreateAsync(admin, $"Projekt {i:00}", $"person{i}@example.test");
+
+        await using var services = new ServiceCollection()
+            .AddLogging().AddLocalization().AddRadzenComponents()
+            .AddSingleton(fixture.Service)
+            .AddSingleton<IInvitationMailSender, FakeMailSender>()
+            .AddSingleton<AuthenticationStateProvider>(new FixedAuth(admin))
+            .AddSingleton<NavigationManager, TestNavigation>()
+            .AddSingleton<IConfiguration>(new ConfigurationBuilder().Build())
+            .AddSingleton<TimeProvider>(fixture.Clock)
+            .AddSingleton<IWebHostEnvironment, TestEnvironment>()
+            .AddSingleton<IJSRuntime, InteractiveTestJsRuntime>()
+            .BuildServiceProvider();
+        await using var renderer = new PlanningEventRenderer(services, services.GetRequiredService<ILoggerFactory>());
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var root = await renderer.RenderPage();
+            var grid = renderer.Grid(root);
+            await grid.GoToPage(1);
+            await renderer.Save(root, "Projekt 99", "new@example.test");
+            Assert.Equal(1, grid.CurrentPage);
+            Assert.Contains(grid.PagedView, row => row.Email == "new@example.test");
+            Assert.Contains(await fixture.Service.ListAsync(admin), row => row.Email == "new@example.test");
+
+            await renderer.SelectStatus(root, "completed");
+            await renderer.Search(root, "inny projekt");
+            await renderer.Save(root, "Projekt 98", "filtered@example.test");
+            Assert.Empty(grid.View);
+            Assert.Equal("completed", renderer.StatusDropdown(root).Value);
+            Assert.Contains("nie jest widoczne przez aktywne filtry", renderer.Text(root));
+            Assert.Contains(await fixture.Service.ListAsync(admin), row => row.Email == "filtered@example.test");
+
+            await renderer.SelectStatus(root, "all");
+            await renderer.Search(root, "Projekt 98");
+            Assert.Equal("filtered@example.test", Assert.Single(grid.View).Email);
+        });
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task MissingPlanningTableProducesSafeLocalGuidance(bool development)
+    {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("pl");
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var fixture = await Fixture.CreateAsync(database, "20261201180000_MoveReportsToMindColorsSchema");
+        var admin = fixture.User("Admin");
+        await using var services = new ServiceCollection()
+            .AddLogging().AddLocalization().AddRadzenComponents()
+            .AddSingleton(fixture.Service)
+            .AddSingleton<IInvitationMailSender, FakeMailSender>()
+            .AddSingleton<AuthenticationStateProvider>(new FixedAuth(admin))
+            .AddSingleton<NavigationManager, TestNavigation>()
+            .AddSingleton<IConfiguration>(new ConfigurationBuilder().Build())
+            .AddSingleton<TimeProvider>(fixture.Clock)
+            .AddSingleton<IWebHostEnvironment>(new TestEnvironment { EnvironmentName = development ? "Development" : "Production" })
+            .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
+            .BuildServiceProvider();
+        await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+        var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
+            (await renderer.RenderComponentAsync<PlanningPage>()).ToHtmlString()));
+        Assert.Contains("Nie udało się wykonać operacji.", html);
+        if (development)
+            Assert.Contains("W lokalnej bazie brakuje tabeli planowania.", html);
+        else
+            Assert.DoesNotContain("W lokalnej bazie brakuje tabeli planowania.", html);
+        Assert.DoesNotContain("Invalid object name", html);
+    }
+
+    [Theory]
+    [InlineData("pl", "Planowanie badań", "Oczekujące", "Zaproszenie do kwestionariusza MindColors", "Podaj poprawną nazwę projektu", "4 grudnia 2026")]
+    [InlineData("en", "Survey planning", "Pending", "Invitation to the MindColors questionnaire", "Enter a valid project name", "4 December 2026")]
+    [InlineData("uk", "Планування досліджень", "Очікується", "Запрошення до анкети MindColors", "Введіть коректну назву проєкту", "4 грудня 2026")]
+    public async Task PlanningAndMailAreLocalized(string language, string title, string pending, string subject, string failure, string date)
+    {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var fixture = await Fixture.CreateAsync(database);
+        var admin = fixture.User("Admin");
+        await fixture.Service.CreateAsync(admin, "Example project", "person@example.test");
+        var transport = new FakeTransport();
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["ContactSmtp:Mailbox"] = "sender@example.test"
+        }).Build();
+        await using var services = new ServiceCollection()
+            .AddLogging().AddLocalization().AddRadzenComponents()
+            .AddSingleton(fixture.Service)
+            .AddSingleton<IInvitationMailSender, FakeMailSender>()
+            .AddSingleton<AuthenticationStateProvider>(new FixedAuth(admin))
+            .AddSingleton<NavigationManager, TestNavigation>()
+            .AddSingleton<IConfiguration>(configuration)
+            .AddSingleton<TimeProvider>(fixture.Clock)
+            .AddSingleton<IWebHostEnvironment, TestEnvironment>()
+            .AddSingleton<IJSRuntime, InteractiveTestJsRuntime>()
+            .BuildServiceProvider();
+        var localizer = services.GetRequiredService<IStringLocalizer<LocalizationResource>>();
+        foreach (var key in new[] { "PlanningTitle", "PlanningSearchInfo", "PlanningNotSent", "PlanningExpired",
+                     "PlanningFailure", "PlanningAddedFiltered", "PlanningDeleteConfirm", "PlanningMailAccepted",
+                     "InvitationConsent", "InvitationRetention", "InvitationMailSubject", "InvitationMailBody" })
+            Assert.False(localizer[key].ResourceNotFound, $"{language}: {key}");
+
+        await new InvitationMailSender(configuration, new FakeTokenProvider(), transport, localizer)
+            .SendAsync("person@example.test", new Uri("https://example.test/invitation#invitation=code"), CancellationToken.None);
+        Assert.Equal(subject, transport.Message!.Subject);
+        Assert.Contains("https://example.test/invitation#invitation=code", transport.Message.TextBody);
+
+        await using var renderer = new PlanningEventRenderer(services, services.GetRequiredService<ILoggerFactory>());
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var root = await renderer.RenderPage();
+            Assert.Contains(title, renderer.Text(root));
+            await renderer.Search(root, pending);
+            Assert.Equal("person@example.test", Assert.Single(renderer.Grid(root).View).Email);
+            await renderer.Search(root, date);
+            Assert.Equal("person@example.test", Assert.Single(renderer.Grid(root).View).Email);
+            await renderer.Save(root, "", "invalid-email");
+            Assert.Contains(failure, renderer.Text(root));
+        });
+    }
+
+    [Theory]
+    [InlineData("pl")]
+    [InlineData("uk")]
+    public void PlanningResourcesExistInEverySupportedLanguage(string language)
+    {
+        var resources = new ResourceManager(typeof(LocalizationResource));
+        using var neutral = resources.GetResourceSet(CultureInfo.InvariantCulture, true, false)!;
+        using var translated = resources.GetResourceSet(CultureInfo.GetCultureInfo(language), true, false)!;
+        foreach (DictionaryEntry item in neutral)
+        {
+            var key = (string)item.Key;
+            if (key.StartsWith("Planning", StringComparison.Ordinal) || key.StartsWith("Invitation", StringComparison.Ordinal))
+                Assert.False(string.IsNullOrWhiteSpace(translated.GetString(key)), $"{language}: {key}");
+        }
     }
 
 #pragma warning disable BL0006
@@ -456,6 +615,32 @@ public sealed class PlanningTests
             await DispatchEventAsync(handler, null, new ChangeEventArgs { Value = value });
         }
 
+        public string Text(int root) => string.Concat(GetCurrentRenderTreeFrames(root).Array
+            .Where(frame => frame.FrameType == RenderTreeFrameType.Text).Select(frame => frame.TextContent));
+
+        public async Task Save(int root, string project, string email)
+        {
+            foreach (var (id, value) in new[] { ("planning-project", project), ("planning-email", email) })
+            {
+                var input = GetCurrentRenderTreeFrames(root).Array
+                    .First(frame => frame.FrameType == RenderTreeFrameType.Component &&
+                        frame.Component is RadzenTextBox textBox &&
+                        textBox.Attributes?.TryGetValue("id", out var attribute) == true && Equals(attribute, id));
+                var frames = GetCurrentRenderTreeFrames(input.ComponentId);
+                var handler = frames.Array.Take(frames.Count)
+                    .Single(frame => frame.FrameType == RenderTreeFrameType.Attribute && frame.AttributeName == "onchange")
+                    .AttributeEventHandlerId;
+                await DispatchEventAsync(handler, null, new ChangeEventArgs { Value = value });
+            }
+            var page = GetCurrentRenderTreeFrames(root);
+            var save = Array.FindIndex(page.Array, 0, page.Count, frame =>
+                frame.FrameType == RenderTreeFrameType.Attribute && frame.AttributeName == "id" &&
+                Equals(frame.AttributeValue, "planning-save"));
+            var click = page.Array.Skip(save + 1).First(frame =>
+                frame.FrameType == RenderTreeFrameType.Attribute && frame.AttributeName == "onclick");
+            await DispatchEventAsync(click.AttributeEventHandlerId, null, new MouseEventArgs());
+        }
+
         protected override Task UpdateDisplayAsync(in RenderBatch renderBatch) => Task.CompletedTask;
         protected override void HandleException(Exception exception) => throw new InvalidOperationException("Rendering failed.", exception);
     }
@@ -464,6 +649,7 @@ public sealed class PlanningTests
     [Fact]
     public async Task PlanningReportRendersAfterAsynchronousAuthorizedLoad()
     {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("pl");
         await using var database = await SqlServerTestDatabase.CreateAsync();
         var fixture = await Fixture.CreateAsync(database);
         var admin = fixture.User("Admin");
@@ -516,12 +702,12 @@ public sealed class PlanningTests
             new Claim("urn:ebadanie:session-expires", Clock.Now.AddYears(3).ToUnixTimeSeconds().ToString())
         ], "test"));
 
-        public static async Task<Fixture> CreateAsync(SqlServerTestDatabase database)
+        public static async Task<Fixture> CreateAsync(SqlServerTestDatabase database, string? targetMigration = null)
         {
             var factory = new Factory(new DbContextOptionsBuilder<ReportStorageContext>()
                 .UseSqlServer(database.ConnectionString).Options);
             await using (var db = factory.CreateDbContext())
-                await db.Database.MigrateAsync();
+                await db.GetService<IMigrator>().MigrateAsync(targetMigration);
             var clock = new TestClock { Now = new DateTimeOffset(2026, 12, 4, 0, 0, 0, TimeSpan.Zero) };
             var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
             {

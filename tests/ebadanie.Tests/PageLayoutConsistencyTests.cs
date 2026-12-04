@@ -97,6 +97,29 @@ public sealed class PageLayoutConsistencyTests
     }
 
     [Fact]
+    public void PlanningControlsAndGridUseSharedRadiiAndResponsiveSearch()
+    {
+        var root = FindRepositoryRoot();
+        var page = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "Planning", "Planning.razor"));
+        var styles = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "Planning", "Planning.razor.css"));
+
+        Assert.Contains("class=\"planning-status-filter\"", page);
+        Assert.Contains("class=\"planning-search-filter\"", page);
+        Assert.Matches(@"(?s)\.planning-search-filter\s*\{[^}]*flex:\s*1 1 20rem;", styles);
+        Assert.Matches(@"(?s)\.planning-search-filter ::deep \.planning-search\s*\{[^}]*flex:\s*1 1 0;", styles);
+        Assert.Matches(@"(?s)@media \(max-width: 575px\).*?\.planning-search-filter ::deep \.planning-search\s*\{[^}]*width:\s*100%;", styles);
+        Assert.Matches(@"(?s)\.planning-page ::deep \.rz-textbox,.*?\.planning-page ::deep \.rz-dropdown,.*?\.planning-page ::deep \.rz-data-grid\s*\{[^}]*border-radius:\s*var\(--app-radius-medium", styles);
+        Assert.Contains(".planning-page ::deep .rz-data-grid-data", styles);
+        Assert.Contains(".planning-page ::deep .rz-textbox:not(:disabled):hover", styles);
+        Assert.Contains(".planning-page ::deep .rz-textbox:focus-visible", styles);
+        Assert.Contains("var(--app-focus-ring)", styles);
+        Assert.Contains("var(--app-status-danger)", styles);
+        Assert.Contains("var(--app-status-warning)", styles);
+        Assert.Contains("var(--app-status-success)", styles);
+        Assert.Contains("aria-hidden=\"true\"", page);
+    }
+
+    [Fact]
     public void ReportReflectionUsesTheFullAvailableWidth()
     {
         var root = FindRepositoryRoot();
@@ -155,7 +178,7 @@ public sealed class PageLayoutConsistencyTests
         var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
 
         Assert.Contains("ebadanie.com v{ApplicationVersion.Current}", layout);
-        Assert.Equal("1.0.42", Ebadanie.ApplicationVersion.Current);
+        Assert.Equal("1.0.43", Ebadanie.ApplicationVersion.Current);
     }
 
     [Fact]

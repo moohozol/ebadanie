@@ -8,25 +8,26 @@
 @inject SurveyFlowState FlowState
 @inject NavigationManager Navigation
 @inject ILogger<Invitation> Logger
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
 
-<PageTitle>Zaproszenie do MindColors</PageTitle>
+<PageTitle>@L["InvitationTitle"]</PageTitle>
 <main class="app-page">
     <header class="app-page-hero">
         <div>
-            <h1>Zaproszenie do MindColors</h1>
+            <h1>@L["InvitationTitle"]</h1>
             @if (_checking)
             {
-                <p role="status">Sprawdzanie zaproszenia...</p>
+                <p role="status">@L["InvitationChecking"]</p>
             }
             else if (_valid)
             {
-                <p>Wypełnienie kwestionariusza spowoduje zapisanie Twoich odpowiedzi i raportu oraz powiązanie ich z zaproszeniem. Raport będzie dostępny wszystkim zalogowanym pracownikom firmy.</p>
-                <p>Dane zaproszenia i raport są usuwane automatycznie po roku; administrator może usunąć je wcześniej. Jeśli nie chcesz udostępnić raportu, nie rozpoczynaj badania.</p>
-                <button class="app-link-button" type="button" disabled="@_starting" @onclick="Start">Rozumiem i rozpoczynam</button>
+                <p>@L["InvitationConsent"]</p>
+                <p>@L["InvitationRetention"]</p>
+                <button class="app-link-button" type="button" disabled="@_starting" @onclick="Start">@L["InvitationStart"]</button>
             }
             else
             {
-                <p role="alert">@_message</p>
+                <p role="alert">@L[_messageKey]</p>
             }
         </div>
         <img src="images/personality-hero.png" alt="" aria-hidden="true" style="width:min(100%, 34rem); height:auto" />
@@ -39,7 +40,7 @@
     private bool _checking = true;
     private bool _starting;
     private bool _valid;
-    private string _message = "Zaproszenie jest nieprawidłowe, wygasło lub zostało już wykorzystane.";
+    private string _messageKey = "InvitationInvalid";
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -52,7 +53,7 @@
         catch (Exception exception) when (exception is JSException or DbException or DbUpdateException or InvalidOperationException)
         {
             Logger.LogError("Could not check a MindColors invitation ({ErrorType}).", exception.GetType().Name);
-            _message = "Nie udało się sprawdzić zaproszenia. Spróbuj ponownie później.";
+            _messageKey = "InvitationCheckFailed";
         }
         finally
         {
@@ -79,7 +80,7 @@
         {
             Logger.LogError("Could not start a MindColors invitation ({ErrorType}).", exception.GetType().Name);
             _valid = false;
-            _message = "Nie udało się sprawdzić zaproszenia. Spróbuj ponownie później.";
+            _messageKey = "InvitationCheckFailed";
         }
         finally
         {

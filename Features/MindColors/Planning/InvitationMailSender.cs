@@ -1,6 +1,7 @@
 #nullable enable
 using System.Net.Mail;
 using Ebadanie.Features.Contact;
+using Microsoft.Extensions.Localization;
 using MimeKit;
 
 namespace Ebadanie.Features.MindColors;
@@ -13,7 +14,8 @@ public interface IInvitationMailSender
 public sealed class InvitationMailSender(
     IConfiguration configuration,
     IContactTokenProvider tokens,
-    IContactSmtpTransport transport) : IInvitationMailSender
+    IContactSmtpTransport transport,
+    IStringLocalizer<LocalizationResource> localizer) : IInvitationMailSender
 {
     public async Task SendAsync(string email, Uri link, CancellationToken cancellationToken)
     {
@@ -29,12 +31,10 @@ public sealed class InvitationMailSender(
         var message = new MimeMessage();
         message.From.Add(new MailboxAddress("", mailbox));
         message.To.Add(new MailboxAddress("", email));
-        message.Subject = "Zaproszenie do kwestionariusza MindColors";
+        message.Subject = localizer["InvitationMailSubject"];
         message.Body = new TextPart("plain")
         {
-            Text = $"Zapraszamy do wypełnienia kwestionariusza MindColors.\n\n" +
-                $"Otwórz link, zapoznaj się z informacją o udostępnieniu raportu i postępuj zgodnie z instrukcją na stronie:\n{link}\n\n" +
-                "Link jest ważny do 7 dni od wygenerowania. Ponowne wysłanie nie przedłuża jego ważności. Po wypełnieniu raport będzie dostępny zalogowanym pracownikom firmy."
+            Text = localizer["InvitationMailBody", link.AbsoluteUri]
         };
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeout.CancelAfter(TimeSpan.FromSeconds(20));
