@@ -26,7 +26,7 @@
             <p>Zaplanuj badania MindColors, wyślij zaproszenia i wróć do ukończonych raportów.</p>
             <p>Wszyscy zalogowani pracownicy firmy mają dostęp do tej listy i ukończonych raportów.</p>
         </div>
-        <img src="images/conversation-hero.png" alt="" aria-hidden="true" />
+        <img src="images/planning-hero.png" alt="" aria-hidden="true" />
     </header>
     <section aria-labelledby="planning-form-title">
         <h2 id="planning-form-title">@(_editing is null ? "Nowe zaproszenie" : "Edytuj zaproszenie")</h2>
@@ -47,13 +47,11 @@
         <p role="@(_error ? "alert" : "status")">@_message</p>
     }
     <section aria-label="Zaproszenia">
-        <label for="planning-status">Status</label>
-        <select id="planning-status" @bind="_status">
-            <option value="all">Wszystkie</option>
-            <option value="pending">Oczekujące</option>
-            <option value="completed">Ukończone</option>
-        </select>
-        <RadzenDataGrid TItem="PlannedSurvey" Data="@FilteredRows" AllowFiltering="true" AllowSorting="true" AllowPaging="true" PageSize="10">
+        <label id="planning-status-label">Status</label>
+        <RadzenDropDown TValue="string" @bind-Value="_status" Data="@StatusOptions"
+                        TextProperty="Text" ValueProperty="Value" Change="@OnStatusChanged"
+                        aria-labelledby="planning-status-label" InputAttributes="@StatusInputAttributes" />
+        <RadzenDataGrid @ref="_grid" TItem="PlannedSurvey" Data="@_filteredRows" AllowFiltering="true" AllowSorting="true" AllowPaging="true" PageSize="10">
             <Columns>
                 <RadzenDataGridColumn TItem="PlannedSurvey" Property="AdministratorName" Title="Administrator" />
                 <RadzenDataGridColumn TItem="PlannedSurvey" Property="Project" Title="Projekt" />
@@ -82,6 +80,7 @@
 @code {
     #nullable enable
     private List<PlannedSurvey> _rows = [];
+    private readonly List<PlannedSurvey> _filteredRows = [];
     private Guid? _editing;
     private string _project = "";
     private string _email = "";
@@ -89,13 +88,36 @@
     private bool _error;
     private bool _busy;
     private string _status = "all";
+    private RadzenDataGrid<PlannedSurvey>? _grid;
     private System.Security.Claims.ClaimsPrincipal? _user;
-    private IEnumerable<PlannedSurvey> FilteredRows => _status switch
+    private static readonly StatusOption[] StatusOptions =
+    [
+        new("Wszystkie", "all"),
+        new("Oczekujące", "pending"),
+        new("Ukończone", "completed")
+    ];
+    private static readonly IReadOnlyDictionary<string, object> StatusInputAttributes =
+        new Dictionary<string, object> { ["aria-labelledby"] = "planning-status-label" };
+    private sealed record StatusOption(string Text, string Value);
+
+    private void ApplyStatusFilter()
     {
-        "pending" => _rows.Where(row => row.CompletedTicks is null),
-        "completed" => _rows.Where(row => row.CompletedTicks is not null),
-        _ => _rows
-    };
+        var rows = _status switch
+        {
+            "pending" => _rows.Where(row => row.CompletedTicks is null),
+            "completed" => _rows.Where(row => row.CompletedTicks is not null),
+            _ => _rows.AsEnumerable()
+        };
+        _filteredRows.Clear();
+        _filteredRows.AddRange(rows);
+    }
+
+    private async Task OnStatusChanged(object? _)
+    {
+        ApplyStatusFilter();
+        if (_grid is not null) await _grid.FirstPage(true);
+    }
+
     private bool IsReportAvailable(PlannedSurvey row) =>
         row.ReportId is not null && row.CompletedTicks is long completed &&
         completed > TimeProvider.GetUtcNow().AddYears(-1).UtcTicks;
@@ -108,6 +130,8 @@
         _user = (await Auth.GetAuthenticationStateAsync()).User;
 #pragma warning restore BL0013
         _rows = await PlanningService.ListAsync(_user);
+        ApplyStatusFilter();
+        if (_grid is not null) await _grid.FirstPage(true);
     }
 
     private string Code(PlannedSurvey row) =>

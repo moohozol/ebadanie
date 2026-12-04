@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.40 - 2026-12-04
+
+- Ujednolicono wygląd nagłówka i przycisku na stronie planowania oraz dodano ilustrację planowania badań.
+- Zastąpiono wybór statusu kontrolką Radzen, zachowując współpracę z tabelą i jej stronicowaniem.
+
 ## 1.0.39 - 2026-12-04
 
 - Dodano izolowany profil LocalDB dla planowania badań i instrukcję jawnej migracji oraz weryfikacji bazy.

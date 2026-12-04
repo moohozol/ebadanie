@@ -2,12 +2,6 @@
     min-width: 0;
 }
 
-.home-hero h1 {
-    margin: 0 0 1rem;
-    font-size: clamp(2.15rem, 5vw, 3.25rem);
-    line-height: 1.12;
-}
-
 .home-hero-lead {
     margin: 0 0 1rem;
     font-size: clamp(1.15rem, 2vw, 1.35rem);

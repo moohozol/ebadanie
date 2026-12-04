@@ -11,6 +11,16 @@
     gap: .75rem;
 }
 
+.planning-form .app-link-button {
+    border: 0;
+    cursor: pointer;
+}
+
+.planning-form .app-link-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
 .planning-page section {
     margin-top: 2rem;
 }

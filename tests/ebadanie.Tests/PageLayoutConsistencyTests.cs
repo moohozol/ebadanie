@@ -55,6 +55,28 @@ public sealed class PageLayoutConsistencyTests
     }
 
     [Fact]
+    public void PlanningAndHomeHeroHeadingsUseTheSameTypography()
+    {
+        var root = FindRepositoryRoot();
+        var sharedStyles = File.ReadAllText(Path.Combine(root, "wwwroot", "css", "site.css"));
+        var home = File.ReadAllText(Path.Combine(root, "Components", "Pages", "Index.razor"));
+        var planning = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "Planning", "Planning.razor"));
+        var homeStyles = File.ReadAllText(Path.Combine(root, "Components", "Pages", "Index.razor.css"));
+        var planningStyles = File.ReadAllText(Path.Combine(root, "Features", "MindColors", "Planning", "Planning.razor.css"));
+        var heading = Regex.Match(sharedStyles, @"(?s)\.app-page-hero h1\s*\{([^}]*)\}");
+
+        Assert.Contains("app-page-hero home-hero", home);
+        Assert.Contains("app-page-hero planning-hero", planning);
+        Assert.True(heading.Success);
+        Assert.Contains("font-family: var(--app-heading-font-family)", heading.Groups[1].Value);
+        Assert.Contains("font-size: var(--app-hero-heading-size)", heading.Groups[1].Value);
+        Assert.Contains("font-weight: var(--app-hero-heading-weight)", heading.Groups[1].Value);
+        Assert.Contains("line-height: var(--app-hero-heading-line-height)", heading.Groups[1].Value);
+        Assert.DoesNotMatch(@"\.home-hero\s+h1\s*\{", homeStyles);
+        Assert.DoesNotMatch(@"\.planning-hero\s+h1\s*\{", planningStyles);
+    }
+
+    [Fact]
     public void ReportReflectionUsesTheFullAvailableWidth()
     {
         var root = FindRepositoryRoot();
@@ -113,7 +135,7 @@ public sealed class PageLayoutConsistencyTests
         var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
 
         Assert.Contains("ebadanie.com v{ApplicationVersion.Current}", layout);
-        Assert.Equal("1.0.39", Ebadanie.ApplicationVersion.Current);
+        Assert.Equal("1.0.40", Ebadanie.ApplicationVersion.Current);
     }
 
     [Fact]

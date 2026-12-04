@@ -7,6 +7,7 @@ using PlanningPage = Ebadanie.Features.MindColors.Planning.Planning;
 using System.Net;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Components.RenderTree;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Hosting;
@@ -18,6 +19,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.JSInterop;
 using MimeKit;
 using Radzen;
+using Radzen.Blazor;
 using Xunit;
 
 namespace Ebadanie.Tests;
@@ -210,7 +212,7 @@ public sealed class PlanningTests
             .AddSingleton<AuthenticationStateProvider>(new FixedAuth(admin))
             .AddSingleton<NavigationManager, TestNavigation>()
             .AddSingleton<IConfiguration>(new ConfigurationBuilder().Build())
-                .AddSingleton<TimeProvider>(fixture.Clock)
+            .AddSingleton<TimeProvider>(fixture.Clock)
             .AddSingleton<IWebHostEnvironment, TestEnvironment>()
             .AddSingleton<IJSRuntime, StaticRenderJsRuntime>()
             .BuildServiceProvider();
@@ -219,8 +221,116 @@ public sealed class PlanningTests
             (await renderer.RenderComponentAsync<PlanningPage>()).ToHtmlString()));
         Assert.Contains("Planowanie badań", html);
         Assert.Contains("Oczekujące", html);
+        Assert.Contains("images/planning-hero.png", html);
+        Assert.Contains("aria-labelledby=\"planning-status-label\"", html);
+        Assert.Contains("class=\"app-link-button\"", html);
         Assert.Matches("<button[^>]*disabled[^>]*>\\s*Podejrzyj raport", html);
     }
+
+    [Fact]
+    public async Task StatusSelectionComposesWithGridFilteringSortingAndPaging()
+    {
+        await using var database = await SqlServerTestDatabase.CreateAsync();
+        var fixture = await Fixture.CreateAsync(database);
+        var admin = fixture.User("Admin");
+        await using (var db = fixture.Factory.CreateDbContext())
+        {
+            for (var i = 0; i < 12; i++)
+                db.PlannedSurveys.Add(new PlannedSurvey
+                {
+                    Id = Guid.NewGuid(), AdministratorId = "Admin", AdministratorName = "Admin",
+                    Project = $"Projekt {i:00}", Email = $"pending{i}@example.test",
+                    CreatedTicks = fixture.Clock.Now.UtcTicks
+                });
+            db.PlannedSurveys.Add(new PlannedSurvey
+            {
+                Id = Guid.NewGuid(), AdministratorId = "Admin", AdministratorName = "Admin",
+                Project = "Projekt 01", Email = "completed@example.test",
+                CreatedTicks = fixture.Clock.Now.UtcTicks, CompletedTicks = fixture.Clock.Now.UtcTicks
+            });
+            await db.SaveChangesAsync();
+        }
+
+        await using var services = new ServiceCollection()
+            .AddLogging().AddLocalization().AddRadzenComponents()
+            .AddSingleton(fixture.Service)
+            .AddSingleton<IInvitationMailSender, FakeMailSender>()
+            .AddSingleton<AuthenticationStateProvider>(new FixedAuth(admin))
+            .AddSingleton<NavigationManager, TestNavigation>()
+            .AddSingleton<IConfiguration>(new ConfigurationBuilder().Build())
+            .AddSingleton<TimeProvider>(fixture.Clock)
+            .AddSingleton<IWebHostEnvironment, TestEnvironment>()
+            .AddSingleton<IJSRuntime, InteractiveTestJsRuntime>()
+            .BuildServiceProvider();
+        await using var renderer = new PlanningEventRenderer(services, services.GetRequiredService<ILoggerFactory>());
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var root = await renderer.RenderPage();
+            var grid = renderer.Grid(root);
+            var dropdown = renderer.StatusDropdown(root);
+            Assert.Equal("all", dropdown.Value);
+            Assert.Equal(13, Assert.IsAssignableFrom<IEnumerable<PlannedSurvey>>(grid.Data).Count());
+
+            await grid.GoToPage(1);
+            Assert.Equal(1, grid.CurrentPage);
+            await renderer.SelectStatus(root, "completed");
+            Assert.Equal(0, grid.CurrentPage);
+            Assert.Equal("completed@example.test", Assert.Single(grid.View).Email);
+
+            await renderer.SelectStatus(root, "pending");
+            Assert.All(Assert.IsAssignableFrom<IEnumerable<PlannedSurvey>>(grid.Data), row => Assert.Null(row.CompletedTicks));
+            grid.Sorts.Add(new SortDescriptor { Property = nameof(PlannedSurvey.Project), SortOrder = SortOrder.Descending });
+            var project = grid.ColumnsCollection.Single(column => column.Property == nameof(PlannedSurvey.Project));
+            project.SetFilterValue("Projekt 0");
+            await grid.Reload();
+            Assert.Equal(Enumerable.Range(0, 10).Reverse().Select(i => $"Projekt {i:00}"),
+                grid.View.Select(row => row.Project));
+
+            await renderer.SelectStatus(root, "completed");
+            Assert.Equal("completed@example.test", Assert.Single(grid.View).Email);
+            await renderer.SelectStatus(root, "pending");
+            Assert.Equal(Enumerable.Range(0, 10).Reverse().Select(i => $"Projekt {i:00}"),
+                grid.View.Select(row => row.Project));
+            await renderer.SelectStatus(root, "all");
+            Assert.Equal(11, grid.View.Count());
+        });
+    }
+
+#pragma warning disable BL0006
+    private sealed class PlanningEventRenderer(IServiceProvider services, ILoggerFactory loggerFactory) : Renderer(services, loggerFactory)
+    {
+        public override Dispatcher Dispatcher { get; } = Dispatcher.CreateDefault();
+
+        public async Task<int> RenderPage()
+        {
+            var id = AssignRootComponentId(InstantiateComponent(typeof(PlanningPage)));
+            await RenderRootComponentAsync(id);
+            return id;
+        }
+
+        public RadzenDataGrid<PlannedSurvey> Grid(int root) =>
+            GetCurrentRenderTreeFrames(root).Array
+                .First(frame => frame.FrameType == RenderTreeFrameType.Component &&
+                    frame.ComponentType == typeof(RadzenDataGrid<PlannedSurvey>))
+                .Component as RadzenDataGrid<PlannedSurvey> ?? throw new InvalidOperationException();
+
+        public RadzenDropDown<string> StatusDropdown(int root) =>
+            GetCurrentRenderTreeFrames(root).Array
+                .First(frame => frame.FrameType == RenderTreeFrameType.Component &&
+                    frame.ComponentType == typeof(RadzenDropDown<string>))
+                .Component as RadzenDropDown<string> ?? throw new InvalidOperationException();
+
+        public async Task SelectStatus(int root, string value)
+        {
+            var dropdown = StatusDropdown(root);
+            await dropdown.ValueChanged.InvokeAsync(value);
+            await dropdown.Change.InvokeAsync(value);
+        }
+
+        protected override Task UpdateDisplayAsync(in RenderBatch renderBatch) => Task.CompletedTask;
+        protected override void HandleException(Exception exception) => throw new InvalidOperationException("Rendering failed.", exception);
+    }
+#pragma warning restore BL0006
 
     [Fact]
     public async Task PlanningReportRendersAfterAsynchronousAuthorizedLoad()
@@ -331,6 +441,15 @@ public sealed class PlanningTests
     private sealed class FakeMailSender : IInvitationMailSender
     {
         public Task SendAsync(string email, Uri link, CancellationToken cancellationToken) => Task.CompletedTask;
+    }
+
+    private sealed class InteractiveTestJsRuntime : IJSRuntime
+    {
+        public ValueTask<T> InvokeAsync<T>(string identifier, object?[]? args) =>
+            ValueTask.FromResult(default(T)!);
+
+        public ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken cancellationToken, object?[]? args) =>
+            ValueTask.FromResult(default(T)!);
     }
 
     private sealed class FailingTransport : IContactSmtpTransport
