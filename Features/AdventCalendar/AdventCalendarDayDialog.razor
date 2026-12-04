@@ -1,0 +1,40 @@
+@inject DialogService DialogService
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
+
+<div class="advent-card-dialog-content" data-perspective="@Perspective">
+    <div class="advent-card-dialog-art" aria-hidden="true">
+        <img src="images/advent-tree.png" alt="" />
+    </div>
+
+    <div class="advent-card-dialog-copy">
+        <div class="advent-card-dialog-date">
+            <span class="advent-card-dialog-number">@L["AdventCardNumber", DayNumber.ToString("00")]</span>
+            <time datetime="@Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)">@DateText</time>
+        </div>
+
+        <p class="advent-card-dialog-perspective">@L[$"AdventPerspective{Perspective}"]</p>
+        <p class="advent-card-dialog-message">@L[$"AdventMessage{DayNumber:00}"]</p>
+
+        <div class="advent-card-dialog-actions">
+            <button type="button" class="app-link-button" @onclick="CloseDialog">
+                @L["AdventCardClose"]
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public int DayNumber { get; set; }
+
+    [Parameter, EditorRequired]
+    public DateOnly Date { get; set; }
+
+    [Parameter, EditorRequired]
+    public string Perspective { get; set; } = "";
+
+    private string DateText =>
+        Date.ToDateTime(TimeOnly.MinValue).ToString("d MMMM", CultureInfo.CurrentUICulture);
+
+    private void CloseDialog() => DialogService.Close();
+}

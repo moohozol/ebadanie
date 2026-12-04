@@ -1,0 +1,119 @@
+.advent-card-dialog-content {
+    display: grid;
+    grid-template-columns: minmax(10rem, 0.8fr) minmax(0, 1.5fr);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+}
+
+.advent-card-dialog-art {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--app-radius-card, 16px);
+    background: radial-gradient(ellipse at center, var(--app-brand-subtle, #f2f5ff), transparent 72%);
+}
+
+.advent-card-dialog-art img {
+    display: block;
+    width: 100%;
+    height: clamp(14rem, 38vw, 22rem);
+    object-fit: contain;
+}
+
+.advent-card-dialog-copy {
+    min-width: 0;
+}
+
+.advent-card-dialog-date {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 0.2rem solid var(--advent-card-accent, var(--app-palette-blue, #92b2fb));
+}
+
+.advent-card-dialog-number {
+    color: var(--advent-card-heading-color, var(--app-neutral-foreground-1, #242424));
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 750;
+    line-height: 1;
+}
+
+.advent-card-dialog-date time {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.advent-card-dialog-perspective {
+    margin: 1rem 0 0.45rem;
+    color: var(--advent-card-heading-color, var(--app-neutral-foreground-2, #424242));
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.advent-card-dialog-message {
+    margin: 0;
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.advent-card-dialog-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.advent-card-dialog-actions .app-link-button {
+    min-width: min(100%, 9rem);
+    justify-content: center;
+    border: 0;
+    cursor: pointer;
+}
+
+.advent-card-dialog-content[data-perspective="Red"] {
+    --advent-card-accent: var(--app-palette-red, #fc9e8b);
+    --advent-card-heading-color: #8f3127;
+}
+
+.advent-card-dialog-content[data-perspective="Blue"] {
+    --advent-card-accent: var(--app-palette-blue, #92b2fb);
+    --advent-card-heading-color: #34528c;
+}
+
+.advent-card-dialog-content[data-perspective="Yellow"] {
+    --advent-card-accent: var(--app-palette-yellow, #fdd37d);
+    --advent-card-heading-color: #765000;
+}
+
+.advent-card-dialog-content[data-perspective="Green"] {
+    --advent-card-accent: var(--app-palette-green, #8cc8b2);
+    --advent-card-heading-color: #2e654b;
+}
+
+@media (max-width: 700px) {
+    .advent-card-dialog-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+    }
+
+    .advent-card-dialog-art img {
+        width: auto;
+        height: 11rem;
+        max-width: 100%;
+    }
+
+    .advent-card-dialog-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .advent-card-dialog-actions .app-link-button {
+        width: 100%;
+    }
+}

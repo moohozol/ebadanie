@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.JSInterop;
+using Radzen;
 using Xunit;
 
 namespace Ebadanie.Tests;
@@ -52,6 +54,9 @@ public sealed class AdventCalendarTests
             await using var services = new ServiceCollection()
                 .AddLogging()
                 .AddLocalization()
+                .AddRadzenComponents()
+                .AddSingleton<NavigationManager, TestNavigationManager>()
+                .AddSingleton<IJSRuntime, TestJSRuntime>()
                 .AddSingleton<TimeProvider>(new FixedTimeProvider(
                     DateTimeOffset.Parse("2026-12-03T22:59:00+00:00", CultureInfo.InvariantCulture)))
                 .BuildServiceProvider();
@@ -65,6 +70,8 @@ public sealed class AdventCalendarTests
             Assert.Contains("advent-day advent-day-open", html);
             Assert.Contains("advent-day advent-day-locked", html);
             Assert.Equal(24, Regex.Matches(html, "class=\"advent-day ").Count);
+            Assert.Equal(3, Regex.Matches(html, "class=\"advent-day-card advent-day-trigger\"").Count);
+            Assert.Equal(3, Regex.Matches(html, "aria-haspopup=\"dialog\"").Count);
             Assert.DoesNotContain("advent-survey-link", html);
             var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
             Assert.DoesNotContain(resources.GetString("AdventTemporaryNote", culture)!, html);
@@ -85,6 +92,68 @@ public sealed class AdventCalendarTests
         }
     }
 
+    [Fact]
+    public async Task RendersCompleteAccessibleDayDialogWithoutCookiesOrQuestionnaireLinks()
+    {
+        var previousCulture = CultureInfo.CurrentCulture;
+        var previousUiCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            var culture = CultureInfo.GetCultureInfo("pl");
+            CultureInfo.CurrentCulture = culture;
+            CultureInfo.CurrentUICulture = culture;
+            await using var services = new ServiceCollection()
+                .AddLogging()
+                .AddLocalization()
+                .AddRadzenComponents()
+                .AddSingleton<NavigationManager, TestNavigationManager>()
+                .AddSingleton<IJSRuntime, TestJSRuntime>()
+                .BuildServiceProvider();
+            await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+            var parameters = ParameterView.FromDictionary(new Dictionary<string, object?>
+            {
+                [nameof(AdventCalendarDayDialog.DayNumber)] = 3,
+                [nameof(AdventCalendarDayDialog.Date)] = new DateOnly(2026, 12, 3),
+                [nameof(AdventCalendarDayDialog.Perspective)] = "Yellow"
+            });
+
+            var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
+                (await renderer.RenderComponentAsync<AdventCalendarDayDialog>(parameters)).ToHtmlString()));
+
+            Assert.Contains("Kartka 03", html);
+            Assert.Contains("3 grudnia", html);
+            Assert.Contains("Żółta · możliwości", html);
+            Assert.Contains(new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly)
+                .GetString("AdventMessage03", culture)!, html);
+            Assert.Contains("images/advent-tree.png", html);
+            Assert.Contains("type=\"button\"", html);
+            Assert.Contains("Zamknij", html);
+            Assert.DoesNotContain("href=", html);
+            Assert.DoesNotContain("cookie", html, StringComparison.OrdinalIgnoreCase);
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = previousCulture;
+            CultureInfo.CurrentUICulture = previousUiCulture;
+        }
+    }
+
+    [Fact]
+    public void ConfiguresCalendarDialogForKeyboardAndFocusAccessibility()
+    {
+        var root = FindRepositoryRoot();
+        var calendar = File.ReadAllText(Path.Combine(root, "Features", "AdventCalendar", "AdventCalendar.razor"));
+        var dialog = File.ReadAllText(Path.Combine(root, "Features", "AdventCalendar", "AdventCalendarDayDialog.razor"));
+
+        Assert.Contains("aria-haspopup=\"dialog\"", calendar);
+        Assert.Contains("CloseDialogOnEsc = true", calendar);
+        Assert.Contains("AutoFocusFirstElement = true", calendar);
+        Assert.Contains("CloseAriaLabel = L[\"AdventCardClose\"]", calendar);
+        Assert.Contains("DialogService.Close()", dialog);
+        Assert.Contains("type=\"button\"", dialog);
+        Assert.DoesNotContain("href=", dialog);
+    }
+
     [Theory]
     [InlineData("pl")]
     [InlineData("en")]
@@ -98,6 +167,26 @@ public sealed class AdventCalendarTests
         {
             Assert.False(string.IsNullOrWhiteSpace(resources.GetString($"AdventMessage{day:00}", culture)));
         }
+    }
+
+    [Theory]
+    [InlineData("pl", "Otwórz kartkę: dzień {0}, {1}", "Kartka z kalendarza — {0}", "Kartka {0}", "Zamknij")]
+    [InlineData("en", "Open calendar card: day {0}, {1}", "Advent calendar card — {0}", "Card {0}", "Close")]
+    [InlineData("uk", "Відкрити картку: день {0}, {1}", "Картка адвент-календаря — {0}", "Картка {0}", "Закрити")]
+    public void ProvidesCalendarDialogTextInEverySupportedLanguage(
+        string language,
+        string expectedOpenLabel,
+        string expectedTitle,
+        string expectedCardNumber,
+        string expectedClose)
+    {
+        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
+        var culture = CultureInfo.GetCultureInfo(language);
+
+        Assert.Equal(expectedOpenLabel, resources.GetString("AdventCardOpenLabel", culture));
+        Assert.Equal(expectedTitle, resources.GetString("AdventCardDialogTitle", culture));
+        Assert.Equal(expectedCardNumber, resources.GetString("AdventCardNumber", culture));
+        Assert.Equal(expectedClose, resources.GetString("AdventCardClose", culture));
     }
 
     [Fact]
@@ -161,8 +250,37 @@ public sealed class AdventCalendarTests
         Assert.Equal(typeof(Ebadanie.Components.Layout.MainLayout), layout.LayoutType);
     }
 
+    private static string FindRepositoryRoot()
+    {
+        for (DirectoryInfo? directory = new(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
+        {
+            if (File.Exists(Path.Combine(directory.FullName, "wwwroot", "css", "site.css")))
+                return directory.FullName;
+        }
+
+        throw new DirectoryNotFoundException("Could not locate the repository root from the test output directory.");
+    }
+
     private sealed class FixedTimeProvider(DateTimeOffset now) : TimeProvider
     {
         public override DateTimeOffset GetUtcNow() => now;
+    }
+
+    private sealed class TestNavigationManager : NavigationManager
+    {
+        public TestNavigationManager() =>
+            Initialize("https://localhost/", "https://localhost/");
+    }
+
+    private sealed class TestJSRuntime : IJSRuntime
+    {
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, object?[]? args) =>
+            ValueTask.FromResult(default(TValue)!);
+
+        public ValueTask<TValue> InvokeAsync<TValue>(
+            string identifier,
+            CancellationToken cancellationToken,
+            object?[]? args) =>
+            ValueTask.FromResult(default(TValue)!);
     }
 }

@@ -221,28 +221,46 @@ body {
     --rz-sidebar-color: var(--app-neutral-foreground-1);
 }
 
-:root:has(#radzen-theme-link[href*="-dark"]) .advent-day[data-perspective="Red"] article {
+:root:has(#radzen-theme-link[href*="-dark"]) .advent-day[data-perspective="Red"] .advent-day-card {
     --advent-heading-color: #fc9e8b;
 }
 
-:root:has(#radzen-theme-link[href*="-dark"]) .advent-day[data-perspective="Blue"] article {
+:root:has(#radzen-theme-link[href*="-dark"]) .advent-day[data-perspective="Blue"] .advent-day-card {
     --advent-heading-color: #92b2fb;
 }
 
-:root:has(#radzen-theme-link[href*="-dark"]) .advent-day[data-perspective="Yellow"] article {
+:root:has(#radzen-theme-link[href*="-dark"]) .advent-day[data-perspective="Yellow"] .advent-day-card {
     --advent-heading-color: #fdd37d;
 }
 
-:root:has(#radzen-theme-link[href*="-dark"]) .advent-day[data-perspective="Green"] article {
+:root:has(#radzen-theme-link[href*="-dark"]) .advent-day[data-perspective="Green"] .advent-day-card {
     --advent-heading-color: #8cc8b2;
 }
 
-.daily-welcome-dialog .rz-dialog-content {
+:root:has(#radzen-theme-link[href*="-dark"]) .advent-card-dialog-content[data-perspective="Red"] {
+    --advent-card-heading-color: #fc9e8b;
+}
+
+:root:has(#radzen-theme-link[href*="-dark"]) .advent-card-dialog-content[data-perspective="Blue"] {
+    --advent-card-heading-color: #92b2fb;
+}
+
+:root:has(#radzen-theme-link[href*="-dark"]) .advent-card-dialog-content[data-perspective="Yellow"] {
+    --advent-card-heading-color: #fdd37d;
+}
+
+:root:has(#radzen-theme-link[href*="-dark"]) .advent-card-dialog-content[data-perspective="Green"] {
+    --advent-card-heading-color: #8cc8b2;
+}
+
+.daily-welcome-dialog .rz-dialog-content,
+.advent-card-dialog .rz-dialog-content {
     padding: clamp(1rem, 3vw, 2rem);
 }
 
 @media (max-width: 700px) {
-    .rz-dialog.daily-welcome-dialog {
+    .rz-dialog.daily-welcome-dialog,
+    .rz-dialog.advent-card-dialog {
         box-sizing: border-box;
         width: calc(100vw - 1rem) !important;
         max-width: calc(100vw - 1rem);
@@ -252,12 +270,16 @@ body {
 
     .daily-welcome-dialog .rz-dialog-titlebar,
     .daily-welcome-dialog .rz-dialog-title,
-    .daily-welcome-dialog .rz-dialog-content {
+    .daily-welcome-dialog .rz-dialog-content,
+    .advent-card-dialog .rz-dialog-titlebar,
+    .advent-card-dialog .rz-dialog-title,
+    .advent-card-dialog .rz-dialog-content {
         min-width: 0;
         box-sizing: border-box;
     }
 
-    .daily-welcome-dialog .rz-dialog-title {
+    .daily-welcome-dialog .rz-dialog-title,
+    .advent-card-dialog .rz-dialog-title {
         overflow-wrap: anywhere;
     }
 }
