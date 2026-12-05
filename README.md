@@ -13,6 +13,7 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 - Cechy można układać przez przeciąganie na wybraną pozycję lub przyciskami strzałek; po przesunięciu fokus pozostaje przy tej samej cesze. Kolejność wyznacza punkty od 4 do 1.
 - Wejście przez link zaproszenia pomija startowe okno kalendarza bez zużywania jego dziennego limitu (w Development: limitu sesji); przy zwykłym wejściu okno działa jak dotychczas. Przycisk opisu metody w kwestionariuszu jest tymczasowo ukryty, a strona opisu pozostaje dostępna w nawigacji.
 - Wersja aplikacji widoczna w stopce menu bocznego jest pobierana z wersji zestawu ustawionej we właściwości `Version` pliku projektu.
+- Dział „Komunikacja interpersonalna” jest zagnieżdżony w „Kolorach umysłu” i zawiera polskie, angielskie i ukraińskie materiały warsztatu: landing, cele, program, podręcznik, ćwiczenia, informację o zakupie oraz cennik rozdzielający bezpłatne materiały od płatnych usług.
 - Paleta MindColors jest dostępna w szablonie jako zmienne CSS `--app-palette-red`, `--app-palette-blue`, `--app-palette-yellow` i `--app-palette-green`, zgodne z kolorami słupków PDF. Są to kolory dekoracyjne, niezależne od kolorów stanów; tekst i elementy interaktywne wymagają dobrania kontrastujących kolorów.
 
 ## Dokumenty projektu
@@ -38,6 +39,7 @@ Kod backendu jest organizowany według **Vertical Slice Architecture**: każdy o
 
 - Przykładowo `Features/Identity/Users` zawiera endpointy i walidator użytkownika, a `Features/Identity/Roles` endpointy i walidator ról.
 - Logika kwestionariusza znajduje się w `Features/MindColors`; każdy `mindcolors.<lang>.json` rozdziela językowo niezależną definicję ankiety (identyfikatory wierszy i cech oraz przypisania kolorów) od treści (teksty cech, opisy rekomendacji, nazwy i historie kolorów, cytaty i teksty interfejsu). Pliki pozostają edytowalnym źródłem treści, a cache współdzielony w procesie unika wielokrotnego odczytu.
+- Strony i komponenty materiałów komunikacyjnych znajdują się w pionowym wycinku `Features/InterpersonalCommunication`; treść PL/EN/UK jest przechowywana w `Data/communication.<lang>.json`, siedem zoptymalizowanych ilustracji Hero w `wwwroot/images/communication-*.webp`, a przezroczyste miniatury w `wwwroot/images/exercise-*.webp` i `wwwroot/images/pricing-icon.webp`, bez dodatkowych zależności.
 - Komponenty kwestionariusza i ich style znajdują się w tym samym katalogu. Główne adresy to `/mindcolors`, `/mindcolors/introduction`, `/mindcolors/report` i `/mindcolors/report/open`; odpowiedniki zaczynające się od `/survey` również pozostają dostępne.
 - SQL Server, EF Core, migracje, szyfrowanie i zapis raportów znajdują się w `Features/MindColors/Infrastructure`; nie zawierają logiki punktacji ani wyboru rekomendacji.
 - Kod globalny aplikacji używa przestrzeni nazw `Ebadanie.*`; `Ebadanie.Features.MindColors` jest odrębnym pionowym wycinkiem kwestionariusza. Nazwy tras publicznych i ustawień kompatybilnych wstecznie pozostają bez zmian.

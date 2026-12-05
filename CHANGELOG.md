@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.48 - 2026-12-05
+
+- Dodano pełne tłumaczenia angielskie i ukraińskie materiałów „Komunikacja interpersonalna”, w tym menu, strony, opisy grafiki i ćwiczenia.
+- Dodano stronę „Cennik” z jawnym oświadczeniem o bezpłatnym prywatnym i komercyjnym wykorzystaniu materiałów, płatnym prowadzeniem 3-godzinnego warsztatu oraz indywidualną informacją zwrotną z wyceną indywidualną.
+- „Kup szkolenie” prowadzi teraz do Cennika, a typowa cena 3000 PLN netto jest jasno opisane jako cena bazowa zależna od uzgodnionego zakresu.
+
+## 1.0.47 - 2026-12-05
+
+- Dodano zagnieżdżony w „Kolorach umysłu” dział „Komunikacja interpersonalna” z landingiem, celami szkolenia, programem, podręcznikiem, ćwiczeniami i informacją o zakupie prowadzenia.
+- Opracowano polską treść 3-godzinnego warsztatu oraz dziewięć szczegółowych ćwiczeń z instrukcjami, pytaniami debriefowymi i wariantami.
+- Dodano sześć zoptymalizowanych, przezroczystych ilustracji Hero oraz dziesięć przezroczystych miniatur dla sekcji bezpieczeństwa i ćwiczeń, zgodnych z trybem jasnym oraz ciemnym.
+- Pozycja „Komunikacja interpersonalna” jest domyślnie zwinięta w menu; po rozwinięciu stan pozostaje zachowany podczas nawigacji po podstronach.
+- Na stronie Warsztat miniatury tworzą wąską lewą kolumnę wyrównaną do góry, a całość treści każdego bloku zajmuje szeroką kolumnę po prawej; na małych ekranach układ zachowuje proporcję lub przechodzi do jednej kolumny przy bardzo wąskim widoku.
+
 ## 1.0.46 - 2026-12-04
 
 - Poprawiono przeciąganie cech na koniec zestawu oraz zachowanie fokusu przy wielokrotnym przesuwaniu strzałkami.
