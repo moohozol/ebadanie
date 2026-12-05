@@ -274,11 +274,10 @@ Otwórz link, zapoznaj się z informacją o udostępnieniu raportu i postępuj z
 {0}
 
 Link jest ważny do 7 dni od wygenerowania. Ponowne wysłanie nie przedłuża jego ważności. Po wypełnieniu raport będzie dostępny zalogowanym pracownikom firmy.</value></data>
-  <data name="SidebarInterpersonalCommunication" xml:space="preserve"><value>Komunikacja interpersonalna</value></data>
+  <data name="SidebarInterpersonalCommunication" xml:space="preserve"><value>Komunikacja - warsztat</value></data>
   <data name="SidebarCommunicationGoals" xml:space="preserve"><value>Cele szkolenia</value></data>
   <data name="SidebarCommunicationProgram" xml:space="preserve"><value>Program warsztatu</value></data>
   <data name="SidebarCommunicationHandbook" xml:space="preserve"><value>Podręcznik</value></data>
   <data name="SidebarCommunicationWorkshop" xml:space="preserve"><value>Warsztat</value></data>
   <data name="SidebarCommunicationPurchase" xml:space="preserve"><value>Kup szkolenie</value></data>
-  <data name="SidebarCommunicationPricing" xml:space="preserve"><value>Cennik</value></data>
 </root>

@@ -6,16 +6,45 @@
     Title="@Content.Purchase.Title"
     Lead="@Content.Purchase.Lead"
     Eyebrow="@Content.Shared.Eyebrow"
-    ImagePath="images/communication-purchase.webp"
+    ImagePath="images/communication-pricing.webp"
     ImageAlt="@Content.Purchase.ImageAlt">
-    <section class="communication-surface app-glass-surface" aria-labelledby="purchase-materials-title">
-        <h2 id="purchase-materials-title">@Content.Purchase.MaterialsHeading</h2>
-        <p>@Content.Purchase.MaterialsText</p>
+    <section class="communication-surface communication-pricing-intro app-glass-surface" aria-labelledby="purchase-materials-title">
+        <img class="communication-thumbnail" src="images/pricing-icon.webp" width="560" height="560" alt="@Content.Purchase.IconAlt" loading="lazy" decoding="async" />
+        <div class="communication-pricing-copy">
+            <h2 id="purchase-materials-title">@Content.Purchase.MaterialsHeading</h2>
+            <p class="communication-pricing-statement"><strong>@Content.Purchase.MaterialsStatement</strong></p>
+        </div>
     </section>
 
-    <section class="communication-surface app-glass-surface" aria-labelledby="purchase-pricing-title">
-        <h2 id="purchase-pricing-title">@Content.Purchase.PricingHeading</h2>
-        <p>@Content.Purchase.PricingText</p>
-        <a class="app-link-button" href="mindcolors/interpersonal-communication/pricing">@Content.Purchase.PricingLink <span aria-hidden="true">→</span></a>
+    <div class="communication-card-grid communication-pricing-services">
+        <article class="communication-card app-glass-surface">
+            <h2>@Content.Purchase.WorkshopHeading</h2>
+            <p>@Content.Purchase.WorkshopText</p>
+            <p class="communication-pricing-price">@Content.Purchase.WorkshopPrice.Prefix<strong>@Content.Purchase.WorkshopPrice.Highlight</strong>@Content.Purchase.WorkshopPrice.Suffix</p>
+            <p>@Content.Purchase.WorkshopDetails</p>
+        </article>
+        <article class="communication-card app-glass-surface">
+            <h2>@Content.Purchase.FeedbackHeading</h2>
+            <p>@Content.Purchase.FeedbackText</p>
+            <p class="communication-pricing-price"><strong>@Content.Purchase.FeedbackPrice</strong></p>
+        </article>
+    </div>
+
+    <section class="communication-surface app-glass-surface" aria-labelledby="purchase-terms-title">
+        <h2 id="purchase-terms-title">@Content.Purchase.SharedTermsHeading</h2>
+        <ul class="communication-list">
+            @foreach (var term in Content.Purchase.SharedTerms)
+            {
+                <li>@term</li>
+            }
+        </ul>
+    </section>
+
+    <section class="communication-surface app-glass-surface communication-purchase-cta" aria-labelledby="purchase-contact-title">
+        <div>
+            <h2 id="purchase-contact-title">@Content.Purchase.ContactHeading</h2>
+            <p>@Content.Purchase.ContactText</p>
+        </div>
+        <a class="app-link-button" href="contact">@Content.Purchase.ContactLink <span aria-hidden="true">→</span></a>
     </section>
 </CommunicationPageLayout>

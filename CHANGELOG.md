@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.49 - 2026-12-05
+
+- Połączono zawartość Cennika ze stroną „Kup szkolenie” i usunięto osobną pozycję menu; dawny adres Cennika przekierowuje do „Kup szkolenie” bez tworzenia wpisu w historii przeglądarki.
+- Etykieta nadrzędnej grupy brzmi „Komunikacja - warsztat”, z odpowiadającymi krótkimi tłumaczeniami w angielskim i ukraińskim.
+
 ## 1.0.48 - 2026-12-05
 
 - Dodano pełne tłumaczenia angielskie i ukraińskie materiałów „Komunikacja interpersonalna”, w tym menu, strony, opisy grafiki i ćwiczenia.

@@ -9,7 +9,7 @@ namespace Ebadanie.Features.InterpersonalCommunication;
 public sealed class CommunicationContentProvider
 {
     private readonly string _dataDirectory;
-    private readonly Dictionary<string, Lazy<Task<CommunicationContent>>> _contents = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, Lazy<CommunicationContent>> _contents = new(StringComparer.Ordinal);
     private readonly Lock _gate = new();
 
     public CommunicationContentProvider(string dataDirectory)
@@ -18,31 +18,37 @@ public sealed class CommunicationContentProvider
         _dataDirectory = Path.GetFullPath(dataDirectory);
     }
 
-    public Task<CommunicationContent> LoadAsync(
-        string cultureName,
-        CancellationToken cancellationToken = default)
+    public CommunicationContent Load(string cultureName)
     {
         var language = CultureInfo.GetCultureInfo(cultureName).TwoLetterISOLanguageName;
-        Lazy<Task<CommunicationContent>> lazyContent;
+        Lazy<CommunicationContent> lazyContent;
         lock (_gate)
         {
             if (!_contents.TryGetValue(language, out lazyContent!))
             {
-                lazyContent = new Lazy<Task<CommunicationContent>>(
-                    () => LoadFileAsync(language),
+                lazyContent = new Lazy<CommunicationContent>(
+                    () => LoadFile(language),
                     LazyThreadSafetyMode.ExecutionAndPublication);
                 _contents.Add(language, lazyContent);
             }
         }
 
-        return lazyContent.Value.WaitAsync(cancellationToken);
+        return lazyContent.Value;
     }
 
-    private async Task<CommunicationContent> LoadFileAsync(string language)
+    public Task<CommunicationContent> LoadAsync(
+        string cultureName,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(Load(cultureName));
+    }
+
+    private CommunicationContent LoadFile(string language)
     {
         var path = Path.Combine(_dataDirectory, $"communication.{language}.json");
-        await using var stream = File.OpenRead(path);
-        var content = await JsonSerializer.DeserializeAsync<CommunicationContent>(
+        using var stream = File.OpenRead(path);
+        var content = JsonSerializer.Deserialize<CommunicationContent>(
             stream,
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
         if (content is null ||
@@ -64,9 +70,9 @@ public abstract class CommunicationPageBase : ComponentBase
 
     protected CommunicationContent Content { get; private set; } = null!;
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
-        Content = await ContentProvider.LoadAsync(CultureInfo.CurrentUICulture.Name);
+        Content = ContentProvider.Load(CultureInfo.CurrentUICulture.Name);
     }
 }
 
@@ -78,8 +84,7 @@ public sealed record CommunicationContent(
     CommunicationProgramContent Program,
     CommunicationHandbookContent Handbook,
     CommunicationExercisesContent Exercises,
-    CommunicationPurchaseContent Purchase,
-    CommunicationPricingContent Pricing);
+    CommunicationPurchaseContent Purchase);
 
 public sealed record CommunicationSharedContent(
     string Eyebrow,
@@ -169,16 +174,6 @@ public sealed record CommunicationPurchaseContent(
     string Title,
     string Lead,
     string ImageAlt,
-    string MaterialsHeading,
-    string MaterialsText,
-    string PricingHeading,
-    string PricingText,
-    string PricingLink);
-
-public sealed record CommunicationPricingContent(
-    string Title,
-    string Lead,
-    string ImageAlt,
     string IconAlt,
     string MaterialsHeading,
     string MaterialsStatement,
@@ -228,11 +223,11 @@ internal static class CommunicationContentValidator
                 $"Communication JSON file '{path}' has invalid exercise content.");
         }
 
-        if (content.Landing.Cards.Count != 6 ||
+        if (content.Landing.Cards.Count != 5 ||
             content.Goals.Results.Count != 6 ||
             content.Program.Timeline.Count != 10 ||
             content.Handbook.Blocks.Count == 0 ||
-            content.Pricing.SharedTerms.Count == 0)
+            content.Purchase.SharedTerms.Count == 0)
         {
             throw new InvalidDataException(
                 $"Communication JSON file '{path}' has incomplete page content.");

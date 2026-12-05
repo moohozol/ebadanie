@@ -274,11 +274,10 @@ Open the link, read the information about sharing your report, and follow the in
 {0}
 
 The link is valid for up to 7 days after it is generated. Resending does not extend its validity. Once completed, the report will be available to signed-in company employees.</value></data>
-  <data name="SidebarInterpersonalCommunication" xml:space="preserve"><value>Interpersonal communication</value></data>
+  <data name="SidebarInterpersonalCommunication" xml:space="preserve"><value>Communication - workshop</value></data>
   <data name="SidebarCommunicationGoals" xml:space="preserve"><value>Training goals</value></data>
   <data name="SidebarCommunicationProgram" xml:space="preserve"><value>Workshop programme</value></data>
   <data name="SidebarCommunicationHandbook" xml:space="preserve"><value>Handbook</value></data>
   <data name="SidebarCommunicationWorkshop" xml:space="preserve"><value>Workshop</value></data>
   <data name="SidebarCommunicationPurchase" xml:space="preserve"><value>Book a workshop</value></data>
-  <data name="SidebarCommunicationPricing" xml:space="preserve"><value>Pricing</value></data>
 </root>

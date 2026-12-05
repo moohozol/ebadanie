@@ -12,7 +12,6 @@ using GoalsPage = Ebadanie.Features.InterpersonalCommunication.Goals;
 using HandbookPage = Ebadanie.Features.InterpersonalCommunication.Handbook;
 using LandingPage = Ebadanie.Features.InterpersonalCommunication.Landing;
 using ProgramPage = Ebadanie.Features.InterpersonalCommunication.Program;
-using PricingPage = Ebadanie.Features.InterpersonalCommunication.Pricing;
 using PurchasePage = Ebadanie.Features.InterpersonalCommunication.Purchase;
 
 namespace Ebadanie.Tests;
@@ -26,9 +25,9 @@ internal static class CommunicationTestContent
 public sealed class InterpersonalCommunicationPageTests
 {
     [Theory]
-    [InlineData("pl", "Komunikacja interpersonalna", "Cele szkolenia", "Program warsztatu", "Podręcznik", "Ćwiczenia / warsztat", "Kup szkolenie", "Cennik", "Wszystkie materiały dostępne na tej stronie są bezpłatne i mogą być wykorzystywane zarówno prywatnie, jak i komercyjnie.", "3000 PLN netto za 3 godziny zegarowe", "Wycena indywidualna")]
-    [InlineData("en", "Interpersonal communication", "Training objectives", "Workshop agenda", "Handbook", "Exercises / workshop", "Purchase training", "Pricing", "All materials on this site are free for both private and commercial use.", "3000 PLN net for 3 clock hours", "Custom quote")]
-    [InlineData("uk", "Міжособистісна комунікація", "Цілі навчання", "Програма воркшопу", "Посібник", "Вправи / воркшоп", "Купити навчання", "Ціни", "Усі матеріали, доступні на цьому сайті, є безкоштовними й можуть використовуватися як у приватних, так і в комерційних цілях.", "3000 PLN нетто за 3 години", "Індивідуальна цінова пропозиція")]
+    [InlineData("pl", "Komunikacja interpersonalna", "Cele szkolenia", "Program warsztatu", "Podręcznik", "Ćwiczenia / warsztat", "Kup szkolenie", "Wszystkie materiały dostępne na tej stronie są bezpłatne i mogą być wykorzystywane zarówno prywatnie, jak i komercyjnie.", "3000 PLN netto za 3 godziny zegarowe", "Wycena indywidualna")]
+    [InlineData("en", "Interpersonal communication", "Training objectives", "Workshop agenda", "Handbook", "Exercises / workshop", "Purchase training", "All materials on this site are free for both private and commercial use.", "3000 PLN net for 3 clock hours", "Custom quote")]
+    [InlineData("uk", "Міжособистісна комунікація", "Цілі навчання", "Програма воркшопу", "Посібник", "Вправи / воркшоп", "Купити навчання", "Усі матеріали, доступні на цьому сайті, є безкоштовними й можуть використовуватися як у приватних, так і в комерційних цілях.", "3000 PLN нетто за 3 години", "Індивідуальна цінова пропозиція")]
     public async Task AllPagesRenderLocalizedHeroesAndRequestedContent(
         string language,
         string landingTitle,
@@ -37,7 +36,6 @@ public sealed class InterpersonalCommunicationPageTests
         string handbookTitle,
         string exercisesTitle,
         string purchaseTitle,
-        string pricingTitle,
         string freeStatement,
         string workshopPrice,
         string feedbackPrice)
@@ -58,7 +56,6 @@ public sealed class InterpersonalCommunicationPageTests
             var handbook = await RenderAsync<HandbookPage>(renderer);
             var exercises = await RenderAsync<ExercisesPage>(renderer);
             var purchase = await RenderAsync<PurchasePage>(renderer);
-            var pricing = await RenderAsync<PricingPage>(renderer);
 
             Assert.Contains(landingTitle, landing);
             Assert.Contains(goalsTitle, goals);
@@ -66,7 +63,6 @@ public sealed class InterpersonalCommunicationPageTests
             Assert.Contains(handbookTitle, handbook);
             Assert.Contains(exercisesTitle, exercises);
             Assert.Contains(purchaseTitle, purchase);
-            Assert.Contains(pricingTitle, pricing);
             Assert.Contains("0:00–0:10", program);
             Assert.Contains("2:40–3:00", program);
             Assert.Equal(9, exercises.Split("communication-exercise-card", StringSplitOptions.None).Length - 1);
@@ -76,13 +72,13 @@ public sealed class InterpersonalCommunicationPageTests
             Assert.Contains("class=\"communication-surface communication-safety app-glass-surface\"", exercises);
             Assert.Contains("class=\"communication-safety-copy\"", exercises);
             Assert.Contains("class=\"communication-exercise-copy\"", exercises);
-            Assert.Contains(freeStatement, pricing);
-            Assert.Contains(workshopPrice, pricing);
-            Assert.Contains(feedbackPrice, pricing);
-            Assert.Contains("2008", pricing);
-            Assert.Contains("mindcolors/interpersonal-communication/pricing", purchase);
+            Assert.Contains(freeStatement, purchase);
+            Assert.Contains(workshopPrice, purchase);
+            Assert.Contains(feedbackPrice, purchase);
+            Assert.Contains("2008", purchase);
+            Assert.DoesNotContain("mindcolors/interpersonal-communication/pricing", purchase);
 
-            foreach (var page in new[] { landing, goals, program, handbook, exercises, purchase, pricing })
+            foreach (var page in new[] { landing, goals, program, handbook, exercises, purchase })
             {
                 Assert.Contains("class=\"app-page communication-page\"", page);
                 Assert.Contains("class=\"app-page-hero communication-hero\"", page);
@@ -112,15 +108,14 @@ public sealed class InterpersonalCommunicationPageTests
         Assert.Contains(@"Text=""@L[""SidebarCommunicationWorkshop""]", layout);
         Assert.Matches(@"(?s)@bind-Expanded=""@communicationExpanded"".*?@if \(communicationExpanded\)", layout);
         var communicationBlock = layout[communicationStart..(communicationEnd + "</RadzenPanelMenuItem>".Length)];
-        Assert.Equal(7, communicationBlock.Split("<RadzenPanelMenuItem Text=", StringSplitOptions.None).Length - 1);
+        Assert.Equal(6, communicationBlock.Split("<RadzenPanelMenuItem Text=", StringSplitOptions.None).Length - 1);
         foreach (var path in new[]
         {
             "mindcolors/interpersonal-communication/goals",
             "mindcolors/interpersonal-communication/program",
             "mindcolors/interpersonal-communication/handbook",
             "mindcolors/interpersonal-communication/exercises",
-            "mindcolors/interpersonal-communication/purchase",
-            "mindcolors/interpersonal-communication/pricing"
+            "mindcolors/interpersonal-communication/purchase"
         })
         {
             Assert.Contains($"Path=\"{path}\"", communicationBlock);
@@ -145,13 +140,13 @@ public sealed class InterpersonalCommunicationPageTests
         var content = await CommunicationTestContent.Provider.LoadAsync(language);
         var exercises = content.Exercises.ProgramExercises.Concat(content.Exercises.AdditionalExercises).ToArray();
 
-        Assert.Equal(6, content.Landing.Cards.Count);
+        Assert.Equal(5, content.Landing.Cards.Count);
         Assert.Equal(6, content.Goals.Results.Count);
         Assert.Equal(10, content.Program.Timeline.Count);
         Assert.Equal(9, exercises.Length);
-        Assert.Contains(language == "uk" ? "приватних" : language == "en" ? "private" : "prywatnie", content.Pricing.MaterialsStatement);
-        Assert.Contains("2008", content.Pricing.WorkshopText);
-        Assert.Contains("3000 PLN", content.Pricing.WorkshopPrice.Highlight);
+        Assert.Contains(language == "uk" ? "приватних" : language == "en" ? "private" : "prywatnie", content.Purchase.MaterialsStatement);
+        Assert.Contains("2008", content.Purchase.WorkshopText);
+        Assert.Contains("3000 PLN", content.Purchase.WorkshopPrice.Highlight);
         Assert.All(exercises, exercise =>
         {
             Assert.NotEmpty(exercise.Instructions);
@@ -161,17 +156,17 @@ public sealed class InterpersonalCommunicationPageTests
     }
 
     [Theory]
-    [InlineData("pl", "Komunikacja interpersonalna", "Warsztat", "Cennik")]
-    [InlineData("en", "Interpersonal communication", "Workshop", "Pricing")]
-    [InlineData("uk", "Міжособистісна комунікація", "Воркшоп", "Ціни")]
-    public void SidebarLabelsAreLocalized(string language, string communication, string workshop, string pricing)
+    [InlineData("pl", "Komunikacja - warsztat", "Warsztat")]
+    [InlineData("en", "Communication - workshop", "Workshop")]
+    [InlineData("uk", "Комунікація - воркшоп", "Воркшоп")]
+    public void SidebarLabelsAreLocalized(string language, string communication, string workshop)
     {
         var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
         var culture = CultureInfo.GetCultureInfo(language);
 
         Assert.Equal(communication, resources.GetString("SidebarInterpersonalCommunication", culture));
         Assert.Equal(workshop, resources.GetString("SidebarCommunicationWorkshop", culture));
-        Assert.Equal(pricing, resources.GetString("SidebarCommunicationPricing", culture));
+        Assert.Null(resources.GetString("SidebarCommunicationPricing", culture));
         foreach (var key in new[]
         {
             "SidebarCommunicationGoals",
@@ -182,6 +177,20 @@ public sealed class InterpersonalCommunicationPageTests
         {
             Assert.False(string.IsNullOrWhiteSpace(resources.GetString(key, culture)), $"Missing {key} for {language}.");
         }
+    }
+
+    [Fact]
+    public void RemovedPricingPageIsOnlyAHistoryReplacingRedirect()
+    {
+        var root = FindRepositoryRoot();
+        var redirect = File.ReadAllText(Path.Combine(root, "Features", "InterpersonalCommunication", "PricingRedirect.razor"));
+        var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
+
+        Assert.Contains("@page \"/mindcolors/interpersonal-communication/pricing\"", redirect);
+        Assert.Contains("mindcolors/interpersonal-communication/purchase", redirect);
+        Assert.Contains("ReplaceHistoryEntry = true", redirect);
+        Assert.DoesNotContain("SidebarCommunicationPricing", layout);
+        Assert.DoesNotContain("Pricing", File.ReadAllText(Path.Combine(root, "Features", "InterpersonalCommunication", "CommunicationContent.cs")));
     }
 
     [Fact]
