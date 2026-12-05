@@ -1,0 +1,68 @@
+<article class="communication-exercise-card app-glass-surface">
+    <img class="communication-thumbnail" src="@ThumbnailPath" width="560" height="560" alt="@ThumbnailAlt" loading="lazy" decoding="async" />
+    <div class="communication-exercise-copy">
+        <h3>@Title</h3>
+        <dl class="communication-exercise-meta">
+            <dt>@GoalLabel</dt>
+            <dd>@Goal</dd>
+            <dt>@TimeLabel</dt>
+            <dd>@Duration</dd>
+        </dl>
+        <h4>@InstructionsLabel</h4>
+        <ol class="communication-list">
+            @foreach (var step in Instructions)
+            {
+                <li>@step</li>
+            }
+        </ol>
+        <h4>@DebriefLabel</h4>
+        <ul class="communication-list">
+            @foreach (var question in DebriefQuestions)
+            {
+                <li>@question</li>
+            }
+        </ul>
+        <p class="communication-exercise-adaptation"><strong>@AdaptationLabel:</strong> @Adaptation</p>
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string ThumbnailPath { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string ThumbnailAlt { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string GoalLabel { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string TimeLabel { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string InstructionsLabel { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string DebriefLabel { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string AdaptationLabel { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string Goal { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string Duration { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<string> Instructions { get; set; } = [];
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<string> DebriefQuestions { get; set; } = [];
+
+    [Parameter, EditorRequired]
+    public string Adaptation { get; set; } = string.Empty;
+}

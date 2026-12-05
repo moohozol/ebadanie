@@ -1,0 +1,38 @@
+<PageTitle>@Title</PageTitle>
+
+<main class="app-page communication-page">
+    <header class="app-page-hero communication-hero">
+        <div class="communication-hero-content">
+            <p class="communication-eyebrow">@Eyebrow</p>
+            <h1>@Title</h1>
+            <p class="communication-hero-lead">@Lead</p>
+        </div>
+        <img class="communication-hero-image" src="@ImagePath" width="1200" height="800" alt="@ImageAlt" />
+    </header>
+
+    <div class="communication-content">
+        @ChildContent
+    </div>
+</main>
+
+@code {
+    #nullable enable
+
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string Lead { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string Eyebrow { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string ImagePath { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string ImageAlt { get; set; } = string.Empty;
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

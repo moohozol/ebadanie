@@ -1,0 +1,36 @@
+@page "/mindcolors/interpersonal-communication/program"
+@attribute [AllowAnonymous]
+@inherits CommunicationPageBase
+
+<CommunicationPageLayout
+    Title="@Content.Program.Title"
+    Lead="@Content.Program.Lead"
+    Eyebrow="@Content.Shared.Eyebrow"
+    ImagePath="images/communication-program.webp"
+    ImageAlt="@Content.Program.ImageAlt">
+    <section aria-labelledby="program-timeline-title">
+        <h2 id="program-timeline-title">@Content.Program.TimelineHeading</h2>
+        <ol class="communication-timeline">
+            @foreach (var entry in Content.Program.Timeline)
+            {
+                <li>
+                    <span class="communication-time">@entry.Time</span>
+                    <div>
+                        <strong>@entry.Title</strong>
+                        <p>@entry.Text</p>
+                    </div>
+                </li>
+            }
+        </ol>
+    </section>
+
+    <section class="communication-surface app-glass-surface" aria-labelledby="program-principles-title">
+        <h2 id="program-principles-title">@Content.Program.PrinciplesHeading</h2>
+        <ul class="communication-list">
+            @foreach (var principle in Content.Program.Principles)
+            {
+                <li>@principle</li>
+            }
+        </ul>
+    </section>
+</CommunicationPageLayout>

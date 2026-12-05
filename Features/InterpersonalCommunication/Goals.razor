@@ -1,0 +1,39 @@
+@page "/mindcolors/interpersonal-communication/goals"
+@attribute [AllowAnonymous]
+@inherits CommunicationPageBase
+
+<CommunicationPageLayout
+    Title="@Content.Goals.Title"
+    Lead="@Content.Goals.Lead"
+    Eyebrow="@Content.Shared.Eyebrow"
+    ImagePath="images/communication-goals.webp"
+    ImageAlt="@Content.Goals.ImageAlt">
+    <section class="communication-surface app-glass-surface" aria-labelledby="goals-audience-title">
+        <h2 id="goals-audience-title">@Content.Goals.AudienceHeading</h2>
+        <p>@Content.Goals.AudienceText</p>
+    </section>
+
+    <section aria-labelledby="goals-results-title">
+        <h2 id="goals-results-title">@Content.Goals.ResultsHeading</h2>
+        <div class="communication-card-grid">
+            @foreach (var result in Content.Goals.Results)
+            {
+                <article class="communication-card app-glass-surface">
+                    <h3>@result.Title</h3>
+                    <p>@result.Text</p>
+                </article>
+            }
+        </div>
+    </section>
+
+    <section class="communication-surface app-glass-surface" aria-labelledby="goals-mindcolors-title">
+        <h2 id="goals-mindcolors-title">@Content.Goals.ResponsibleHeading</h2>
+        <p>@Content.Goals.ResponsibleText</p>
+        <p class="communication-note"><strong>@Content.Goals.SafetyLabel</strong> @Content.Goals.SafetyText</p>
+    </section>
+
+    <section aria-labelledby="goals-transfer-title">
+        <h2 id="goals-transfer-title">@Content.Goals.TransferHeading</h2>
+        <p>@Content.Goals.TransferText</p>
+    </section>
+</CommunicationPageLayout>

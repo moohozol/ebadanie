@@ -1,0 +1,72 @@
+.communication-exercise-card {
+    display: grid;
+    align-items: start;
+    grid-template-columns: clamp(8.75rem, 16%, 10.625rem) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 1.75rem);
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    border: 1px solid var(--app-glass-border, var(--rz-border-color, #d1d1d1));
+}
+
+.communication-exercise-copy {
+    min-width: 0;
+}
+
+.communication-exercise-card h4 {
+    margin: 1.2rem 0 0.5rem;
+    font-size: 1rem;
+}
+
+.communication-exercise-meta {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.4rem 0.75rem;
+    margin: 0;
+}
+
+.communication-exercise-meta dt {
+    color: var(--app-brand-foreground, #34528c);
+    font-weight: 700;
+}
+
+.communication-exercise-meta dd {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.communication-list {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.communication-list li + li {
+    margin-top: 0.45rem;
+}
+
+.communication-list li {
+    line-height: 1.65;
+}
+
+.communication-exercise-adaptation {
+    margin: 1.25rem 0 0;
+    padding: 0.85rem 1rem;
+    border-inline-start: 0.25rem solid var(--app-palette-green, #8cc8b2);
+    background: color-mix(in srgb, var(--app-palette-green, #8cc8b2) 13%, var(--app-surface-background, #fff));
+    line-height: 1.65;
+}
+
+@media (max-width: 575px) {
+    .communication-exercise-card {
+        grid-template-columns: clamp(5rem, 18vw, 6rem) minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .communication-exercise-meta {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 360px) {
+    .communication-exercise-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

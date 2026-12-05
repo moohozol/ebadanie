@@ -1,0 +1,247 @@
+.communication-hero-content {
+    min-width: 0;
+}
+
+.communication-eyebrow {
+    margin: 0 0 0.75rem;
+    color: var(--app-brand-foreground, #34528c);
+    font-size: 0.8rem;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.communication-hero-lead {
+    max-width: 62ch;
+    margin: 0;
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    line-height: 1.58;
+}
+
+.communication-hero-image {
+    display: block;
+    width: min(100%, 34rem);
+    height: auto;
+    margin: 0 auto;
+}
+
+.communication-content {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.communication-content ::deep h2 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.45rem, 3vw, 1.95rem);
+    line-height: 1.22;
+}
+
+.communication-content ::deep h3 {
+    margin: 0 0 0.65rem;
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
+    line-height: 1.3;
+}
+
+.communication-content ::deep p,
+.communication-content ::deep li {
+    line-height: 1.7;
+}
+
+.communication-content ::deep section {
+    min-width: 0;
+}
+
+.communication-content ::deep .communication-surface {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--app-glass-border, var(--rz-border-color, #d1d1d1));
+}
+
+.communication-content ::deep .communication-card-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.communication-content ::deep .communication-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 1.25rem;
+    border: 1px solid var(--app-glass-border, var(--rz-border-color, #d1d1d1));
+}
+
+.communication-content ::deep .communication-card p {
+    margin: 0 0 1rem;
+}
+
+.communication-content ::deep .communication-card .app-link-button {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.communication-content ::deep .communication-note {
+    border-inline-start: 0.3rem solid var(--app-brand-background, #92b2fb);
+    padding: 1rem 1.25rem;
+    background: var(--app-brand-subtle, #f2f5ff);
+    line-height: 1.7;
+}
+
+.communication-content ::deep .communication-list {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.communication-content ::deep .communication-list li + li {
+    margin-top: 0.6rem;
+}
+
+.communication-content ::deep .communication-timeline {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.communication-content ::deep .communication-timeline li {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, auto) minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--app-glass-border, var(--rz-border-color, #d1d1d1));
+    border-radius: var(--app-radius-large, 12px);
+    background: var(--app-surface-background, #fff);
+}
+
+.communication-content ::deep .communication-time {
+    color: var(--app-brand-foreground, #34528c);
+    font-variant-numeric: tabular-nums;
+    font-weight: 750;
+}
+
+.communication-content ::deep .communication-timeline p {
+    margin: 0.35rem 0 0;
+}
+
+.communication-content ::deep .communication-prose {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.communication-content ::deep .communication-prose p {
+    margin: 0 0 1rem;
+}
+
+.communication-content ::deep .communication-prose h2:not(:first-child) {
+    margin-top: 2rem;
+}
+
+.communication-content ::deep .communication-prose blockquote {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border-inline-start: 0.3rem solid var(--app-palette-yellow, #fdd37d);
+    background: color-mix(in srgb, var(--app-palette-yellow, #fdd37d) 16%, var(--app-surface-background, #fff));
+    font-size: 1.08rem;
+    font-weight: 650;
+}
+
+.communication-content ::deep .communication-thumbnail {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0;
+    object-fit: contain;
+}
+
+.communication-content ::deep .communication-safety {
+    display: grid;
+    align-items: start;
+    grid-template-columns: clamp(8.75rem, 16%, 10.625rem) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 1.75rem);
+}
+
+.communication-content ::deep .communication-safety-copy {
+    min-width: 0;
+}
+
+.communication-content ::deep .communication-exercise-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.communication-content ::deep .communication-purchase-cta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+}
+
+.communication-content ::deep .communication-pricing-intro {
+    display: grid;
+    align-items: start;
+    grid-template-columns: clamp(8.75rem, 16%, 10.625rem) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 1.75rem);
+}
+
+.communication-content ::deep .communication-pricing-copy {
+    min-width: 0;
+}
+
+.communication-content ::deep .communication-pricing-statement {
+    margin: 0;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.communication-content ::deep .communication-pricing-price {
+    padding: 0.85rem 1rem;
+    border-inline-start: 0.3rem solid var(--app-brand-background, #92b2fb);
+    background: var(--app-brand-subtle, #f2f5ff);
+}
+
+@media (min-width: 768px) {
+    .communication-hero-image {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .communication-hero-content {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .communication-content ::deep .communication-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .communication-content ::deep .communication-card-grid > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 575px) {
+    .communication-content ::deep .communication-pricing-intro {
+        grid-template-columns: clamp(5rem, 18vw, 6rem) minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .communication-content ::deep .communication-safety {
+        grid-template-columns: clamp(5rem, 18vw, 6rem) minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .communication-content ::deep .communication-timeline li {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.35rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .communication-content ::deep .communication-pricing-intro {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .communication-content ::deep .communication-safety {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

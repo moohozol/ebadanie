@@ -1,0 +1,343 @@
+{
+  "language": "pl",
+  "shared": {
+    "eyebrow": "Kolory umysłu · warsztat",
+    "goalLabel": "Cel",
+    "timeLabel": "Czas",
+    "instructionsLabel": "Instrukcja",
+    "debriefLabel": "Pytania debriefowe",
+    "adaptationLabel": "Wariant / adaptacja"
+  },
+  "landing": {
+    "title": "Komunikacja interpersonalna",
+    "lead": "Trzygodzinny warsztat o jednym prostym celu: zwiększyć szansę, że druga osoba zrozumie intencję, informacje i oczekiwania dokładnie tak, jak były planowane — oraz że my trafnie usłyszymy jej perspektywę.",
+    "imageAlt": "Pastelowe, przeplatające się formy i linie symbolizujące otwarty dialog oraz wymianę informacji.",
+    "introHeading": "Komunikacja jako praktyka, nie etykieta",
+    "introText": "Warsztat łączy model przepływu komunikatu, aktywne słuchanie, pytania, parafrazę, feedback i świadomy dobór kanału. MindColors pomagają mówić o potrzebach i preferencjach w rozmowie, ale nie służą do diagnozowania, oceniania ani przypisywania ludzi do typów.",
+    "materialsIntro": "Zestaw materiałów może samodzielnie wykorzystać każda osoba i organizacja. Strony poniżej prowadzą od celów i programu, przez podręcznik i instrukcje ćwiczeń, do informacji o prowadzeniu warsztatu.",
+    "materialsHeading": "Materiały warsztatowe",
+    "cards": [
+      { "title": "Cele szkolenia", "text": "Rezultaty 3-godzinnego warsztatu dla uczestników o zróżnicowanych rolach i doświadczeniu.", "link": "Zobacz cele" },
+      { "title": "Program warsztatu", "text": "Dokładny przebieg od kontraktu bezpieczeństwa po dziennik eksperymentów i zobowiązania.", "link": "Zobacz program" },
+      { "title": "Podręcznik", "text": "Kompletna synteza modeli, narzędzi rozmowy i odpowiedzialnego stosowania MindColors.", "link": "Otwórz podręcznik" },
+      { "title": "Ćwiczenia / warsztat", "text": "Instrukcje, pytania debriefowe i warianty ćwiczeń z programu oraz bank dodatkowych aktywności.", "link": "Zobacz ćwiczenia" },
+      { "title": "Kup szkolenie", "text": "Sposób skorzystania z warsztatu prowadzonego przez organizatora.", "link": "Sprawdź szczegóły" },
+      { "title": "Cennik", "text": "Zasady bezpłatnego użycia materiałów oraz ceny i warunki usług prowadzonych.", "link": "Zobacz cennik" }
+    ]
+  },
+  "goals": {
+    "title": "Cele szkolenia",
+    "lead": "Po trzech godzinach uczestnicy znają prosty zestaw działań, dzięki któremu mogą sprawdzać zrozumienie, dostosowywać sposób rozmowy i odpowiedzialnie korzystać z języka typologii.",
+    "imageAlt": "Symetryczna pastelowa kompozycja symbolizująca wspólny cel i różne perspektywy rozmowy.",
+    "audienceHeading": "Dla kogo jest warsztat",
+    "audienceText": "Program jest przeznaczony dla osób z różnych szczebli organizacji: wykonawców, specjalistów, liderów, menedżerów i członków zespołów projektowych. Przykłady nie wymagają władzy formalnej, a ćwiczenia można dostosować do poziomu doświadczenia grupy.",
+    "resultsHeading": "Rezultaty uczenia się",
+    "results": [
+      { "title": "Formułować jednoznaczne komunikaty", "text": "Uczestnicy rozróżnią cel, informację, oczekiwanie i prośbę. Będą potrafili powiedzieć, co jest istotne, kiedy coś ma się wydarzyć i jak zostanie potwierdzone wykonanie ustaleń.", "link": "" },
+      { "title": "Słuchać dla zrozumienia", "text": "Uczestnicy zastosują aktywne słuchanie, pytania, krótką parafrazę i sprawdzenie odczytu. Zamiast zakładać, zapytają o znaczenie, priorytet, wpływ i oczekiwaną decyzję.", "link": "" },
+      { "title": "Pracować z pytaniami i feedbackiem", "text": "Uczestnicy wybiorą między pytaniem zamkniętym a otwartym i użyją lejka pytań od szerokiego obrazu do konkretu. Feedback będzie odróżniał obserwację, wpływ, potrzebę i prośbę.", "link": "" },
+      { "title": "Świadomie dobierać kanał", "text": "Uczestnicy ocenią temat, pilność, złożoność, emocje i potrzebę śladu decyzji, aby wybrać rozmowę, wideorozmowę, telefon, wiadomość lub spotkanie.", "link": "" },
+      { "title": "Prowadzić rozmowy o trudnych decyzjach", "text": "Uczestnicy uporządkują komunikat w cztery kroki: oznaczą decyzję, wyjaśnią kontekst, nazwą wpływ i zapytają, co odbiorca potrzebuje do realizacji następnych działań.", "link": "" },
+      { "title": "Elastycznie dopasowywać styl", "text": "Uczestnicy przećwiczą zmianę tempa, ilości danych, języka relacji i poziomu jasności bez rezygnowania z celu rozmowy ani z własnej granicy.", "link": "" }
+    ],
+    "responsibleHeading": "Odpowiedzialne użycie typologii",
+    "responsibleText": "MindColors służą jako robocza hipoteza i wspólny język potrzeb komunikacyjnych: tempo, relacja, dane, bezpieczeństwo. Uczestnicy uczą się pytać i sprawdzać zamiast etykietować ludzi według koloru.",
+    "safetyLabel": "Zasada bezpieczeństwa:",
+    "safetyText": "warsztat nie diagnozuje, nie ocenia i nie przypisuje stałego profilu żadnej osobie. Kolor nie jest wynikiem badania naukowego, nie wyjaśnia całej osoby i nie zwalnia uczestników z odpowiedzialności za własne słowa.",
+    "transferHeading": "Przeniesienie do pracy",
+    "transferText": "Każdy uczestnik zakończy warsztat, zapisując własny eksperyment: jedną konkretną sytuację, zmianę w zachowaniu, osobę lub zespół, z którym ją przetestuje, oraz sposób sprawdzenia, czy komunikat był zrozumiany. Weryfikacja dotyczy zachowania i jakości rozmowy, a nie diagnozy człowieka."
+  },
+  "program": {
+    "title": "Program warsztatu",
+    "lead": "180 minut zaplanowanych tak, aby naprzemiennie przechodzić od krótkiego modelu do doświadczenia, rozmowy i transferu zachowania do realnej pracy.",
+    "imageAlt": "Rytmiczna fala pastelowych form symbolizująca etapy i przebieg warsztatu.",
+    "timelineHeading": "Przebieg trzech godzin",
+    "timeline": [
+      { "time": "0:00–0:10", "title": "Cel, zasady bezpieczeństwa, typologia jako hipoteza", "text": "Ustalenie celu, dobrowolności udziału, prawa do odmowy ćwiczenia oraz zasady, że MindColors są językiem rozmowy o potrzebach, a nie diagnozą osoby." },
+      { "time": "0:10–0:30", "title": "„Po omacku” i zakłócenia", "text": "Doświadczenie ograniczonego kanału i poszukiwanie zakłóceń wynikających z niepełnego kodu, kontekstu, uwagi i różnic w interpretacji." },
+      { "time": "0:30–0:50", "title": "Model komunikacji, feedback, pytania i parafraza", "text": "Wprowadzenie modelu nadawca–kodowanie–kanał–odbiorca–dekodowanie–feedback oraz praktyka sprawdzania znaczenia." },
+      { "time": "0:50–1:10", "title": "„Plotka” i wybór kanału", "text": "Obserwacja utraty informacji przy przekazywaniu oraz analiza, kiedy potrzebny jest zapis, rozmowa synchroniczna lub obie formy." },
+      { "time": "1:10–1:20", "title": "Przerwa", "text": "Dziesięć minut odpoczynku bez zadania; uczestnicy mogą też opuścić grupę ćwiczeniową, jeśli potrzebują przestrzeni." },
+      { "time": "1:20–1:35", "title": "MindColors jako potrzeby komunikacyjne", "text": "Tempo, relacja, dane i bezpieczeństwo są przedstawiane jako cztery pytania do rozmowy. Uczestnicy nie przypisują sobie ani innym stałych kolorów." },
+      { "time": "1:35–2:05", "title": "„Laboratorium czterech języków”", "text": "Cztery wersje tej samej neutralnej informacji są rozpoznawane, porównywane i łączone bez wyśmiewania stylu ani oceniania osoby." },
+      { "time": "2:05–2:30", "title": "„Szatnia” — trudna decyzja", "text": "Role i decyzje organizacyjne są ćwiczone w bezpiecznym scenariuszu. Grupa pracuje z jasnością, wpływem na ludzi, pytaniami i planem potwierdzenia ustaleń." },
+      { "time": "2:30–2:40", "title": "Przerwa", "text": "Dziesięć minut przerwy przed podsumowaniem i planem wdrożenia." },
+      { "time": "2:40–3:00", "title": "Dziennik eksperymentów i zobowiązania", "text": "Uczestnicy zapisują konkretną sytuację, zachowanie do wypróbowania, sygnał powodzenia oraz termin pierwszej rozmowy lub obserwacji." }
+    ],
+    "principlesHeading": "Zasady realizacji",
+    "principles": [
+      "Wszystkie ćwiczenia dotyczą fikcyjnych lub neutralnych sytuacji; uczestnicy nie muszą opowiadać o bieżących konfliktach.",
+      "Rola osoby nie zmienia się w obserwację jej psychiki. Rozmawiamy o zachowaniu, potrzebie, danych i oczekiwaniu.",
+      "Każdy debrief zaczyna się od opisu tego, co się wydarzyło, zanim grupa przejdzie do interpretacji.",
+      "Program można dostosować do warunków, ale należy zachować bezpieczeństwo, odpowiedzialność typologii i czas na transfer do pracy."
+    ]
+  },
+  "handbook": {
+    "title": "Podręcznik",
+    "lead": "Praktyczna synteza najważniejszych modeli i narzędzi: nie zastępuje oceny osoby, lecz pomaga przygotować, przeprowadzić i sprawdzić komunikat w codziennej współpracy.",
+    "imageAlt": "Warstwowa, pastelowa kompozycja przypominająca otwartą przestrzeń wiedzy i odkrywania znaczeń.",
+    "blocks": [
+      { "type": "heading", "text": "Informacja o źródle tekstu" },
+      { "type": "strongParagraph", "text": "Ten podręcznik jest syntezą wykonaną przez sztuczną inteligencję na podstawie różnych zestawów materiałów wykorzystywanych w szkoleniach prowadzonych dla klientów. Tekst łączy powszechnie używane modele rozmowy w spójny przewodnik dla uczestników. Nie jest diagnozą, normą oceniania ludzi ani gwarancją efektu w konkretnej sytuacji. Każde narzędzie należy stosować z uwagą, potwierdzać zrozumienie i respektować granice oraz kontekst organizacyjny." },
+      { "type": "heading", "text": "Jak przepływa komunikat" },
+      { "type": "paragraph", "text": "Prosty model obejmuje kolejno nadawcę, kodowanie, kanał, odbiorcę, dekodowanie i feedback. Nadawca ma cel i zamiar, lecz zanim druga osoba je pozna, musi przełożyć myśl na słowa, gesty, strukturę, obraz albo działanie. To kodowanie jest zawsze wyborem: możemy mówić precyzyjnie lub ogólnie, rozpocząć od wniosku albo od tła, użyć pytania albo polecenia, wskazać dane lub relację." },
+      { "type": "paragraph", "text": "Kanał przenosi komunikat, ale nigdy nie jest neutralnym pojemnikiem. Rozmowa przy stole daje bogaty zwrotny sygnał: ton, pauzę, mimikę i możliwość natychmiastowego doprecyzowania. Wiadomość tekstowa pozostawia ślad i pozwala przemyśleć treść, lecz utrudnia odczyt emocji oraz tempa. Odbiorca dekoduje wiadomość przez własną wiedzę, dotychczasowe doświadczenia, stan uwagi i aktualny kontekst. Może usłyszeć „proszę o korektę” jako zaufanie do jakości pracy albo jako sygnał porażki. Feedback zamyka obieg dopiero wtedy, gdy druga osoba potwierdza, co zrozumiała, i gdy nadawca reaguje na tę informację, zamiast tylko sprawdzać, czy wysłał komunikat." },
+      { "type": "heading", "text": "Zakłócenia: czego nie widać na pierwszy rzut oka" },
+      { "type": "paragraph", "text": "Zakłóceniem jest wszystko, co zniekształca przejście od intencji do zrozumienia: hałas, przeciążenie, pośpiech, wieloznaczny skrót, różnica doświadczeń, napięcie lub wielozadaniowość. Nie trzeba automatycznie zakładać złej woli. Warto sprawdzić, której części strumienia komunikatu brakuje." },
+      { "type": "paragraph", "text": "Przed rozmową usuń nieobjaśnione akronimy, podaj punkt wyjścia i rozdziel informację od oceny. Zaznacz, co jest faktem, hipotezą lub decyzją. Po ważnej części zrób pauzę, zaproś do pytań, a na końcu poproś o własne ujęcie ustaleń: „Jak rozumiesz pierwszy krok?”." },
+      { "type": "heading", "text": "Aktywne słuchanie, pytania i parafraza" },
+      { "type": "paragraph", "text": "Aktywne słuchanie to nie tylko cisza i skinienie. Oznacza budowanie następnej wypowiedzi na tym, co usłyszano, ciekawość, doprecyzowanie faktów i potrzeb oraz sprawdzanie własnej interpretacji. Wymaga ograniczenia wewnętrznej odpowiedzi, przygotowywanej jeszcze zanim druga osoba skończy." },
+      { "type": "paragraph", "text": "Parafraza jest krótką próbą oddania znaczenia własnymi słowami: „Rozumiem, że priorytetem jest dziś ustalenie zakresu, a termin można przesunąć. Czy tak jest?”. Dobrze brzmiącą parafrazę charakteryzuje oszczędność, neutralność i prośba o korektę. Nie jest werdyktem, diagnozą ani dowodem na „co naprawdę czuje” rozmówca. Może zawierać fakt, potrzebę, wpływ lub oczekiwanie, o ile nadawca jasno zaznaczy, że sprawdza rozumienie." },
+      { "type": "paragraph", "text": "Pytania otwarte tworzą przestrzeń opisu: „Co jest dla Ciebie najważniejsze w tym rozwiązaniu?”, „Jak wygląda ten proces od Twojej strony?”. Pytania zamknięte pomagają potwierdzić jeden konkretny element: „Czy termin do środy jest możliwy?”, „Czy mamy zgodę wszystkich właścicieli decyzji?”. Oba typy są użyteczne; problem pojawia się, gdy pytania otwarte służą uniknięciu decyzji albo zamknięte ukrywają presję na pożądaną odpowiedź." },
+      { "type": "paragraph", "text": "Lejek pytań prowadzi od szerokiego obrazu do konkretu. Najpierw rozpoznaj temat i interesy, potem pytaj o przykłady lub obserwowane fakty, następnie zawężaj priorytety, warunki i odpowiedzialność. Na koniec przejdź do pytania potwierdzającego działanie: kto, co, kiedy i jak da znać o ryzyku. Lejek nie jest przesłuchaniem; odbiorca może przerwać, dodać ważny kontekst albo zwrócić uwagę na inny problem." },
+      { "type": "heading", "text": "Feedback, który daje wybór" },
+      { "type": "paragraph", "text": "Użyteczny feedback opisuje konkretne zachowanie i jego obserwowalny wpływ, lecz nie rozszerza obserwacji na trwałą cechę charakteru. Zamiast „jesteś chaotyczny” powiedz, że w ostatnim raporcie termin i właściciel zadania zmieniały się między wersjami, a zespół potrzebował dodatkowego potwierdzenia. Następnie wyjaśnij znaczenie: opóźnienie, ryzyko jakości, niepewność. Dodaj potrzebę i pytanie lub prośbę, np. „Czy możemy ustalić jedną wersję dokumentu i informację o zmianach?”." },
+      { "type": "paragraph", "text": "Feedback podaj blisko sytuacji i w kanale chroniącym godność obu stron. Wybór rozmowy prywatnej nie oznacza unikania odpowiedzialności. Odbiorca może wyjaśnić kontekst, a nadawca powinien pozostać otwarty na korektę założeń." },
+      { "type": "heading", "text": "Dobór kanału" },
+      { "type": "paragraph", "text": "Wybierając kanał, sprawdź pięć pytań: jak złożony jest temat, jak bardzo liczy się tempo, czy potrzebujemy neutralnego śladu decyzji, czy rozmowa dotyczy emocji lub relacji oraz kto ma uczestniczyć. Krótki znany fakt zwykle pasuje do wiadomości. Wiele zależności, ryzyko, konflikt interpretacji i trudna decyzja wymagają rozmowy synchronicznej, a czasem także wcześniejszego podsumowania danych. Po rozmowie warto utrwalić decyzję, właścicieli i termin w formie pisemnej, dając odbiorcom możliwość korekty." },
+      { "type": "heading", "text": "Trudne rozmowy i komunikowanie decyzji" },
+      { "type": "paragraph", "text": "Trudna rozmowa wymaga jasnego rozdzielenia tego, co jest ustalone, od tego, co pozostaje otwarte. Poinformuj, jaka decyzja zapadła, kto ją podjął i od kiedy obowiązuje. Następnie przedstaw tylko istotne tło, przyczyny i ograniczenia; nie używaj nadmiaru informacji jako zasłony dla braku odpowiedzi. Nazwij przewidywane konsekwencje dla ludzi lub pracy bez udawania, że decyzja nie ma ceny. Zapytaj o braki, ryzyka i rzeczy, których nie przewidziano. Wyraźne oddzielenie decyzji od wsparcia pozwala zrozumieć granice rozmowy." },
+      { "type": "paragraph", "text": "Uporządkuj role i mandat. „Mam prawo podjąć tę decyzję” jasno ogranicza pozorną konsultację. Na koniec ustal następny krok, wsparcie, termin sprawdzenia i sposób aktualizacji." },
+      { "type": "heading", "text": "MindColors: hipoteza i język potrzeb" },
+      { "type": "paragraph", "text": "W tym materiale cztery kolory nie oznaczają czterech rodzajów ludzi. Są skrótami do sprawdzania preferencji w konkretnej rozmowie. Kolor może pomóc zapytać, czy odbiorca potrzebuje najpierw tempa, relacji, danych czy poczucia bezpieczeństwa. Każda osoba w różnych sytuacjach może potrzebować wszystkich czterech. Rola, stan emocjonalny, wiedza i presja zmieniają odpowiedź. Dlatego MindColors traktujemy jako hipotezę, a nie wniosek: „Być może potrzebujesz szerszego obrazu — sprawdzę to pytaniem”. Nie przypisujemy koloru na podstawie ubioru, zawodu, stanowiska, temperamentu ani jednego zachowania." },
+      { "type": "paragraph", "text": "Tempo wyraża potrzebę szybkości, celu i następnego ruchu. Relacja dotyczy wpływu na ludzi, udziału, zaufania i wspólnego sensu. Dane obejmują źródła, dowody, logikę, ryzyko oraz warunki porównania. Bezpieczeństwo dotyczy przewidywalności, etapów, czasu na przygotowanie i jasnego miejsca decyzji. Te obszary mogą występować równolegle, a dobra wiadomość łączy je w proporcji odpowiedniej do sytuacji." },
+      { "type": "paragraph", "text": "Nie używajmy typologii do usprawiedliwiania uprzedzeń, lekceważenia, wykluczania czy przypisywania „ciemnych stron”. Opisy zachowania muszą pozostać sprawdzalne i odwracalne. Jeśli druga osoba mówi, że nasze odczytanie nie pasuje, nie bronimy etykiety. Pytamy raz jeszcze, co jest potrzebne, i zmieniamy zachowanie." },
+      { "type": "heading", "text": "Sprawdź, dostosuj, potwierdź" },
+      { "type": "quote", "text": "Najbezpieczniejsza ścieżka w rozmowie brzmi: sprawdź założenie, dostosuj komunikat, potwierdź ustalenie." },
+      { "type": "paragraph", "text": "Najpierw sprawdź potrzebę pytaniem i obserwacją. Następnie dostosuj tempo, długość, język, kanał lub kolejność informacji, nie rezygnując z prawdy i celu. Na końcu potwierdź: co rozumiemy, co pozostaje otwarte, kto działa i kiedy wrócimy do tematu. Zasada nie gwarantuje zgody, ale znacząco zwiększa przejrzystość; pozwala też zauważyć, że brak wspólnego ustalenia może być informacją ważniejszą niż pozorne potwierdzenie." }
+    ]
+  },
+  "exercises": {
+    "title": "Ćwiczenia / warsztat",
+    "lead": "Każda aktywność ma określony cel, instrukcję, pytania debriefowe i wariant. Ćwiczenia badają komunikat i sytuację — nigdy nie służą do oznaczania kolorem ani oceniania uczestnika.",
+    "imageAlt": "Krąg pastelowych form i linii symbolizujący wspólne ćwiczenie oraz równy udział.",
+    "safety": {
+      "heading": "Warunki bezpieczeństwa",
+      "text": "Przed rozpoczęciem prowadzący przypomina o dobrowolności, prawie do pominięcia roli, zakazie publicznego przypisywania kolorów i konieczności używania neutralnych sytuacji. Uczestnik może poprosić o przerwę albo wybrać rolę obserwatora. Równe traktowanie oznacza te same kryteria uczestnictwa, pytania skierowane do zachowania zamiast cechy osoby oraz możliwość odmowy bez tłumaczenia przyczyn.",
+      "thumbnailAlt": "Pastelowa kompozycja o spokojnym rytmie, symbolizująca uważność i świadome zatrzymanie przed rozpoczęciem ćwiczenia."
+    },
+    "programHeading": "Ćwiczenia z programu",
+    "bankHeading": "Bank dodatkowych ćwiczeń",
+    "programExercises": [
+      {
+        "id": "by-touch",
+        "title": "Po omacku",
+        "goal": "Doświadczyć wpływu ograniczonego kanału, niepełnego kodowania i zakłóceń na odtworzenie prostego zadania.",
+        "duration": "20 minut",
+        "instructions": [
+          "Prowadzący dzieli uczestników na role: nadający, odbierający i obserwatorzy. Para siada plecami do siebie; odbierający ma papier i niezbyt złożony układ figur przygotowany przez prowadzącego.",
+          "Nadający otrzymuje na 30 sekund obraz układu i opisuje go bez pokazywania. Odbierający może wyłącznie rysować; w pierwszej rundzie nie zadaje pytań.",
+          "Po 2 minutach para odkłada prace, porównuje je z obrazem i zapisuje dwa zakłócenia widoczne w procesie.",
+          "W drugiej rundzie odbierający może pytać i parafrazować, ale nie widzi obrazu. Po minucie rysunek zostaje porównany ponownie.",
+          "Obserwatorzy zwracają uwagę wyłącznie na komunikat: słowa przestrzenne, kolejność kroków, domniemania, pytania i feedback."
+        ],
+        "debriefQuestions": [
+          "Co zmieniło się po otwarciu feedbacku?",
+          "Których informacji brakowało w kodzie, a które zostały utracone przy dekodowaniu?",
+          "Jak prowadzący lub członek grupy ochroni równość udziału, gdy jedna osoba szybciej opisuje albo pewniej pyta?"
+        ],
+        "adaptation": "Wariant zdalny: każda osoba otrzymuje rolę i osobny slajd udostępniony tylko nadającemu; kamera nie jest wymagana. Wariant sensoryczny: można użyć opisu układanki słownej, ale uczestnik z góry wybiera dostępność zadania.",
+        "thumbnailAlt": "Falujące pastelowe formy symbolizujące ostrożne rozpoznawanie komunikatu przy ograniczonym kanale."
+      },
+      {
+        "id": "rumor",
+        "title": "Plotka",
+        "goal": "Zobaczyć, jak informacje są skracane, wzbogacane o interpretację i zmieniane przez kolejne przekazy, a następnie uzgodnić bezpieczniejszy kanał.",
+        "duration": "20 minut",
+        "instructions": [
+          "Prowadzący przygotowuje krótką, neutralną wiadomość z pięcioma faktami i jedną decyzją do potwierdzenia.",
+          "Grupa tworzy ciąg osób. Pierwsza osoba zapamiętuje wiadomość; kolejne odtwarzają ją kolejno, za każdym razem od nowa bez dostępu do wersji pierwotnej.",
+          "Pozostała część grupy zapisuje, które elementy zniknęły, zostały zmienione lub wzbogacone o domniemania; nie komentuje osób przekazujących.",
+          "Po ostatnim przekazie grupa porównuje wersję źródłową i końcową, oddzielając pomyłkę pamięciową od interpretacji.",
+          "Uczestnicy wybierają mieszany kanał na przykład: krótka rozmowa plus pisemne potwierdzenie decyzji i sprawdzają, które ryzyka ogranicza."
+        ],
+        "debriefQuestions": [
+          "Które fakty były najłatwiej utracane i dlaczego?",
+          "W którym miejscu interpretacja zastąpiła informację?",
+          "Kiedy dokument jest wystarczający, a kiedy potrzebna jest rozmowa synchroniczna i zapis?",
+          "Czy zadanie pokazało inteligencję osoby, czy właściwości procesu przekazu?"
+        ],
+        "adaptation": "W mniejszych grupach wiadomość może przechodzić przez trzy osoby, a po każdym przekazie prowadzący porównuje jeden poprawny fakt. Temat należy wybrać neutralnie, bez odwołań do bieżących konfliktów lub wiedzy, którą tylko część grupy posiada.",
+        "thumbnailAlt": "Rozchodząca się wstęga pastelowych form symbolizująca zmiany treści w kolejnych przekazach."
+      },
+      {
+        "id": "four-languages",
+        "title": "Laboratorium czterech języków",
+        "goal": "Przećwiczyć elastyczność stylu przez łączenie potrzeb tempa, relacji, danych i bezpieczeństwa bez przypisywania koloru uczestnikom.",
+        "duration": "30 minut",
+        "instructions": [
+          "Prowadzący przedstawia neutralną zmianę: na przykład przesunięcie jednego spotkania i wprowadzenie krótszej, tygodniowej synchronizacji.",
+          "Cztery małe grupy przygotowują kolejno wersję komunikatu pod kątem konkretnej potrzeby: tempo, relacja, dane lub bezpieczeństwo. Nazwa potrzeby dotyczy zadania, nie grupy osób.",
+          "Grupy prezentują komunikat do tej samej sytuacji. Pozostali zaznaczają, który element wspiera jasność, a który mógłby pomijać istotną potrzebę innej osoby.",
+          "Następnie uczestnicy budują wersję wspólną: najpierw decyzja, potem wpływ i sposób udziału, dowody oraz warunki bezpieczeństwa, a na koniec potwierdzenie.",
+          "Ostatnia minuta służy do sprawdzenia tekstu pytaniami: czego brakuje? co jest najważniejsze? czy wiadomo, co nie uległo zmianie?"
+        ],
+        "debriefQuestions": [
+          "Która potrzeba była zbyt słabo obecna w pierwszej wersji?",
+          "Jak można skrócić tekst bez utraty danych albo relacyjnego kontekstu?",
+          "Co pomogło unikać stereotypu o osobie widzianej „na niebiesko”, „zielono” lub innym kolorem?"
+        ],
+        "adaptation": "Wariant indywidualny: każda osoba przepisuje ten sam komunikat na cztery karty i zaznacza, jakie pytanie należałoby zadać przed wyborem ostatecznej wersji. Wariant hybrydowy: uczestnicy piszą w jednym wspólnym dokumencie, a prowadzący zachowuje równy czas głosu.",
+        "thumbnailAlt": "Cztery pastelowe płatki tworzące wspólną kompozycję, symbolizujące różne języki tej samej potrzeby."
+      },
+      {
+        "id": "locker-room",
+        "title": "Szatnia / trudna decyzja",
+        "goal": "Przeprowadzić rozmowę o decyzji, która ma realny wpływ, zachowując jasność, prawo odbiorcy do pytań i realistyczne granice jego wpływu.",
+        "duration": "25 minut",
+        "instructions": [
+          "Prowadzący wprowadza fikcyjny przypadek: ze względu na ograniczenia budżetu dwie lokalne szatnie zespołu zostają połączone, a harmonogram dostępności się zmienia. Decyzja jest już podjęta, lecz szczegóły wdrożenia pozostają otwarte.",
+          "Osoby przyjmują role: nadawcy decyzji, odbiorcy bez mandatu do cofnięcia decyzji i obserwatora. Role są przydzielane losowo albo wybierane dobrowolnie.",
+          "Nadawca ma 4 minuty: nazwać decyzję, kontekst, wpływ i elementy możliwe do skorygowania. Następnie odbiorca zadaje pytania, a nadawca używa parafrazy i rozdziela fakty od hipotez.",
+          "Para uzgadnia trzy działania: termin przejścia, sposób zgłoszenia bariery i moment ponownego sprawdzenia.",
+          "Obserwator ma ostatnią minutę na informację zwrotną dotyczącą kolejności komunikatu, jasności ograniczeń i szansy odbiorcy na zadawanie pytań. Nie opisuje osobowości żadnej z osób."
+        ],
+        "debriefQuestions": [
+          "Co pozwoliło rozróżnić decyzję od warunków wdrożenia?",
+          "Gdzie odbiorca miał realny wpływ, a gdzie tylko pozorną konsultację?",
+          "Jak nazwano konsekwencje bez bagatelizowania reakcji?",
+          "Jak potwierdzono, co rozmowa ustanowiła?"
+        ],
+        "adaptation": "Sytuację można zastąpić neutralną zmianą systemu spotkań, parkowania lub procesu przyjęcia dokumentów. W grupie hybrydowej należy zapewnić równy kanał głosu i chat do przesłania pytań bez przerywania prowadzącemu.",
+        "thumbnailAlt": "Łagodne łuki prowadzące do wspólnej przestrzeni, symbolizujące przejście przez trudną decyzję."
+      }
+    ],
+    "additionalExercises": [
+      {
+        "id": "preferences",
+        "title": "Menu preferencji współpracy",
+        "goal": "Dać zespołowi język do zadeklarowania aktualnych preferencji bez przypisywania stałego profilu.",
+        "duration": "12–15 minut",
+        "instructions": [
+          "Każda osoba otrzymuje cztery pytania: ile kontekstu chce przed decyzją, jak preferuje uzyskiwać feedback, jaki kanał służy jej przy pilnych sprawach i jak chce być informowana o zmianie.",
+          "Uczestnik zaznacza „na dziś / w tej pracy / do sprawdzenia”, po czym zapisuje jedną preferencję, której odbiorca grupy może weryfikować.",
+          "W parach osoby wymieniają się tylko tymi informacjami, które chcą przekazać. Pary nie zgadują odpowiedzi i nie próbują wskazać koloru.",
+          "Grupa tworzy krótkie menu wspólnej współpracy: preferowana długość wiadomości, moment użycia rozmowy, sposób zebrania pytań i termin aktualizacji preferencji."
+        ],
+        "debriefQuestions": [
+          "Która preferencja zależy od zadania bardziej niż od osoby?",
+          "Jak upewnić się, że menu nie staje się wymogiem dla nowej osoby lub sytuacji?",
+          "Co można robić, gdy preferencje członków zespołu się różnią?"
+        ],
+        "adaptation": "Anonimowo: prowadzący zbiera odpowiedzi i pokazuje tylko zagregowane, nieidentyfikujące wybory. Wariant zdalny wykorzystuje prostą ankietę bez wymogu ujawniania tożsamości.",
+        "thumbnailAlt": "Połączone pastelowe pola i punkty symbolizujące indywidualne preferencje w jednym menu współpracy."
+      },
+      {
+        "id": "four-questions",
+        "title": "Jedna decyzja / cztery pytania",
+        "goal": "Rozszerzyć krótką informację o cztery sprawdzane potrzeby bez wydłużania jej ponad potrzebę odbiorcy.",
+        "duration": "10 minut",
+        "instructions": [
+          "Prowadzący podaje jednozdaniową decyzję, np. „Od poniedziałku korzystamy z nowego formularza zgłoszeń”.",
+          "Każdy uczestnik przygotowuje cztery pytania: co zmienia się teraz, kogo to dotyczy, jakie dane lub ograniczenia brano pod uwagę oraz co zapewnia bezpieczeństwo i wsparcie podczas przejścia.",
+          "W parach osoby porównują pytania i wybierają kolejność adekwatną do odbiorcy.",
+          "Para tworzy komunikat 90-sekundowy oraz jedną linijkę potwierdzenia: kto zapisze odpowiedź i kiedy nastąpi sprawdzenie."
+        ],
+        "debriefQuestions": [
+          "Które pytanie ujawniło najmocniej brakujące tło?",
+          "Kiedy wszystkie cztery elementy są potrzebne, a kiedy pierwszy kontakt powinien pozostać krótszy?",
+          "Jak uniknąć traktowania kolejności pytań jako sztywnej recepty?"
+        ],
+        "adaptation": "Może być krótkim startem spotkania zdalnego. Dla grupy zaawansowanej prowadzący dodaje sprzeczne priorytety albo ograniczoną możliwość zmiany decyzji.",
+        "thumbnailAlt": "Cztery zbieżne pastelowe formy symbolizujące pytania prowadzące do jednej decyzji."
+      },
+      {
+        "id": "channel-map",
+        "title": "Mapa kanałów",
+        "goal": "Wybrać kanał zgodnie z pilnością, złożonością, emocjami i potrzebą trwałego śladu.",
+        "duration": "15 minut",
+        "instructions": [
+          "Uczestnicy dostają listę przykładów: potwierdzenie terminu, sporna decyzja, złożone wymaganie, kryzys bezpieczeństwa, uznanie pracy i korekta protokołu.",
+          "W czterech kwadrantach mapy oznaczają: niski lub wysoki potencjał interpretacji oraz niski lub wysoki koszt opóźnienia.",
+          "Do każdej sytuacji przypisują kanał pierwszego kontaktu i kanał potwierdzenia. Mogą wybrać więcej niż jeden kanał.",
+          "Grupa rozważa wyjątki: dostępność osoby, możliwość uzyskania pomocy, poufność, niepełnosprawność i preferowany sposób kontaktu.",
+          "Zespół dopisuje własną regułę: kiedy zamieniamy wiadomość w rozmowę i jak wracamy z decyzji do zapisu."
+        ],
+        "debriefQuestions": [
+          "Który czynnik najczęściej zmieniał wybór kanału?",
+          "Czy wygoda nadawcy może przeważać nad kosztami odbiorcy?",
+          "Jak kanał pisemny i rozmowa wzmacniają się nawzajem?"
+        ],
+        "adaptation": "Na zdalnym warsztacie uczestnicy przesuwają cyfrowe karty. Można też wykonać zadanie indywidualnie na własnej mapie, bez ujawniania wewnętrznych procesów organizacji.",
+        "thumbnailAlt": "Sieć krzyżujących się linii i form symbolizująca dobór właściwego kanału komunikacji."
+      },
+      {
+        "id": "paraphrase",
+        "title": "Parafraza i lejek",
+        "goal": "Oddzielić szeroką potrzebę od konkretnego ustalenia przez parafrazę i logiczną sekwencję pytań.",
+        "duration": "15 minut",
+        "instructions": [
+          "Jedna osoba opisuje neutralny cel, np. „chcę sprawniejszego przyjmowania zgłoszeń”; druga słucha i notuje bez doradzania.",
+          "Słuchający podaje jedną parafrazę: „Słyszę, że... Sprawdź, czy dobrze rozumiem”.",
+          "Następnie zadaje trzy pytania w lejku: otwarte o obraz, doprecyzowujące o przykład lub priorytet, zamknięte potwierdzające konkretny pierwszy krok.",
+          "Rozmówca koryguje parafrazę i wybiera to, co najbardziej trafne. Zmiana odpowiedzi jest sukcesem narzędzia, nie błędem słuchającego.",
+          "Para zamienia rozmowę na jedno wspólne zdanie z ustaleniem."
+        ],
+        "debriefQuestions": [
+          "W którym pytaniu pojawił się przesłuchujący ton?",
+          "Jak pary oddzieliły fakt od interpretacji?",
+          "Co się zmienia, gdy parafraza jest krótsza niż pierwotna wypowiedź?"
+        ],
+        "adaptation": "Wersja pisemna: uczestnik dopasowuje trzy pytania do jednego cytatu. Uczestnicy mogą wybrać temat zawodowy bez danych poufnych albo sytuację całkowicie fikcyjną.",
+        "thumbnailAlt": "Pastelowy przepływ zwężający się ku wspólnemu znaczeniu, symbolizujący parafrazę i lejek pytań."
+      },
+      {
+        "id": "role",
+        "title": "Rola ponad stanowiskiem",
+        "goal": "Nazwać odpowiedzialność, mandat i potrzebną informację bez oceny osoby ani przyjmowania stereotypu wynikającego ze stanowiska.",
+        "duration": "12–15 minut",
+        "instructions": [
+          "Prowadzący podaje proste role: właściciel decyzji, osoba dostarczająca dane, odbiorca zmiany i opiekun procesu. Nie wskazuje konkretnych stanowisk ani osób.",
+          "Każda mała grupa przyporządkowuje roli: jakie pytania powinna zadać, jaką informacją zarządza i gdzie kończy się jej mandat.",
+          "Grupa projektuje dwuminutową rozmowę, w której każda rola może powiedzieć, czego potrzebuje, bez przyjmowania domniemanej „osobowości stanowiska”.",
+          "Na końcu uczestnicy ustalają, jak potwierdzą odpowiedzialność i jaką drogę ma eskalacja, jeśli brakuje decyzji lub informacji."
+        ],
+        "debriefQuestions": [
+          "Co różni rolę od cechy osoby?",
+          "Jak można nie zgadzać się z decyzją bez obrazy osoby decyzyjnej?",
+          "Jakie komunikaty uległyby zmianie, gdyby kolejna osoba objęła tę samą rolę?"
+        ],
+        "adaptation": "W projektach z wyraźną hierarchią prowadzący może użyć fikcyjnych tytułów, aby nikt nie był przymuszony do komentowania własnego przełożonego. W dużej grupie role obserwuje moderator czatu lub planszy.",
+        "thumbnailAlt": "Układ różnych form równoważnie połączonych w jeden krąg, symbolizujący odpowiedzialność roli bez etykietowania osoby."
+      }
+    ]
+  },
+  "purchase": {
+    "title": "Kup szkolenie",
+    "lead": "Materiały są bezpłatne, a prowadzenie warsztatu oraz indywidualna informacja zwrotna są płatnymi usługami. Szczegóły, warunki i typowe ceny znajdziesz w Cenniku.",
+    "imageAlt": "Dwie symetryczne, pastelowe przestrzenie połączone liniami symbolizującymi wspólne uzgodnienie warunków.",
+    "materialsHeading": "Bezpłatne materiały",
+    "materialsText": "Wszystkie materiały dostępne na tej stronie są bezpłatne i mogą być wykorzystywane zarówno prywatnie, jak i komercyjnie.",
+    "pricingHeading": "Usługi płatne",
+    "pricingText": "Płatne jest prowadzenie 3-godzinnego warsztatu oraz indywidualna informacja zwrotna. Sprawdź opis każdej usługi, typową cenę bazową warsztatu i zasady indywidualnej wyceny.",
+    "pricingLink": "Przejdź do Cennika"
+  },
+  "pricing": {
+    "title": "Cennik",
+    "lead": "Materiały i usługi są rozdzielone: każdy może bezpłatnie korzystać z materiałów, natomiast prowadzenie warsztatu lub indywidualne omówienie wymagają uzgodnienia zakresu.",
+    "imageAlt": "Pastelowe formy układające się we wspólną kompozycję, symbolizujące wyraźnie rozdzielone i uzgodnione warunki współpracy.",
+    "iconAlt": "Pastelowa kompozycja z połączonymi formami, symbolizująca przejrzyste zasady i wzajemne ustalenia.",
+    "materialsHeading": "Materiały dostępne bezpłatnie",
+    "materialsStatement": "Wszystkie materiały dostępne na tej stronie są bezpłatne i mogą być wykorzystywane zarówno prywatnie, jak i komercyjnie.",
+    "workshopHeading": "Prowadzenie warsztatu z komunikacji interpersonalnej",
+    "workshopText": "Prowadzimy pełny warsztat opisany na stronie: 3 godziny zegarowe dla grupy maksymalnie kilkunastu uczestników, stacjonarnie lub zdalnie. Organizator ma doświadczenie od 2008 r. w prowadzeniu szkoleń.",
+    "workshopPrice": {
+      "prefix": "Typowa cena bazowa: ",
+      "highlight": "3000 PLN netto za 3 godziny zegarowe",
+      "suffix": "."
+    },
+    "workshopDetails": "3000 PLN netto jest ceną typową dla opisanej powyżej realizacji. Przed przyjęciem zamówienia uzgadniamy zakres, rodzaj organizacji, poziom grupy, termin i formę spotkania, a finalną cenę odpowiednio dostosowujemy. Program również jest dopasowywany tak, aby zwrot był widoczny w zachowaniach uczestników.",
+    "feedbackHeading": "Indywidualna informacja zwrotna",
+    "feedbackText": "Płatna usługa może obejmować wprowadzenie do metody badawczej, omówienie wyników oraz omówienie obszarów rozwojowych i silnych stron. MindColors pozostają językiem potrzeb i roboczą hipotezą; usługa nie stanowi testu klinicznego, diagnozy ani oceny całej osoby.",
+    "feedbackPrice": "Wycena indywidualna",
+    "sharedTermsHeading": "Jak ustalamy szczegóły",
+    "sharedTerms": [
+      "Zakres i cenę każdej usługi potwierdzamy indywidualnie przed realizacją.",
+      "Warsztat dostosowujemy do sytuacji organizacji, poziomu grupy, formy spotkania i oczekiwanego transferu do zachowań.",
+      "Bezpłatne materiały nie wymagają zakupu prowadzenia warsztatu ani indywidualnej informacji zwrotnej."
+    ],
+    "contactHeading": "Zapytaj o indywidualne warunki",
+    "contactText": "Opisz cel, liczbę osób, formę realizacji i oczekiwany termin. Odpowiedź pomoże ustalić właściwy zakres usługi.",
+    "contactLink": "Przejdź do kontaktu"
+  }
+}

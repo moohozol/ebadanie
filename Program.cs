@@ -16,6 +16,7 @@ using Ebadanie.Features.Contact;
 using Ebadanie.Features.Mail;
 using Ebadanie.Features.MindColors;
 using Ebadanie.Features.Account;
+using Ebadanie.Features.InterpersonalCommunication;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddJsonFile("application.json", optional: false, reloadOnChange: true);
@@ -48,6 +49,8 @@ builder.Services.AddScoped<IContactSmtpTransport, ContactSmtpTransport>();
 builder.Services.AddScoped<IContactMailSender, ContactMailSender>();
 builder.Services.AddSingleton(new MindColorsPageContentProvider(
     Path.Combine(builder.Environment.ContentRootPath, "Features", "MindColors", "Data")));
+builder.Services.AddSingleton(new CommunicationContentProvider(
+    Path.Combine(builder.Environment.ContentRootPath, "Features", "InterpersonalCommunication", "Data")));
 builder.Services.AddScoped<Ebadanie.Features.MindColors.SurveyFlowState>();
 builder.Services.AddSingleton(TimeProvider.System);
 var databaseProvider = builder.Configuration["Database:Provider"] ?? "SqlServer";

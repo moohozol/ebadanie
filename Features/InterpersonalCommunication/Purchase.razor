@@ -1,0 +1,21 @@
+@page "/mindcolors/interpersonal-communication/purchase"
+@attribute [AllowAnonymous]
+@inherits CommunicationPageBase
+
+<CommunicationPageLayout
+    Title="@Content.Purchase.Title"
+    Lead="@Content.Purchase.Lead"
+    Eyebrow="@Content.Shared.Eyebrow"
+    ImagePath="images/communication-purchase.webp"
+    ImageAlt="@Content.Purchase.ImageAlt">
+    <section class="communication-surface app-glass-surface" aria-labelledby="purchase-materials-title">
+        <h2 id="purchase-materials-title">@Content.Purchase.MaterialsHeading</h2>
+        <p>@Content.Purchase.MaterialsText</p>
+    </section>
+
+    <section class="communication-surface app-glass-surface" aria-labelledby="purchase-pricing-title">
+        <h2 id="purchase-pricing-title">@Content.Purchase.PricingHeading</h2>
+        <p>@Content.Purchase.PricingText</p>
+        <a class="app-link-button" href="mindcolors/interpersonal-communication/pricing">@Content.Purchase.PricingLink <span aria-hidden="true">→</span></a>
+    </section>
+</CommunicationPageLayout>

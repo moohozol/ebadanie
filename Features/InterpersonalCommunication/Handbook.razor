@@ -1,0 +1,31 @@
+@page "/mindcolors/interpersonal-communication/handbook"
+@attribute [AllowAnonymous]
+@inherits CommunicationPageBase
+
+<CommunicationPageLayout
+    Title="@Content.Handbook.Title"
+    Lead="@Content.Handbook.Lead"
+    Eyebrow="@Content.Shared.Eyebrow"
+    ImagePath="images/communication-handbook.webp"
+    ImageAlt="@Content.Handbook.ImageAlt">
+    <article class="communication-surface communication-prose app-glass-surface" aria-label="@Content.Handbook.Title">
+        @foreach (var block in Content.Handbook.Blocks)
+        {
+            @switch (block.Type)
+            {
+                case "heading":
+                    <h2>@block.Text</h2>
+                    break;
+                case "strongParagraph":
+                    <p><strong>@block.Text</strong></p>
+                    break;
+                case "quote":
+                    <blockquote>@block.Text</blockquote>
+                    break;
+                default:
+                    <p>@block.Text</p>
+                    break;
+            }
+        }
+    </article>
+</CommunicationPageLayout>

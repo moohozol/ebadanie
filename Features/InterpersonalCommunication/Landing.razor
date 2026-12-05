@@ -1,0 +1,43 @@
+@page "/mindcolors/interpersonal-communication"
+@attribute [AllowAnonymous]
+@inherits CommunicationPageBase
+
+<CommunicationPageLayout
+    Title="@Content.Landing.Title"
+    Lead="@Content.Landing.Lead"
+    Eyebrow="@Content.Shared.Eyebrow"
+    ImagePath="images/communication-landing.webp"
+    ImageAlt="@Content.Landing.ImageAlt">
+    <section class="communication-surface app-glass-surface" aria-labelledby="communication-intro-title">
+        <h2 id="communication-intro-title">@Content.Landing.IntroHeading</h2>
+        <p>@Content.Landing.IntroText</p>
+        <p>@Content.Landing.MaterialsIntro</p>
+    </section>
+
+    <section aria-labelledby="communication-materials-title">
+        <h2 id="communication-materials-title">@Content.Landing.MaterialsHeading</h2>
+        <div class="communication-card-grid">
+            @for (var index = 0; index < Content.Landing.Cards.Count; index++)
+            {
+                var card = Content.Landing.Cards[index];
+                <article class="communication-card app-glass-surface">
+                    <h3>@card.Title</h3>
+                    <p>@card.Text</p>
+                    <a class="app-link-button" href="@LandingRoutes[index]">@card.Link <span aria-hidden="true">→</span></a>
+                </article>
+            }
+        </div>
+    </section>
+</CommunicationPageLayout>
+
+@code {
+    private static readonly string[] LandingRoutes =
+    [
+        "mindcolors/interpersonal-communication/goals",
+        "mindcolors/interpersonal-communication/program",
+        "mindcolors/interpersonal-communication/handbook",
+        "mindcolors/interpersonal-communication/exercises",
+        "mindcolors/interpersonal-communication/purchase",
+        "mindcolors/interpersonal-communication/pricing"
+    ];
+}

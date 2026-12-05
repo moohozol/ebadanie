@@ -1,0 +1,50 @@
+@page "/mindcolors/interpersonal-communication/pricing"
+@attribute [AllowAnonymous]
+@inherits CommunicationPageBase
+
+<CommunicationPageLayout
+    Title="@Content.Pricing.Title"
+    Lead="@Content.Pricing.Lead"
+    Eyebrow="@Content.Shared.Eyebrow"
+    ImagePath="images/communication-pricing.webp"
+    ImageAlt="@Content.Pricing.ImageAlt">
+    <section class="communication-surface communication-pricing-intro app-glass-surface" aria-labelledby="pricing-materials-title">
+        <img class="communication-thumbnail" src="images/pricing-icon.webp" width="560" height="560" alt="@Content.Pricing.IconAlt" loading="lazy" decoding="async" />
+        <div class="communication-pricing-copy">
+            <h2 id="pricing-materials-title">@Content.Pricing.MaterialsHeading</h2>
+            <p class="communication-pricing-statement"><strong>@Content.Pricing.MaterialsStatement</strong></p>
+        </div>
+    </section>
+
+    <div class="communication-card-grid communication-pricing-services">
+        <article class="communication-card app-glass-surface">
+            <h2>@Content.Pricing.WorkshopHeading</h2>
+            <p>@Content.Pricing.WorkshopText</p>
+            <p class="communication-pricing-price">@Content.Pricing.WorkshopPrice.Prefix<strong>@Content.Pricing.WorkshopPrice.Highlight</strong>@Content.Pricing.WorkshopPrice.Suffix</p>
+            <p>@Content.Pricing.WorkshopDetails</p>
+        </article>
+        <article class="communication-card app-glass-surface">
+            <h2>@Content.Pricing.FeedbackHeading</h2>
+            <p>@Content.Pricing.FeedbackText</p>
+            <p class="communication-pricing-price"><strong>@Content.Pricing.FeedbackPrice</strong></p>
+        </article>
+    </div>
+
+    <section class="communication-surface app-glass-surface" aria-labelledby="pricing-terms-title">
+        <h2 id="pricing-terms-title">@Content.Pricing.SharedTermsHeading</h2>
+        <ul class="communication-list">
+            @foreach (var term in Content.Pricing.SharedTerms)
+            {
+                <li>@term</li>
+            }
+        </ul>
+    </section>
+
+    <section class="communication-surface app-glass-surface communication-purchase-cta" aria-labelledby="pricing-contact-title">
+        <div>
+            <h2 id="pricing-contact-title">@Content.Pricing.ContactHeading</h2>
+            <p>@Content.Pricing.ContactText</p>
+        </div>
+        <a class="app-link-button" href="contact">@Content.Pricing.ContactLink <span aria-hidden="true">→</span></a>
+    </section>
+</CommunicationPageLayout>

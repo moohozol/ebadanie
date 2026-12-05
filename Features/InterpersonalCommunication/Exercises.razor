@@ -1,0 +1,80 @@
+@page "/mindcolors/interpersonal-communication/exercises"
+@attribute [AllowAnonymous]
+@inherits CommunicationPageBase
+
+<CommunicationPageLayout
+    Title="@Content.Exercises.Title"
+    Lead="@Content.Exercises.Lead"
+    Eyebrow="@Content.Shared.Eyebrow"
+    ImagePath="images/communication-exercises.webp"
+    ImageAlt="@Content.Exercises.ImageAlt">
+    <section class="communication-surface communication-safety app-glass-surface" aria-labelledby="exercises-safety-title">
+        <img class="communication-thumbnail" src="images/exercise-safety.webp" width="560" height="560" alt="@Content.Exercises.Safety.ThumbnailAlt" loading="lazy" decoding="async" />
+        <div class="communication-safety-copy">
+            <h2 id="exercises-safety-title">@Content.Exercises.Safety.Heading</h2>
+            <p>@Content.Exercises.Safety.Text</p>
+        </div>
+    </section>
+
+    <section aria-labelledby="exercises-workshop-title">
+        <h2 id="exercises-workshop-title">@Content.Exercises.ProgramHeading</h2>
+        <div class="communication-exercise-grid">
+            @foreach (var exercise in Content.Exercises.ProgramExercises)
+            {
+                <CommunicationExercise
+                    Title="@exercise.Title"
+                    ThumbnailPath="@ThumbnailPath(exercise.Id)"
+                    ThumbnailAlt="@exercise.ThumbnailAlt"
+                    Goal="@exercise.Goal"
+                    Duration="@exercise.Duration"
+                    Instructions="@exercise.Instructions"
+                    DebriefQuestions="@exercise.DebriefQuestions"
+                    Adaptation="@exercise.Adaptation"
+                    GoalLabel="@Content.Shared.GoalLabel"
+                    TimeLabel="@Content.Shared.TimeLabel"
+                    InstructionsLabel="@Content.Shared.InstructionsLabel"
+                    DebriefLabel="@Content.Shared.DebriefLabel"
+                    AdaptationLabel="@Content.Shared.AdaptationLabel" />
+            }
+        </div>
+    </section>
+
+    <section aria-labelledby="exercises-bank-title">
+        <h2 id="exercises-bank-title">@Content.Exercises.BankHeading</h2>
+        <div class="communication-exercise-grid">
+            @foreach (var exercise in Content.Exercises.AdditionalExercises)
+            {
+                <CommunicationExercise
+                    Title="@exercise.Title"
+                    ThumbnailPath="@ThumbnailPath(exercise.Id)"
+                    ThumbnailAlt="@exercise.ThumbnailAlt"
+                    Goal="@exercise.Goal"
+                    Duration="@exercise.Duration"
+                    Instructions="@exercise.Instructions"
+                    DebriefQuestions="@exercise.DebriefQuestions"
+                    Adaptation="@exercise.Adaptation"
+                    GoalLabel="@Content.Shared.GoalLabel"
+                    TimeLabel="@Content.Shared.TimeLabel"
+                    InstructionsLabel="@Content.Shared.InstructionsLabel"
+                    DebriefLabel="@Content.Shared.DebriefLabel"
+                    AdaptationLabel="@Content.Shared.AdaptationLabel" />
+            }
+        </div>
+    </section>
+</CommunicationPageLayout>
+
+@code {
+    private static string ThumbnailPath(string id) => id switch
+    {
+        "by-touch" => "images/exercise-by-touch.webp",
+        "rumor" => "images/exercise-rumor.webp",
+        "four-languages" => "images/exercise-four-languages.webp",
+        "locker-room" => "images/exercise-locker-room.webp",
+        "preferences" => "images/exercise-preferences.webp",
+        "four-questions" => "images/exercise-four-questions.webp",
+        "channel-map" => "images/exercise-channel-map.webp",
+        "paraphrase" => "images/exercise-paraphrase.webp",
+        "role" => "images/exercise-role.webp",
+        _ => throw new ArgumentOutOfRangeException(nameof(id), id, "Missing exercise thumbnail.")
+    };
+}

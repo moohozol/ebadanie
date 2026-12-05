@@ -1,0 +1,343 @@
+{
+  "language": "en",
+  "shared": {
+    "eyebrow": "MindColors · workshop",
+    "goalLabel": "Goal",
+    "timeLabel": "Time",
+    "instructionsLabel": "Instructions",
+    "debriefLabel": "Debrief questions",
+    "adaptationLabel": "Variant / adaptation"
+  },
+  "landing": {
+    "title": "Interpersonal communication",
+    "lead": "A three-hour workshop with one simple goal: to increase the likelihood that another person understands the intention, information, and expectations exactly as planned — and that we accurately hear their perspective.",
+    "imageAlt": "Pastel, interwoven forms and lines symbolizing open dialogue and the exchange of information.",
+    "introHeading": "Communication as a practice, not a label",
+    "introText": "The workshop combines a message-flow model with active listening, questions, paraphrasing, feedback, and the deliberate choice of channel. MindColors helps people discuss communication needs and preferences, but it is not used to diagnose, assess, or assign people to types.",
+    "materialsIntro": "Anyone, whether an individual or an organization, may use this set of materials independently. The pages below guide you from objectives and the agenda through the handbook and exercise instructions to information about delivering the workshop.",
+    "materialsHeading": "Workshop materials",
+    "cards": [
+      { "title": "Training objectives", "text": "Learning outcomes for a 3-hour workshop with participants from diverse roles and experience levels.", "link": "View objectives" },
+      { "title": "Workshop agenda", "text": "A detailed sequence, from a safety agreement to an experiment journal and commitments.", "link": "View agenda" },
+      { "title": "Handbook", "text": "A complete synthesis of models, conversation tools, and responsible use of MindColors.", "link": "Open handbook" },
+      { "title": "Exercises / workshop", "text": "Instructions, debrief questions, and exercise variants from the agenda, plus a bank of additional activities.", "link": "View exercises" },
+      { "title": "Purchase training", "text": "How to take part in a workshop delivered by the organizer.", "link": "See details" },
+      { "title": "Pricing", "text": "Terms for free use of the materials and prices and conditions for delivered services.", "link": "View pricing" }
+    ]
+  },
+  "goals": {
+    "title": "Training objectives",
+    "lead": "After three hours, participants know a simple set of actions for checking understanding, adapting how they communicate, and using typology language responsibly.",
+    "imageAlt": "A symmetrical pastel composition symbolizing a shared goal and different perspectives in a conversation.",
+    "audienceHeading": "Who the workshop is for",
+    "audienceText": "The program is designed for people at different levels of an organization: frontline staff, specialists, leaders, managers, and project team members. The examples do not require formal authority, and the exercises can be adapted to the group's experience level.",
+    "resultsHeading": "Learning outcomes",
+    "results": [
+      { "title": "Form clear, unambiguous messages", "text": "Participants distinguish a goal, information, an expectation, and a request. They can say what matters, when something should happen, and how completion of an agreement will be confirmed.", "link": "" },
+      { "title": "Listen for understanding", "text": "Participants apply active listening, questions, a brief paraphrase, and a check of their interpretation. Instead of assuming, they ask about meaning, priority, impact, and the expected decision.", "link": "" },
+      { "title": "Work with questions and feedback", "text": "Participants choose between closed and open questions and use a question funnel, moving from the big picture to specifics. Feedback distinguishes observation, impact, need, and request.", "link": "" },
+      { "title": "Choose the channel deliberately", "text": "Participants consider the topic, urgency, complexity, emotions, and need for a record of the decision when choosing a conversation, video call, telephone call, message, or meeting.", "link": "" },
+      { "title": "Navigate conversations about difficult decisions", "text": "Participants organize the message into four steps: state the decision, explain the context, name the impact, and ask what the recipient needs to carry out the next actions.", "link": "" },
+      { "title": "Adapt their style flexibly", "text": "Participants practice changing the pace, amount of data, relationship-oriented language, and level of clarity without abandoning the purpose of the conversation or their own boundaries.", "link": "" }
+    ],
+    "responsibleHeading": "Responsible use of typology",
+    "responsibleText": "MindColors serves as a working hypothesis and a shared language of communication needs: pace, relationships, data, and safety. Participants learn to ask and verify rather than label people by color.",
+    "safetyLabel": "Safety principle:",
+    "safetyText": "the workshop does not diagnose, assess, or assign a fixed profile to anyone. A color is not the result of scientific testing, does not explain a whole person, and does not relieve participants of responsibility for their own words.",
+    "transferHeading": "Transfer to the workplace",
+    "transferText": "Each participant finishes the workshop by recording a personal experiment: one specific situation, a behavior change, the person or team with whom they will test it, and how they will check whether the message was understood. Verification concerns behavior and the quality of the conversation, not a diagnosis of a person."
+  },
+  "program": {
+    "title": "Workshop agenda",
+    "lead": "180 minutes planned to alternate between a brief model, experience, conversation, and the transfer of behavior into real work.",
+    "imageAlt": "A rhythmic wave of pastel forms symbolizing the stages and flow of a workshop.",
+    "timelineHeading": "The three-hour flow",
+    "timeline": [
+      { "time": "0:00–0:10", "title": "Goal, safety rules, typology as a hypothesis", "text": "Set the goal, establish voluntary participation and the right to decline an exercise, and introduce the principle that MindColors is a shared language for discussing needs, not a diagnosis of a person." },
+      { "time": "0:10–0:30", "title": "By touch and interference", "text": "Experience a limited channel and identify interference caused by an incomplete code, missing context, attention, and differences in interpretation." },
+      { "time": "0:30–0:50", "title": "Communication model, feedback, questions, and paraphrasing", "text": "Introduce the sender–encoding–channel–receiver–decoding–feedback model and practice checking meaning." },
+      { "time": "0:50–1:10", "title": "Rumor and channel choice", "text": "Observe the loss of information during transmission and examine when a written record, a synchronous conversation, or both are needed." },
+      { "time": "1:10–1:20", "title": "Break", "text": "Ten minutes of rest with no task; participants may also leave the exercise group if they need space." },
+      { "time": "1:20–1:35", "title": "MindColors as communication needs", "text": "Pace, relationships, data, and safety are presented as four questions to explore in a conversation. Participants do not assign fixed colors to themselves or others." },
+      { "time": "1:35–2:05", "title": "Four-language laboratory", "text": "Four versions of the same neutral information are recognized, compared, and combined without ridiculing a style or judging a person." },
+      { "time": "2:05–2:30", "title": "Locker room — a difficult decision", "text": "Roles and organizational decisions are practiced in a safe scenario. The group works on clarity, impact on people, questions, and a plan for confirming agreements." },
+      { "time": "2:30–2:40", "title": "Break", "text": "A ten-minute break before the summary and implementation plan." },
+      { "time": "2:40–3:00", "title": "Experiment journal and commitments", "text": "Participants record a specific situation, a behavior to try, a sign of success, and a date for the first conversation or observation." }
+    ],
+    "principlesHeading": "Delivery principles",
+    "principles": [
+      "All exercises concern fictional or neutral situations; participants do not have to talk about current conflicts.",
+      "A person's role is not turned into an observation of their psychology. We discuss behavior, needs, data, and expectations.",
+      "Every debrief begins by describing what happened before the group moves on to interpretation.",
+      "The program can be adapted to the setting, but safety, responsible use of typology, and time for workplace transfer must be preserved."
+    ]
+  },
+  "handbook": {
+    "title": "Handbook",
+    "lead": "A practical synthesis of the most important models and tools: it does not replace an assessment of a person, but helps prepare, deliver, and verify a message in everyday collaboration.",
+    "imageAlt": "A layered pastel composition recalling an open space for knowledge and the discovery of meaning.",
+    "blocks": [
+      { "type": "heading", "text": "Information about the source text" },
+      { "type": "strongParagraph", "text": "This handbook is a synthesis created by artificial intelligence from various sets of materials used in training delivered to clients. It combines commonly used conversation models into a cohesive guide for participants. It is not a diagnosis, a standard for evaluating people, or a guarantee of results in a particular situation. Every tool should be used thoughtfully, understanding should be confirmed, and boundaries and the organizational context should be respected." },
+      { "type": "heading", "text": "How a message flows" },
+      { "type": "paragraph", "text": "A simple model consists, in sequence, of sender, encoding, channel, receiver, decoding, and feedback. The sender has a goal and an intention, but before the other person can know them, the sender must translate the thought into words, gestures, structure, an image, or an action. This encoding is always a choice: we can be precise or general, begin with the conclusion or the background, use a question or an instruction, and emphasize data or the relationship." },
+      { "type": "paragraph", "text": "The channel carries the message, but it is never a neutral container. A face-to-face conversation provides a rich feedback signal: tone, pauses, facial expression, and the possibility of immediate clarification. A written message leaves a record and allows time to consider the content, but makes emotion and pace harder to read. The receiver decodes the message through their own knowledge, previous experience, attentional state, and current context. They may hear “please revise this” as trust in the quality of their work or as a signal of failure. Feedback completes the loop only when the other person confirms what they understood and the sender responds to that information instead of merely checking whether they sent the message." },
+      { "type": "heading", "text": "Interference: what is not visible at first glance" },
+      { "type": "paragraph", "text": "Interference is anything that distorts the path from intention to understanding: noise, overload, haste, an ambiguous abbreviation, differences in experience, tension, or multitasking. Bad intent should not be assumed automatically. It is worth checking which part of the message flow is missing." },
+      { "type": "paragraph", "text": "Before a conversation, remove unexplained acronyms, establish the starting point, and separate information from judgment. Mark what is a fact, a hypothesis, or a decision. Pause after an important section, invite questions, and finish by asking for the agreement to be restated in the listener's own words: “How do you understand the first step?”." },
+      { "type": "heading", "text": "Active listening, questions, and paraphrasing" },
+      { "type": "paragraph", "text": "Active listening is more than silence and nodding. It means building the next contribution on what was heard, being curious, clarifying facts and needs, and checking your own interpretation. It requires limiting the internal response you may be preparing before the other person has finished." },
+      { "type": "paragraph", "text": "A paraphrase is a brief attempt to restate meaning in your own words: “I understand that the priority today is to define the scope and that the deadline can move. Is that right?”. A useful paraphrase is concise, neutral, and invites correction. It is not a verdict, a diagnosis, or proof of “what the other person really feels”. It can include a fact, need, impact, or expectation, provided the sender clearly indicates that they are checking their understanding." },
+      { "type": "paragraph", "text": "Open questions create room for description: “What matters most to you in this solution?”, “What does this process look like from your side?”. Closed questions help confirm one specific element: “Is a deadline of Wednesday possible?”, “Do all decision owners agree?”. Both types are useful; the problem arises when open questions are used to avoid a decision or closed questions conceal pressure to give the desired answer." },
+      { "type": "paragraph", "text": "A question funnel moves from the broad picture to specifics. First explore the topic and interests, then ask for examples or observed facts, and then narrow down priorities, conditions, and responsibility. Finish with a question confirming action: who, what, when, and how they will flag risk. A funnel is not an interrogation; the receiver may interrupt, add important context, or point to a different problem." },
+      { "type": "heading", "text": "Feedback that leaves room for choice" },
+      { "type": "paragraph", "text": "Useful feedback describes specific behavior and its observable impact, but does not extend an observation into a lasting character trait. Instead of “you are disorganized,” say that in the latest report the deadline and task owner changed between versions, and that the team needed additional confirmation. Then explain the significance: delay, quality risk, or uncertainty. Add a need and a question or request, for example, “Can we agree on one version of the document and on how changes will be communicated?”." },
+      { "type": "paragraph", "text": "Give feedback close to the situation and in a channel that protects both parties' dignity. Choosing a private conversation does not mean avoiding responsibility. The receiver may explain the context, and the sender should remain open to correcting assumptions." },
+      { "type": "heading", "text": "Choosing the channel" },
+      { "type": "paragraph", "text": "When choosing a channel, check five questions: how complex is the topic, how much does speed matter, do we need a neutral record of the decision, does the conversation involve emotions or the relationship, and who needs to participate. A short, familiar fact usually fits a message. Multiple dependencies, risk, conflicting interpretations, and a difficult decision call for a synchronous conversation, sometimes after a prior written summary of the data. After the conversation, record the decision, owners, and deadline in writing, giving recipients an opportunity to correct it." },
+      { "type": "heading", "text": "Difficult conversations and communicating decisions" },
+      { "type": "paragraph", "text": "A difficult conversation requires a clear separation between what has been decided and what remains open. State what decision was made, who made it, and when it takes effect. Then provide only the relevant background, reasons, and constraints; do not use an excess of information to mask a lack of answers. Name the anticipated consequences for people or work without pretending that the decision comes at no cost. Ask about gaps, risks, and things that were not anticipated. Clearly separating the decision from available support makes the boundaries of the conversation easier to understand." },
+      { "type": "paragraph", "text": "Clarify roles and authority. “I have the authority to make this decision” clearly limits a consultation that might otherwise appear open-ended. Finish by agreeing on the next step, support, a review date, and how updates will be shared." },
+      { "type": "heading", "text": "MindColors: a hypothesis and a language of needs" },
+      { "type": "paragraph", "text": "In this material, the four colors do not mean four kinds of people. They are shorthand for checking preferences in a specific conversation. A color may help you ask whether the recipient needs pace, relationships, data, or a sense of safety first. In different situations, every person may need all four. Role, emotional state, knowledge, and pressure change the answer. For that reason, we treat MindColors as a hypothesis rather than a conclusion: “You may need the broader picture — I will check by asking.” We do not assign a color based on clothing, occupation, position, temperament, or a single behavior." },
+      { "type": "paragraph", "text": "Pace expresses a need for speed, a goal, and the next move. Relationships concern impact on people, participation, trust, and shared meaning. Data includes sources, evidence, logic, risk, and the conditions for comparison. Safety concerns predictability, stages, time to prepare, and a clear place for the decision. These areas may occur together, and a good message combines them in proportions appropriate to the situation." },
+      { "type": "paragraph", "text": "Typology must not be used to justify prejudice, dismiss people, exclude them, or assign “dark sides”. Descriptions of behavior must remain verifiable and reversible. If the other person says our interpretation does not fit, we do not defend the label. We ask again what is needed and change our behavior." },
+      { "type": "heading", "text": "Check, adapt, confirm" },
+      { "type": "quote", "text": "The safest path in a conversation is: check the assumption, adapt the message, confirm the agreement." },
+      { "type": "paragraph", "text": "First, check the need through a question and observation. Then adapt the pace, length, language, channel, or sequence of information without abandoning truth or purpose. Finally, confirm: what we understand, what remains open, who will act, and when we will return to the topic. This principle does not guarantee agreement, but it significantly increases clarity; it also makes it possible to recognize that a lack of shared agreement may be more important information than an apparent confirmation." }
+    ]
+  },
+  "exercises": {
+    "title": "Exercises / workshop",
+    "lead": "Every activity has a defined goal, instructions, debrief questions, and a variant. The exercises examine the message and the situation — they are never used to label participants by color or assess them.",
+    "imageAlt": "A circle of pastel forms and lines symbolizing a shared exercise and equal participation.",
+    "safety": {
+      "heading": "Safety conditions",
+      "text": "Before beginning, the facilitator reminds participants that participation is voluntary, anyone may skip a role, public color assignment is prohibited, and neutral situations must be used. A participant may request a break or choose an observer role. Equal treatment means using the same participation criteria, asking about behavior rather than personal traits, and allowing refusal without requiring an explanation.",
+      "thumbnailAlt": "A pastel composition with a calm rhythm, symbolizing attentiveness and a deliberate pause before beginning an exercise."
+    },
+    "programHeading": "Exercises in the agenda",
+    "bankHeading": "Bank of additional exercises",
+    "programExercises": [
+      {
+        "id": "by-touch",
+        "title": "By touch",
+        "goal": "Experience how a limited channel, incomplete encoding, and interference affect the reproduction of a simple task.",
+        "duration": "20 minutes",
+        "instructions": [
+          "The facilitator divides participants into roles: sender, receiver, and observers. A pair sits back to back; the receiver has paper and a drawing of a not-too-complex arrangement of shapes prepared by the facilitator.",
+          "The sender receives 30 seconds to look at the arrangement and describes it without showing it. The receiver may only draw; in the first round, they do not ask questions.",
+          "After 2 minutes, the pair sets the drawings aside, compares them with the source image, and records two interferences visible in the process.",
+          "In the second round, the receiver may ask questions and paraphrase, but still cannot see the image. After one minute, the drawing is compared again.",
+          "The observers pay attention only to the message: spatial words, sequence of steps, assumptions, questions, and feedback."
+        ],
+        "debriefQuestions": [
+          "What changed once feedback was opened up?",
+          "Which information was missing from the encoding, and which was lost during decoding?",
+          "How can the facilitator or another group member protect equal participation when one person describes more quickly or asks questions more confidently?"
+        ],
+        "adaptation": "Remote variant: each person receives a role and a separate slide shared only with the sender; a camera is not required. Sensory variant: a description of a word puzzle may be used, but participants choose an accessible task in advance.",
+        "thumbnailAlt": "Flowing pastel forms symbolizing cautious recognition of a message through a limited channel."
+      },
+      {
+        "id": "rumor",
+        "title": "Rumor",
+        "goal": "See how information is shortened, enriched with interpretation, and changed as it is passed on, then agree on a safer channel.",
+        "duration": "20 minutes",
+        "instructions": [
+          "The facilitator prepares a short, neutral message containing five facts and one decision to be confirmed.",
+          "The group forms a line. The first person memorizes the message; the others repeat it in turn, each time starting again without access to the original version.",
+          "The rest of the group records which elements disappeared, changed, or were enriched with assumptions; they do not comment on the people passing on the message.",
+          "After the last transmission, the group compares the source and final versions, separating a memory error from interpretation.",
+          "Participants select a mixed channel, for example a short conversation plus written confirmation of the decision, and check which risks it reduces."
+        ],
+        "debriefQuestions": [
+          "Which facts were easiest to lose, and why?",
+          "At what point did interpretation replace information?",
+          "When is a document sufficient, and when are a synchronous conversation and a record both needed?",
+          "Did the task reveal a person's intelligence or the properties of the transmission process?"
+        ],
+        "adaptation": "With smaller groups, the message can pass through three people, with the facilitator comparing one correct fact after each transmission. The topic should be neutral, with no reference to current conflicts or knowledge held by only part of the group.",
+        "thumbnailAlt": "A spreading ribbon of pastel forms symbolizing changes in content during successive transmissions."
+      },
+      {
+        "id": "four-languages",
+        "title": "Four-language laboratory",
+        "goal": "Practice stylistic flexibility by combining the needs for pace, relationships, data, and safety without assigning a color to participants.",
+        "duration": "30 minutes",
+        "instructions": [
+          "The facilitator presents a neutral change, such as moving one meeting and introducing a shorter weekly synchronization.",
+          "Four small groups each prepare a version of the message focused on a specific need: pace, relationships, data, or safety. The name of the need refers to the task, not to a group of people.",
+          "The groups present the message for the same situation. The others mark which element supports clarity and which might omit an important need of another person.",
+          "Participants then create a combined version: first the decision, then its impact and how to participate, evidence and safety conditions, and finally confirmation.",
+          "The last minute is used to check the text with questions: what is missing? what matters most? is it clear what has not changed?"
+        ],
+        "debriefQuestions": [
+          "Which need was too weakly represented in the first version?",
+          "How can the text be shortened without losing data or relationship-oriented context?",
+          "What helped avoid a stereotype about a person perceived as “blue,” “green,” or another color?"
+        ],
+        "adaptation": "Individual variant: each person rewrites the same message on four cards and marks what question should be asked before choosing the final version. Hybrid variant: participants write in one shared document, and the facilitator gives everyone equal speaking time.",
+        "thumbnailAlt": "Four pastel petals creating a shared composition, symbolizing different expressions of the same need."
+      },
+      {
+        "id": "locker-room",
+        "title": "Locker room / difficult decision",
+        "goal": "Conduct a conversation about a decision with real impact while preserving clarity, the recipient's right to ask questions, and realistic limits on their influence.",
+        "duration": "25 minutes",
+        "instructions": [
+          "The facilitator introduces a fictional case: due to budget constraints, two local team locker rooms will be combined and the access schedule will change. The decision has already been made, but implementation details remain open.",
+          "Participants take the roles of decision sender, recipient without authority to reverse the decision, and observer. Roles are assigned at random or chosen voluntarily.",
+          "The sender has 4 minutes to state the decision, its context, its impact, and the elements that can still be adjusted. The recipient then asks questions, while the sender paraphrases and separates facts from hypotheses.",
+          "The pair agrees on three actions: the transition date, how to report a barrier, and when to check in again.",
+          "The observer has the final minute to give feedback on the sequence of the message, clarity of the constraints, and the recipient's opportunity to ask questions. They do not describe anyone's personality."
+        ],
+        "debriefQuestions": [
+          "What helped distinguish the decision from the implementation conditions?",
+          "Where did the recipient have real influence, and where was consultation only apparent?",
+          "How were the consequences named without minimizing the reaction?",
+          "How was it confirmed what the conversation established?"
+        ],
+        "adaptation": "The situation can be replaced with a neutral change to a meeting system, parking arrangements, or a document submission process. In a hybrid group, provide equal voice access and chat for submitting questions without interrupting the facilitator.",
+        "thumbnailAlt": "Soft arches leading into a shared space, symbolizing a path through a difficult decision."
+      }
+    ],
+    "additionalExercises": [
+      {
+        "id": "preferences",
+        "title": "Collaboration preferences menu",
+        "goal": "Give a team language for stating current preferences without assigning a fixed profile.",
+        "duration": "12–15 minutes",
+        "instructions": [
+          "Each person receives four questions: how much context they want before a decision, how they prefer to receive feedback, which channel works for urgent matters, and how they want to be informed of a change.",
+          "The participant marks “for today / in this work / to be checked,” then records one preference that the group can verify with its recipient.",
+          "In pairs, people share only the information they want to disclose. Partners do not guess answers or try to identify a color.",
+          "The group creates a short shared collaboration menu: preferred message length, when to use a conversation, how to gather questions, and when to update preferences."
+        ],
+        "debriefQuestions": [
+          "Which preference depends more on the task than on the person?",
+          "How can we ensure that the menu does not become a requirement for a new person or situation?",
+          "What can we do when team members' preferences differ?"
+        ],
+        "adaptation": "Anonymous variant: the facilitator collects responses and shows only aggregated, non-identifying choices. The remote variant uses a simple survey that does not require identity disclosure.",
+        "thumbnailAlt": "Connected pastel fields and points symbolizing individual preferences in one collaboration menu."
+      },
+      {
+        "id": "four-questions",
+        "title": "One decision / four questions",
+        "goal": "Expand a brief announcement to address four checked needs without making it longer than the recipient requires.",
+        "duration": "10 minutes",
+        "instructions": [
+          "The facilitator gives a one-sentence decision, for example, “From Monday, we will use a new request form.”",
+          "Each participant prepares four questions: what changes now, who it affects, which data or constraints were considered, and what provides safety and support during the transition.",
+          "In pairs, participants compare their questions and select an order appropriate to the recipient.",
+          "The pair creates a 90-second message and a one-line confirmation: who will record the answer and when it will be checked."
+        ],
+        "debriefQuestions": [
+          "Which question revealed the greatest missing background?",
+          "When are all four elements needed, and when should the first contact remain shorter?",
+          "How can we avoid treating the order of the questions as a rigid formula?"
+        ],
+        "adaptation": "This can serve as a brief opening to a remote meeting. For an advanced group, the facilitator adds conflicting priorities or limited ability to change the decision.",
+        "thumbnailAlt": "Four converging pastel forms symbolizing questions leading to one decision."
+      },
+      {
+        "id": "channel-map",
+        "title": "Channel map",
+        "goal": "Choose a channel according to urgency, complexity, emotions, and the need for a permanent record.",
+        "duration": "15 minutes",
+        "instructions": [
+          "Participants receive a list of examples: confirming a deadline, a disputed decision, a complex requirement, a safety crisis, recognition for work, and a protocol correction.",
+          "In the four quadrants of the map, they mark low or high potential for interpretation and low or high cost of delay.",
+          "For each situation, they assign a first-contact channel and a confirmation channel. They may choose more than one channel.",
+          "The group considers exceptions: a person's availability, access to help, confidentiality, disability, and preferred method of contact.",
+          "The team adds its own rule: when a message becomes a conversation and how a decision returns from conversation into a written record."
+        ],
+        "debriefQuestions": [
+          "Which factor most often changed the channel choice?",
+          "Can the sender's convenience outweigh the costs to the recipient?",
+          "How can a written channel and a conversation reinforce each other?"
+        ],
+        "adaptation": "In a remote workshop, participants move digital cards. The task can also be completed individually on a personal map without disclosing internal organizational processes.",
+        "thumbnailAlt": "A network of intersecting lines and forms symbolizing selection of the right communication channel."
+      },
+      {
+        "id": "paraphrase",
+        "title": "Paraphrase and funnel",
+        "goal": "Separate a broad need from a specific agreement through paraphrasing and a logical sequence of questions.",
+        "duration": "15 minutes",
+        "instructions": [
+          "One person describes a neutral goal, such as “I want request intake to run more efficiently”; the other listens and takes notes without advising.",
+          "The listener gives one paraphrase: “I hear that... Check whether I have understood correctly.”",
+          "They then ask three funnel questions: an open question about the overall picture, a clarifying question about an example or priority, and a closed question confirming a specific first step.",
+          "The speaker corrects the paraphrase and chooses what is most accurate. Changing an answer is a sign that the tool works, not an error by the listener.",
+          "The pair turns the conversation into one shared sentence containing the agreement."
+        ],
+        "debriefQuestions": [
+          "Which question began to sound interrogative?",
+          "How did the pairs distinguish fact from interpretation?",
+          "What changes when the paraphrase is shorter than the original statement?"
+        ],
+        "adaptation": "Written version: a participant matches three questions to one quotation. Participants may choose a work-related topic without confidential data or an entirely fictional situation.",
+        "thumbnailAlt": "A pastel flow narrowing toward shared meaning, symbolizing paraphrasing and a funnel of questions."
+      },
+      {
+        "id": "role",
+        "title": "Role beyond position",
+        "goal": "Name responsibility, authority, and the information needed without assessing a person or assuming a stereotype associated with a position.",
+        "duration": "12–15 minutes",
+        "instructions": [
+          "The facilitator provides simple roles: decision owner, data provider, recipient of the change, and process steward. They do not identify particular positions or people.",
+          "Each small group identifies for each role: what questions it should ask, what information it manages, and where its authority ends.",
+          "The group designs a two-minute conversation in which each role can say what it needs without adopting an assumed “position personality”.",
+          "At the end, participants agree how they will confirm responsibility and what the escalation path will be if a decision or information is missing."
+        ],
+        "debriefQuestions": [
+          "What distinguishes a role from a personal trait?",
+          "How can you disagree with a decision without offending the decision-maker?",
+          "Which messages would change if another person took on the same role?"
+        ],
+        "adaptation": "In projects with a clear hierarchy, the facilitator can use fictional titles so no one is required to comment on their own manager. In a large group, a chat or board moderator observes the roles.",
+        "thumbnailAlt": "An arrangement of different forms equally connected in one circle, symbolizing role responsibility without labeling a person."
+      }
+    ]
+  },
+  "purchase": {
+    "title": "Purchase training",
+    "lead": "This page redirects to Pricing, where all terms, services, and current price information are presented in one place.",
+    "imageAlt": "Two symmetrical pastel spaces connected by lines symbolizing agreement on shared terms.",
+    "materialsHeading": "Free materials",
+    "materialsText": "This page redirects to Pricing. All materials are available there for free private and commercial use.",
+    "pricingHeading": "Delivered services",
+    "pricingText": "This page redirects to Pricing for full details on the 3-hour interpersonal communication workshop, individual feedback, and custom quotes.",
+    "pricingLink": "Go to Pricing"
+  },
+  "pricing": {
+    "title": "Pricing",
+    "lead": "Materials and services are separate: everyone may use all the materials for free, while delivery of a workshop or an individual discussion requires an agreed scope.",
+    "imageAlt": "Pastel forms arranged into a shared composition, symbolizing clearly separated and agreed terms of collaboration.",
+    "iconAlt": "A pastel composition of connected forms, symbolizing transparent rules and mutual agreements.",
+    "materialsHeading": "Materials available for free",
+    "materialsStatement": "All materials on this site are free for both private and commercial use.",
+    "workshopHeading": "Facilitated interpersonal communication workshop",
+    "workshopText": "We deliver the full workshop described on this site: a 3-hour interpersonal communication workshop, in person or remotely, for a group of up to around a dozen participants. The organizer has experience delivering training since 2008.",
+    "workshopPrice": {
+      "prefix": "Typical base price: ",
+      "highlight": "3000 PLN net for 3 clock hours",
+      "suffix": "."
+    },
+    "workshopDetails": "3000 PLN net is the typical price for the delivery described above. Before accepting an order, we agree on the scope, type of organization, group level, date, and meeting format, and adjust the final price accordingly. The program is also adapted so that the return is visible in participants' behavior.",
+    "feedbackHeading": "Individual feedback",
+    "feedbackText": "The paid service may include an introduction to the research method, a discussion of the results, and a discussion of development areas and strengths. MindColors remains a shared language of needs and a working hypothesis; the service is not a clinical test, diagnosis, or assessment of the whole person.",
+    "feedbackPrice": "Custom quote",
+    "sharedTermsHeading": "How we agree on the details",
+    "sharedTerms": [
+      "We confirm the scope and price of each service individually before delivery.",
+      "We tailor the workshop to the organization's situation, the group's level, the meeting format, and the expected transfer to behavior.",
+      "Use of the free materials does not require purchase of the facilitated workshop or individual feedback."
+    ],
+    "contactHeading": "Ask for individual terms",
+    "contactText": "Describe the goal, number of people, delivery format, and expected date. The response will help establish the appropriate service scope.",
+    "contactLink": "Go to contact"
+  }
+}

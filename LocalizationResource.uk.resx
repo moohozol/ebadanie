@@ -276,4 +276,11 @@
 {0}
 
 Посилання дійсне до 7 днів після створення. Повторне надсилання не продовжує термін його дії. Після завершення звіт буде доступний авторизованим працівникам компанії.</value></data>
+  <data name="SidebarInterpersonalCommunication" xml:space="preserve"><value>Міжособистісна комунікація</value></data>
+  <data name="SidebarCommunicationGoals" xml:space="preserve"><value>Цілі навчання</value></data>
+  <data name="SidebarCommunicationProgram" xml:space="preserve"><value>Програма воркшопу</value></data>
+  <data name="SidebarCommunicationHandbook" xml:space="preserve"><value>Посібник</value></data>
+  <data name="SidebarCommunicationWorkshop" xml:space="preserve"><value>Воркшоп</value></data>
+  <data name="SidebarCommunicationPurchase" xml:space="preserve"><value>Замовити воркшоп</value></data>
+  <data name="SidebarCommunicationPricing" xml:space="preserve"><value>Ціни</value></data>
 </root>

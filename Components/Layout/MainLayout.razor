@@ -56,6 +56,17 @@
                             <RadzenPanelMenuItem Text="@L["PlanningTitle"]" Path="mindcolors/planning" Icon="event_note" Match="NavLinkMatch.All" />
                         </Authorized>
                     </AuthorizeView>
+                    <RadzenPanelMenuItem Text="@L["SidebarInterpersonalCommunication"]" Path="mindcolors/interpersonal-communication" Icon="forum" @bind-Expanded="@communicationExpanded" Match="NavLinkMatch.All">
+                        @if (communicationExpanded)
+                        {
+                            <RadzenPanelMenuItem Text="@L["SidebarCommunicationGoals"]" Path="mindcolors/interpersonal-communication/goals" Icon="flag" Match="NavLinkMatch.All" />
+                            <RadzenPanelMenuItem Text="@L["SidebarCommunicationProgram"]" Path="mindcolors/interpersonal-communication/program" Icon="schedule" Match="NavLinkMatch.All" />
+                            <RadzenPanelMenuItem Text="@L["SidebarCommunicationHandbook"]" Path="mindcolors/interpersonal-communication/handbook" Icon="menu_book" Match="NavLinkMatch.All" />
+                            <RadzenPanelMenuItem Text="@L["SidebarCommunicationWorkshop"]" Path="mindcolors/interpersonal-communication/exercises" Icon="groups" Match="NavLinkMatch.All" />
+                            <RadzenPanelMenuItem Text="@L["SidebarCommunicationPurchase"]" Path="mindcolors/interpersonal-communication/purchase" Icon="shopping_bag" Match="NavLinkMatch.All" />
+                            <RadzenPanelMenuItem Text="@L["SidebarCommunicationPricing"]" Path="mindcolors/interpersonal-communication/pricing" Icon="payments" Match="NavLinkMatch.All" />
+                        }
+                    </RadzenPanelMenuItem>
                 </RadzenPanelMenuItem>
                 <RadzenPanelMenuItem Text="@(L["SidebarAbout"])" Icon="people" Expanded="true">
                     <RadzenPanelMenuItem Text="@(L["SidebarAboutPage"])" Path="about" Icon="people" Match="NavLinkMatch.All" />
