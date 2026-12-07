@@ -76,9 +76,10 @@ public sealed class ContactPageTests
         var root = FindRepositoryRoot();
         var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
         Assert.Matches(
-            "(?s)<RadzenPanelMenuItem Text=\"@\\(L\\[\"SidebarAbout\"\\]\\)\"[^>]*>\\s*" +
+            "(?s)<RadzenPanelMenuItem Text=\"@\\(L\\[\"SidebarAbout\"\\]\\)\"[^>]*@bind-Expanded=\"@aboutExpanded\">\\s*" +
+            "@if \\(aboutExpanded\\)\\s*\\{\\s*" +
             "<RadzenPanelMenuItem Text=\"@\\(L\\[\"SidebarAboutPage\"\\]\\)\" Path=\"about\"[^>]*/>\\s*" +
-            "<RadzenPanelMenuItem Text=\"@\\(L\\[\"ContactTitle\"\\]\\)\" Path=\"contact\"[^>]*/>\\s*</RadzenPanelMenuItem>",
+            "<RadzenPanelMenuItem Text=\"@\\(L\\[\"ContactTitle\"\\]\\)\" Path=\"contact\"[^>]*/>\\s*\\}\\s*</RadzenPanelMenuItem>",
             layout);
     }
 

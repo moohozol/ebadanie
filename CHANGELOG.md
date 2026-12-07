@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.51 - 2026-12-07
+
+- Wszystkie rozwijalne grupy lewego menu są domyślnie zwinięte, również po bezpośrednim wejściu na podstronę.
+
 ## 1.0.50 - 2026-12-07
 
 - Przeniesiono „Kolory umysłu” pod „Kwestionariusze”, a „Komunikację” pod „Ćwiczenia i warsztaty”; obie rozwijane grupy są domyślnie zwinięte.

@@ -1,11 +1,17 @@
 using System.Globalization;
 using System.Net;
 using System.Resources;
+using System.Security.Claims;
 using System.Text.RegularExpressions;
+using Ebadanie.Components.Layout;
 using Ebadanie.Features.InterpersonalCommunication;
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.JSInterop;
+using Radzen;
 using Xunit;
 using ExercisesPage = Ebadanie.Features.InterpersonalCommunication.Exercises;
 using GoalsPage = Ebadanie.Features.InterpersonalCommunication.Goals;
@@ -24,6 +30,49 @@ internal static class CommunicationTestContent
 
 public sealed class InterpersonalCommunicationPageTests
 {
+    [Theory]
+    [InlineData("/")]
+    [InlineData("/mindcolors/interpersonal-communication/purchase")]
+    [InlineData("/mindcolors/introduction")]
+    [InlineData("/contact")]
+    public async Task MenuStartsCollapsedOnHomeAndChildPages(string path)
+    {
+        await using var services = new ServiceCollection()
+            .AddLogging()
+            .AddLocalization()
+            .AddAuthorizationCore()
+            .AddRadzenComponents()
+            .AddRadzenCookieThemeService()
+            .AddHttpContextAccessor()
+            .AddSingleton<NavigationManager>(new SidebarNavigation(path))
+            .AddSingleton<IJSRuntime, SidebarJsRuntime>()
+            .BuildServiceProvider();
+        await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+        var authentication = Task.FromResult(new AuthenticationState(new ClaimsPrincipal(new ClaimsIdentity())));
+        RenderFragment layout = builder =>
+        {
+            builder.OpenComponent<MainLayout>(0);
+            builder.CloseComponent();
+        };
+        var parameters = ParameterView.FromDictionary(new Dictionary<string, object?>
+        {
+            ["Value"] = authentication,
+            ["ChildContent"] = layout
+        });
+
+        var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
+            (await renderer.RenderComponentAsync<CascadingValue<Task<AuthenticationState>>>(parameters)).ToHtmlString()));
+        var start = html.IndexOf("sidebar-navigation", StringComparison.Ordinal);
+        var end = html.IndexOf("sidebar-footer", start, StringComparison.Ordinal);
+        Assert.True(start >= 0 && end > start);
+        var menu = html[start..end];
+        Assert.Equal(3, Regex.Matches(menu, @"aria-expanded=""false""").Count);
+        Assert.DoesNotContain("aria-expanded=\"true\"", menu);
+        Assert.DoesNotContain("mindcolors/interpersonal-communication", menu);
+        Assert.DoesNotContain("href=\"contact\"", menu);
+        Assert.DoesNotContain("href=\"mindcolors/introduction\"", menu);
+    }
+
     [Theory]
     [InlineData("pl", "Komunikacja interpersonalna", "Cele szkolenia", "Program warsztatu", "Podręcznik", "Ćwiczenia / warsztat", "Kup szkolenie", "Wszystkie materiały dostępne na tej stronie są bezpłatne i mogą być wykorzystywane zarówno prywatnie, jak i komercyjnie.", "3000 PLN netto za 3 godziny zegarowe", "Wycena indywidualna")]
     [InlineData("en", "Interpersonal communication", "Training objectives", "Workshop agenda", "Handbook", "Exercises / workshop", "Purchase training", "All materials on this site are free for both private and commercial use.", "3000 PLN net for 3 clock hours", "Custom quote")]
@@ -107,8 +156,8 @@ public sealed class InterpersonalCommunicationPageTests
         Assert.True(exercisesStart > mindColorsStart);
         Assert.True(communicationStart > exercisesStart);
         Assert.True(communicationEnd > communicationStart);
-        Assert.Matches(@"(?s)SidebarQuestionnaires.*?Expanded=""true"">\s*<RadzenPanelMenuItem Text=""@\(L\[""SidebarMindColors""\]\)""[^>]*@bind-Expanded=""@mindColorsExpanded""", layout);
-        Assert.Matches(@"(?s)SidebarExercisesAndWorkshops.*?Expanded=""true"">\s*<RadzenPanelMenuItem Text=""@L\[""SidebarInterpersonalCommunication""\]""", layout);
+        Assert.Matches(@"(?s)SidebarQuestionnaires[^>]*@bind-Expanded=""@questionnairesExpanded"">\s*@if \(questionnairesExpanded\)\s*\{\s*<RadzenPanelMenuItem Text=""@\(L\[""SidebarMindColors""\]\)""[^>]*@bind-Expanded=""@mindColorsExpanded""", layout);
+        Assert.Matches(@"(?s)SidebarExercisesAndWorkshops[^>]*@bind-Expanded=""@exercisesAndWorkshopsExpanded"">\s*@if \(exercisesAndWorkshopsExpanded\)\s*\{\s*<RadzenPanelMenuItem Text=""@L\[""SidebarInterpersonalCommunication""\]""", layout);
         var mindColorsBlock = layout[mindColorsStart..exercisesStart];
         Assert.DoesNotContain("SidebarInterpersonalCommunication", mindColorsBlock);
         Assert.Matches(@"(?s)@bind-Expanded=""@mindColorsExpanded"".*?@if \(mindColorsExpanded\)", mindColorsBlock);
@@ -119,8 +168,11 @@ public sealed class InterpersonalCommunicationPageTests
 
         Assert.Contains("@bind-Expanded=\"@communicationExpanded\"", layout);
         var code = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor.cs"));
+        Assert.Contains("private bool questionnairesExpanded;", code);
         Assert.Contains("private bool mindColorsExpanded;", code);
+        Assert.Contains("private bool exercisesAndWorkshopsExpanded;", code);
         Assert.Contains("private bool communicationExpanded;", code);
+        Assert.Contains("private bool aboutExpanded;", code);
         Assert.Contains(@"Text=""@L[""SidebarCommunicationWorkshop""]", layout);
         Assert.Matches(@"(?s)@bind-Expanded=""@communicationExpanded"".*?@if \(communicationExpanded\)", layout);
         var communicationBlock = layout[communicationStart..(communicationEnd + "</RadzenPanelMenuItem>".Length)];
@@ -254,6 +306,20 @@ public sealed class InterpersonalCommunicationPageTests
         Assert.Contains("grid-template-columns: clamp(5rem, 18vw, 6rem) minmax(0, 1fr)", sharedStyles);
         Assert.Contains("@media (max-width: 360px)", exerciseStyles);
         Assert.Contains("@media (max-width: 360px)", sharedStyles);
+    }
+
+    private sealed class SidebarNavigation : NavigationManager
+    {
+        public SidebarNavigation(string path) => Initialize("https://example.test/", "https://example.test" + path);
+    }
+
+    private sealed class SidebarJsRuntime : IJSRuntime
+    {
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, object?[]? args) =>
+            ValueTask.FromResult(default(TValue)!);
+
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, CancellationToken cancellationToken, object?[]? args) =>
+            ValueTask.FromResult(default(TValue)!);
     }
 
     private static async Task<string> RenderAsync<TComponent>(HtmlRenderer renderer)
