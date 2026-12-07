@@ -36,6 +36,7 @@ namespace Ebadanie.Components.Layout
         private string LoginUrl => LoginNavigation.GetUrl(NavigationManager);
 
         private bool sidebarExpanded = true;
+        private bool mindColorsExpanded;
         private bool communicationExpanded;
 
         void SidebarToggleClick()

@@ -154,6 +154,8 @@
   <data name="PleaseReloadPage" xml:space="preserve"><value>Reload the page to try again.</value></data>
   <data name="SidebarSavedReport" xml:space="preserve"><value>Saved report</value></data>
   <data name="SidebarMindColors" xml:space="preserve"><value>Colors of the mind</value></data>
+  <data name="SidebarQuestionnaires" xml:space="preserve"><value>Questionnaires</value></data>
+  <data name="SidebarExercisesAndWorkshops" xml:space="preserve"><value>Exercises and workshops</value></data>
   <data name="SidebarColorDescription" xml:space="preserve"><value>Introduction</value></data>
   <data name="SidebarQuestionnaire" xml:space="preserve"><value>Questionnaire</value></data>
   <data name="ErrorTitle" xml:space="preserve"><value>Something went wrong</value></data>
@@ -274,7 +276,7 @@ Open the link, read the information about sharing your report, and follow the in
 {0}
 
 The link is valid for up to 7 days after it is generated. Resending does not extend its validity. Once completed, the report will be available to signed-in company employees.</value></data>
-  <data name="SidebarInterpersonalCommunication" xml:space="preserve"><value>Communication - workshop</value></data>
+  <data name="SidebarInterpersonalCommunication" xml:space="preserve"><value>Communication</value></data>
   <data name="SidebarCommunicationGoals" xml:space="preserve"><value>Training goals</value></data>
   <data name="SidebarCommunicationProgram" xml:space="preserve"><value>Workshop programme</value></data>
   <data name="SidebarCommunicationHandbook" xml:space="preserve"><value>Handbook</value></data>

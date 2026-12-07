@@ -13,7 +13,7 @@ Aplikacja webowa ASP.NET Core Blazor Server na .NET 11, z interfejsem opartym na
 - Cechy można układać przez przeciąganie na wybraną pozycję lub przyciskami strzałek; po przesunięciu fokus pozostaje przy tej samej cesze. Kolejność wyznacza punkty od 4 do 1.
 - Wejście przez link zaproszenia pomija startowe okno kalendarza bez zużywania jego dziennego limitu (w Development: limitu sesji); przy zwykłym wejściu okno działa jak dotychczas. Przycisk opisu metody w kwestionariuszu jest tymczasowo ukryty, a strona opisu pozostaje dostępna w nawigacji.
 - Wersja aplikacji widoczna w stopce menu bocznego jest pobierana z wersji zestawu ustawionej we właściwości `Version` pliku projektu.
-- Dział „Komunikacja - warsztat” jest zagnieżdżony w „Kolorach umysłu” i zawiera polskie, angielskie i ukraińskie materiały warsztatu: landing, cele, program, podręcznik, ćwiczenia oraz „Kup szkolenie” z informacją o bezpłatnych materiałach i płatnych usługach.
+- Menu grupuje „Kolory umysłu” pod „Kwestionariuszami”, a „Komunikację” pod „Ćwiczeniami i warsztatami”. Obie grupy są domyślnie zwinięte. Materiały komunikacji są dostępne po polsku, angielsku i ukraińsku i obejmują landing, cele, program, podręcznik, ćwiczenia oraz „Kup szkolenie” z informacją o bezpłatnych materiałach i płatnych usługach.
 - Paleta MindColors jest dostępna w szablonie jako zmienne CSS `--app-palette-red`, `--app-palette-blue`, `--app-palette-yellow` i `--app-palette-green`, zgodne z kolorami słupków PDF. Są to kolory dekoracyjne, niezależne od kolorów stanów; tekst i elementy interaktywne wymagają dobrania kontrastujących kolorów.
 
 ## Dokumenty projektu

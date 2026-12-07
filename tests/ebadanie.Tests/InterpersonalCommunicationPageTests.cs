@@ -92,23 +92,41 @@ public sealed class InterpersonalCommunicationPageTests
     }
 
     [Fact]
-    public void MenuKeepsMindColorsParentAndNestsCommunicationPages()
+    public void MenuPlacesCollapsedGroupsUnderTheirRespectiveSections()
     {
         var root = FindRepositoryRoot();
         var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
+        var questionnairesStart = layout.IndexOf("<RadzenPanelMenuItem Text=\"@(L[\"SidebarQuestionnaires\"])", StringComparison.Ordinal);
         var mindColorsStart = layout.IndexOf("<RadzenPanelMenuItem Text=\"@(L[\"SidebarMindColors\"])", StringComparison.Ordinal);
-        var communicationStart = layout.IndexOf(@"<RadzenPanelMenuItem Text=""@L[""SidebarInterpersonalCommunication""]", mindColorsStart, StringComparison.Ordinal);
+        var exercisesStart = layout.IndexOf("<RadzenPanelMenuItem Text=\"@(L[\"SidebarExercisesAndWorkshops\"])", StringComparison.Ordinal);
+        var communicationStart = layout.IndexOf(@"<RadzenPanelMenuItem Text=""@L[""SidebarInterpersonalCommunication""]", StringComparison.Ordinal);
         var communicationEnd = layout.IndexOf("</RadzenPanelMenuItem>", communicationStart, StringComparison.Ordinal);
 
-        Assert.True(mindColorsStart >= 0);
-        Assert.True(communicationStart > mindColorsStart);
+        Assert.True(questionnairesStart >= 0);
+        Assert.True(mindColorsStart > questionnairesStart);
+        Assert.True(exercisesStart > mindColorsStart);
+        Assert.True(communicationStart > exercisesStart);
         Assert.True(communicationEnd > communicationStart);
+        Assert.Matches(@"(?s)SidebarQuestionnaires.*?Expanded=""true"">\s*<RadzenPanelMenuItem Text=""@\(L\[""SidebarMindColors""\]\)""[^>]*@bind-Expanded=""@mindColorsExpanded""", layout);
+        Assert.Matches(@"(?s)SidebarExercisesAndWorkshops.*?Expanded=""true"">\s*<RadzenPanelMenuItem Text=""@L\[""SidebarInterpersonalCommunication""\]""", layout);
+        var mindColorsBlock = layout[mindColorsStart..exercisesStart];
+        Assert.DoesNotContain("SidebarInterpersonalCommunication", mindColorsBlock);
+        Assert.Matches(@"(?s)@bind-Expanded=""@mindColorsExpanded"".*?@if \(mindColorsExpanded\)", mindColorsBlock);
+        foreach (var path in new[] { "mindcolors/introduction", "mindcolors", "mindcolors/report/open", "mindcolors/planning" })
+        {
+            Assert.Contains($"Path=\"{path}\"", mindColorsBlock);
+        }
+
         Assert.Contains("@bind-Expanded=\"@communicationExpanded\"", layout);
-        Assert.Contains("private bool communicationExpanded;", File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor.cs")));
+        var code = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor.cs"));
+        Assert.Contains("private bool mindColorsExpanded;", code);
+        Assert.Contains("private bool communicationExpanded;", code);
         Assert.Contains(@"Text=""@L[""SidebarCommunicationWorkshop""]", layout);
         Assert.Matches(@"(?s)@bind-Expanded=""@communicationExpanded"".*?@if \(communicationExpanded\)", layout);
         var communicationBlock = layout[communicationStart..(communicationEnd + "</RadzenPanelMenuItem>".Length)];
         Assert.Equal(6, communicationBlock.Split("<RadzenPanelMenuItem Text=", StringSplitOptions.None).Length - 1);
+        Assert.Contains("Path=\"mindcolors/interpersonal-communication\"", communicationBlock);
+        var previousIndex = -1;
         foreach (var path in new[]
         {
             "mindcolors/interpersonal-communication/goals",
@@ -118,7 +136,9 @@ public sealed class InterpersonalCommunicationPageTests
             "mindcolors/interpersonal-communication/purchase"
         })
         {
-            Assert.Contains($"Path=\"{path}\"", communicationBlock);
+            var index = communicationBlock.IndexOf($"Path=\"{path}\"", StringComparison.Ordinal);
+            Assert.True(index > previousIndex, $"Missing or out-of-order path: {path}");
+            previousIndex = index;
         }
     }
 
@@ -156,14 +176,16 @@ public sealed class InterpersonalCommunicationPageTests
     }
 
     [Theory]
-    [InlineData("pl", "Komunikacja - warsztat", "Warsztat")]
-    [InlineData("en", "Communication - workshop", "Workshop")]
-    [InlineData("uk", "Комунікація - воркшоп", "Воркшоп")]
-    public void SidebarLabelsAreLocalized(string language, string communication, string workshop)
+    [InlineData("pl", "Kwestionariusze", "Ćwiczenia i warsztaty", "Komunikacja", "Warsztat")]
+    [InlineData("en", "Questionnaires", "Exercises and workshops", "Communication", "Workshop")]
+    [InlineData("uk", "Опитувальники", "Вправи та воркшопи", "Комунікація", "Воркшоп")]
+    public void SidebarLabelsAreLocalized(string language, string questionnaires, string exercises, string communication, string workshop)
     {
         var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
         var culture = CultureInfo.GetCultureInfo(language);
 
+        Assert.Equal(questionnaires, resources.GetString("SidebarQuestionnaires", culture));
+        Assert.Equal(exercises, resources.GetString("SidebarExercisesAndWorkshops", culture));
         Assert.Equal(communication, resources.GetString("SidebarInterpersonalCommunication", culture));
         Assert.Equal(workshop, resources.GetString("SidebarCommunicationWorkshop", culture));
         Assert.Null(resources.GetString("SidebarCommunicationPricing", culture));

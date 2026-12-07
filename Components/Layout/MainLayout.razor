@@ -47,15 +47,22 @@
             <RadzenPanelMenu class="sidebar-navigation">
                 <RadzenPanelMenuItem Text="@(L["Home"])" Path="/" Icon="home" Match="NavLinkMatch.All" />
                 <RadzenPanelMenuItem Text="@(L["AdventTitle"])" Path="advent-calendar" Icon="event" Match="NavLinkMatch.All" />
-                <RadzenPanelMenuItem Text="@(L["SidebarMindColors"])" Icon="palette" Expanded="true">
-                    <RadzenPanelMenuItem Text="@(L["SidebarColorDescription"])" Path="mindcolors/introduction" Icon="article" Match="NavLinkMatch.All" />
-                    <RadzenPanelMenuItem Text="@(L["SidebarQuestionnaire"])" Path="mindcolors" Icon="assignment" Match="NavLinkMatch.All" />
-                    <RadzenPanelMenuItem Text="@(L["SidebarSavedReport"])" Path="mindcolors/report/open" Icon="manage_search" Match="NavLinkMatch.All" />
-                    <AuthorizeView>
-                        <Authorized>
-                            <RadzenPanelMenuItem Text="@L["PlanningTitle"]" Path="mindcolors/planning" Icon="event_note" Match="NavLinkMatch.All" />
-                        </Authorized>
-                    </AuthorizeView>
+                <RadzenPanelMenuItem Text="@(L["SidebarQuestionnaires"])" Icon="assignment" Expanded="true">
+                    <RadzenPanelMenuItem Text="@(L["SidebarMindColors"])" Icon="palette" @bind-Expanded="@mindColorsExpanded">
+                        @if (mindColorsExpanded)
+                        {
+                            <RadzenPanelMenuItem Text="@(L["SidebarColorDescription"])" Path="mindcolors/introduction" Icon="article" Match="NavLinkMatch.All" />
+                            <RadzenPanelMenuItem Text="@(L["SidebarQuestionnaire"])" Path="mindcolors" Icon="assignment" Match="NavLinkMatch.All" />
+                            <RadzenPanelMenuItem Text="@(L["SidebarSavedReport"])" Path="mindcolors/report/open" Icon="manage_search" Match="NavLinkMatch.All" />
+                            <AuthorizeView>
+                                <Authorized>
+                                    <RadzenPanelMenuItem Text="@L["PlanningTitle"]" Path="mindcolors/planning" Icon="event_note" Match="NavLinkMatch.All" />
+                                </Authorized>
+                            </AuthorizeView>
+                        }
+                    </RadzenPanelMenuItem>
+                </RadzenPanelMenuItem>
+                <RadzenPanelMenuItem Text="@(L["SidebarExercisesAndWorkshops"])" Icon="groups" Expanded="true">
                     <RadzenPanelMenuItem Text="@L["SidebarInterpersonalCommunication"]" Path="mindcolors/interpersonal-communication" Icon="forum" @bind-Expanded="@communicationExpanded" Match="NavLinkMatch.All">
                         @if (communicationExpanded)
                         {

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.50 - 2026-12-07
+
+- Przeniesiono „Kolory umysłu” pod „Kwestionariusze”, a „Komunikację” pod „Ćwiczenia i warsztaty”; obie rozwijane grupy są domyślnie zwinięte.
+- Zachowano dotychczasowe adresy i kolejność podstron, w tym zintegrowaną stronę „Kup szkolenie”.
+
 ## 1.0.49 - 2026-12-05
 
 - Połączono zawartość Cennika ze stroną „Kup szkolenie” i usunięto osobną pozycję menu; dawny adres Cennika przekierowuje do „Kup szkolenie” bez tworzenia wpisu w historii przeglądarki.

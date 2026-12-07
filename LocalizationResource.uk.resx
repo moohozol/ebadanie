@@ -156,6 +156,8 @@
   <data name="PleaseReloadPage" xml:space="preserve"><value>Оновіть сторінку, щоб спробувати ще раз.</value></data>
   <data name="SidebarSavedReport" xml:space="preserve"><value>Збережений звіт</value></data>
   <data name="SidebarMindColors" xml:space="preserve"><value>Кольори розуму</value></data>
+  <data name="SidebarQuestionnaires" xml:space="preserve"><value>Опитувальники</value></data>
+  <data name="SidebarExercisesAndWorkshops" xml:space="preserve"><value>Вправи та воркшопи</value></data>
   <data name="SidebarColorDescription" xml:space="preserve"><value>Вступ</value></data>
   <data name="SidebarQuestionnaire" xml:space="preserve"><value>Опитувальник</value></data>
   <data name="ErrorTitle" xml:space="preserve"><value>Щось пішло не так</value></data>
@@ -276,7 +278,7 @@
 {0}
 
 Посилання дійсне до 7 днів після створення. Повторне надсилання не продовжує термін його дії. Після завершення звіт буде доступний авторизованим працівникам компанії.</value></data>
-  <data name="SidebarInterpersonalCommunication" xml:space="preserve"><value>Комунікація - воркшоп</value></data>
+  <data name="SidebarInterpersonalCommunication" xml:space="preserve"><value>Комунікація</value></data>
   <data name="SidebarCommunicationGoals" xml:space="preserve"><value>Цілі навчання</value></data>
   <data name="SidebarCommunicationProgram" xml:space="preserve"><value>Програма воркшопу</value></data>
   <data name="SidebarCommunicationHandbook" xml:space="preserve"><value>Посібник</value></data>

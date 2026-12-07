@@ -154,6 +154,8 @@
   <data name="PleaseReloadPage" xml:space="preserve"><value>Odśwież stronę, aby spróbować ponownie.</value></data>
   <data name="SidebarSavedReport" xml:space="preserve"><value>Zapisany raport</value></data>
   <data name="SidebarMindColors" xml:space="preserve"><value>Kolory umysłu</value></data>
+  <data name="SidebarQuestionnaires" xml:space="preserve"><value>Kwestionariusze</value></data>
+  <data name="SidebarExercisesAndWorkshops" xml:space="preserve"><value>Ćwiczenia i warsztaty</value></data>
   <data name="SidebarColorDescription" xml:space="preserve"><value>Wprowadzenie</value></data>
   <data name="SidebarQuestionnaire" xml:space="preserve"><value>Kwestionariusz</value></data>
   <data name="ErrorTitle" xml:space="preserve"><value>Coś poszło nie tak</value></data>
@@ -274,7 +276,7 @@ Otwórz link, zapoznaj się z informacją o udostępnieniu raportu i postępuj z
 {0}
 
 Link jest ważny do 7 dni od wygenerowania. Ponowne wysłanie nie przedłuża jego ważności. Po wypełnieniu raport będzie dostępny zalogowanym pracownikom firmy.</value></data>
-  <data name="SidebarInterpersonalCommunication" xml:space="preserve"><value>Komunikacja - warsztat</value></data>
+  <data name="SidebarInterpersonalCommunication" xml:space="preserve"><value>Komunikacja</value></data>
   <data name="SidebarCommunicationGoals" xml:space="preserve"><value>Cele szkolenia</value></data>
   <data name="SidebarCommunicationProgram" xml:space="preserve"><value>Program warsztatu</value></data>
   <data name="SidebarCommunicationHandbook" xml:space="preserve"><value>Podręcznik</value></data>
