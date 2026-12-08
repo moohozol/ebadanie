@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.52 - 2026-12-08
+
+- Dodano fundament modułu oceny 180° (`Features/Eval180`) w architekturze Vertical Slice, zaprojektowany z myślą o łatwym przenoszeniu do odrębnych rozwiązań klientów (abstrakcja tożsamości `IEval180UserContext` oraz przełączalny backend `Eval180DbContext`).
+- Skonfigurowano tryb demo z izolowaną bazą SQLite `:memory:` dla każdej sesji użytkownika, zasilaną przy starcie z plików JSON (`Features/Eval180/SeedData/`) i znikającą po zakończeniu sesji, bez zapisu danych testowych w bazie produkcyjnej.
+- Dodano pozycję „Ocena 180°” w lewym menu na poziomie głównym, widoczną wyłącznie dla zalogowanych użytkowników i domyślnie zwiniętą.
+- Zaimplementowano pierwszy obszar administracyjny: zarządzanie obsługiwanymi językami (`/eval180/admin/languages`) oraz skalami ocen (`/eval180/admin/rating-scales`), a także ekran przeglądu z funkcją resetu danych demo (`/eval180`).
+
 ## 1.0.51 - 2026-12-07
 
 - Wszystkie rozwijalne grupy lewego menu są domyślnie zwinięte, również po bezpośrednim wejściu na podstronę.

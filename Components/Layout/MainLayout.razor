@@ -80,6 +80,18 @@
                         </RadzenPanelMenuItem>
                     }
                 </RadzenPanelMenuItem>
+                <AuthorizeView>
+                    <Authorized>
+                        <RadzenPanelMenuItem Text="@(L["SidebarEval180"])" Icon="fact_check" @bind-Expanded="@eval180Expanded">
+                            @if (eval180Expanded)
+                            {
+                                <RadzenPanelMenuItem Text="@(L["SidebarEval180Overview"])" Path="eval180" Icon="dashboard" Match="NavLinkMatch.All" />
+                                <RadzenPanelMenuItem Text="@(L["SidebarEval180Languages"])" Path="eval180/admin/languages" Icon="translate" Match="NavLinkMatch.All" />
+                                <RadzenPanelMenuItem Text="@(L["SidebarEval180RatingScales"])" Path="eval180/admin/rating-scales" Icon="star_rate" Match="NavLinkMatch.All" />
+                            }
+                        </RadzenPanelMenuItem>
+                    </Authorized>
+                </AuthorizeView>
                 <RadzenPanelMenuItem Text="@(L["SidebarAbout"])" Icon="people" @bind-Expanded="@aboutExpanded">
                     @if (aboutExpanded)
                     {

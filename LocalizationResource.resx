@@ -282,4 +282,8 @@ The link is valid for up to 7 days after it is generated. Resending does not ext
   <data name="SidebarCommunicationHandbook" xml:space="preserve"><value>Handbook</value></data>
   <data name="SidebarCommunicationWorkshop" xml:space="preserve"><value>Workshop</value></data>
   <data name="SidebarCommunicationPurchase" xml:space="preserve"><value>Book a workshop</value></data>
+  <data name="SidebarEval180" xml:space="preserve"><value>180° Evaluation</value></data>
+  <data name="SidebarEval180Overview" xml:space="preserve"><value>Overview</value></data>
+  <data name="SidebarEval180Languages" xml:space="preserve"><value>Languages</value></data>
+  <data name="SidebarEval180RatingScales" xml:space="preserve"><value>Rating scales</value></data>
 </root>
