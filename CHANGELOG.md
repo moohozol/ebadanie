@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.53 - 2026-12-08
+
+- Ograniczono języki domeny `Eval180` do stałej listy języków aplikacji (`pl`, `en`, `uk`), usuwając ekran administracyjny dodawania i edycji języków (`/eval180/admin/languages`) oraz jego odnośnik w menu.
+- Dodano walidację obsługiwanych kodów języków (`pl`, `en`, `uk`) przy zapisie tłumaczeń skali ocen.
+
 ## 1.0.52 - 2026-12-08
 
 - Dodano fundament modułu oceny 180° (`Features/Eval180`) w architekturze Vertical Slice, zaprojektowany z myślą o łatwym przenoszeniu do odrębnych rozwiązań klientów (abstrakcja tożsamości `IEval180UserContext` oraz przełączalny backend `Eval180DbContext`).

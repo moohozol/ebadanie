@@ -44,7 +44,7 @@
             <RadzenCard>
                 <RadzenText TextStyle="TextStyle.Overline">Obsługiwane języki</RadzenText>
                 <RadzenText TextStyle="TextStyle.H4">@_languagesCount</RadzenText>
-                <a href="eval180/admin/languages">Zarządzaj językami →</a>
+                <RadzenText TextStyle="TextStyle.Caption">@_languagesSummary</RadzenText>
             </RadzenCard>
         </RadzenColumn>
         <RadzenColumn Size="12" SizeMD="4">
@@ -59,7 +59,6 @@
     <section aria-labelledby="eval180-admin-heading" class="rz-mb-6">
         <h2 id="eval180-admin-heading">Administracja (budowane organicznie)</h2>
         <RadzenStack Orientation="Orientation.Horizontal" Wrap="FlexWrap.Wrap" Gap="0.75rem" class="rz-mt-3">
-            <RadzenButton Text="Języki" Icon="translate" ButtonStyle="ButtonStyle.Primary" Click="@(() => NavigateTo("eval180/admin/languages"))" />
             <RadzenButton Text="Skale ocen" Icon="star_rate" ButtonStyle="ButtonStyle.Primary" Click="@(() => NavigateTo("eval180/admin/rating-scales"))" />
             @if (DbFactory.IsDemoMode)
             {
@@ -76,6 +75,7 @@
 
     private Eval180UserInfo? _user;
     private int _languagesCount;
+    private string _languagesSummary = "—";
     private int _ratingLevelsCount;
     private bool _busy;
     private string? _statusMessage;
@@ -91,6 +91,7 @@
         var languages = await LanguageService.GetAllAsync();
         var levels = await RatingLevelService.GetAllAsync();
         _languagesCount = languages.Count;
+        _languagesSummary = string.Join(", ", languages.Select(x => x.Name));
         _ratingLevelsCount = levels.Count;
     }
 

@@ -1,6 +1,7 @@
 #nullable enable
 
 using Ebadanie.Features.Eval180.Infrastructure;
+using Ebadanie.Features.Eval180.Languages;
 using Ebadanie.Models;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
@@ -39,7 +40,7 @@ public sealed class SaveRatingLevelValidator : AbstractValidator<SaveRatingLevel
 
         RuleFor(x => x.LanguageCode)
             .NotEmpty().WithMessage("Kod języka jest wymagany.")
-            .MaximumLength(5).WithMessage("Kod języka może mieć maksymalnie 5 znaków.");
+            .Must(Eval180Languages.IsSupported).WithMessage("Obsługiwane są wyłącznie języki aplikacji: pl, en, uk.");
 
         RuleFor(x => x.Label)
             .NotEmpty().WithMessage("Etykieta poziomu oceny jest wymagana.")

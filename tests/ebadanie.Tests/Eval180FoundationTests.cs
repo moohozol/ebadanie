@@ -27,70 +27,75 @@ public sealed class Eval180FoundationTests
         await using var sessionA = CreateSessionDatabase();
         await using var sessionB = CreateSessionDatabase();
 
-        var langServiceA = new LanguageService(sessionA, new SaveLanguageValidator());
-        var langServiceB = new LanguageService(sessionB, new SaveLanguageValidator());
+        var ratingServiceA = new RatingLevelService(sessionA, new SaveRatingLevelValidator());
+        var ratingServiceB = new RatingLevelService(sessionB, new SaveRatingLevelValidator());
 
-        var initialA = await langServiceA.GetAllAsync();
-        Assert.Equal(3, initialA.Count);
-        Assert.Contains(initialA, x => x.Code == "pl" && x.IsDefault);
+        var initialA = await ratingServiceA.GetAllAsync("pl");
+        Assert.Equal(5, initialA.Count);
 
-        var addResult = await langServiceA.SaveAsync(new SaveLanguageRequest
+        var addResult = await ratingServiceA.SaveAsync(new SaveRatingLevelRequest
         {
-            Code = "de",
-            Name = "Deutsch",
-            DisplayOrder = 4,
-            IsDefault = false
+            Value = 6,
+            DisplayOrder = 6,
+            LanguageCode = "pl",
+            Label = "Wybitny"
         });
         Assert.True(addResult.IsSuccess);
 
-        var afterAddA = await langServiceA.GetAllAsync();
-        var afterAddB = await langServiceB.GetAllAsync();
+        var afterAddA = await ratingServiceA.GetAllAsync("pl");
+        var afterAddB = await ratingServiceB.GetAllAsync("pl");
 
-        Assert.Equal(4, afterAddA.Count);
-        Assert.Equal(3, afterAddB.Count);
-        Assert.DoesNotContain(afterAddB, x => x.Code == "de");
+        Assert.Equal(6, afterAddA.Count);
+        Assert.Equal(5, afterAddB.Count);
     }
 
     [Fact]
     public async Task ResetDemoRestoresInitialSeedData()
     {
         await using var session = CreateSessionDatabase();
-        var langService = new LanguageService(session, new SaveLanguageValidator());
+        var ratingService = new RatingLevelService(session, new SaveRatingLevelValidator());
 
-        await langService.SaveAsync(new SaveLanguageRequest
+        await ratingService.SaveAsync(new SaveRatingLevelRequest
         {
-            Code = "fr",
-            Name = "Français",
-            DisplayOrder = 4
+            Value = 6,
+            DisplayOrder = 6,
+            LanguageCode = "pl",
+            Label = "Tymczasowy"
         });
-        Assert.Equal(4, (await langService.GetAllAsync()).Count);
+        Assert.Equal(6, (await ratingService.GetAllAsync("pl")).Count);
 
         await session.ResetDemoAsync();
 
-        var afterReset = await langService.GetAllAsync();
-        Assert.Equal(3, afterReset.Count);
-        Assert.DoesNotContain(afterReset, x => x.Code == "fr");
+        var afterReset = await ratingService.GetAllAsync("pl");
+        Assert.Equal(5, afterReset.Count);
+        Assert.DoesNotContain(afterReset, x => x.Value == 6);
     }
 
     [Fact]
-    public async Task CannotDeleteDefaultLanguage()
+    public async Task SupportedLanguagesMatchFixedApplicationLanguages()
     {
         await using var session = CreateSessionDatabase();
-        var langService = new LanguageService(session, new SaveLanguageValidator());
+        var langService = new LanguageService(session);
 
-        var deleteDefault = await langService.DeleteAsync("pl");
-        Assert.False(deleteDefault.IsSuccess);
-
-        var deleteNonDefault = await langService.DeleteAsync("en");
-        Assert.True(deleteNonDefault.IsSuccess);
-        Assert.Equal(2, (await langService.GetAllAsync()).Count);
+        var languages = await langService.GetAllAsync();
+        Assert.Equal(["pl", "en", "uk"], languages.Select(x => x.Code).ToArray());
+        Assert.Single(languages, x => x.IsDefault && x.Code == "pl");
     }
 
     [Fact]
-    public async Task RatingLevelServiceSeedsAndManagesScaleLevels()
+    public async Task RatingLevelServiceRejectsUnsupportedLanguageAndManagesScaleLevels()
     {
         await using var session = CreateSessionDatabase();
         var ratingService = new RatingLevelService(session, new SaveRatingLevelValidator());
+
+        var unsupportedLanguage = await ratingService.SaveAsync(new SaveRatingLevelRequest
+        {
+            Value = 6,
+            DisplayOrder = 6,
+            LanguageCode = "de",
+            Label = "Hervorragend"
+        });
+        Assert.False(unsupportedLanguage.IsSuccess);
 
         var seeded = await ratingService.GetAllAsync("pl");
         Assert.Equal(5, seeded.Count);
@@ -133,6 +138,7 @@ public sealed class Eval180FoundationTests
 
         var layout = File.ReadAllText(Path.Combine(dir!.FullName, "Components", "Layout", "MainLayout.razor"));
         Assert.Contains("L[\"SidebarEval180\"]", layout);
+        Assert.DoesNotContain("SidebarEval180Languages", layout);
         Assert.Matches(@"(?s)<AuthorizeView>\s*<Authorized>.*?SidebarEval180.*?</Authorized>\s*</AuthorizeView>", layout);
     }
 }
