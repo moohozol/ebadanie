@@ -33,7 +33,7 @@ public sealed class SaveRatingLevelValidator : AbstractValidator<SaveRatingLevel
     public SaveRatingLevelValidator()
     {
         RuleFor(x => x.Value)
-            .InclusiveBetween(1, 10).WithMessage("Wartość poziomu oceny musi mieścić się w zakresie od 1 do 10.");
+            .InclusiveBetween(0, 10).WithMessage("Wartość poziomu oceny musi mieścić się w zakresie od 0 do 10.");
 
         RuleFor(x => x.DisplayOrder)
             .GreaterThanOrEqualTo(0).WithMessage("Kolejność nie może być ujemna.");
