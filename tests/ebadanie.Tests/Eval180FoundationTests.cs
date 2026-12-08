@@ -31,22 +31,22 @@ public sealed class Eval180FoundationTests
         var ratingServiceB = new RatingLevelService(sessionB, new SaveRatingLevelValidator());
 
         var initialA = await ratingServiceA.GetAllAsync("pl");
-        Assert.Equal(5, initialA.Count);
+        Assert.Equal(7, initialA.Count);
 
         var addResult = await ratingServiceA.SaveAsync(new SaveRatingLevelRequest
         {
-            Value = 6,
-            DisplayOrder = 6,
+            Value = 7,
+            DisplayOrder = 7,
             LanguageCode = "pl",
-            Label = "Wybitny"
+            Label = "Poziom testowy"
         });
         Assert.True(addResult.IsSuccess);
 
         var afterAddA = await ratingServiceA.GetAllAsync("pl");
         var afterAddB = await ratingServiceB.GetAllAsync("pl");
 
-        Assert.Equal(6, afterAddA.Count);
-        Assert.Equal(5, afterAddB.Count);
+        Assert.Equal(8, afterAddA.Count);
+        Assert.Equal(7, afterAddB.Count);
     }
 
     [Fact]
@@ -57,18 +57,18 @@ public sealed class Eval180FoundationTests
 
         await ratingService.SaveAsync(new SaveRatingLevelRequest
         {
-            Value = 6,
-            DisplayOrder = 6,
+            Value = 7,
+            DisplayOrder = 7,
             LanguageCode = "pl",
             Label = "Tymczasowy"
         });
-        Assert.Equal(6, (await ratingService.GetAllAsync("pl")).Count);
+        Assert.Equal(8, (await ratingService.GetAllAsync("pl")).Count);
 
         await session.ResetDemoAsync();
 
         var afterReset = await ratingService.GetAllAsync("pl");
-        Assert.Equal(5, afterReset.Count);
-        Assert.DoesNotContain(afterReset, x => x.Value == 6);
+        Assert.Equal(7, afterReset.Count);
+        Assert.DoesNotContain(afterReset, x => x.Value == 7);
     }
 
     [Fact]
@@ -90,21 +90,23 @@ public sealed class Eval180FoundationTests
 
         var unsupportedLanguage = await ratingService.SaveAsync(new SaveRatingLevelRequest
         {
-            Value = 6,
-            DisplayOrder = 6,
+            Value = 7,
+            DisplayOrder = 7,
             LanguageCode = "de",
             Label = "Hervorragend"
         });
         Assert.False(unsupportedLanguage.IsSuccess);
 
         var seeded = await ratingService.GetAllAsync("pl");
-        Assert.Equal(5, seeded.Count);
+        Assert.Equal(7, seeded.Count);
+        Assert.Equal("Odmowa odpowiedzi", seeded.First(x => x.Value == 0).Label);
         Assert.Equal("Spełnia oczekiwania", seeded.First(x => x.Value == 3).Label);
+        Assert.Equal("Nie mam opinii", seeded.First(x => x.Value == 6).Label);
 
         var duplicateResult = await ratingService.SaveAsync(new SaveRatingLevelRequest
         {
             Value = 3,
-            DisplayOrder = 6,
+            DisplayOrder = 7,
             LanguageCode = "pl",
             Label = "Duplikat"
         });
@@ -112,18 +114,18 @@ public sealed class Eval180FoundationTests
 
         var createResult = await ratingService.SaveAsync(new SaveRatingLevelRequest
         {
-            Value = 6,
-            DisplayOrder = 6,
+            Value = 7,
+            DisplayOrder = 7,
             LanguageCode = "pl",
-            Label = "Wybitny",
-            Description = "Przykładowy szósty poziom."
+            Label = "Dodatkowy poziom",
+            Description = "Przykładowy poziom testowy."
         });
         Assert.True(createResult.IsSuccess);
-        Assert.Equal(6, (await ratingService.GetAllAsync("pl")).Count);
+        Assert.Equal(8, (await ratingService.GetAllAsync("pl")).Count);
 
         var deleteResult = await ratingService.DeleteAsync(createResult.Value.Id);
         Assert.True(deleteResult.IsSuccess);
-        Assert.Equal(5, (await ratingService.GetAllAsync("pl")).Count);
+        Assert.Equal(7, (await ratingService.GetAllAsync("pl")).Count);
     }
 
     [Fact]

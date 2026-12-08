@@ -7,9 +7,9 @@
 
 <PageTitle>Ocena 180° — Skale ocen</PageTitle>
 
-<main class="app-page">
+<main class="app-page eval180-page">
     <header class="rz-mb-4">
-        <a href="eval180">← Powrót do przeglądu Ocena 180°</a>
+        <RadzenLink Path="eval180" Text="← Powrót do przeglądu Ocena 180°" />
         <h1 class="rz-mt-2">Skale ocen</h1>
         <p class="rz-text-body1">Definicja poziomów oceny używanych w formularzach oceny 180°.</p>
     </header>
@@ -32,8 +32,8 @@
         <h2>@(_form.Id.HasValue ? $"Edycja poziomu ({_form.Value})" : "Dodaj nowy poziom skali")</h2>
         <RadzenRow Gap="1rem" AlignItems="AlignItems.End" class="rz-mt-3">
             <RadzenColumn Size="12" SizeMD="2">
-                <RadzenLabel Text="Wartość (1–10)" Component="rating-value" />
-                <RadzenNumeric Name="rating-value" TValue="int" @bind-Value="_form.Value" Min="1" Max="10" Style="width: 100%;" />
+                <RadzenLabel Text="Wartość (0–10)" Component="rating-value" />
+                <RadzenNumeric Name="rating-value" TValue="int" @bind-Value="_form.Value" Min="0" Max="10" Style="width: 100%;" />
             </RadzenColumn>
             <RadzenColumn Size="12" SizeMD="2">
                 <RadzenLabel Text="Kolejność" Component="rating-order" />

@@ -1,5 +1,16 @@
 [
   {
+    "value": 0,
+    "displayOrder": 0,
+    "translations": [
+      {
+        "languageCode": "pl",
+        "label": "Odmowa odpowiedzi",
+        "description": "Osoba oceniająca nie chce udzielić odpowiedzi w tym zakresie."
+      }
+    ]
+  },
+  {
     "value": 1,
     "displayOrder": 1,
     "translations": [
@@ -51,6 +62,17 @@
         "languageCode": "pl",
         "label": "Wyróżniający",
         "description": "Wzór do naśladowania w organizacji i konsekwentny lider postawy."
+      }
+    ]
+  },
+  {
+    "value": 6,
+    "displayOrder": 6,
+    "translations": [
+      {
+        "languageCode": "pl",
+        "label": "Nie mam opinii",
+        "description": "Brak wystarczających obserwacji do rzetelnej oceny zachowania."
       }
     ]
   }

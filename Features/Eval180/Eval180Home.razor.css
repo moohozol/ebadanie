@@ -1,0 +1,8 @@
+.eval180-page ::deep .rz-card {
+    border-radius: var(--app-radius-card, 16px);
+}
+
+.eval180-page ::deep .rz-alert,
+.eval180-page ::deep .rz-button {
+    border-radius: var(--app-radius-medium, 8px);
+}

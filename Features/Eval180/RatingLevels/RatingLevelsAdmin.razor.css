@@ -1,0 +1,39 @@
+.eval180-page ::deep .rz-card {
+    border-radius: var(--app-radius-card, 16px);
+}
+
+.eval180-page ::deep .rz-textbox,
+.eval180-page ::deep .rz-spinner,
+.eval180-page ::deep .rz-dropdown,
+.eval180-page ::deep .rz-button,
+.eval180-page ::deep .rz-alert,
+.eval180-page ::deep .rz-data-grid {
+    border-radius: var(--app-radius-medium, 8px);
+}
+
+.eval180-page ::deep .rz-spinner .rz-inputtext {
+    border-radius: var(--app-radius-medium, 8px) 0 0 var(--app-radius-medium, 8px);
+}
+
+.eval180-page ::deep .rz-data-grid-data {
+    border-radius: var(--app-radius-medium, 8px) var(--app-radius-medium, 8px) 0 0;
+}
+
+.eval180-page ::deep .rz-textbox:not(:disabled):hover,
+.eval180-page ::deep .rz-spinner:not(.rz-state-disabled):hover,
+.eval180-page ::deep .rz-dropdown:not(.rz-state-disabled):hover {
+    border-color: var(--app-brand-foreground);
+}
+
+.eval180-page ::deep .rz-textbox:focus,
+.eval180-page ::deep .rz-spinner:focus-within,
+.eval180-page ::deep .rz-dropdown:focus-within {
+    border-color: var(--app-brand-background);
+    box-shadow: 0 0 0 3px var(--app-brand-subtle);
+}
+
+.eval180-page ::deep .rz-textbox:focus-visible,
+.eval180-page ::deep .rz-button:focus-visible {
+    outline: 3px solid var(--app-focus-ring);
+    outline-offset: 2px;
+}

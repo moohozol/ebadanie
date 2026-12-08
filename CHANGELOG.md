@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.54 - 2026-12-08
+
+- Rozszerzono domyślną skalę ocen `Eval180` o wartość `0` („Odmowa odpowiedzi”) oraz `6` („Nie mam opinii”), aktualizując seed JSON oraz walidację zakresu (`0–10`).
+- Ujednolicono kontrolki w widokach `Eval180` do komponentów Radzen (`RadzenLink`) oraz dodano spójne zaokrąglenia narożników i stany fokusu/hover dla wszystkich kontrolek Radzen (`rz-textbox`, `rz-spinner`, `rz-dropdown`, `rz-button`, `rz-card`, `rz-alert`, `rz-data-grid`).
+
 ## 1.0.53 - 2026-12-08
 
 - Ograniczono języki domeny `Eval180` do stałej listy języków aplikacji (`pl`, `en`, `uk`), usuwając ekran administracyjny dodawania i edycji języków (`/eval180/admin/languages`) oraz jego odnośnik w menu.
