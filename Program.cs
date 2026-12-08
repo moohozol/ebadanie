@@ -17,6 +17,7 @@ using Ebadanie.Features.Mail;
 using Ebadanie.Features.MindColors;
 using Ebadanie.Features.Account;
 using Ebadanie.Features.InterpersonalCommunication;
+using Ebadanie.Features.Eval180;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddJsonFile("application.json", optional: false, reloadOnChange: true);
@@ -52,6 +53,7 @@ builder.Services.AddSingleton(new MindColorsPageContentProvider(
 builder.Services.AddSingleton(new CommunicationContentProvider(
     Path.Combine(builder.Environment.ContentRootPath, "Features", "InterpersonalCommunication", "Data")));
 builder.Services.AddScoped<Ebadanie.Features.MindColors.SurveyFlowState>();
+builder.Services.AddEval180Module(builder.Configuration, builder.Environment.ContentRootPath);
 builder.Services.AddSingleton(TimeProvider.System);
 var databaseProvider = builder.Configuration["Database:Provider"] ?? "SqlServer";
 if (databaseProvider is not "SqlServer")

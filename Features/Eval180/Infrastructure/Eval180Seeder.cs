@@ -1,0 +1,105 @@
+#nullable enable
+
+using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+
+namespace Ebadanie.Features.Eval180.Infrastructure;
+
+public static class Eval180Seeder
+{
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        PropertyNameCaseInsensitive = true
+    };
+
+    public static async Task SeedAsync(
+        Eval180DbContext db,
+        string seedDataPath,
+        ILogger? logger = null,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(seedDataPath) || !Directory.Exists(seedDataPath))
+        {
+            logger?.LogWarning("Eval180 seed data directory not found: {SeedDataPath}", seedDataPath);
+            return;
+        }
+
+        await SeedLanguagesAsync(db, Path.Combine(seedDataPath, "languages.json"), cancellationToken);
+        await SeedRatingLevelsAsync(db, Path.Combine(seedDataPath, "rating-scales.json"), cancellationToken);
+    }
+
+    private static async Task SeedLanguagesAsync(
+        Eval180DbContext db,
+        string filePath,
+        CancellationToken cancellationToken)
+    {
+        if (!File.Exists(filePath) || await db.SupportedLanguages.IgnoreQueryFilters().AnyAsync(cancellationToken))
+        {
+            return;
+        }
+
+        await using var stream = File.OpenRead(filePath);
+        var items = await JsonSerializer.DeserializeAsync<List<SeedLanguageItem>>(stream, JsonOptions, cancellationToken);
+        if (items is null || items.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var item in items)
+        {
+            db.SupportedLanguages.Add(new SupportedLanguage
+            {
+                Code = item.Code.Trim().ToLowerInvariant(),
+                Name = item.Name.Trim(),
+                IsDefault = item.IsDefault,
+                DisplayOrder = item.DisplayOrder
+            });
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
+    private static async Task SeedRatingLevelsAsync(
+        Eval180DbContext db,
+        string filePath,
+        CancellationToken cancellationToken)
+    {
+        if (!File.Exists(filePath) || await db.RatingLevels.IgnoreQueryFilters().AnyAsync(cancellationToken))
+        {
+            return;
+        }
+
+        await using var stream = File.OpenRead(filePath);
+        var items = await JsonSerializer.DeserializeAsync<List<SeedRatingLevelItem>>(stream, JsonOptions, cancellationToken);
+        if (items is null || items.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var item in items)
+        {
+            var level = new RatingLevel
+            {
+                Id = Guid.NewGuid(),
+                Value = item.Value,
+                DisplayOrder = item.DisplayOrder,
+                Translations = item.Translations.Select(t => new RatingLevelTranslation
+                {
+                    LanguageCode = t.LanguageCode.Trim().ToLowerInvariant(),
+                    Label = t.Label.Trim(),
+                    Description = string.IsNullOrWhiteSpace(t.Description) ? null : t.Description.Trim()
+                }).ToList()
+            };
+
+            db.RatingLevels.Add(level);
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
+    private sealed record SeedLanguageItem(string Code, string Name, bool IsDefault, int DisplayOrder);
+
+    private sealed record SeedRatingLevelItem(int Value, int DisplayOrder, List<SeedRatingTranslationItem> Translations);
+
+    private sealed record SeedRatingTranslationItem(string LanguageCode, string Label, string? Description);
+}

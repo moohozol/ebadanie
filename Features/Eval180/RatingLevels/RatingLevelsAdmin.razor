@@ -1,0 +1,215 @@
+@page "/eval180/admin/rating-scales"
+@attribute [Authorize]
+@using Ebadanie.Features.Eval180.Languages
+@inject RatingLevelService RatingLevelService
+@inject LanguageService LanguageService
+@inject DialogService Dialog
+
+<PageTitle>Ocena 180° — Skale ocen</PageTitle>
+
+<main class="app-page">
+    <header class="rz-mb-4">
+        <a href="eval180">← Powrót do przeglądu Ocena 180°</a>
+        <h1 class="rz-mt-2">Skale ocen</h1>
+        <p class="rz-text-body1">Definicja poziomów oceny używanych w formularzach oceny 180°.</p>
+    </header>
+
+    @if (_errorMessage is not null)
+    {
+        <RadzenAlert AlertStyle="AlertStyle.Danger" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="true" Close="@(() => _errorMessage = null)" class="rz-mb-4">
+            @_errorMessage
+        </RadzenAlert>
+    }
+
+    @if (_statusMessage is not null)
+    {
+        <RadzenAlert AlertStyle="AlertStyle.Success" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="true" Close="@(() => _statusMessage = null)" class="rz-mb-4">
+            @_statusMessage
+        </RadzenAlert>
+    }
+
+    <RadzenCard class="rz-mb-6">
+        <h2>@(_form.Id.HasValue ? $"Edycja poziomu ({_form.Value})" : "Dodaj nowy poziom skali")</h2>
+        <RadzenRow Gap="1rem" AlignItems="AlignItems.End" class="rz-mt-3">
+            <RadzenColumn Size="12" SizeMD="2">
+                <RadzenLabel Text="Wartość (1–10)" Component="rating-value" />
+                <RadzenNumeric Name="rating-value" TValue="int" @bind-Value="_form.Value" Min="1" Max="10" Style="width: 100%;" />
+            </RadzenColumn>
+            <RadzenColumn Size="12" SizeMD="2">
+                <RadzenLabel Text="Kolejność" Component="rating-order" />
+                <RadzenNumeric Name="rating-order" TValue="int" @bind-Value="_form.DisplayOrder" Min="0" Style="width: 100%;" />
+            </RadzenColumn>
+            <RadzenColumn Size="12" SizeMD="2">
+                <RadzenLabel Text="Język opisu" Component="rating-lang" />
+                <RadzenDropDown Name="rating-lang" TValue="string" Data="@_languages" TextProperty="Name" ValueProperty="Code" @bind-Value="_form.LanguageCode" Change="@OnFormLanguageChanged" Style="width: 100%;" />
+            </RadzenColumn>
+            <RadzenColumn Size="12" SizeMD="6">
+                <RadzenLabel Text="Etykieta" Component="rating-label" />
+                <RadzenTextBox Name="rating-label" @bind-Value="_form.Label" MaxLength="100" Style="width: 100%;" />
+            </RadzenColumn>
+            <RadzenColumn Size="12" SizeMD="9">
+                <RadzenLabel Text="Opis" Component="rating-description" />
+                <RadzenTextBox Name="rating-description" @bind-Value="_form.Description" MaxLength="500" Style="width: 100%;" />
+            </RadzenColumn>
+            <RadzenColumn Size="12" SizeMD="3">
+                <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem">
+                    <RadzenButton Text="Zapisz" Icon="save" ButtonStyle="ButtonStyle.Primary" Disabled="@_busy" Click="@SaveAsync" />
+                    @if (_form.Id.HasValue)
+                    {
+                        <RadzenButton Text="Anuluj" ButtonStyle="ButtonStyle.Light" Disabled="@_busy" Click="@ResetForm" />
+                    }
+                </RadzenStack>
+            </RadzenColumn>
+        </RadzenRow>
+    </RadzenCard>
+
+    <RadzenDataGrid Data="@_items" TItem="RatingLevelDto" AllowPaging="false" AllowSorting="true">
+        <Columns>
+            <RadzenDataGridColumn TItem="RatingLevelDto" Property="Value" Title="Wartość" Width="100px" />
+            <RadzenDataGridColumn TItem="RatingLevelDto" Property="DisplayOrder" Title="Kolejność" Width="110px" />
+            <RadzenDataGridColumn TItem="RatingLevelDto" Property="Label" Title="Etykieta (PL)" Width="220px" />
+            <RadzenDataGridColumn TItem="RatingLevelDto" Property="Description" Title="Opis" />
+            <RadzenDataGridColumn TItem="RatingLevelDto" Title="Akcje" Width="150px" Sortable="false">
+                <Template Context="item">
+                    <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem">
+                        <RadzenButton Icon="edit" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Light" Click="@(() => Edit(item))" title="Edytuj" />
+                        <RadzenButton Icon="delete" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Danger" Click="@(() => DeleteAsync(item))" title="Usuń" />
+                    </RadzenStack>
+                </Template>
+            </RadzenDataGridColumn>
+        </Columns>
+    </RadzenDataGrid>
+</main>
+
+@code {
+#nullable enable
+    private IReadOnlyList<RatingLevelDto> _items = [];
+    private IReadOnlyList<LanguageDto> _languages = [];
+    private SaveRatingLevelRequest _form = new() { Value = 1, DisplayOrder = 1, LanguageCode = "pl" };
+    private bool _busy;
+    private string? _errorMessage;
+    private string? _statusMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _languages = await LanguageService.GetAllAsync();
+        await LoadAsync();
+        ResetForm();
+    }
+
+    private async Task LoadAsync()
+    {
+        _items = await RatingLevelService.GetAllAsync("pl");
+    }
+
+    private void Edit(RatingLevelDto item)
+    {
+        var translation = item.Translations.FirstOrDefault(t => t.LanguageCode == _form.LanguageCode)
+            ?? item.Translations.FirstOrDefault(t => t.LanguageCode == "pl");
+
+        _form = new SaveRatingLevelRequest
+        {
+            Id = item.Id,
+            Value = item.Value,
+            DisplayOrder = item.DisplayOrder,
+            LanguageCode = string.IsNullOrWhiteSpace(_form.LanguageCode) ? "pl" : _form.LanguageCode,
+            Label = translation?.Label ?? string.Empty,
+            Description = translation?.Description
+        };
+        _errorMessage = null;
+        _statusMessage = null;
+    }
+
+    private void OnFormLanguageChanged()
+    {
+        if (!_form.Id.HasValue)
+        {
+            return;
+        }
+
+        var current = _items.FirstOrDefault(x => x.Id == _form.Id.Value);
+        if (current is null)
+        {
+            return;
+        }
+
+        var translation = current.Translations.FirstOrDefault(t => t.LanguageCode == _form.LanguageCode);
+        _form.Label = translation?.Label ?? string.Empty;
+        _form.Description = translation?.Description;
+    }
+
+    private void ResetForm()
+    {
+        var nextValue = _items.Count == 0 ? 1 : Math.Min(10, _items.Max(x => x.Value) + 1);
+        _form = new SaveRatingLevelRequest
+        {
+            Id = null,
+            Value = nextValue,
+            DisplayOrder = _items.Count + 1,
+            LanguageCode = "pl"
+        };
+    }
+
+    private async Task SaveAsync()
+    {
+        _busy = true;
+        _errorMessage = null;
+        _statusMessage = null;
+
+        try
+        {
+            var result = await RatingLevelService.SaveAsync(_form);
+            if (!result.IsSuccess)
+            {
+                _errorMessage = result.Error;
+                return;
+            }
+
+            await LoadAsync();
+            ResetForm();
+            _statusMessage = "Poziom skali ocen został zapisany.";
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task DeleteAsync(RatingLevelDto item)
+    {
+        var confirmed = await Dialog.Confirm(
+            $"Czy na pewno chcesz usunąć poziom „{item.Label}” ({item.Value})?",
+            "Usuwanie poziomu oceny",
+            new ConfirmOptions { OkButtonText = "Usuń", CancelButtonText = "Anuluj" });
+
+        if (confirmed != true)
+        {
+            return;
+        }
+
+        _busy = true;
+        _errorMessage = null;
+        _statusMessage = null;
+
+        try
+        {
+            var result = await RatingLevelService.DeleteAsync(item.Id);
+            if (!result.IsSuccess)
+            {
+                _errorMessage = result.Error;
+                return;
+            }
+
+            await LoadAsync();
+            if (_form.Id == item.Id)
+            {
+                ResetForm();
+            }
+            _statusMessage = "Poziom skali ocen został usunięty.";
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+}

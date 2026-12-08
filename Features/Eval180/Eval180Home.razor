@@ -1,0 +1,123 @@
+@page "/eval180"
+@attribute [Authorize]
+@using Ebadanie.Features.Eval180.Languages
+@using Ebadanie.Features.Eval180.RatingLevels
+@inject IEval180DbContextFactory DbFactory
+@inject IEval180UserContext UserContext
+@inject LanguageService LanguageService
+@inject RatingLevelService RatingLevelService
+@inject DialogService Dialog
+
+<PageTitle>Ocena 180° — Przegląd</PageTitle>
+
+<main class="app-page">
+    <header class="rz-mb-6">
+        <h1>Ocena 180°</h1>
+        <p class="rz-text-body1">
+            Moduł oceny kompetencji i zachowań pracowników (180 stopni).
+        </p>
+    </header>
+
+    @if (DbFactory.IsDemoMode)
+    {
+        <RadzenAlert AlertStyle="AlertStyle.Info" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false" class="rz-mb-6">
+            <strong>Tryb demo (baza sesyjna w pamięci):</strong> wszystkie zmiany są zapisywane wyłącznie w pamięci bieżącej sesji i znikną po jej zamknięciu. Dane produkcyjne pozostają nietknięte.
+        </RadzenAlert>
+    }
+
+    @if (_statusMessage is not null)
+    {
+        <RadzenAlert AlertStyle="AlertStyle.Success" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="true" Close="@(() => _statusMessage = null)" class="rz-mb-4">
+            @_statusMessage
+        </RadzenAlert>
+    }
+
+    <RadzenRow Gap="1rem" class="rz-mb-6">
+        <RadzenColumn Size="12" SizeMD="4">
+            <RadzenCard>
+                <RadzenText TextStyle="TextStyle.Overline">Zalogowany użytkownik</RadzenText>
+                <RadzenText TextStyle="TextStyle.H6">@(_user?.DisplayName ?? "—")</RadzenText>
+                <RadzenText TextStyle="TextStyle.Caption">@(_user?.Email ?? "")</RadzenText>
+            </RadzenCard>
+        </RadzenColumn>
+        <RadzenColumn Size="12" SizeMD="4">
+            <RadzenCard>
+                <RadzenText TextStyle="TextStyle.Overline">Obsługiwane języki</RadzenText>
+                <RadzenText TextStyle="TextStyle.H4">@_languagesCount</RadzenText>
+                <a href="eval180/admin/languages">Zarządzaj językami →</a>
+            </RadzenCard>
+        </RadzenColumn>
+        <RadzenColumn Size="12" SizeMD="4">
+            <RadzenCard>
+                <RadzenText TextStyle="TextStyle.Overline">Poziomy skali ocen</RadzenText>
+                <RadzenText TextStyle="TextStyle.H4">@_ratingLevelsCount</RadzenText>
+                <a href="eval180/admin/rating-scales">Zarządzaj skalą ocen →</a>
+            </RadzenCard>
+        </RadzenColumn>
+    </RadzenRow>
+
+    <section aria-labelledby="eval180-admin-heading" class="rz-mb-6">
+        <h2 id="eval180-admin-heading">Administracja (budowane organicznie)</h2>
+        <RadzenStack Orientation="Orientation.Horizontal" Wrap="FlexWrap.Wrap" Gap="0.75rem" class="rz-mt-3">
+            <RadzenButton Text="Języki" Icon="translate" ButtonStyle="ButtonStyle.Primary" Click="@(() => NavigateTo("eval180/admin/languages"))" />
+            <RadzenButton Text="Skale ocen" Icon="star_rate" ButtonStyle="ButtonStyle.Primary" Click="@(() => NavigateTo("eval180/admin/rating-scales"))" />
+            @if (DbFactory.IsDemoMode)
+            {
+                <RadzenButton Text="Resetuj dane demo" Icon="refresh" ButtonStyle="ButtonStyle.Light" Disabled="@_busy" Click="@ResetDemoAsync" />
+            }
+        </RadzenStack>
+    </section>
+</main>
+
+@code {
+#nullable enable
+    [Inject]
+    private NavigationManager Navigation { get; set; } = null!;
+
+    private Eval180UserInfo? _user;
+    private int _languagesCount;
+    private int _ratingLevelsCount;
+    private bool _busy;
+    private string? _statusMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadSummaryAsync();
+    }
+
+    private async Task LoadSummaryAsync()
+    {
+        _user = await UserContext.GetCurrentUserAsync();
+        var languages = await LanguageService.GetAllAsync();
+        var levels = await RatingLevelService.GetAllAsync();
+        _languagesCount = languages.Count;
+        _ratingLevelsCount = levels.Count;
+    }
+
+    private void NavigateTo(string path) => Navigation.NavigateTo(path);
+
+    private async Task ResetDemoAsync()
+    {
+        var confirmed = await Dialog.Confirm(
+            "Czy na pewno chcesz zresetować sesyjną bazę demo do danych początkowych z plików JSON?",
+            "Reset danych demo",
+            new ConfirmOptions { OkButtonText = "Resetuj", CancelButtonText = "Anuluj" });
+
+        if (confirmed != true)
+        {
+            return;
+        }
+
+        _busy = true;
+        try
+        {
+            await DbFactory.ResetDemoAsync();
+            await LoadSummaryAsync();
+            _statusMessage = "Sesyjna baza demo została przywrócona do stanu początkowego.";
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+}

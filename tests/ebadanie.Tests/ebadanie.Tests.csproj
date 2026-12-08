@@ -19,6 +19,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\ebadanie.csproj" />
     <None Include="..\..\Features\MindColors\Data\mindcolors.*.json" Link="Features\MindColors\Data\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\Features\Eval180\SeedData\*.json" Link="Features\Eval180\SeedData\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\application.json" Link="application.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

@@ -284,4 +284,8 @@
   <data name="SidebarCommunicationHandbook" xml:space="preserve"><value>Посібник</value></data>
   <data name="SidebarCommunicationWorkshop" xml:space="preserve"><value>Воркшоп</value></data>
   <data name="SidebarCommunicationPurchase" xml:space="preserve"><value>Замовити воркшоп</value></data>
+  <data name="SidebarEval180" xml:space="preserve"><value>Оцінка 180°</value></data>
+  <data name="SidebarEval180Overview" xml:space="preserve"><value>Огляд</value></data>
+  <data name="SidebarEval180Languages" xml:space="preserve"><value>Мови</value></data>
+  <data name="SidebarEval180RatingScales" xml:space="preserve"><value>Шкали оцінок</value></data>
 </root>

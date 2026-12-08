@@ -1,0 +1,20 @@
+[
+  {
+    "code": "pl",
+    "name": "Polski",
+    "isDefault": true,
+    "displayOrder": 1
+  },
+  {
+    "code": "en",
+    "name": "English",
+    "isDefault": false,
+    "displayOrder": 2
+  },
+  {
+    "code": "uk",
+    "name": "Українська",
+    "isDefault": false,
+    "displayOrder": 3
+  }
+]

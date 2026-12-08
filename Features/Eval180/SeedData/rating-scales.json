@@ -1,0 +1,57 @@
+[
+  {
+    "value": 1,
+    "displayOrder": 1,
+    "translations": [
+      {
+        "languageCode": "pl",
+        "label": "Poniżej oczekiwań",
+        "description": "Zachowanie pojawia się rzadko lub wymaga stałego wsparcia."
+      }
+    ]
+  },
+  {
+    "value": 2,
+    "displayOrder": 2,
+    "translations": [
+      {
+        "languageCode": "pl",
+        "label": "Wymaga rozwoju",
+        "description": "Zachowanie jest widoczne częściowo, ale potrzebuje dalszej pracy."
+      }
+    ]
+  },
+  {
+    "value": 3,
+    "displayOrder": 3,
+    "translations": [
+      {
+        "languageCode": "pl",
+        "label": "Spełnia oczekiwania",
+        "description": "Zachowanie jest stabilne i zgodne ze standardem stanowiska."
+      }
+    ]
+  },
+  {
+    "value": 4,
+    "displayOrder": 4,
+    "translations": [
+      {
+        "languageCode": "pl",
+        "label": "Powyżej oczekiwań",
+        "description": "Zachowanie wykracza poza standard i wspiera zespół."
+      }
+    ]
+  },
+  {
+    "value": 5,
+    "displayOrder": 5,
+    "translations": [
+      {
+        "languageCode": "pl",
+        "label": "Wyróżniający",
+        "description": "Wzór do naśladowania w organizacji i konsekwentny lider postawy."
+      }
+    ]
+  }
+]
