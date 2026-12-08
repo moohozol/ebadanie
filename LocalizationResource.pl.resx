@@ -284,6 +284,5 @@ Link jest ważny do 7 dni od wygenerowania. Ponowne wysłanie nie przedłuża je
   <data name="SidebarCommunicationPurchase" xml:space="preserve"><value>Kup szkolenie</value></data>
   <data name="SidebarEval180" xml:space="preserve"><value>Ocena 180°</value></data>
   <data name="SidebarEval180Overview" xml:space="preserve"><value>Przegląd</value></data>
-  <data name="SidebarEval180Languages" xml:space="preserve"><value>Języki</value></data>
   <data name="SidebarEval180RatingScales" xml:space="preserve"><value>Skale ocen</value></data>
 </root>
