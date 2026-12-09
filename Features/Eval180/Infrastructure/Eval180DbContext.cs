@@ -20,13 +20,15 @@ public sealed class Eval180DbContext(DbContextOptions<Eval180DbContext> options)
             entity.HasKey(x => x.Code);
             entity.Property(x => x.Code).HasMaxLength(5).IsRequired();
             entity.Property(x => x.Name).HasMaxLength(100).IsRequired();
-            entity.HasQueryFilter(x => !x.IsDeleted);
         });
 
         modelBuilder.Entity<RatingLevel>(entity =>
         {
             entity.ToTable("RatingLevels", Schema);
             entity.HasKey(x => x.Id);
+            entity.Property(x => x.Kind)
+                .HasConversion<int>()
+                .HasDefaultValue(RatingLevelKind.Standard);
             entity.HasQueryFilter(x => !x.IsDeleted);
         });
 
@@ -42,6 +44,11 @@ public sealed class Eval180DbContext(DbContextOptions<Eval180DbContext> options)
                 .WithMany(x => x.Translations)
                 .HasForeignKey(x => x.RatingLevelId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne<SupportedLanguage>()
+                .WithMany()
+                .HasForeignKey(x => x.LanguageCode)
+                .OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

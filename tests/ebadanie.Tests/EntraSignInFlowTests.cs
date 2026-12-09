@@ -91,6 +91,8 @@ public sealed class EntraSignInFlowTests
             context.Response.StatusCode = StatusCodes.Status500InternalServerError;
             await context.Response.WriteAsync(context.Features.Get<IExceptionHandlerFeature>()?.Error.ToString() ?? "");
         }));
+        app.UseRequestLocalization(options => options.AddSupportedCultures("pl", "en", "uk")
+            .AddSupportedUICultures("pl", "en", "uk").SetDefaultCulture("pl"));
         app.UseAuthentication();
         app.UseAuthorization();
         app.UseAntiforgery();

@@ -2,6 +2,7 @@
   {
     "value": 0,
     "displayOrder": 0,
+    "kind": "Refusal",
     "translations": [
       {
         "languageCode": "pl",
@@ -16,8 +17,8 @@
     "translations": [
       {
         "languageCode": "pl",
-        "label": "Poniżej oczekiwań",
-        "description": "Zachowanie pojawia się rzadko lub wymaga stałego wsparcia."
+        "label": "Nigdy nie spełnia",
+        "description": "Zachowanie nie pojawia się w obserwowanych sytuacjach."
       }
     ]
   },
@@ -27,8 +28,8 @@
     "translations": [
       {
         "languageCode": "pl",
-        "label": "Wymaga rozwoju",
-        "description": "Zachowanie jest widoczne częściowo, ale potrzebuje dalszej pracy."
+        "label": "Rzadko spełnia",
+        "description": "Zachowanie pojawia się sporadycznie i wymaga częstego wsparcia."
       }
     ]
   },
@@ -38,8 +39,8 @@
     "translations": [
       {
         "languageCode": "pl",
-        "label": "Spełnia oczekiwania",
-        "description": "Zachowanie jest stabilne i zgodne ze standardem stanowiska."
+        "label": "Czasami spełnia",
+        "description": "Zachowanie pojawia się w części sytuacji, lecz nie jest jeszcze stałe."
       }
     ]
   },
@@ -49,8 +50,8 @@
     "translations": [
       {
         "languageCode": "pl",
-        "label": "Powyżej oczekiwań",
-        "description": "Zachowanie wykracza poza standard i wspiera zespół."
+        "label": "Często spełnia",
+        "description": "Zachowanie jest widoczne w większości sytuacji zawodowych."
       }
     ]
   },
@@ -60,14 +61,15 @@
     "translations": [
       {
         "languageCode": "pl",
-        "label": "Wyróżniający",
-        "description": "Wzór do naśladowania w organizacji i konsekwentny lider postawy."
+        "label": "Zawsze spełnia",
+        "description": "Zachowanie jest konsekwentnie widoczne w każdej sytuacji i stanowi wzór."
       }
     ]
   },
   {
     "value": 6,
     "displayOrder": 6,
+    "kind": "UnableToObserve",
     "translations": [
       {
         "languageCode": "pl",

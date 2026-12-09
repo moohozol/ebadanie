@@ -8,77 +8,119 @@
 <PageTitle>Ocena 180° — Skale ocen</PageTitle>
 
 <main class="app-page eval180-page">
-    <header class="rz-mb-4">
-        <RadzenLink Path="eval180" Text="← Powrót do przeglądu Ocena 180°" />
-        <h1 class="rz-mt-2">Skale ocen</h1>
-        <p class="rz-text-body1">Definicja poziomów oceny używanych w formularzach oceny 180°.</p>
+    <header class="eval180-header">
+        <a class="eval180-back-link" href="eval180">
+            <RadzenIcon Icon="arrow_back" aria-hidden="true" />
+            <span>Powrót do przeglądu Ocena 180°</span>
+        </a>
+        <h1>Skale ocen</h1>
+        <p class="eval180-intro">Definicja poziomów oceny używanych w formularzach oceny 180°.</p>
+        <div class="eval180-separator" aria-hidden="true"></div>
     </header>
 
     @if (_errorMessage is not null)
     {
-        <RadzenAlert AlertStyle="AlertStyle.Danger" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="true" Close="@(() => _errorMessage = null)" class="rz-mb-4">
-            @_errorMessage
-        </RadzenAlert>
+        <div class="eval180-notice eval180-notice-error" role="alert">
+            <RadzenIcon Icon="error" aria-hidden="true" />
+            <span>@_errorMessage</span>
+            <button type="button" class="eval180-notice-close" aria-label="Zamknij komunikat" @onclick="() => _errorMessage = null">
+                <RadzenIcon Icon="close" aria-hidden="true" />
+            </button>
+        </div>
     }
 
     @if (_statusMessage is not null)
     {
-        <RadzenAlert AlertStyle="AlertStyle.Success" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="true" Close="@(() => _statusMessage = null)" class="rz-mb-4">
-            @_statusMessage
-        </RadzenAlert>
+        <div class="eval180-notice eval180-notice-success" role="status">
+            <RadzenIcon Icon="check_circle" aria-hidden="true" />
+            <span>@_statusMessage</span>
+            <button type="button" class="eval180-notice-close" aria-label="Zamknij komunikat" @onclick="() => _statusMessage = null">
+                <RadzenIcon Icon="close" aria-hidden="true" />
+            </button>
+        </div>
     }
 
-    <RadzenCard class="rz-mb-6">
-        <h2>@(_form.Id.HasValue ? $"Edycja poziomu ({_form.Value})" : "Dodaj nowy poziom skali")</h2>
-        <RadzenRow Gap="1rem" AlignItems="AlignItems.End" class="rz-mt-3">
-            <RadzenColumn Size="12" SizeMD="2">
-                <RadzenLabel Text="Wartość (0–10)" Component="rating-value" />
-                <RadzenNumeric Name="rating-value" TValue="int" @bind-Value="_form.Value" Min="0" Max="10" Style="width: 100%;" />
-            </RadzenColumn>
-            <RadzenColumn Size="12" SizeMD="2">
-                <RadzenLabel Text="Kolejność" Component="rating-order" />
-                <RadzenNumeric Name="rating-order" TValue="int" @bind-Value="_form.DisplayOrder" Min="0" Style="width: 100%;" />
-            </RadzenColumn>
-            <RadzenColumn Size="12" SizeMD="2">
-                <RadzenLabel Text="Język opisu" Component="rating-lang" />
-                <RadzenDropDown Name="rating-lang" TValue="string" Data="@_languages" TextProperty="Name" ValueProperty="Code" @bind-Value="_form.LanguageCode" Change="@OnFormLanguageChanged" Style="width: 100%;" />
-            </RadzenColumn>
-            <RadzenColumn Size="12" SizeMD="6">
-                <RadzenLabel Text="Etykieta" Component="rating-label" />
-                <RadzenTextBox Name="rating-label" @bind-Value="_form.Label" MaxLength="100" Style="width: 100%;" />
-            </RadzenColumn>
-            <RadzenColumn Size="12" SizeMD="9">
-                <RadzenLabel Text="Opis" Component="rating-description" />
-                <RadzenTextBox Name="rating-description" @bind-Value="_form.Description" MaxLength="500" Style="width: 100%;" />
-            </RadzenColumn>
-            <RadzenColumn Size="12" SizeMD="3">
-                <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem">
-                    <RadzenButton Text="Zapisz" Icon="save" ButtonStyle="ButtonStyle.Primary" Disabled="@_busy" Click="@SaveAsync" />
-                    @if (_form.Id.HasValue)
-                    {
-                        <RadzenButton Text="Anuluj" ButtonStyle="ButtonStyle.Light" Disabled="@_busy" Click="@ResetForm" />
-                    }
-                </RadzenStack>
-            </RadzenColumn>
-        </RadzenRow>
-    </RadzenCard>
+    <section class="eval180-card app-glass-surface eval180-form-card" aria-labelledby="rating-scale-form-heading">
+        <h2 id="rating-scale-form-heading" class="eval180-section-heading">
+            @(_form.Id.HasValue ? $"Edycja poziomu ({_form.Value})" : "Dodaj nowy poziom skali")
+        </h2>
+        <div class="eval180-form-grid">
+            <div class="app-form-field eval180-field-sm">
+                <label for="rating-value">Wartość</label>
+                <RadzenNumeric id="rating-value" Name="rating-value" TValue="int" @bind-Value="_form.Value" Min="0" Style="width: 100%;" />
+            </div>
+            <div class="app-form-field eval180-field-sm">
+                <label for="rating-order">Kolejność</label>
+                <RadzenNumeric id="rating-order" Name="rating-order" TValue="int" @bind-Value="_form.DisplayOrder" Min="0" Style="width: 100%;" />
+            </div>
+            <div class="app-form-field eval180-field-sm">
+                <label id="rating-lang-label">Język opisu</label>
+                <RadzenDropDown Name="rating-lang" TValue="string" Data="@_languages" TextProperty="Name" ValueProperty="Code"
+                                @bind-Value="_form.LanguageCode" Change="@OnFormLanguageChanged"
+                                aria-labelledby="rating-lang-label" Style="width: 100%;" />
+            </div>
+            <div class="app-form-field eval180-field-sm-wide">
+                <label id="rating-kind-label">Typ poziomu</label>
+                <RadzenDropDown Name="rating-kind" TValue="RatingLevelKind" Data="@RatingLevelKinds.All"
+                                TextProperty="Label" ValueProperty="Kind" @bind-Value="_form.Kind"
+                                aria-labelledby="rating-kind-label" Style="width: 100%;" />
+            </div>
+            <div class="app-form-field eval180-field-md">
+                <label for="rating-label">Etykieta</label>
+                <RadzenTextBox id="rating-label" Name="rating-label" @bind-Value="_form.Label" MaxLength="100" Style="width: 100%;" />
+            </div>
+            <div class="app-form-field eval180-field-lg">
+                <label for="rating-description">Opis</label>
+                <RadzenTextBox id="rating-description" Name="rating-description" @bind-Value="_form.Description" MaxLength="500" Style="width: 100%;" />
+            </div>
+            <div class="eval180-form-actions">
+                <button type="button" class="eval180-button eval180-button-primary" disabled="@_busy" @onclick="SaveAsync">
+                    <RadzenIcon Icon="save" aria-hidden="true" />
+                    <span>Zapisz</span>
+                </button>
+                @if (_form.Id.HasValue)
+                {
+                    <button type="button" class="eval180-button eval180-button-secondary" disabled="@_busy" @onclick="ResetForm">
+                        <span>Anuluj</span>
+                    </button>
+                }
+            </div>
+        </div>
+    </section>
 
-    <RadzenDataGrid Data="@_items" TItem="RatingLevelDto" AllowPaging="false" AllowSorting="true">
-        <Columns>
-            <RadzenDataGridColumn TItem="RatingLevelDto" Property="Value" Title="Wartość" Width="100px" />
-            <RadzenDataGridColumn TItem="RatingLevelDto" Property="DisplayOrder" Title="Kolejność" Width="110px" />
-            <RadzenDataGridColumn TItem="RatingLevelDto" Property="Label" Title="Etykieta (PL)" Width="220px" />
-            <RadzenDataGridColumn TItem="RatingLevelDto" Property="Description" Title="Opis" />
-            <RadzenDataGridColumn TItem="RatingLevelDto" Title="Akcje" Width="150px" Sortable="false">
-                <Template Context="item">
-                    <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem">
-                        <RadzenButton Icon="edit" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Light" Click="@(() => Edit(item))" title="Edytuj" />
-                        <RadzenButton Icon="delete" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Danger" Click="@(() => DeleteAsync(item))" title="Usuń" />
-                    </RadzenStack>
-                </Template>
-            </RadzenDataGridColumn>
-        </Columns>
-    </RadzenDataGrid>
+    <section class="eval180-card app-glass-surface eval180-grid-card" aria-label="Lista poziomów skali ocen">
+        <RadzenDataGrid Data="@_items" TItem="RatingLevelDto" AllowPaging="false" AllowSorting="true">
+            <Columns>
+                <RadzenDataGridColumn TItem="RatingLevelDto" Property="Value" Title="Wartość" Width="90px" />
+                <RadzenDataGridColumn TItem="RatingLevelDto" Property="DisplayOrder" Title="Kolejność" Width="105px" />
+                <RadzenDataGridColumn TItem="RatingLevelDto" Property="Kind" Title="Typ" Width="210px">
+                    <Template Context="item">
+                        <span class="eval180-kind-badge @KindBadgeClass(item.Kind)">
+                            @RatingLevelKinds.GetLabel(item.Kind)
+                        </span>
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="RatingLevelDto" Property="Label" Title="Etykieta (PL)" Width="200px" />
+                <RadzenDataGridColumn TItem="RatingLevelDto" Property="Description" Title="Opis" />
+                <RadzenDataGridColumn TItem="RatingLevelDto" Title="Akcje" Width="130px" Sortable="false">
+                    <Template Context="item">
+                        <div class="eval180-row-actions">
+                            <button type="button" class="eval180-button eval180-button-secondary eval180-button-icon"
+                                    disabled="@_busy" title="Edytuj" aria-label="@($"Edytuj {item.Label}")"
+                                    @onclick="() => Edit(item)">
+                                <RadzenIcon Icon="edit" aria-hidden="true" />
+                            </button>
+                            <button type="button" class="eval180-button eval180-button-danger eval180-button-icon"
+                                    disabled="@_busy" title="Usuń" aria-label="@($"Usuń {item.Label}")"
+                                    @onclick="() => DeleteAsync(item)">
+                                <RadzenIcon Icon="delete" aria-hidden="true" />
+                            </button>
+                        </div>
+                    </Template>
+                </RadzenDataGridColumn>
+            </Columns>
+        </RadzenDataGrid>
+    </section>
 </main>
 
 @code {
@@ -112,6 +154,7 @@
             Id = item.Id,
             Value = item.Value,
             DisplayOrder = item.DisplayOrder,
+            Kind = item.Kind,
             LanguageCode = string.IsNullOrWhiteSpace(_form.LanguageCode) ? "pl" : _form.LanguageCode,
             Label = translation?.Label ?? string.Empty,
             Description = translation?.Description
@@ -140,15 +183,23 @@
 
     private void ResetForm()
     {
-        var nextValue = _items.Count == 0 ? 1 : Math.Min(10, _items.Max(x => x.Value) + 1);
+        var nextValue = _items.Count == 0 ? 1 : _items.Max(x => x.Value) + 1;
         _form = new SaveRatingLevelRequest
         {
             Id = null,
             Value = nextValue,
             DisplayOrder = _items.Count + 1,
+            Kind = RatingLevelKind.Standard,
             LanguageCode = "pl"
         };
     }
+
+    private static string KindBadgeClass(RatingLevelKind kind) => kind switch
+    {
+        RatingLevelKind.Refusal => "is-refusal",
+        RatingLevelKind.UnableToObserve => "is-unable-to-observe",
+        _ => "is-standard"
+    };
 
     private async Task SaveAsync()
     {

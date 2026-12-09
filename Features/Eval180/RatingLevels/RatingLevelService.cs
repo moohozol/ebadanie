@@ -8,12 +8,31 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Ebadanie.Features.Eval180.RatingLevels;
 
+public sealed record RatingLevelKindOption(RatingLevelKind Kind, string Label, string Description);
+
+public static class RatingLevelKinds
+{
+    public static IReadOnlyList<RatingLevelKindOption> All { get; } =
+    [
+        new(RatingLevelKind.Standard, "Standardowa ocena", "Pozycja wliczana do wyników i średnich w raportach."),
+        new(RatingLevelKind.Refusal, "Odmowa odpowiedzi", "Osoba oceniająca odmówiła odpowiedzi (wyłączone ze średnich)."),
+        new(RatingLevelKind.UnableToObserve, "Brak możliwości obserwacji", "Brak wystarczających obserwacji do oceny (wyłączone ze średnich).")
+    ];
+
+    public static IReadOnlyDictionary<RatingLevelKind, string> Labels { get; } =
+        All.ToDictionary(x => x.Kind, x => x.Label);
+
+    public static string GetLabel(RatingLevelKind kind) =>
+        Labels.TryGetValue(kind, out var label) ? label : Labels[RatingLevelKind.Standard];
+}
+
 public sealed record RatingLevelTranslationDto(string LanguageCode, string Label, string? Description);
 
 public sealed record RatingLevelDto(
     Guid Id,
     int Value,
     int DisplayOrder,
+    RatingLevelKind Kind,
     string Label,
     string? Description,
     IReadOnlyList<RatingLevelTranslationDto> Translations);
@@ -23,6 +42,7 @@ public sealed class SaveRatingLevelRequest
     public Guid? Id { get; set; }
     public int Value { get; set; }
     public int DisplayOrder { get; set; } = 1;
+    public RatingLevelKind Kind { get; set; } = RatingLevelKind.Standard;
     public string LanguageCode { get; set; } = "pl";
     public string Label { get; set; } = string.Empty;
     public string? Description { get; set; }
@@ -33,10 +53,13 @@ public sealed class SaveRatingLevelValidator : AbstractValidator<SaveRatingLevel
     public SaveRatingLevelValidator()
     {
         RuleFor(x => x.Value)
-            .InclusiveBetween(0, 10).WithMessage("Wartość poziomu oceny musi mieścić się w zakresie od 0 do 10.");
+            .GreaterThanOrEqualTo(0).WithMessage("Wartość poziomu oceny nie może być ujemna.");
 
         RuleFor(x => x.DisplayOrder)
             .GreaterThanOrEqualTo(0).WithMessage("Kolejność nie może być ujemna.");
+
+        RuleFor(x => x.Kind)
+            .IsInEnum().WithMessage("Nieprawidłowy typ poziomu skali.");
 
         RuleFor(x => x.LanguageCode)
             .NotEmpty().WithMessage("Kod języka jest wymagany.")
@@ -81,6 +104,7 @@ public sealed class RatingLevelService(
                 level.Id,
                 level.Value,
                 level.DisplayOrder,
+                level.Kind,
                 preferred?.Label ?? level.Value.ToString(),
                 preferred?.Description,
                 level.Translations
@@ -113,6 +137,18 @@ public sealed class RatingLevelService(
             return Result<RatingLevelDto>.Failure($"Poziom o wartości {request.Value} już istnieje.");
         }
 
+        if (request.Kind != RatingLevelKind.Standard)
+        {
+            var duplicateKind = await db.RatingLevels.AnyAsync(
+                x => x.Kind == request.Kind && (!request.Id.HasValue || x.Id != request.Id.Value),
+                cancellationToken);
+            if (duplicateKind)
+            {
+                return Result<RatingLevelDto>.Failure(
+                    $"Poziom typu „{RatingLevelKinds.GetLabel(request.Kind)}” jest już przypisany do innej pozycji skali.");
+            }
+        }
+
         RatingLevel? entity = null;
         if (request.Id.HasValue && request.Id.Value != Guid.Empty)
         {
@@ -128,6 +164,7 @@ public sealed class RatingLevelService(
                 Id = request.Id is { } id && id != Guid.Empty ? id : Guid.NewGuid(),
                 Value = request.Value,
                 DisplayOrder = request.DisplayOrder,
+                Kind = request.Kind,
                 Translations =
                 [
                     new RatingLevelTranslation
@@ -144,6 +181,7 @@ public sealed class RatingLevelService(
         {
             entity.Value = request.Value;
             entity.DisplayOrder = request.DisplayOrder;
+            entity.Kind = request.Kind;
 
             var translation = entity.Translations.FirstOrDefault(t => t.LanguageCode == normalizedLanguage);
             if (translation is null)
@@ -169,6 +207,7 @@ public sealed class RatingLevelService(
             entity.Id,
             entity.Value,
             entity.DisplayOrder,
+            entity.Kind,
             normalizedLabel,
             normalizedDescription,
             entity.Translations

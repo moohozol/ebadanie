@@ -1,6 +1,7 @@
 #nullable enable
 
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 
 namespace Ebadanie.Features.Eval180.Infrastructure;
@@ -9,7 +10,8 @@ public static class Eval180Seeder
 {
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
-        PropertyNameCaseInsensitive = true
+        PropertyNameCaseInsensitive = true,
+        Converters = { new JsonStringEnumConverter() }
     };
 
     public static async Task SeedAsync(
@@ -83,6 +85,7 @@ public static class Eval180Seeder
                 Id = Guid.NewGuid(),
                 Value = item.Value,
                 DisplayOrder = item.DisplayOrder,
+                Kind = item.Kind,
                 Translations = item.Translations.Select(t => new RatingLevelTranslation
                 {
                     LanguageCode = t.LanguageCode.Trim().ToLowerInvariant(),
@@ -99,7 +102,11 @@ public static class Eval180Seeder
 
     private sealed record SeedLanguageItem(string Code, string Name, bool IsDefault, int DisplayOrder);
 
-    private sealed record SeedRatingLevelItem(int Value, int DisplayOrder, List<SeedRatingTranslationItem> Translations);
+    private sealed record SeedRatingLevelItem(
+        int Value,
+        int DisplayOrder,
+        List<SeedRatingTranslationItem> Translations,
+        RatingLevelKind Kind = RatingLevelKind.Standard);
 
     private sealed record SeedRatingTranslationItem(string LanguageCode, string Label, string? Description);
 }

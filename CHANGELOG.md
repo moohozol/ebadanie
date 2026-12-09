@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.55 - 2026-12-09
+
+- Dodano relację klucza obcego (`FK_RatingLevelTranslations_SupportedLanguages_LanguageCode`, `ON DELETE RESTRICT`) w `Eval180DbContext`, wymuszającą spójność kodów języków na poziomie bazy danych.
+- Ujednolicono wygląd stron modułu `Eval180` (`Eval180Home`, `RatingLevelsAdmin`) z resztą aplikacji (karty `app-glass-surface`, cienie, przyciski, nagłówki i komunikaty; poprawiono ikonę `info` dla Material Symbols Outlined).
+- Dodano enum `RatingLevelKind` (`Standard`, `Refusal`, `UnableToObserve`) oraz słownik `RatingLevelKinds`, umożliwiający oznaczanie na liście skal pozycji „Odmowa odpowiedzi” i „Brak możliwości obserwacji” na potrzeby przyszłych raportów (z walidacją unikalności typów specjalnych).
+- Usunięto sztywny limit długości skali (`0–10`) w walidacji i formularzu administracyjnym oraz zaktualizowano domyślne etykiety `1–5` (od „Nigdy nie spełnia” do „Zawsze spełnia”), pozostawiając `0` i `6` bez zmian.
+- Naprawiono brakującą konfigurację `UseRequestLocalization` w teście `EntraSignInFlowTests.OnlyValidMemberTokenCreatesSessionWithAppRoles`.
+
 ## 1.0.54 - 2026-12-08
 
 - Rozszerzono domyślną skalę ocen `Eval180` o wartość `0` („Odmowa odpowiedzi”) oraz `6` („Nie mam opinii”), aktualizując seed JSON oraz walidację zakresu (`0–10`).

@@ -1,6 +1,7 @@
 using Ebadanie.Features.Eval180.Infrastructure;
 using Ebadanie.Features.Eval180.Languages;
 using Ebadanie.Features.Eval180.RatingLevels;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Xunit;
@@ -100,8 +101,23 @@ public sealed class Eval180FoundationTests
         var seeded = await ratingService.GetAllAsync("pl");
         Assert.Equal(7, seeded.Count);
         Assert.Equal("Odmowa odpowiedzi", seeded.First(x => x.Value == 0).Label);
-        Assert.Equal("Spełnia oczekiwania", seeded.First(x => x.Value == 3).Label);
+        Assert.Equal(RatingLevelKind.Refusal, seeded.First(x => x.Value == 0).Kind);
+        Assert.Equal("Nigdy nie spełnia", seeded.First(x => x.Value == 1).Label);
+        Assert.Equal("Czasami spełnia", seeded.First(x => x.Value == 3).Label);
+        Assert.Equal(RatingLevelKind.Standard, seeded.First(x => x.Value == 3).Kind);
+        Assert.Equal("Zawsze spełnia", seeded.First(x => x.Value == 5).Label);
         Assert.Equal("Nie mam opinii", seeded.First(x => x.Value == 6).Label);
+        Assert.Equal(RatingLevelKind.UnableToObserve, seeded.First(x => x.Value == 6).Kind);
+
+        var duplicateSpecialKind = await ratingService.SaveAsync(new SaveRatingLevelRequest
+        {
+            Value = 8,
+            DisplayOrder = 8,
+            Kind = RatingLevelKind.Refusal,
+            LanguageCode = "pl",
+            Label = "Druga odmowa"
+        });
+        Assert.False(duplicateSpecialKind.IsSuccess);
 
         var duplicateResult = await ratingService.SaveAsync(new SaveRatingLevelRequest
         {
@@ -114,8 +130,8 @@ public sealed class Eval180FoundationTests
 
         var createResult = await ratingService.SaveAsync(new SaveRatingLevelRequest
         {
-            Value = 7,
-            DisplayOrder = 7,
+            Value = 12,
+            DisplayOrder = 12,
             LanguageCode = "pl",
             Label = "Dodatkowy poziom",
             Description = "Przykładowy poziom testowy."
@@ -142,5 +158,29 @@ public sealed class Eval180FoundationTests
         Assert.Contains("L[\"SidebarEval180\"]", layout);
         Assert.DoesNotContain("SidebarEval180Languages", layout);
         Assert.Matches(@"(?s)<AuthorizeView>\s*<Authorized>.*?SidebarEval180.*?</Authorized>\s*</AuthorizeView>", layout);
+    }
+
+    [Fact]
+    public async Task DatabaseRejectsTranslationWithUnknownLanguageCode()
+    {
+        await using var session = CreateSessionDatabase();
+        await using var db = await session.CreateDbContextAsync();
+
+        db.RatingLevels.Add(new RatingLevel
+        {
+            Id = Guid.NewGuid(),
+            Value = 7,
+            DisplayOrder = 7,
+            Translations =
+            [
+                new RatingLevelTranslation
+                {
+                    LanguageCode = "xx",
+                    Label = "Nieznany język"
+                }
+            ]
+        });
+
+        await Assert.ThrowsAsync<DbUpdateException>(() => db.SaveChangesAsync());
     }
 }
