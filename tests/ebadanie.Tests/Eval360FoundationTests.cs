@@ -662,5 +662,11 @@ public sealed class Eval360FoundationTests
         var updatedPortal = await invitationService.GetPortalAsync(marek.AccessCode, "pl");
         Assert.NotNull(updatedPortal);
         Assert.Equal(1, updatedPortal.Surveys.Count(s => s.Status == Eval360SurveyStatus.Completed));
+
+        // Paper PDF generation produces a valid PDF document
+        var pdfService = new PaperSurveyPdfService();
+        var pdfBytes = pdfService.Generate([annaSurvey]);
+        Assert.True(pdfBytes.Length > 500);
+        Assert.StartsWith("%PDF-", System.Text.Encoding.ASCII.GetString(pdfBytes, 0, 5));
     }
 }

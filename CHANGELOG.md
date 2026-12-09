@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.60 - 2026-12-09
+
+- Dodano generowanie anonimowej ankiety papierowej w formacie PDF (`PaperSurveyPdfService`) dla modułu `Eval360`, z nagłówkiem wskazującym osobę ocenianą i relację z respondentem, legendą skali oraz tabelami kompetencji i zachowań.
+- Wyróżniono w ankiecie papierowej kolumny specjalne (*Odmowa odpowiedzi*, *Nie mam opinii*) po lewej stronie z szarym tłem i wyraźną przerwą oddzielającą od kolumn właściwej skali ocen.
+- Dodano przyciski **„Pobierz PDF”** na liście ankiet respondenta (`/eval360/surveys/{AccessCode}`) oraz na liście zaproszeń (`/eval360/admin/invitations`), pobierające PDF strumieniowo bezpośrednio z sesji Blazor (`DotNetStreamReference`).
+
 ## 1.0.59 - 2026-12-09
 
 - Przeprowadzono refaktoring modułu `Eval180` na `Eval360` w całym kodzie, trasach (`/eval360`), bazie danych (`Eval360`), klasach CSS (`eval360-*`), testach i dokumentacji; w menu bocznym oraz nagłówkach zmieniono teksty na „Ocena 180/270/360” i rozszerzono teksty lead na pełną szerokość bloków.

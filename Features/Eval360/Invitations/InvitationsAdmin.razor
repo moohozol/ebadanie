@@ -1,8 +1,14 @@
 @page "/eval360/admin/invitations"
 @attribute [Authorize]
+@using System.Globalization
+@using Ebadanie.Features.Eval360.Portal
+@using Microsoft.JSInterop
 @inject InvitationService InvitationService
+@inject EvaluationSurveyService SurveyService
+@inject PaperSurveyPdfService PdfService
 @inject NavigationManager Navigation
 @inject DialogService Dialog
+@inject IJSRuntime JS
 
 <PageTitle>Ocena 180/270/360 — Zaproszenia i wysyłka</PageTitle>
 
@@ -75,7 +81,7 @@
                         }
                     </Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="Akcje" Width="260px" Sortable="false">
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="Akcje" Width="320px" Sortable="false">
                     <Template Context="item">
                         <div class="eval360-row-actions">
                             <button type="button"
@@ -92,6 +98,14 @@
                                 <RadzenIcon Icon="visibility" aria-hidden="true" />
                                 <span>Podgląd maila</span>
                             </button>
+                            <button type="button"
+                                    class="eval360-button eval360-button-secondary eval360-button-sm"
+                                    disabled="@_downloading"
+                                    title="Pobierz ankietę papierową w formacie PDF"
+                                    @onclick="() => DownloadPaperPackAsync(item)">
+                                <RadzenIcon Icon="picture_as_pdf" aria-hidden="true" />
+                                <span>Pobierz PDF</span>
+                            </button>
                         </div>
                     </Template>
                 </RadzenDataGridColumn>
@@ -105,6 +119,7 @@
     private IReadOnlyList<EvaluatorInvitationDto> _items = [];
     private string _search = string.Empty;
     private string? _statusMessage;
+    private bool _downloading;
 
     private IEnumerable<EvaluatorInvitationDto> FilteredItems =>
         string.IsNullOrWhiteSpace(_search)
@@ -133,7 +148,7 @@
 
         var result = await Dialog.OpenAsync<InvitationPreviewDialog>(
             title,
-            new Dictionary<string, object>
+            new Dictionary<string, object?>
             {
                 [nameof(InvitationPreviewDialog.Invitation)] = item,
                 [nameof(InvitationPreviewDialog.EmailContent)] = emailContent,
@@ -150,6 +165,56 @@
         {
             await LoadAsync();
             _statusMessage = $"Zarejestrowano wysłanie zaproszenia do: {item.EvaluatorName} ({item.EvaluatorEmail}).";
+        }
+    }
+
+    private async Task DownloadPaperPackAsync(EvaluatorInvitationDto item)
+    {
+        _downloading = true;
+        try
+        {
+            var lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is "pl" or "en" or "uk"
+                ? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName
+                : "pl";
+
+            var portal = await InvitationService.GetPortalAsync(item.AccessCode, lang);
+            if (portal is null || portal.Surveys.Count == 0)
+            {
+                return;
+            }
+
+            var surveys = new List<EvaluationSurveyViewDto>();
+            foreach (var s in portal.Surveys)
+            {
+                var survey = await SurveyService.GetSurveyAsync(item.AccessCode, s.AssignmentId, lang);
+                if (survey is not null)
+                {
+                    surveys.Add(survey);
+                }
+            }
+
+            if (surveys.Count == 0)
+            {
+                return;
+            }
+
+            var pdf = await Task.Run(() => PdfService.Generate(surveys));
+            await using var stream = new MemoryStream(pdf);
+            using var streamReference = new DotNetStreamReference(stream);
+            var invalid = Path.GetInvalidFileNameChars();
+            var cleaned = new string(item.EvaluatorName.Trim().Select(ch => invalid.Contains(ch) ? '-' : ch).ToArray());
+            var safeName = string.IsNullOrWhiteSpace(cleaned) ? "ankiety" : cleaned.Replace(' ', '-').ToLowerInvariant();
+            try
+            {
+                await JS.InvokeVoidAsync("mindColorsReport.downloadFileFromStream", $"ankiety-{safeName}.pdf", streamReference);
+            }
+            catch (JSException)
+            {
+            }
+        }
+        finally
+        {
+            _downloading = false;
         }
     }
 }

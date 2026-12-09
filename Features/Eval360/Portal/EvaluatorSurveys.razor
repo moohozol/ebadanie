@@ -2,7 +2,11 @@
 @attribute [AllowAnonymous]
 @using System.Globalization
 @using Ebadanie.Features.Eval360.Invitations
+@using Microsoft.JSInterop
 @inject InvitationService InvitationService
+@inject EvaluationSurveyService SurveyService
+@inject PaperSurveyPdfService PdfService
+@inject IJSRuntime JS
 
 <PageTitle>Ocena 180/270/360 — Twoje ankiety</PageTitle>
 
@@ -75,6 +79,13 @@
                             }
                         </div>
                         <div class="eval360-survey-actions">
+                            <button type="button"
+                                    class="eval360-button eval360-button-secondary"
+                                    disabled="@_downloading"
+                                    @onclick="() => DownloadPdfAsync(survey)">
+                                <RadzenIcon Icon="picture_as_pdf" aria-hidden="true" />
+                                <span>Pobierz PDF</span>
+                            </button>
                             <a class="eval360-button @(survey.Status == Eval360SurveyStatus.Completed ? "eval360-button-secondary" : "eval360-button-primary")"
                                href="@($"/eval360/surveys/{AccessCode}/fill/{survey.AssignmentId}")">
                                 <RadzenIcon Icon="@(survey.Status == Eval360SurveyStatus.Completed ? "visibility" : "edit_note")" aria-hidden="true" />
@@ -94,22 +105,61 @@
 
     private EvaluatorPortalDto? _portal;
     private bool _loading = true;
+    private bool _downloading;
 
     protected override async Task OnParametersSetAsync()
     {
         _loading = true;
         try
         {
-            var lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is "pl" or "en" or "uk"
-                ? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName
-                : "pl";
-
+            var lang = CurrentLanguageCode();
             _portal = await InvitationService.GetPortalAsync(AccessCode, lang);
         }
         finally
         {
             _loading = false;
         }
+    }
+
+    private async Task DownloadPdfAsync(EvaluatorSurveyItemDto item)
+    {
+        _downloading = true;
+        try
+        {
+            var survey = await SurveyService.GetSurveyAsync(AccessCode, item.AssignmentId, CurrentLanguageCode());
+            if (survey is null)
+            {
+                return;
+            }
+
+            var pdf = await Task.Run(() => PdfService.Generate([survey]));
+            await using var stream = new MemoryStream(pdf);
+            using var streamReference = new DotNetStreamReference(stream);
+            var fileName = $"ankieta-{SanitizeFileName(survey.AssessedFullName)}.pdf";
+            try
+            {
+                await JS.InvokeVoidAsync("mindColorsReport.downloadFileFromStream", fileName, streamReference);
+            }
+            catch (JSException)
+            {
+            }
+        }
+        finally
+        {
+            _downloading = false;
+        }
+    }
+
+    private static string CurrentLanguageCode() =>
+        CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is "pl" or "en" or "uk"
+            ? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName
+            : "pl";
+
+    private static string SanitizeFileName(string value)
+    {
+        var invalid = Path.GetInvalidFileNameChars();
+        var cleaned = new string(value.Trim().Select(ch => invalid.Contains(ch) ? '-' : ch).ToArray());
+        return string.IsNullOrWhiteSpace(cleaned) ? "ankieta" : cleaned.Replace(' ', '-').ToLowerInvariant();
     }
 
     private static string RelationBadgeClass(EvaluatorSurveyItemDto item) =>

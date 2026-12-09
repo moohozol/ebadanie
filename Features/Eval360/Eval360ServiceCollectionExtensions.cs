@@ -39,6 +39,7 @@ public static class Eval360ServiceCollectionExtensions
         services.AddScoped<ParticipantExcelImporter>();
         services.AddScoped<InvitationService>();
         services.AddScoped<EvaluationSurveyService>();
+        services.AddScoped<PaperSurveyPdfService>();
 
         return services;
     }
