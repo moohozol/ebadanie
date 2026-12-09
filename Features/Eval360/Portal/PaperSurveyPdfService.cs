@@ -2,6 +2,7 @@
 
 using System.Reflection;
 using Ebadanie.Features.Eval360.Infrastructure;
+using Microsoft.Extensions.Localization;
 using MigraDoc;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Tables;
@@ -28,7 +29,9 @@ public sealed class PaperSurveyPdfService
         }
     }
 
-    public byte[] Generate(IReadOnlyList<EvaluationSurveyViewDto> surveys)
+    public byte[] Generate(
+        IReadOnlyList<EvaluationSurveyViewDto> surveys,
+        IStringLocalizer<LocalizationResource>? localizer = null)
     {
         ArgumentNullException.ThrowIfNull(surveys);
         if (surveys.Count == 0)
@@ -38,8 +41,12 @@ public sealed class PaperSurveyPdfService
 
         var document = new Document();
         document.Info.Title = surveys.Count == 1
-            ? $"Ankieta oceny 180/270/360 — {surveys[0].AssessedFullName}"
-            : "Ankiety oceny 180/270/360 — wersja papierowa";
+            ? (localizer is not null
+                ? string.Format(localizer["Eval360PdfDocTitleSingle"], surveys[0].AssessedFullName)
+                : $"Ankieta oceny 180/270/360 — {surveys[0].AssessedFullName}")
+            : (localizer is not null
+                ? localizer["Eval360PdfDocTitleMulti"].Value
+                : "Ankiety oceny 180/270/360 — wersja papierowa");
 
         var normal = document.Styles[StyleNames.Normal]!;
         normal.Font.Name = FontFamily;
@@ -56,7 +63,7 @@ public sealed class PaperSurveyPdfService
 
         foreach (var survey in surveys)
         {
-            AddSurveySection(document, survey);
+            AddSurveySection(document, survey, localizer);
         }
 
         var renderer = new PdfDocumentRenderer
@@ -70,7 +77,10 @@ public sealed class PaperSurveyPdfService
         return stream.ToArray();
     }
 
-    private static void AddSurveySection(Document document, EvaluationSurveyViewDto survey)
+    private static void AddSurveySection(
+        Document document,
+        EvaluationSurveyViewDto survey,
+        IStringLocalizer<LocalizationResource>? localizer)
     {
         var section = document.AddSection();
         section.PageSetup.PageFormat = PageFormat.A4;
@@ -94,14 +104,18 @@ public sealed class PaperSurveyPdfService
         headerRow.BottomPadding = Unit.FromPoint(8);
 
         var cell = headerRow.Cells[0];
-        var titlePara = cell.AddParagraph("Ankieta oceny 180/270/360 — wersja papierowa");
+        var titlePara = cell.AddParagraph(localizer is not null
+            ? localizer["Eval360PdfHeaderTitle"].Value
+            : "Ankieta oceny 180/270/360 — wersja papierowa");
         titlePara.Format.Font.Size = Unit.FromPoint(14);
         titlePara.Format.Font.Bold = true;
         titlePara.Format.Font.Color = DocColor.FromRgb(32, 44, 66);
         titlePara.Format.SpaceAfter = Unit.FromPoint(6);
 
         var assessedPara = cell.AddParagraph();
-        assessedPara.AddFormattedText("Osoba oceniana: ", TextFormat.Bold);
+        assessedPara.AddFormattedText(
+            localizer is not null ? localizer["Eval360PdfAssessedLabel"].Value : "Osoba oceniana: ",
+            TextFormat.Bold);
         assessedPara.AddText(survey.AssessedFullName);
         if (!string.IsNullOrWhiteSpace(survey.Department) || !string.IsNullOrWhiteSpace(survey.Position))
         {
@@ -111,7 +125,9 @@ public sealed class PaperSurveyPdfService
         assessedPara.Format.SpaceAfter = Unit.FromPoint(3);
 
         var relationPara = cell.AddParagraph();
-        relationPara.AddFormattedText("Relacja z osobą oceniającą: ", TextFormat.Bold);
+        relationPara.AddFormattedText(
+            localizer is not null ? localizer["Eval360PdfRelationLabel"].Value : "Relacja z osobą oceniającą: ",
+            TextFormat.Bold);
         relationPara.AddText(survey.RelationName);
 
         var specialOptions = survey.RatingOptions.Where(o => o.Kind != RatingLevelKind.Standard).ToList();
@@ -123,7 +139,9 @@ public sealed class PaperSurveyPdfService
         var legendPara = section.AddParagraph();
         legendPara.Format.SpaceBefore = Unit.FromPoint(8);
         legendPara.Format.SpaceAfter = Unit.FromPoint(4);
-        legendPara.AddFormattedText("Skala ocen (zaznacz jedno pole X w każdym wierszu): ", TextFormat.Bold);
+        legendPara.AddFormattedText(
+            localizer is not null ? localizer["Eval360PdfScaleLegend"].Value : "Skala ocen (zaznacz jedno pole X w każdym wierszu): ",
+            TextFormat.Bold);
         legendPara.AddText(string.Join("  |  ", orderedOptions.Select(o => $"{o.Value} – {o.Label}")));
         legendPara.Format.Font.Size = Unit.FromPoint(8);
         legendPara.Format.Font.Color = DocColor.FromRgb(66, 66, 66);
@@ -173,8 +191,8 @@ public sealed class PaperSurveyPdfService
             headRow.Shading.Color = DocColor.FromRgb(245, 247, 250);
             headRow.TopPadding = Unit.FromPoint(4);
             headRow.BottomPadding = Unit.FromPoint(4);
-            headRow.Cells[0].AddParagraph("Lp.").Format.Font.Bold = true;
-            headRow.Cells[1].AddParagraph("Zachowanie").Format.Font.Bold = true;
+            headRow.Cells[0].AddParagraph(localizer is not null ? localizer["Eval360PdfColNo"].Value : "Lp.").Format.Font.Bold = true;
+            headRow.Cells[1].AddParagraph(localizer is not null ? localizer["Eval360PdfColBehavior"].Value : "Zachowanie").Format.Font.Bold = true;
 
             var colIndex = 2;
             foreach (var opt in specialOptions)
@@ -236,9 +254,11 @@ public sealed class PaperSurveyPdfService
         }
 
         // Qualitative assessment section
-        section.AddParagraph("Ocena jakościowa", StyleNames.Heading1);
-        AddQualitativeBox(section, "Silne strony");
-        AddQualitativeBox(section, "Obszary rozwojowe");
+        section.AddParagraph(
+            localizer is not null ? localizer["Eval360FormQualitativeHeading"].Value : "Ocena jakościowa",
+            StyleNames.Heading1);
+        AddQualitativeBox(section, localizer is not null ? localizer["Eval360FormStrengthsLabel"].Value : "Silne strony");
+        AddQualitativeBox(section, localizer is not null ? localizer["Eval360FormDevAreasLabel"].Value : "Obszary rozwojowe");
     }
 
     private static void AddQualitativeBox(Section section, string title)

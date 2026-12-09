@@ -58,6 +58,35 @@ public sealed class Eval360FoundationTests
     }
 
     [Fact]
+    public async Task SeedDataContainsTranslationsForPolishEnglishAndUkrainian()
+    {
+        await using var session = CreateSessionDatabase();
+        var ratingService = new RatingLevelService(session, new SaveRatingLevelValidator());
+        var relationService = new RelationService(session, new SaveRelationValidator());
+        var competencyService = new CompetencyService(session, new SaveCompetencyValidator(), new SaveBehaviorValidator());
+
+        foreach (var lang in new[] { "pl", "en", "uk" })
+        {
+            var ratings = await ratingService.GetAllAsync(lang);
+            Assert.Equal(7, ratings.Count);
+            Assert.All(ratings, r => Assert.Contains(r.Translations, t => t.LanguageCode == lang && !string.IsNullOrWhiteSpace(t.Label)));
+
+            var relations = await relationService.GetAllAsync(lang);
+            Assert.Equal(5, relations.Count);
+            Assert.All(relations, r => Assert.Contains(r.Translations, t => t.LanguageCode == lang && !string.IsNullOrWhiteSpace(t.Name)));
+
+            var competencies = await competencyService.GetAllAsync(lang);
+            Assert.Equal(5, competencies.Count);
+            Assert.All(competencies, c =>
+            {
+                Assert.Contains(c.Translations, t => t.LanguageCode == lang && !string.IsNullOrWhiteSpace(t.Name));
+                Assert.Equal(10, c.Behaviors.Count);
+                Assert.All(c.Behaviors, b => Assert.Contains(b.Translations, t => t.LanguageCode == lang && !string.IsNullOrWhiteSpace(t.Description)));
+            });
+        }
+    }
+
+    [Fact]
     public async Task ResetDemoRestoresInitialSeedData()
     {
         await using var session = CreateSessionDatabase();
@@ -638,6 +667,28 @@ public sealed class Eval360FoundationTests
         Assert.All(
             updated.Where(x => string.IsNullOrWhiteSpace(x.EvaluatorEmail)),
             x => Assert.Equal(0, x.SentCount));
+    }
+
+    [Fact]
+    public async Task FillAllIncompleteRandomAsyncCompletesAllRemainingSurveys()
+    {
+        await using var session = CreateSessionDatabase();
+        var invitationService = new InvitationService(session);
+        var surveyService = new EvaluationSurveyService(session);
+
+        var initialInvitations = await invitationService.GetAllAsync();
+        var expectedCount = initialInvitations.Sum(x => x.SurveyCount);
+        Assert.True(expectedCount > 0);
+        Assert.Equal(0, initialInvitations.Sum(x => x.CompletedCount));
+
+        var filled = await surveyService.FillAllIncompleteRandomAsync();
+        Assert.Equal(expectedCount, filled);
+
+        var afterInvitations = await invitationService.GetAllAsync();
+        Assert.All(afterInvitations, inv => Assert.Equal(inv.SurveyCount, inv.CompletedCount));
+
+        // Second invocation is a no-op since all surveys are already Completed
+        Assert.Equal(0, await surveyService.FillAllIncompleteRandomAsync());
     }
 
     [Fact]

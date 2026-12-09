@@ -268,6 +268,111 @@ public sealed class EvaluationSurveyService(IEval360DbContextFactory dbFactory)
         return Result<bool>.Success(true);
     }
 
+    public async Task<int> FillAllIncompleteRandomAsync(CancellationToken cancellationToken = default)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
+
+        var incompleteAssignments = await db.ParticipantEvaluators
+            .Include(e => e.AssessedParticipant)
+            .Include(e => e.Answers)
+            .Where(e => !e.AssessedParticipant.IsDeleted && e.Status != Eval360SurveyStatus.Completed)
+            .ToListAsync(cancellationToken);
+
+        if (incompleteAssignments.Count == 0)
+        {
+            return 0;
+        }
+
+        var preferredLevels = await db.RatingLevels
+            .AsNoTracking()
+            .Where(r => r.Kind == RatingLevelKind.Standard && r.Value >= 3 && r.Value <= 5)
+            .ToListAsync(cancellationToken);
+
+        if (preferredLevels.Count == 0)
+        {
+            preferredLevels = await db.RatingLevels
+                .AsNoTracking()
+                .Where(r => r.Kind == RatingLevelKind.Standard)
+                .ToListAsync(cancellationToken);
+        }
+
+        if (preferredLevels.Count == 0)
+        {
+            return 0;
+        }
+
+        var allCompetencies = await db.Competencies
+            .AsNoTracking()
+            .Include(c => c.Behaviors)
+            .Include(c => c.CompetencyDepartments)
+                .ThenInclude(cd => cd.Department)
+            .ToListAsync(cancellationToken);
+
+        string[] sampleStrengths =
+        [
+            "Wysoka inicjatywa, otwarta komunikacja i konsekwentne wspieranie zespołu w codziennych zadaniach.",
+            "Rzetelność, bardzo dobra organizacja pracy oraz budowanie pozytywnej atmosfery współpracy.",
+            "Spokój pod presją czasu, dzielenie się wiedzą i skupienie na konstruktywnych rozwiązaniach."
+        ];
+
+        string[] sampleDevelopmentAreas =
+        [
+            "Warto częściej delegować zadania i wcześniej sygnalizować potencjalne ryzyka projektowe.",
+            "Większy nacisk na krótkie podsumowania ustaleń po spotkaniach międzyzespołowych.",
+            "Dalsze rozwijanie nawyku regularnego zbierania informacji zwrotnej od partnerów z innych działów."
+        ];
+
+        foreach (var assignment in incompleteAssignments)
+        {
+            var deptName = assignment.AssessedParticipant.Department?.Trim();
+            var matchingCompetencies = string.IsNullOrWhiteSpace(deptName)
+                ? allCompetencies
+                : allCompetencies
+                    .Where(c => c.CompetencyDepartments.Any(cd =>
+                        cd.Department is not null
+                        && !cd.Department.IsDeleted
+                        && string.Equals(cd.Department.Name, deptName, StringComparison.OrdinalIgnoreCase)))
+                    .ToList();
+
+            if (matchingCompetencies.Count == 0)
+            {
+                matchingCompetencies = allCompetencies;
+            }
+
+            if (assignment.Answers.Count > 0)
+            {
+                db.EvaluationAnswers.RemoveRange(assignment.Answers);
+            }
+
+            foreach (var behavior in matchingCompetencies.SelectMany(c => c.Behaviors.Where(b => !b.IsDeleted)))
+            {
+                var chosen = preferredLevels[Random.Shared.Next(preferredLevels.Count)];
+                db.EvaluationAnswers.Add(new EvaluationAnswer
+                {
+                    Id = Guid.NewGuid(),
+                    ParticipantEvaluatorId = assignment.Id,
+                    BehaviorId = behavior.Id,
+                    RatingLevelId = chosen.Id
+                });
+            }
+
+            if (string.IsNullOrWhiteSpace(assignment.StrengthsComment))
+            {
+                assignment.StrengthsComment = sampleStrengths[Random.Shared.Next(sampleStrengths.Length)];
+            }
+
+            if (string.IsNullOrWhiteSpace(assignment.DevelopmentAreasComment))
+            {
+                assignment.DevelopmentAreasComment = sampleDevelopmentAreas[Random.Shared.Next(sampleDevelopmentAreas.Length)];
+            }
+
+            assignment.Status = Eval360SurveyStatus.Completed;
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+        return incompleteAssignments.Count;
+    }
+
     private static async Task<ParticipantEvaluator?> LoadAuthorizedAssignmentAsync(
         Eval360DbContext db,
         Guid accessCode,

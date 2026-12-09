@@ -8,67 +8,97 @@
         "languageCode": "pl",
         "name": "Wzmacnianie mocnych stron i potencjału",
         "description": "Odkrywanie talentów w zespole, rozwijanie nastawienia na rozwój oraz docenianie postępów w codziennej pracy."
+      },
+      {
+        "languageCode": "en",
+        "name": "Strengths and potential development",
+        "description": "Discovering team talents, fostering a growth mindset, and recognizing progress in everyday work."
+      },
+      {
+        "languageCode": "uk",
+        "name": "Розвиток сильних сторін і потенціалу",
+        "description": "Виявлення талантів у команді, розвиток мислення зростання та визнання прогресу в щоденній роботі."
       }
     ],
     "behaviors": [
       {
         "displayOrder": 1,
         "translations": [
-          { "languageCode": "pl", "description": "Dostrzega i nazywa konkretne mocne strony współpracowników w codziennych zadaniach" }
+          { "languageCode": "pl", "description": "Dostrzega i nazywa konkretne mocne strony współpracowników w codziennych zadaniach" },
+          { "languageCode": "en", "description": "Notices and names specific strengths of colleagues in everyday tasks" },
+          { "languageCode": "uk", "description": "Помічає та називає конкретні сильні сторони колег у щоденних завданнях" }
         ]
       },
       {
         "displayOrder": 2,
         "translations": [
-          { "languageCode": "pl", "description": "Przydziela zadania lub role w sposób pozwalający wykorzystać naturalne talenty członków zespołu" }
+          { "languageCode": "pl", "description": "Przydziela zadania lub role w sposób pozwalający wykorzystać naturalne talenty członków zespołu" },
+          { "languageCode": "en", "description": "Assigns tasks or roles in ways that leverage the natural talents of team members" },
+          { "languageCode": "uk", "description": "Розподіляє завдання або ролі так, щоб розкрити природні таланти членів команди" }
         ]
       },
       {
         "displayOrder": 3,
         "translations": [
-          { "languageCode": "pl", "description": "Udziela doceniającej informacji zwrotnej opartej na faktach, wskazując co dokładnie zadziałało dobrze" }
+          { "languageCode": "pl", "description": "Udziela doceniającej informacji zwrotnej opartej na faktach, wskazując co dokładnie zadziałało dobrze" },
+          { "languageCode": "en", "description": "Gives appreciative, fact-based feedback pointing out specifically what worked well" },
+          { "languageCode": "uk", "description": "Надає підтримувальний зворотний зв’язок на основі фактів, вказуючи, що саме спрацювало добре" }
         ]
       },
       {
         "displayOrder": 4,
         "translations": [
-          { "languageCode": "pl", "description": "Świętuje z zespołem nie tylko końcowe sukcesy, ale też małe kroki i postępy w projektach" }
+          { "languageCode": "pl", "description": "Świętuje z zespołem nie tylko końcowe sukcesy, ale też małe kroki i postępy w projektach" },
+          { "languageCode": "en", "description": "Celebrates not only final successes with the team, but also small steps and project milestones" },
+          { "languageCode": "uk", "description": "Відзначає з командою не лише фінальні успіхи, а й невеликі кроки та прогрес у проєктах" }
         ]
       },
       {
         "displayOrder": 5,
         "translations": [
-          { "languageCode": "pl", "description": "Zachęca innych do podejmowania nowych wyzwań wykraczających poza obecną strefę komfortu" }
+          { "languageCode": "pl", "description": "Zachęca innych do podejmowania nowych wyzwań wykraczających poza obecną strefę komfortu" },
+          { "languageCode": "en", "description": "Encourages others to take on new challenges beyond their current comfort zone" },
+          { "languageCode": "uk", "description": "Заохочує інших брати нові виклики, що виходять за межі поточної зони комфорту" }
         ]
       },
       {
         "displayOrder": 6,
         "translations": [
-          { "languageCode": "pl", "description": "Traktuje obszary rozwojowe jako szansę na naukę, unikając etykietowania i oceniania osób" }
+          { "languageCode": "pl", "description": "Traktuje obszary rozwojowe jako szansę na naukę, unikając etykietowania i oceniania osób" },
+          { "languageCode": "en", "description": "Treats development areas as learning opportunities, avoiding labeling or judging people" },
+          { "languageCode": "uk", "description": "Сприймає зони розвитку як можливість для навчання, уникаючи навішування ярликів" }
         ]
       },
       {
         "displayOrder": 7,
         "translations": [
-          { "languageCode": "pl", "description": "Dzieli się wiedzą, mentoringiem lub sprawdzonymi praktykami, wspierając rozwój innych" }
+          { "languageCode": "pl", "description": "Dzieli się wiedzą, mentoringiem lub sprawdzonymi praktykami, wspierając rozwój innych" },
+          { "languageCode": "en", "description": "Shares knowledge, mentoring, or proven practices to support the growth of others" },
+          { "languageCode": "uk", "description": "Ділиться знаннями, менторством або перевіреними практиками, підтримуючи розвиток інших" }
         ]
       },
       {
         "displayOrder": 8,
         "translations": [
-          { "languageCode": "pl", "description": "Pyta współpracowników o ich aspiracje zawodowe i pomaga znajdować przestrzeń do ich realizacji" }
+          { "languageCode": "pl", "description": "Pyta współpracowników o ich aspiracje zawodowe i pomaga znajdować przestrzeń do ich realizacji" },
+          { "languageCode": "en", "description": "Asks colleagues about their career aspirations and helps create space to pursue them" },
+          { "languageCode": "uk", "description": "Цікавиться професійними прагненнями колег і допомагає знаходити простір для їх реалізації" }
         ]
       },
       {
         "displayOrder": 9,
         "translations": [
-          { "languageCode": "pl", "description": "Wspiera autonomię innych, dając przestrzeń na własne inicjatywy i pomysły usprawnień" }
+          { "languageCode": "pl", "description": "Wspiera autonomię innych, dając przestrzeń na własne inicjatywy i pomysły usprawnień" },
+          { "languageCode": "en", "description": "Supports the autonomy of others by leaving room for their own initiatives and improvement ideas" },
+          { "languageCode": "uk", "description": "Підтримує автономію інших, залишаючи простір для власних ініціатив та ідей покращень" }
         ]
       },
       {
         "displayOrder": 10,
         "translations": [
-          { "languageCode": "pl", "description": "Świadomie rozwija własne mocne strony i otwarcie prosi o informację zwrotną" }
+          { "languageCode": "pl", "description": "Świadomie rozwija własne mocne strony i otwarcie prosi o informację zwrotną" },
+          { "languageCode": "en", "description": "Consciously develops own strengths and openly asks for feedback" },
+          { "languageCode": "uk", "description": "Свідомо розвиває власні сильні сторони та відкрито просить про зворотний зв’язок" }
         ]
       }
     ]
@@ -82,67 +112,97 @@
         "languageCode": "pl",
         "name": "Bezpieczeństwo psychologiczne i otwarta komunikacja",
         "description": "Tworzenie środowiska zaufania, w którym można bezpiecznie dzielić się opiniami, wątpliwościami i błędami."
+      },
+      {
+        "languageCode": "en",
+        "name": "Psychological safety and open communication",
+        "description": "Building an environment of trust where opinions, doubts, and mistakes can be shared safely."
+      },
+      {
+        "languageCode": "uk",
+        "name": "Психологічна безпека та відкрита комунікація",
+        "description": "Створення середовища довіри, де можна безпечно ділитися думками, сумнівами та помилками."
       }
     ],
     "behaviors": [
       {
         "displayOrder": 1,
         "translations": [
-          { "languageCode": "pl", "description": "Uważnie słucha rozmówcy bez przerywania, okazując autentyczne zainteresowanie jego perspektywą" }
+          { "languageCode": "pl", "description": "Uważnie słucha rozmówcy bez przerywania, okazując autentyczne zainteresowanie jego perspektywą" },
+          { "languageCode": "en", "description": "Listens attentively without interrupting, showing genuine interest in the speaker's perspective" },
+          { "languageCode": "uk", "description": "Уважно слухає співрозмовника без перебивань, виявляючи щирий інтерес до його позиції" }
         ]
       },
       {
         "displayOrder": 2,
         "translations": [
-          { "languageCode": "pl", "description": "Zachęca osoby o odmiennym zdaniu lub cichsze w zespole do zabrania głosu podczas spotkań" }
+          { "languageCode": "pl", "description": "Zachęca osoby o odmiennym zdaniu lub cichsze w zespole do zabrania głosu podczas spotkań" },
+          { "languageCode": "en", "description": "Encourages quieter team members or those with differing views to speak up in meetings" },
+          { "languageCode": "uk", "description": "Заохочує менш активних учасників або осіб з іншою думкою висловлюватися під час зустрічей" }
         ]
       },
       {
         "displayOrder": 3,
         "translations": [
-          { "languageCode": "pl", "description": "Reaguje na błędy i potknięcia ciekawością oraz pytaniem o wnioski, zamiast szukaniem winnych" }
+          { "languageCode": "pl", "description": "Reaguje na błędy i potknięcia ciekawością oraz pytaniem o wnioski, zamiast szukaniem winnych" },
+          { "languageCode": "en", "description": "Responds to mistakes and setbacks with curiosity and lessons learned rather than blame" },
+          { "languageCode": "uk", "description": "Реагує на помилки та невдачі з цікавістю і фокусом на висновках замість пошуку винних" }
         ]
       },
       {
         "displayOrder": 4,
         "translations": [
-          { "languageCode": "pl", "description": "Otwarcie przyznaje się do własnych błędów lub niewiedzy, dając innym przykład bezpiecznej komunikacji" }
+          { "languageCode": "pl", "description": "Otwarcie przyznaje się do własnych błędów lub niewiedzy, dając innym przykład bezpiecznej komunikacji" },
+          { "languageCode": "en", "description": "Openly admits own mistakes or knowledge gaps, modeling safe communication for others" },
+          { "languageCode": "uk", "description": "Відкрито визнає власні помилки або брак знань, подаючи приклад безпечної комунікації" }
         ]
       },
       {
         "displayOrder": 5,
         "translations": [
-          { "languageCode": "pl", "description": "Przekazuje konstruktywną krytykę w sposób pełen szacunku, skupiając się na zachowaniach i faktach" }
+          { "languageCode": "pl", "description": "Przekazuje konstruktywną krytykę w sposób pełen szacunku, skupiając się na zachowaniach i faktach" },
+          { "languageCode": "en", "description": "Delivers constructive criticism respectfully, focusing on behaviors and facts" },
+          { "languageCode": "uk", "description": "Надає конструктивну критику з повагою, зосереджуючись на поведінці та фактах" }
         ]
       },
       {
         "displayOrder": 6,
         "translations": [
-          { "languageCode": "pl", "description": "Wypowiada się spokojnym, rzeczowym tonem nawet w napiętych lub trudnych biznesowo sytuacjach" }
+          { "languageCode": "pl", "description": "Wypowiada się spokojnym, rzeczowym tonem nawet w napiętych lub trudnych biznesowo sytuacjach" },
+          { "languageCode": "en", "description": "Speaks in a calm, matter-of-fact tone even in tense or challenging business situations" },
+          { "languageCode": "uk", "description": "Говорить спокійним, діловим тоном навіть у напружених або складних бізнес-ситуаціях" }
         ]
       },
       {
         "displayOrder": 7,
         "translations": [
-          { "languageCode": "pl", "description": "Dba o jasność oczekiwań i upewnia się, że wszyscy rozmówcy podobnie rozumieją ustalenia" }
+          { "languageCode": "pl", "description": "Dba o jasność oczekiwań i upewnia się, że wszyscy rozmówcy podobnie rozumieją ustalenia" },
+          { "languageCode": "en", "description": "Ensures expectations are clear and verifies that everyone shares the same understanding" },
+          { "languageCode": "uk", "description": "Дбає про чіткість очікувань і переконується, що всі учасники однаково розуміють домовленості" }
         ]
       },
       {
         "displayOrder": 8,
         "translations": [
-          { "languageCode": "pl", "description": "Przyjmuje trudną informację zwrotną bez defensywności, dopytując o szczegóły i kontekst" }
+          { "languageCode": "pl", "description": "Przyjmuje trudną informację zwrotną bez defensywności, dopytując o szczegóły i kontekst" },
+          { "languageCode": "en", "description": "Receives difficult feedback without defensiveness, asking clarifying questions for context" },
+          { "languageCode": "uk", "description": "Приймає складний зворотний зв’язок без захисної реакції, уточнюючи деталі та контекст" }
         ]
       },
       {
         "displayOrder": 9,
         "translations": [
-          { "languageCode": "pl", "description": "Tworzy atmosferę, w której zadawanie pytań i proszenie o pomoc jest odbierane jako naturalne" }
+          { "languageCode": "pl", "description": "Tworzy atmosferę, w której zadawanie pytań i proszenie o pomoc jest odbierane jako naturalne" },
+          { "languageCode": "en", "description": "Creates an atmosphere where asking questions and seeking help feels completely natural" },
+          { "languageCode": "uk", "description": "Створює атмосферу, де ставити запитання та просити про допомогу сприймається природно" }
         ]
       },
       {
         "displayOrder": 10,
         "translations": [
-          { "languageCode": "pl", "description": "Komunikuje się w sposób przejrzysty i terminowy, ograniczając domysły i niepotrzebną niepewność" }
+          { "languageCode": "pl", "description": "Komunikuje się w sposób przejrzysty i terminowy, ograniczając domysły i niepotrzebną niepewność" },
+          { "languageCode": "en", "description": "Communicates transparently and on time, reducing guesswork and unnecessary uncertainty" },
+          { "languageCode": "uk", "description": "Комунікує прозоро та вчасно, зменшуючи здогадки й зайву невизначеність" }
         ]
       }
     ]
@@ -156,67 +216,97 @@
         "languageCode": "pl",
         "name": "Sens pracy i pozytywne zaangażowanie",
         "description": "Łączenie codziennych zadań z szerszym celem organizacji, budowanie wewnętrznej motywacji i stanu zaangażowania."
+      },
+      {
+        "languageCode": "en",
+        "name": "Purpose at work and positive engagement",
+        "description": "Connecting daily tasks to the broader organizational purpose, building intrinsic motivation and flow."
+      },
+      {
+        "languageCode": "uk",
+        "name": "Сенс роботи та позитивна залученість",
+        "description": "Поєднання щоденних завдань із ширшою метою організації, формування внутрішньої мотивації та залученості."
       }
     ],
     "behaviors": [
       {
         "displayOrder": 1,
         "translations": [
-          { "languageCode": "pl", "description": "Pokazuje w rozmowach, jak codzienna praca zespołu przekłada się na realną wartość dla klientów i firmy" }
+          { "languageCode": "pl", "description": "Pokazuje w rozmowach, jak codzienna praca zespołu przekłada się na realną wartość dla klientów i firmy" },
+          { "languageCode": "en", "description": "Shows in conversations how daily team work translates into real value for clients and the company" },
+          { "languageCode": "uk", "description": "Показує в розмовах, як щоденна робота команди перетворюється на реальну цінність для клієнтів і компанії" }
         ]
       },
       {
         "displayOrder": 2,
         "translations": [
-          { "languageCode": "pl", "description": "Przejawia proaktywną inicjatywę, zgłaszając ulepszenia jeszcze zanim pojawią się problemy" }
+          { "languageCode": "pl", "description": "Przejawia proaktywną inicjatywę, zgłaszając ulepszenia jeszcze zanim pojawią się problemy" },
+          { "languageCode": "en", "description": "Shows proactive initiative by proposing improvements before problems arise" },
+          { "languageCode": "uk", "description": "Виявляє проактивну ініціативу, пропонуючи покращення ще до виникнення проблем" }
         ]
       },
       {
         "displayOrder": 3,
         "translations": [
-          { "languageCode": "pl", "description": "Pomaga porządkować priorytety tak, aby zespół mógł koncentrować się na zadaniach o największym wpływie" }
+          { "languageCode": "pl", "description": "Pomaga porządkować priorytety tak, aby zespół mógł koncentrować się na zadaniach o największym wpływie" },
+          { "languageCode": "en", "description": "Helps organize priorities so the team can focus on the highest-impact tasks" },
+          { "languageCode": "uk", "description": "Допомагає впорядковувати пріоритети, щоб команда зосереджувалася на завданнях із найбільшим впливом" }
         ]
       },
       {
         "displayOrder": 4,
         "translations": [
-          { "languageCode": "pl", "description": "Wnosi do zespołu realistyczny optymizm, łącząc wiarę w cel z trzeźwą oceną zasobów i ryzyk" }
+          { "languageCode": "pl", "description": "Wnosi do zespołu realistyczny optymizm, łącząc wiarę w cel z trzeźwą oceną zasobów i ryzyk" },
+          { "languageCode": "en", "description": "Brings realistic optimism to the team, combining belief in the goal with sober assessment of resources and risks" },
+          { "languageCode": "uk", "description": "Привносить у команду реалістичний оптимізм, поєднуючи віру в мету з тверезою оцінкою ресурсів і ризиків" }
         ]
       },
       {
         "displayOrder": 5,
         "translations": [
-          { "languageCode": "pl", "description": "Bierze pełną odpowiedzialność za swoje zobowiązania i konsekwentnie doprowadza sprawy do końca" }
+          { "languageCode": "pl", "description": "Bierze pełną odpowiedzialność za swoje zobowiązania i konsekwentnie doprowadza sprawy do końca" },
+          { "languageCode": "en", "description": "Takes full ownership of commitments and consistently sees tasks through to completion" },
+          { "languageCode": "uk", "description": "Бере повну відповідальність за свої зобов’язання та послідовно доводить справи до завершення" }
         ]
       },
       {
         "displayOrder": 6,
         "translations": [
-          { "languageCode": "pl", "description": "Dba o skupienie i warunki do głębokiej pracy, ograniczając zbędne rozpraszacze swoje i innych" }
+          { "languageCode": "pl", "description": "Dba o skupienie i warunki do głębokiej pracy, ograniczając zbędne rozpraszacze swoje i innych" },
+          { "languageCode": "en", "description": "Protects focus and deep work conditions by minimizing unnecessary distractions for self and others" },
+          { "languageCode": "uk", "description": "Дбає про зосередженість і умови для глибокої роботи, зменшуючи зайві відволікання для себе та інших" }
         ]
       },
       {
         "displayOrder": 7,
         "translations": [
-          { "languageCode": "pl", "description": "Podsumowuje zrealizowane projekty pod kątem tego, co przyniosło największą satysfakcję i wartość" }
+          { "languageCode": "pl", "description": "Podsumowuje zrealizowane projekty pod kątem tego, co przyniosło największą satysfakcję i wartość" },
+          { "languageCode": "en", "description": "Reviews completed projects in terms of what brought the greatest satisfaction and value" },
+          { "languageCode": "uk", "description": "Підсумовує завершені проєкти з погляду того, що принесло найбільше задоволення та цінності" }
         ]
       },
       {
         "displayOrder": 8,
         "translations": [
-          { "languageCode": "pl", "description": "Motywuje innych przez przykład własnego zaangażowania i rzetelności w działaniu" }
+          { "languageCode": "pl", "description": "Motywuje innych przez przykład własnego zaangażowania i rzetelności w działaniu" },
+          { "languageCode": "en", "description": "Motivates others by setting an example of personal engagement and reliability" },
+          { "languageCode": "uk", "description": "Мотивує інших власним прикладом залученості та сумлінності в роботі" }
         ]
       },
       {
         "displayOrder": 9,
         "translations": [
-          { "languageCode": "pl", "description": "Poszukuje sposobów na upraszczanie i usprawnianie powtarzalnych procesów w pracy" }
+          { "languageCode": "pl", "description": "Poszukuje sposobów na upraszczanie i usprawnianie powtarzalnych procesów w pracy" },
+          { "languageCode": "en", "description": "Looks for ways to simplify and streamline repetitive work processes" },
+          { "languageCode": "uk", "description": "Шукає способи спрощення та вдосконалення повторюваних робочих процесів" }
         ]
       },
       {
         "displayOrder": 10,
         "translations": [
-          { "languageCode": "pl", "description": "Szanuje równowagę między intensywną pracą a regeneracją, przeciwdziałając wypaleniu w zespole" }
+          { "languageCode": "pl", "description": "Szanuje równowagę między intensywną pracą a regeneracją, przeciwdziałając wypaleniu w zespole" },
+          { "languageCode": "en", "description": "Respects the balance between intense work and recovery, helping prevent team burnout" },
+          { "languageCode": "uk", "description": "Поважає баланс між інтенсивною роботою та відновленням, запобігаючи вигоранню в команді" }
         ]
       }
     ]
@@ -230,67 +320,97 @@
         "languageCode": "pl",
         "name": "Współpraca i pozytywne relacje",
         "description": "Budowanie wysokiej jakości relacji biznesowych opartych na zaufaniu, wdzięczności i wzajemnym wsparciu."
+      },
+      {
+        "languageCode": "en",
+        "name": "Collaboration and positive relationships",
+        "description": "Building high-quality business relationships grounded in trust, gratitude, and mutual support."
+      },
+      {
+        "languageCode": "uk",
+        "name": "Співпраця та позитивні стосунки",
+        "description": "Побудова якісних ділових стосунків на основі довіри, вдячності та взаємної підтримки."
       }
     ],
     "behaviors": [
       {
         "displayOrder": 1,
         "translations": [
-          { "languageCode": "pl", "description": "Regularnie wyraża uznanie i wdzięczność za wkład innych osób oraz współpracujących działów" }
+          { "languageCode": "pl", "description": "Regularnie wyraża uznanie i wdzięczność za wkład innych osób oraz współpracujących działów" },
+          { "languageCode": "en", "description": "Regularly expresses appreciation and gratitude for the contributions of colleagues and partner teams" },
+          { "languageCode": "uk", "description": "Регулярно висловлює визнання та вдячність за внесок інших осіб і суміжних відділів" }
         ]
       },
       {
         "displayOrder": 2,
         "translations": [
-          { "languageCode": "pl", "description": "Chętnie oferuje wsparcie współpracownikom w okresach zwiększonego obciążenia pracą" }
+          { "languageCode": "pl", "description": "Chętnie oferuje wsparcie współpracownikom w okresach zwiększonego obciążenia pracą" },
+          { "languageCode": "en", "description": "Willingly offers support to colleagues during periods of increased workload" },
+          { "languageCode": "uk", "description": "Охоче пропонує підтримку колегам у періоди підвищеного робочого навантаження" }
         ]
       },
       {
         "displayOrder": 3,
         "translations": [
-          { "languageCode": "pl", "description": "Buduje porozumienie ponad podziałami działowymi, szukając wspólnych celów biznesowych" }
+          { "languageCode": "pl", "description": "Buduje porozumienie ponad podziałami działowymi, szukając wspólnych celów biznesowych" },
+          { "languageCode": "en", "description": "Builds alignment across department boundaries by looking for shared business goals" },
+          { "languageCode": "uk", "description": "Будує порозуміння між відділами, шукаючи спільні бізнес-цілі" }
         ]
       },
       {
         "displayOrder": 4,
         "translations": [
-          { "languageCode": "pl", "description": "Rozwiązuje różnice zdań w bezpośredniej rozmowie, dążąc do rozwiązań korzystnych dla obu stron" }
+          { "languageCode": "pl", "description": "Rozwiązuje różnice zdań w bezpośredniej rozmowie, dążąc do rozwiązań korzystnych dla obu stron" },
+          { "languageCode": "en", "description": "Resolves disagreements through direct conversation, seeking mutually beneficial solutions" },
+          { "languageCode": "uk", "description": "Вирішує розбіжності в прямій розмові, прагнучи взаємовигідних рішень" }
         ]
       },
       {
         "displayOrder": 5,
         "translations": [
-          { "languageCode": "pl", "description": "Wita i aktywnie wspiera nowe osoby w zespole, ułatwiając im szybkie poczucie przynależności" }
+          { "languageCode": "pl", "description": "Wita i aktywnie wspiera nowe osoby w zespole, ułatwiając im szybkie poczucie przynależności" },
+          { "languageCode": "en", "description": "Welcomes and actively supports newcomers, helping them quickly feel a sense of belonging" },
+          { "languageCode": "uk", "description": "Вітає та активно підтримує нових колег у команді, допомагаючи їм швидко відчути приналежність" }
         ]
       },
       {
         "displayOrder": 6,
         "translations": [
-          { "languageCode": "pl", "description": "Dotrzymuje słowa i terminów wobec współpracowników, budując przewidywalność i zaufanie" }
+          { "languageCode": "pl", "description": "Dotrzymuje słowa i terminów wobec współpracowników, budując przewidywalność i zaufanie" },
+          { "languageCode": "en", "description": "Keeps promises and deadlines with colleagues, building predictability and trust" },
+          { "languageCode": "uk", "description": "Дотримується слова та термінів перед колегами, формуючи передбачуваність і довіру" }
         ]
       },
       {
         "displayOrder": 7,
         "translations": [
-          { "languageCode": "pl", "description": "Mówi o nieobecnych współpracownikach z takim samym szacunkiem, jak w bezpośredniej rozmowie" }
+          { "languageCode": "pl", "description": "Mówi o nieobecnych współpracownikach z takim samym szacunkiem, jak w bezpośredniej rozmowie" },
+          { "languageCode": "en", "description": "Speaks about absent colleagues with the same respect as in face-to-face conversations" },
+          { "languageCode": "uk", "description": "Говорить про відсутніх колег із такою ж повагою, як і в особистому спілкуванні" }
         ]
       },
       {
         "displayOrder": 8,
         "translations": [
-          { "languageCode": "pl", "description": "Dzieli się zasługami z zespołem i jasno wskazuje wkład innych osób w osiągnięte rezultaty" }
+          { "languageCode": "pl", "description": "Dzieli się zasługami z zespołem i jasno wskazuje wkład innych osób w osiągnięte rezultaty" },
+          { "languageCode": "en", "description": "Shares credit with the team and clearly highlights others' contributions to results" },
+          { "languageCode": "uk", "description": "Ділиться заслугами з командою та чітко відзначає внесок інших у досягнуті результати" }
         ]
       },
       {
         "displayOrder": 9,
         "translations": [
-          { "languageCode": "pl", "description": "Dba o życzliwą, opartą na szacunku atmosferę spotkań, nie rezygnując z wysokich standardów" }
+          { "languageCode": "pl", "description": "Dba o życzliwą, opartą na szacunku atmosferę spotkań, nie rezygnując z wysokich standardów" },
+          { "languageCode": "en", "description": "Maintains a warm, respectful meeting atmosphere without compromising high standards" },
+          { "languageCode": "uk", "description": "Дбає про доброзичливу та поважну атмосферу зустрічей, не знижуючи високих стандартів" }
         ]
       },
       {
         "displayOrder": 10,
         "translations": [
-          { "languageCode": "pl", "description": "Uważnie reaguje na sygnały przeciążenia lub spadku energii u innych, okazując empatię i gotowość do pomocy" }
+          { "languageCode": "pl", "description": "Uważnie reaguje na sygnały przeciążenia lub spadku energii u innych, okazując empatię i gotowość do pomocy" },
+          { "languageCode": "en", "description": "Responds attentively to signs of overload or low energy in others, showing empathy and willingness to help" },
+          { "languageCode": "uk", "description": "Уважно реагує на сигнали перевантаження чи спаду енергії в інших, виявляючи емпатію та готовність допомогти" }
         ]
       }
     ]
@@ -304,67 +424,97 @@
         "languageCode": "pl",
         "name": "Odporność psychiczna i podejście oparte na rozwiązaniach",
         "description": "Konstruktywne radzenie sobie ze zmianą, presją i wyzwaniami biznesowymi z perspektywy sprawczości i zasobów."
+      },
+      {
+        "languageCode": "en",
+        "name": "Resilience and solution-focused mindset",
+        "description": "Handling change, pressure, and business challenges constructively from a perspective of agency and resources."
+      },
+      {
+        "languageCode": "uk",
+        "name": "Психологічна стійкість і фокус на рішеннях",
+        "description": "Конструктивне подолання змін, тиску та бізнес-викликів із позиції суб’єктності та ресурсності."
       }
     ],
     "behaviors": [
       {
         "displayOrder": 1,
         "translations": [
-          { "languageCode": "pl", "description": "W sytuacjach kryzysowych szybko przechodzi od analizy problemu do poszukiwania możliwych rozwiązań" }
+          { "languageCode": "pl", "description": "W sytuacjach kryzysowych szybko przechodzi od analizy problemu do poszukiwania możliwych rozwiązań" },
+          { "languageCode": "en", "description": "In crisis situations, moves quickly from analyzing the problem to exploring possible solutions" },
+          { "languageCode": "uk", "description": "У кризових ситуаціях швидко переходить від аналізу проблеми до пошуку можливих рішень" }
         ]
       },
       {
         "displayOrder": 2,
         "translations": [
-          { "languageCode": "pl", "description": "Zachowuje spokój i klarowność myślenia pod presją czasu lub w niejednoznacznych warunkach" }
+          { "languageCode": "pl", "description": "Zachowuje spokój i klarowność myślenia pod presją czasu lub w niejednoznacznych warunkach" },
+          { "languageCode": "en", "description": "Maintains calm and clarity of thought under time pressure or in ambiguous conditions" },
+          { "languageCode": "uk", "description": "Зберігає спокій і ясність мислення під тиском часу або в невизначених умовах" }
         ]
       },
       {
         "displayOrder": 3,
         "translations": [
-          { "languageCode": "pl", "description": "Skupia uwagę zespołu na obszarach, na które macie realny wpływ, zamiast na bezproduktywnym narzekaniu" }
+          { "languageCode": "pl", "description": "Skupia uwagę zespołu na obszarach, na które macie realny wpływ, zamiast na bezproduktywnym narzekaniu" },
+          { "languageCode": "en", "description": "Focuses the team's attention on areas of real influence rather than unproductive complaining" },
+          { "languageCode": "uk", "description": "Зосереджує увагу команди на сферах реального впливу замість непродуктивних нарікань" }
         ]
       },
       {
         "displayOrder": 4,
         "translations": [
-          { "languageCode": "pl", "description": "Elastycznie dostosowuje plan działania, gdy zmieniają się priorytety biznesowe lub potrzeby klienta" }
+          { "languageCode": "pl", "description": "Elastycznie dostosowuje plan działania, gdy zmieniają się priorytety biznesowe lub potrzeby klienta" },
+          { "languageCode": "en", "description": "Flexibly adjusts action plans when business priorities or customer needs change" },
+          { "languageCode": "uk", "description": "Гнучко коригує план дій, коли змінюються бізнес-пріоритети або потреби клієнта" }
         ]
       },
       {
         "displayOrder": 5,
         "translations": [
-          { "languageCode": "pl", "description": "Wyciąga z trudnych doświadczeń konkretne lekcje i przekłada je na usprawnienia na przyszłość" }
+          { "languageCode": "pl", "description": "Wyciąga z trudnych doświadczeń konkretne lekcje i przekłada je na usprawnienia na przyszłość" },
+          { "languageCode": "en", "description": "Draws concrete lessons from difficult experiences and translates them into future improvements" },
+          { "languageCode": "uk", "description": "Виносить зі складного досвіду конкретні уроки та втілює їх у майбутні вдосконалення" }
         ]
       },
       {
         "displayOrder": 6,
         "translations": [
-          { "languageCode": "pl", "description": "W obliczu przeszkód poszukuje alternatywnych ścieżek i zasobów, zamiast rezygnować przy pierwszej trudności" }
+          { "languageCode": "pl", "description": "W obliczu przeszkód poszukuje alternatywnych ścieżek i zasobów, zamiast rezygnować przy pierwszej trudności" },
+          { "languageCode": "en", "description": "Looks for alternative paths and resources when facing obstacles rather than giving up at the first setback" },
+          { "languageCode": "uk", "description": "Перед перешкодами шукає альтернативні шляхи та ресурси, не здаючись при першій труднощі" }
         ]
       },
       {
         "displayOrder": 7,
         "translations": [
-          { "languageCode": "pl", "description": "Wnosi stabilność emocjonalną w czasie zmian organizacyjnych, pomagając innym oswoić nową sytuację" }
+          { "languageCode": "pl", "description": "Wnosi stabilność emocjonalną w czasie zmian organizacyjnych, pomagając innym oswoić nową sytuację" },
+          { "languageCode": "en", "description": "Brings emotional stability during organizational changes, helping others adapt to the new situation" },
+          { "languageCode": "uk", "description": "Привносить емоційну стабільність під час організаційних змін, допомагаючи іншим адаптуватися" }
         ]
       },
       {
         "displayOrder": 8,
         "translations": [
-          { "languageCode": "pl", "description": "Podejmuje przemyślane decyzje w warunkach niepewności, biorąc pod uwagę zarówno dane, jak i ludzi" }
+          { "languageCode": "pl", "description": "Podejmuje przemyślane decyzje w warunkach niepewności, biorąc pod uwagę zarówno dane, jak i ludzi" },
+          { "languageCode": "en", "description": "Makes well-considered decisions under uncertainty, taking both data and people into account" },
+          { "languageCode": "uk", "description": "Ухвалює виважені рішення в умовах невизначеності, враховуючи як дані, так і людей" }
         ]
       },
       {
         "displayOrder": 9,
         "translations": [
-          { "languageCode": "pl", "description": "Wspiera zespół w szybkim odzyskiwaniu energii i pewności siebie po niepowodzeniu projektowym" }
+          { "languageCode": "pl", "description": "Wspiera zespół w szybkim odzyskiwaniu energii i pewności siebie po niepowodzeniu projektowym" },
+          { "languageCode": "en", "description": "Helps the team quickly regain energy and confidence after a project setback" },
+          { "languageCode": "uk", "description": "Підтримує команду у швидкому відновленні енергії та впевненості після проєктної невдачі" }
         ]
       },
       {
         "displayOrder": 10,
         "translations": [
-          { "languageCode": "pl", "description": "Testuje nowe rozwiązania małymi krokami, traktując zmianę jako naturalny element rozwoju biznesu" }
+          { "languageCode": "pl", "description": "Testuje nowe rozwiązania małymi krokami, traktując zmianę jako naturalny element rozwoju biznesu" },
+          { "languageCode": "en", "description": "Tests new solutions in small steps, treating change as a natural part of business growth" },
+          { "languageCode": "uk", "description": "Тестує нові рішення невеликими кроками, сприймаючи зміни як природну частину розвитку бізнесу" }
         ]
       }
     ]

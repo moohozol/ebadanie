@@ -515,4 +515,18 @@ The link is valid for up to 7 days after it is generated. Resending does not ext
   <data name="Eval360CompetencyTypeSoft" xml:space="preserve"><value>Soft skills</value></data>
   <data name="Eval360CompetencyTypeTechnical" xml:space="preserve"><value>Technical skills</value></data>
   <data name="Eval360CompetencyTypeOther" xml:space="preserve"><value>Other</value></data>
+  <data name="Eval360PdfDocTitleSingle" xml:space="preserve"><value>180/270/360 Assessment survey — {0}</value></data>
+  <data name="Eval360PdfDocTitleMulti" xml:space="preserve"><value>180/270/360 Assessment surveys — paper version</value></data>
+  <data name="Eval360PdfHeaderTitle" xml:space="preserve"><value>180/270/360 Assessment survey — paper version</value></data>
+  <data name="Eval360PdfAssessedLabel" xml:space="preserve"><value>Assessed person: </value></data>
+  <data name="Eval360PdfRelationLabel" xml:space="preserve"><value>Relation with evaluator: </value></data>
+  <data name="Eval360PdfScaleLegend" xml:space="preserve"><value>Rating scale (mark one X box per row): </value></data>
+  <data name="Eval360PdfColNo" xml:space="preserve"><value>No.</value></data>
+  <data name="Eval360PdfColBehavior" xml:space="preserve"><value>Behavior</value></data>
+  <data name="Eval360InvFillAll" xml:space="preserve"><value>Fill all</value></data>
+  <data name="Eval360InvFillAllConfirm" xml:space="preserve"><value>Do you want to generate synthetic answers (random ratings 3–5 and sample qualitative feedback) for all {0} incomplete surveys?</value></data>
+  <data name="Eval360InvFillAllConfirmTitle" xml:space="preserve"><value>Fill all surveys</value></data>
+  <data name="Eval360InvFillAllConfirmOk" xml:space="preserve"><value>Generate data</value></data>
+  <data name="Eval360InvFillAllDone" xml:space="preserve"><value>Generated synthetic answers and completed {0} surveys.</value></data>
+  <data name="Eval360InvFillAllDoneNone" xml:space="preserve"><value>All surveys are already completed.</value></data>
 </root>

@@ -8,6 +8,16 @@
         "languageCode": "pl",
         "label": "Odmowa odpowiedzi",
         "description": "Osoba oceniająca nie chce udzielić odpowiedzi w tym zakresie."
+      },
+      {
+        "languageCode": "en",
+        "label": "Refusal to answer",
+        "description": "The evaluator prefers not to provide an answer for this behavior."
+      },
+      {
+        "languageCode": "uk",
+        "label": "Відмова від відповіді",
+        "description": "Оцінювач не бажає надавати відповідь у цьому пункті."
       }
     ]
   },
@@ -19,6 +29,16 @@
         "languageCode": "pl",
         "label": "Nigdy nie spełnia",
         "description": "Zachowanie nie pojawia się w obserwowanych sytuacjach."
+      },
+      {
+        "languageCode": "en",
+        "label": "Never meets",
+        "description": "The behavior does not appear in observed situations."
+      },
+      {
+        "languageCode": "uk",
+        "label": "Ніколи не відповідає",
+        "description": "Поведінка не проявляється у спостережуваних ситуаціях."
       }
     ]
   },
@@ -30,6 +50,16 @@
         "languageCode": "pl",
         "label": "Rzadko spełnia",
         "description": "Zachowanie pojawia się sporadycznie i wymaga częstego wsparcia."
+      },
+      {
+        "languageCode": "en",
+        "label": "Rarely meets",
+        "description": "The behavior appears sporadically and requires frequent support."
+      },
+      {
+        "languageCode": "uk",
+        "label": "Рідко відповідає",
+        "description": "Поведінка проявляється епізодично і потребує частої підтримки."
       }
     ]
   },
@@ -41,6 +71,16 @@
         "languageCode": "pl",
         "label": "Czasami spełnia",
         "description": "Zachowanie pojawia się w części sytuacji, lecz nie jest jeszcze stałe."
+      },
+      {
+        "languageCode": "en",
+        "label": "Sometimes meets",
+        "description": "The behavior appears in some situations, though not consistently yet."
+      },
+      {
+        "languageCode": "uk",
+        "label": "Іноді відповідає",
+        "description": "Поведінка проявляється в частині ситуацій, але ще не є постійною."
       }
     ]
   },
@@ -52,6 +92,16 @@
         "languageCode": "pl",
         "label": "Często spełnia",
         "description": "Zachowanie jest widoczne w większości sytuacji zawodowych."
+      },
+      {
+        "languageCode": "en",
+        "label": "Often meets",
+        "description": "The behavior is visible in most professional situations."
+      },
+      {
+        "languageCode": "uk",
+        "label": "Часто відповідає",
+        "description": "Поведінка помітна у більшості робочих ситуацій."
       }
     ]
   },
@@ -63,6 +113,16 @@
         "languageCode": "pl",
         "label": "Zawsze spełnia",
         "description": "Zachowanie jest konsekwentnie widoczne w każdej sytuacji i stanowi wzór."
+      },
+      {
+        "languageCode": "en",
+        "label": "Always meets",
+        "description": "The behavior is consistently visible in every situation and sets an example."
+      },
+      {
+        "languageCode": "uk",
+        "label": "Завжди відповідає",
+        "description": "Поведінка послідовно проявляється у кожній ситуації та слугує взірцем."
       }
     ]
   },
@@ -75,6 +135,16 @@
         "languageCode": "pl",
         "label": "Nie mam opinii",
         "description": "Brak wystarczających obserwacji do rzetelnej oceny zachowania."
+      },
+      {
+        "languageCode": "en",
+        "label": "No opinion",
+        "description": "Insufficient observations to reliably assess this behavior."
+      },
+      {
+        "languageCode": "uk",
+        "label": "Не маю думки",
+        "description": "Недостатньо спостережень для об’єктивної оцінки цієї поведінки."
       }
     ]
   }

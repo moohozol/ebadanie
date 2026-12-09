@@ -515,4 +515,18 @@ Link jest ważny do 7 dni od wygenerowania. Ponowne wysłanie nie przedłuża je
   <data name="Eval360CompetencyTypeSoft" xml:space="preserve"><value>Kompetencje miękkie</value></data>
   <data name="Eval360CompetencyTypeTechnical" xml:space="preserve"><value>Kompetencje techniczne</value></data>
   <data name="Eval360CompetencyTypeOther" xml:space="preserve"><value>Inne</value></data>
+  <data name="Eval360PdfDocTitleSingle" xml:space="preserve"><value>Kwestionariusz oceny 180/270/360 — {0}</value></data>
+  <data name="Eval360PdfDocTitleMulti" xml:space="preserve"><value>Kwestionariusze oceny 180/270/360 — wersja papierowa</value></data>
+  <data name="Eval360PdfHeaderTitle" xml:space="preserve"><value>Kwestionariusz oceny 180/270/360 — wersja papierowa</value></data>
+  <data name="Eval360PdfAssessedLabel" xml:space="preserve"><value>Osoba oceniana: </value></data>
+  <data name="Eval360PdfRelationLabel" xml:space="preserve"><value>Relacja z osobą oceniającą: </value></data>
+  <data name="Eval360PdfScaleLegend" xml:space="preserve"><value>Skala ocen (zaznacz jedno pole X w każdym wierszu): </value></data>
+  <data name="Eval360PdfColNo" xml:space="preserve"><value>Lp.</value></data>
+  <data name="Eval360PdfColBehavior" xml:space="preserve"><value>Zachowanie</value></data>
+  <data name="Eval360InvFillAll" xml:space="preserve"><value>Uzupełnij wszystkie</value></data>
+  <data name="Eval360InvFillAllConfirm" xml:space="preserve"><value>Czy chcesz wygenerować sztuczne odpowiedzi (losowe oceny 3–5 oraz przykładowe komentarze jakościowe) dla wszystkich {0} nieukończonych kwestionariuszy?</value></data>
+  <data name="Eval360InvFillAllConfirmTitle" xml:space="preserve"><value>Uzupełnij wszystkie kwestionariusze</value></data>
+  <data name="Eval360InvFillAllConfirmOk" xml:space="preserve"><value>Wygeneruj dane</value></data>
+  <data name="Eval360InvFillAllDone" xml:space="preserve"><value>Wygenerowano sztuczne odpowiedzi i ukończono {0} kwestionariuszy.</value></data>
+  <data name="Eval360InvFillAllDoneNone" xml:space="preserve"><value>Wszystkie kwestionariusze są już ukończone.</value></data>
 </root>

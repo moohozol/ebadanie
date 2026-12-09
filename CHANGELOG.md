@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.64 - 2026-12-09
+
+- Zlokalizowano generator ankiety papierowej PDF (`PaperSurveyPdfService`) dla języków `pl`, `en` i `uk` (tytuł, nagłówek, legenda skali, nagłówki tabeli i sekcja oceny jakościowej) oraz podłączono bieżący `IStringLocalizer` przy pobieraniu PDF w `EvaluatorSurveys` i `InvitationsAdmin`.
+- Uzupełniono pełne tłumaczenia `en` i `uk` w plikach danych startowych (`rating-scales.json`, `relations.json`, `competencies.json`) oraz naprawiono błędny znak na początku `LocalizationResource.uk.resx`.
+- Dodano przycisk **„Uzupełnij wszystkie”** na ekranie zaproszeń (`InvitationsAdmin` + `EvaluationSurveyService.FillAllIncompleteRandomAsync`) generujący sztuczne oceny (`3–5`) i przykładowe komentarze jakościowe dla wszystkich nieukończonych ankiet.
+- Rozszerzono funkcję **„Wypełnij danymi losowymi”** w `EvaluationSurveyForm` o losowe teksty dla pól *Silne strony* i *Obszary rozwojowe* w aktualnym języku interfejsu (`pl`, `en`, `uk`).
+
 ## 1.0.63 - 2026-12-09
 
 - Zlokalizowano treść oraz temat podglądu wiadomości e-mail w `InvitationService.BuildEmailPreview` (`pl`, `en`, `uk`) i powiązano je z modalem zaproszeń w `InvitationsAdmin`.

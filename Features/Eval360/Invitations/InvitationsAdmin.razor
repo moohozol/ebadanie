@@ -64,8 +64,15 @@
                     @string.Format(L["Eval360InvSummaryPill"], _items.Count, _items.Sum(x => x.SurveyCount))
                 </p>
                 <button type="button"
+                        class="eval360-button eval360-dev-button eval360-button-sm"
+                        disabled="@(_sendingAll || _fillingAll || IncompleteSurveysCount == 0)"
+                        @onclick="FillAllSurveysAsync">
+                    <RadzenIcon Icon="casino" aria-hidden="true" />
+                    <span>@L["Eval360InvFillAll"]</span>
+                </button>
+                <button type="button"
                         class="eval360-button eval360-button-primary eval360-button-sm"
-                        disabled="@(_sendingAll || PendingEmailCount == 0)"
+                        disabled="@(_sendingAll || _fillingAll || PendingEmailCount == 0)"
                         @onclick="SimulateSendToPendingAsync">
                     <RadzenIcon Icon="forward_to_inbox" aria-hidden="true" />
                     <span>@string.Format(L["Eval360InvSimulateAll"], PendingEmailCount)</span>
@@ -168,9 +175,12 @@
     private string? _statusMessage;
     private bool _downloading;
     private bool _sendingAll;
+    private bool _fillingAll;
 
     private int PendingEmailCount =>
         _items.Count(x => !string.IsNullOrWhiteSpace(x.EvaluatorEmail) && x.CompletedCount < x.SurveyCount);
+
+    private int IncompleteSurveysCount => Math.Max(0, TotalSurveys - CompletedSurveysCount);
 
     private int TotalSurveys => _items.Sum(x => x.SurveyCount);
     private int SentInvitationsCount => _items.Count(x => x.LastSentUtc is not null);
@@ -195,6 +205,39 @@
     private async Task LoadAsync()
     {
         _items = await InvitationService.GetAllAsync();
+    }
+
+    private async Task FillAllSurveysAsync()
+    {
+        var incomplete = IncompleteSurveysCount;
+        if (incomplete == 0)
+        {
+            _statusMessage = L["Eval360InvFillAllDoneNone"];
+            return;
+        }
+
+        var confirmed = await Dialog.Confirm(
+            string.Format(L["Eval360InvFillAllConfirm"], incomplete),
+            L["Eval360InvFillAllConfirmTitle"],
+            new ConfirmOptions { OkButtonText = L["Eval360InvFillAllConfirmOk"], CancelButtonText = L["Eval360Cancel"] });
+        if (confirmed != true)
+        {
+            return;
+        }
+
+        _fillingAll = true;
+        try
+        {
+            var filledCount = await SurveyService.FillAllIncompleteRandomAsync();
+            await LoadAsync();
+            _statusMessage = filledCount > 0
+                ? string.Format(L["Eval360InvFillAllDone"], filledCount)
+                : L["Eval360InvFillAllDoneNone"];
+        }
+        finally
+        {
+            _fillingAll = false;
+        }
     }
 
     private async Task SimulateSendToPendingAsync()
@@ -289,7 +332,7 @@
                 return;
             }
 
-            var pdf = await Task.Run(() => PdfService.Generate(surveys));
+            var pdf = await Task.Run(() => PdfService.Generate(surveys, L));
             await using var stream = new MemoryStream(pdf);
             using var streamReference = new DotNetStreamReference(stream);
             var invalid = Path.GetInvalidFileNameChars();

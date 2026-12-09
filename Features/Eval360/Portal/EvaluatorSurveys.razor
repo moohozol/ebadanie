@@ -172,7 +172,7 @@
                 return;
             }
 
-            var pdf = await Task.Run(() => PdfService.Generate([survey]));
+            var pdf = await Task.Run(() => PdfService.Generate([survey], L));
             await using var stream = new MemoryStream(pdf);
             using var streamReference = new DotNetStreamReference(stream);
             var fileName = $"ankieta-{SanitizeFileName(survey.AssessedFullName)}.pdf";

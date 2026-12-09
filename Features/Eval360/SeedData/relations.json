@@ -8,6 +8,16 @@
         "languageCode": "pl",
         "name": "Zwierzchnik",
         "description": "Ocena dokonywana przez bezpośredniego przełożonego lub menedżera."
+      },
+      {
+        "languageCode": "en",
+        "name": "Manager",
+        "description": "Assessment provided by a direct supervisor or manager."
+      },
+      {
+        "languageCode": "uk",
+        "name": "Керівник",
+        "description": "Оцінювання, яке здійснює безпосередній керівник або менеджер."
       }
     ]
   },
@@ -20,6 +30,16 @@
         "languageCode": "pl",
         "name": "Współpracownik",
         "description": "Ocena ze strony osoby współpracującej z tego samego poziomu w organizacji."
+      },
+      {
+        "languageCode": "en",
+        "name": "Peer",
+        "description": "Assessment provided by a colleague working at the same organizational level."
+      },
+      {
+        "languageCode": "uk",
+        "name": "Колега",
+        "description": "Оцінювання з боку колеги того самого рівня в організації."
       }
     ]
   },
@@ -32,6 +52,16 @@
         "languageCode": "pl",
         "name": "Podwładny",
         "description": "Ocena dokonywana przez członka zespołu podległego osobie ocenianej."
+      },
+      {
+        "languageCode": "en",
+        "name": "Direct report",
+        "description": "Assessment provided by a team member reporting to the assessed person."
+      },
+      {
+        "languageCode": "uk",
+        "name": "Підлеглий",
+        "description": "Оцінювання, яке здійснює член команди, підпорядкований оцінюваній особі."
       }
     ]
   },
@@ -44,6 +74,16 @@
         "languageCode": "pl",
         "name": "Inna relacja",
         "description": "Ocena ze strony partnera biznesowego lub innej osoby z otoczenia zawodowego."
+      },
+      {
+        "languageCode": "en",
+        "name": "Other relation",
+        "description": "Assessment provided by a business partner or another professional stakeholder."
+      },
+      {
+        "languageCode": "uk",
+        "name": "Інша роль",
+        "description": "Оцінювання з боку бізнес-партнера або іншої особи з професійного оточення."
       }
     ]
   },
@@ -56,6 +96,16 @@
         "languageCode": "pl",
         "name": "Samoocena",
         "description": "Ocena własnych kompetencji i zachowań przez osobę ocenianą."
+      },
+      {
+        "languageCode": "en",
+        "name": "Self-assessment",
+        "description": "Assessment of one's own competencies and behaviors by the assessed person."
+      },
+      {
+        "languageCode": "uk",
+        "name": "Самооцінка",
+        "description": "Оцінювання власних компетенцій та поведінки самою оцінюваною особою."
       }
     ]
   }

@@ -371,6 +371,54 @@
             }
         }
 
+        var lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        string[] strengthsPool = lang switch
+        {
+            "en" =>
+            [
+                "Strong initiative, open communication, and consistent support for teammates in daily tasks.",
+                "Reliability, well-organized work, and fostering a constructive, positive team atmosphere.",
+                "Calm under pressure, proactive knowledge sharing, and solution-oriented collaboration."
+            ],
+            "uk" =>
+            [
+                "Висока ініціативність, відкрита комунікація та постійна підтримка колег у щоденних завданнях.",
+                "Надійність, чудова організація роботи та формування позитивної атмосфери співпраці.",
+                "Спокій під тиском часу, готовність ділитися знаннями та фокус на конструктивних рішеннях."
+            ],
+            _ =>
+            [
+                "Wysoka inicjatywa, otwarta komunikacja i konsekwentne wspieranie zespołu w codziennych zadaniach.",
+                "Rzetelność, bardzo dobra organizacja pracy oraz budowanie pozytywnej atmosfery współpracy.",
+                "Spokój pod presją czasu, dzielenie się wiedzą i skupienie na konstruktywnych rozwiązaniach."
+            ]
+        };
+
+        string[] developmentPool = lang switch
+        {
+            "en" =>
+            [
+                "Delegate tasks more often and flag potential project risks earlier.",
+                "Provide brief written summaries of key decisions after cross-team meetings.",
+                "Continue building a habit of gathering regular feedback from partner departments."
+            ],
+            "uk" =>
+            [
+                "Варто частіше делегувати завдання та раніше сигналізувати про потенційні проєктні ризики.",
+                "Більше уваги коротким письмовим підсумкам домовленостей після міжкомандних зустрічей.",
+                "Подальший розвиток звички регулярно збирати зворотний зв’язок від партнерів з інших відділів."
+            ],
+            _ =>
+            [
+                "Warto częściej delegować zadania i wcześniej sygnalizować potencjalne ryzyka projektowe.",
+                "Większy nacisk na krótkie podsumowania ustaleń po spotkaniach międzyzespołowych.",
+                "Dalsze rozwijanie nawyku regularnego zbierania informacji zwrotnej od partnerów z innych działów."
+            ]
+        };
+
+        _strengthsComment = strengthsPool[Random.Shared.Next(strengthsPool.Length)];
+        _developmentAreasComment = developmentPool[Random.Shared.Next(developmentPool.Length)];
+
         _errorMessage = null;
         _statusMessage = null;
     }

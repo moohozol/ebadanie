@@ -517,4 +517,18 @@
   <data name="Eval360CompetencyTypeSoft" xml:space="preserve"><value>М’які навички (Soft)</value></data>
   <data name="Eval360CompetencyTypeTechnical" xml:space="preserve"><value>Технічні навички</value></data>
   <data name="Eval360CompetencyTypeOther" xml:space="preserve"><value>Інше</value></data>
+  <data name="Eval360PdfDocTitleSingle" xml:space="preserve"><value>Анкета оцінки 180/270/360 — {0}</value></data>
+  <data name="Eval360PdfDocTitleMulti" xml:space="preserve"><value>Анкети оцінки 180/270/360 — паперова версія</value></data>
+  <data name="Eval360PdfHeaderTitle" xml:space="preserve"><value>Анкета оцінки 180/270/360 — паперова версія</value></data>
+  <data name="Eval360PdfAssessedLabel" xml:space="preserve"><value>Оцінювана особа: </value></data>
+  <data name="Eval360PdfRelationLabel" xml:space="preserve"><value>Роль оцінювача: </value></data>
+  <data name="Eval360PdfScaleLegend" xml:space="preserve"><value>Шкала оцінок (позначте одне поле X у кожному рядку): </value></data>
+  <data name="Eval360PdfColNo" xml:space="preserve"><value>№</value></data>
+  <data name="Eval360PdfColBehavior" xml:space="preserve"><value>Прояв поведінки</value></data>
+  <data name="Eval360InvFillAll" xml:space="preserve"><value>Заповнити всі</value></data>
+  <data name="Eval360InvFillAllConfirm" xml:space="preserve"><value>Згенерувати штучні відповіді (випадкові оцінки 3–5 та приклади якісних коментарів) для всіх {0} незавершених анкет?</value></data>
+  <data name="Eval360InvFillAllConfirmTitle" xml:space="preserve"><value>Заповнити всі анкети</value></data>
+  <data name="Eval360InvFillAllConfirmOk" xml:space="preserve"><value>Згенерувати дані</value></data>
+  <data name="Eval360InvFillAllDone" xml:space="preserve"><value>Згенеровано штучні відповіді та завершено {0} анкет.</value></data>
+  <data name="Eval360InvFillAllDoneNone" xml:space="preserve"><value>Усі анкети вже завершено.</value></data>
 </root>
