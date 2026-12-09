@@ -284,14 +284,15 @@
   <data name="SidebarCommunicationHandbook" xml:space="preserve"><value>Посібник</value></data>
   <data name="SidebarCommunicationWorkshop" xml:space="preserve"><value>Воркшоп</value></data>
   <data name="SidebarCommunicationPurchase" xml:space="preserve"><value>Замовити воркшоп</value></data>
-  <data name="SidebarEval180" xml:space="preserve"><value>Оцінка 180°</value></data>
-  <data name="SidebarEval180Overview" xml:space="preserve"><value>Огляд</value></data>
-  <data name="SidebarEval180RatingScales" xml:space="preserve"><value>Шкали оцінок</value></data>
-  <data name="SidebarEval180Competencies" xml:space="preserve"><value>Компетенції та поведінка</value></data>
-  <data name="SidebarEval180Relations" xml:space="preserve"><value>Відносини</value></data>
-  <data name="Eval180RelationFlagBoss" xml:space="preserve"><value>Керівник</value></data>
-  <data name="Eval180RelationFlagSelfEsteem" xml:space="preserve"><value>Самооцінка</value></data>
-  <data name="Eval180RelationFlagStandard" xml:space="preserve"><value>Стандартна</value></data>
-  <data name="SidebarEval180Participants" xml:space="preserve"><value>Учасники оцінювання</value></data>
-  <data name="SidebarEval180Departments" xml:space="preserve"><value>Відділи</value></data>
+  <data name="SidebarEval360" xml:space="preserve"><value>Оцінка 180/270/360</value></data>
+  <data name="SidebarEval360Overview" xml:space="preserve"><value>Огляд</value></data>
+  <data name="SidebarEval360RatingScales" xml:space="preserve"><value>Шкали оцінок</value></data>
+  <data name="SidebarEval360Competencies" xml:space="preserve"><value>Компетенції та поведінка</value></data>
+  <data name="SidebarEval360Relations" xml:space="preserve"><value>Відносини</value></data>
+  <data name="Eval360RelationFlagBoss" xml:space="preserve"><value>Керівник</value></data>
+  <data name="Eval360RelationFlagSelfEsteem" xml:space="preserve"><value>Самооцінка</value></data>
+  <data name="Eval360RelationFlagStandard" xml:space="preserve"><value>Стандартна</value></data>
+  <data name="SidebarEval360Participants" xml:space="preserve"><value>Учасники оцінювання</value></data>
+  <data name="SidebarEval360Departments" xml:space="preserve"><value>Відділи</value></data>
+  <data name="SidebarEval360Invitations" xml:space="preserve"><value>Запрошення та розсилка</value></data>
 </root>

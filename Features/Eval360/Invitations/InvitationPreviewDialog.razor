@@ -1,0 +1,82 @@
+@inject DialogService Dialog
+@inject InvitationService InvitationService
+
+<div class="eval360-email-modal">
+    <div class="eval360-email-meta">
+        <div><strong>Do:</strong> @EmailContent.Recipient</div>
+        <div><strong>Temat:</strong> @EmailContent.Subject</div>
+        <div><strong>Kod dostępu:</strong> <code>@Invitation.AccessCode</code></div>
+    </div>
+
+    <div class="eval360-email-body">
+        <p>@EmailContent.IntroParagraph</p>
+        <p>@EmailContent.InstructionParagraph</p>
+        <p class="eval360-email-link-box">
+            <a href="@EmailContent.PortalUrl" target="_blank" rel="noopener noreferrer">@EmailContent.PortalUrl</a>
+        </p>
+        <p>@EmailContent.ClosingParagraph</p>
+    </div>
+
+    @if (_errorMessage is not null)
+    {
+        <p class="eval360-modal-error" role="alert">@_errorMessage</p>
+    }
+
+    <div class="eval360-modal-actions">
+        <a class="eval360-button eval360-button-secondary eval360-modal-link"
+           href="@($"/eval360/surveys/{Invitation.AccessCode}")"
+           target="_blank"
+           rel="noopener noreferrer">
+            <RadzenIcon Icon="open_in_new" aria-hidden="true" />
+            <span>Otwórz zbiór ankiet</span>
+        </a>
+
+        @if (IsSendMode)
+        {
+            <button type="button"
+                    class="eval360-button eval360-button-primary"
+                    disabled="@(_busy || string.IsNullOrWhiteSpace(Invitation.EvaluatorEmail))"
+                    @onclick="SendAsync">
+                <RadzenIcon Icon="send" aria-hidden="true" />
+                <span>Wyślij zaproszenie (symulacja)</span>
+            </button>
+        }
+
+        <button type="button" class="eval360-button eval360-button-secondary" disabled="@_busy" @onclick="() => Dialog.Close(false)">
+            <span>Zamknij</span>
+        </button>
+    </div>
+</div>
+
+@code {
+#nullable enable
+    [Parameter] public EvaluatorInvitationDto Invitation { get; set; } = null!;
+    [Parameter] public InvitationEmailContent EmailContent { get; set; } = null!;
+    [Parameter] public bool IsSendMode { get; set; }
+
+    private bool _busy;
+    private string? _errorMessage;
+
+    private async Task SendAsync()
+    {
+        _busy = true;
+        _errorMessage = null;
+
+        try
+        {
+            var result = await InvitationService.MarkSentAsync(Invitation.Id);
+            if (!result.IsSuccess)
+            {
+                _errorMessage = result.Error;
+                return;
+            }
+
+            Dialog.Close(true);
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+}
+

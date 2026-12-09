@@ -1,0 +1,212 @@
+.eval360-page {
+    --eval360-accent-bar: linear-gradient(90deg, var(--app-brand-background, #0078d4), #6c63e8);
+}
+
+.eval360-header {
+    margin-bottom: 1.5rem;
+}
+
+.eval360-header h1 {
+    min-width: 0;
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 5.5vw, 3rem);
+    line-height: 1.15;
+}
+
+.eval360-intro {
+    margin: 0;
+    font-size: clamp(1.15rem, 2vw, 1.3rem);
+    line-height: 1.55;
+}
+
+.eval360-separator {
+    height: 0.65rem;
+    margin: 1.5rem 0 0;
+    border-radius: 999px;
+    background: var(--eval360-accent-bar);
+}
+
+.eval360-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin: 0 0 1.25rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--app-glass-border, var(--rz-border-color, #d1d1d1));
+    border-radius: var(--app-radius-large, 12px);
+    background: var(--app-surface-background, var(--app-neutral-background-3, var(--rz-base-100, #f6f8fa)));
+    box-shadow: 0 4px 16px rgb(15 23 42 / 4%);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.eval360-notice ::deep .rz-icon {
+    flex: 0 0 auto;
+    margin-top: 0.1rem;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.eval360-notice > span {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.eval360-notice-info {
+    border-inline-start: 4px solid var(--app-status-info, #005a9e);
+}
+
+.eval360-notice-info ::deep .rz-icon {
+    color: var(--app-status-info, #005a9e);
+}
+
+.eval360-notice-error {
+    border-inline-start: 4px solid var(--app-status-danger, #b10e1c);
+}
+
+.eval360-notice-error ::deep .rz-icon {
+    color: var(--app-status-danger, #b10e1c);
+}
+
+.eval360-summary-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.eval360-summary-pill {
+    margin: 0;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--rz-border-color, #d0d7de);
+    border-radius: 999px;
+    background: var(--app-surface-background, #fff);
+    font-size: 0.9rem;
+}
+
+.eval360-survey-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.eval360-card {
+    padding: 1.25rem;
+    border: 1px solid var(--rz-border-color, #d0d7de);
+    border-radius: var(--app-radius-card, 16px);
+    background: var(--app-surface-background, var(--app-glass-solid, var(--rz-panel-background-color, var(--rz-body-background-color, #fff))));
+    box-shadow: 0 10px 28px rgb(15 23 42 / 6%), var(--app-glass-shadow, 0 1px 2px rgb(27 31 36 / 6%));
+}
+
+.eval360-survey-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.eval360-survey-main {
+    min-width: 0;
+    flex: 1 1 18rem;
+}
+
+.eval360-survey-main h2 {
+    margin: 0.5rem 0 0.25rem;
+    font-size: 1.35rem;
+}
+
+.eval360-survey-meta {
+    margin: 0;
+    color: var(--rz-text-secondary-color, #59636e);
+    font-size: 0.95rem;
+}
+
+.eval360-survey-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.eval360-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--rz-border-color, #d0d7de);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.eval360-badge.is-boss,
+.eval360-badge.is-in-progress {
+    border-color: var(--app-status-info, #005a9e);
+    color: var(--app-status-info, #005a9e);
+    background: var(--app-status-info-soft, #eff6fc);
+}
+
+.eval360-badge.is-self,
+.eval360-badge.is-completed {
+    border-color: var(--app-status-success, #0e700e);
+    color: var(--app-status-success, #0e700e);
+    background: var(--app-status-success-soft, #f1faf1);
+}
+
+.eval360-badge.is-neutral,
+.eval360-badge.is-pending {
+    color: var(--rz-text-secondary-color, #59636e);
+    background: var(--app-neutral-background-3, #f5f5f5);
+}
+
+.eval360-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid var(--rz-border-color, #d0d7de);
+    border-radius: var(--app-radius-medium, 8px);
+    color: var(--rz-text-color, #1f2328);
+    background: var(--app-neutral-background-1, #fff);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+
+.eval360-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.eval360-button-primary {
+    border-color: var(--rz-primary, #0969da);
+    color: var(--app-brand-on-background, #fff);
+    background: var(--app-brand-background, var(--rz-primary, #0969da));
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgb(0 120 212 / 16%);
+}
+
+.eval360-button-primary:hover {
+    border-color: var(--app-brand-hover, #005a9e);
+    background: var(--app-brand-hover, #005a9e);
+    color: var(--app-brand-on-background, #fff);
+    box-shadow: 0 6px 18px rgb(0 120 212 / 23%);
+    transform: translateY(-1px);
+}
+
+.eval360-button-secondary:hover {
+    border-color: var(--app-brand-foreground, var(--rz-primary));
+    background: var(--app-neutral-background-3, #f6f8fa);
+    color: var(--rz-text-color, #1f2328);
+}
+
+.eval360-empty-note {
+    margin: 0;
+    color: var(--rz-text-secondary-color, #59636e);
+}
+

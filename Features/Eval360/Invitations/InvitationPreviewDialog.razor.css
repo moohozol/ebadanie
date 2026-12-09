@@ -1,0 +1,90 @@
+.eval360-email-modal {
+    display: grid;
+    gap: 1rem;
+}
+
+.eval360-email-meta {
+    display: grid;
+    gap: 0.4rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--rz-border-color, #d0d7de);
+    border-radius: var(--app-radius-medium, 8px);
+    background: var(--app-neutral-background-2, #fafafa);
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.eval360-email-body {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--rz-border-color, #d0d7de);
+    border-radius: var(--app-radius-medium, 8px);
+    background: var(--app-neutral-background-1, #fff);
+    line-height: 1.55;
+}
+
+.eval360-email-body p {
+    margin: 0;
+}
+
+.eval360-email-link-box {
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--app-radius-medium, 8px);
+    background: var(--app-brand-subtle, #f2f5ff);
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}
+
+.eval360-modal-error {
+    margin: 0;
+    color: var(--app-status-danger, #b10e1c);
+    font-weight: 600;
+}
+
+.eval360-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.6rem;
+}
+
+.eval360-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid var(--rz-border-color, #d0d7de);
+    border-radius: var(--app-radius-medium, 8px);
+    color: var(--rz-text-color, #1f2328);
+    background: var(--app-neutral-background-1, #fff);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.eval360-button-primary {
+    border-color: var(--rz-primary, #0969da);
+    color: var(--app-brand-on-background, #fff);
+    background: var(--app-brand-background, var(--rz-primary, #0969da));
+    font-weight: 700;
+}
+
+.eval360-button-primary:not(:disabled):hover {
+    border-color: var(--app-brand-hover, #005a9e);
+    background: var(--app-brand-hover, #005a9e);
+}
+
+.eval360-button-secondary:not(:disabled):hover {
+    border-color: var(--app-brand-foreground, var(--rz-primary));
+    background: var(--app-neutral-background-3, #f6f8fa);
+}
+
+.eval360-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+

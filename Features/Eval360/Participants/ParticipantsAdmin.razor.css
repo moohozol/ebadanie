@@ -1,0 +1,434 @@
+.eval360-page {
+    --eval360-accent-bar: linear-gradient(90deg, var(--app-brand-background, #0078d4), #6c63e8);
+}
+
+.eval360-header {
+    margin-bottom: 1.5rem;
+}
+
+.eval360-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.eval360-back-link:hover,
+.eval360-back-link:focus {
+    text-decoration: underline;
+}
+
+.eval360-header h1 {
+    min-width: 0;
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 5.5vw, 3rem);
+    line-height: 1.15;
+}
+
+.eval360-intro {
+    margin: 0;
+    font-size: clamp(1.15rem, 2vw, 1.3rem);
+    line-height: 1.55;
+}
+
+.eval360-separator {
+    height: 0.65rem;
+    margin: 1.5rem 0 0;
+    border-radius: 999px;
+    background: var(--eval360-accent-bar);
+}
+
+.eval360-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin: 0 0 1.25rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--app-glass-border, var(--rz-border-color, #d1d1d1));
+    border-radius: var(--app-radius-large, 12px);
+    background: var(--app-surface-background, var(--app-neutral-background-3, var(--rz-base-100, #f6f8fa)));
+    box-shadow: 0 4px 16px rgb(15 23 42 / 4%);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.eval360-notice ::deep .rz-icon {
+    flex: 0 0 auto;
+    margin-top: 0.1rem;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.eval360-notice > span,
+.eval360-notice > div {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.eval360-error-list {
+    margin: 0.4rem 0 0;
+    padding-left: 1.25rem;
+}
+
+.eval360-notice-error {
+    border-inline-start: 4px solid var(--app-status-danger, #b10e1c);
+}
+
+.eval360-notice-error ::deep .rz-icon {
+    color: var(--app-status-danger, #b10e1c);
+}
+
+.eval360-notice-success {
+    border-inline-start: 4px solid var(--app-status-success, #0e700e);
+}
+
+.eval360-notice-success ::deep .rz-icon {
+    color: var(--app-status-success, #0e700e);
+}
+
+.eval360-notice-close {
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--app-radius-medium, 8px);
+    color: var(--rz-text-secondary-color, #59636e);
+    background: transparent;
+    cursor: pointer;
+}
+
+.eval360-notice-close:hover {
+    color: var(--rz-text-color, #1f2328);
+    background: var(--app-neutral-background-3, #f5f5f5);
+}
+
+.eval360-card {
+    padding: 1.25rem;
+    border: 1px solid var(--rz-border-color, #d0d7de);
+    border-radius: var(--app-radius-card, 16px);
+    background: var(--app-surface-background, var(--app-glass-solid, var(--rz-panel-background-color, var(--rz-body-background-color, #fff))));
+    box-shadow: 0 10px 28px rgb(15 23 42 / 6%), var(--app-glass-shadow, 0 1px 2px rgb(27 31 36 / 6%));
+}
+
+.eval360-form-card {
+    margin-bottom: 1.25rem;
+}
+
+.eval360-grid-card {
+    padding: 0.75rem;
+    overflow: hidden;
+}
+
+.eval360-section-heading {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+}
+
+.eval360-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    padding: 0.25rem 0.25rem 0;
+}
+
+.eval360-search-field {
+    flex: 1 1 18rem;
+    max-width: 26rem;
+}
+
+.eval360-summary-pill {
+    margin: 0;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--rz-border-color, #d0d7de);
+    border-radius: 999px;
+    background: var(--app-neutral-background-2, #fafafa);
+    font-size: 0.88rem;
+}
+
+.eval360-toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.eval360-download-link {
+    text-decoration: none;
+}
+
+.eval360-upload-label {
+    position: relative;
+}
+
+.eval360-upload-label.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.eval360-upload-label ::deep .eval360-file-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.eval360-form-grid,
+.eval360-evaluator-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-items: end;
+}
+
+@media (min-width: 768px) {
+    .eval360-form-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .eval360-field-order {
+        grid-column: span 2;
+    }
+
+    .eval360-field-name {
+        grid-column: span 5;
+    }
+
+    .eval360-field-email {
+        grid-column: span 5;
+    }
+
+    .eval360-field-dept {
+        grid-column: span 4;
+    }
+
+    .eval360-field-pos {
+        grid-column: span 5;
+    }
+
+    .eval360-form-actions {
+        grid-column: span 3;
+    }
+
+    .eval360-evaluator-form-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .eval360-e-order {
+        grid-column: span 2;
+    }
+
+    .eval360-e-relation {
+        grid-column: span 3;
+    }
+
+    .eval360-e-name {
+        grid-column: span 3;
+    }
+
+    .eval360-e-email {
+        grid-column: span 4;
+    }
+
+    .eval360-evaluator-actions {
+        grid-column: span 12;
+        justify-content: flex-end;
+    }
+}
+
+.eval360-form-actions,
+.eval360-evaluator-actions,
+.eval360-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.eval360-evaluators-panel {
+    padding: 1rem;
+    border: 1px solid var(--rz-border-color, #d0d7de);
+    border-radius: var(--app-radius-large, 12px);
+    background: var(--app-neutral-background-2, #fafafa);
+}
+
+.eval360-evaluators-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.eval360-evaluators-header h3 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.eval360-evaluator-editor {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--rz-border-color, #d0d7de);
+    border-radius: var(--app-radius-medium, 8px);
+    background: var(--app-neutral-background-1, #fff);
+}
+
+.eval360-evaluator-editor h4 {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.eval360-empty-note {
+    margin: 0;
+    color: var(--rz-text-secondary-color, #59636e);
+    font-size: 0.95rem;
+}
+
+.eval360-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid var(--rz-border-color, #d0d7de);
+    border-radius: var(--app-radius-medium, 8px);
+    color: var(--rz-text-color, #1f2328);
+    background: var(--app-neutral-background-1, var(--rz-base-background-color, #fff));
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+
+.eval360-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.eval360-button-primary {
+    border-color: var(--rz-primary, #0969da);
+    color: var(--app-brand-on-background, #fff);
+    background: var(--app-brand-background, var(--rz-primary, #0969da));
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgb(0 120 212 / 16%);
+}
+
+.eval360-button-primary:not(:disabled):hover {
+    border-color: var(--app-brand-hover, var(--rz-primary-dark, #005a9e));
+    background: var(--app-brand-hover, var(--rz-primary-dark, #005a9e));
+    box-shadow: 0 6px 18px rgb(0 120 212 / 23%);
+    transform: translateY(-1px);
+}
+
+.eval360-button-secondary:not(:disabled):hover {
+    border-color: var(--app-brand-foreground, var(--rz-primary));
+    background: var(--app-neutral-background-3, var(--rz-base-100, #f6f8fa));
+}
+
+.eval360-button-danger {
+    border-color: var(--app-status-danger, #b10e1c);
+    color: #fff;
+    background: var(--app-status-danger, #b10e1c);
+}
+
+.eval360-button-danger:not(:disabled):hover {
+    border-color: var(--rz-danger-dark, #960b18);
+    background: var(--rz-danger-dark, #960b18);
+}
+
+.eval360-button-icon {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    padding: 0.4rem;
+}
+
+.eval360-button:focus-visible {
+    outline: 3px solid var(--app-focus-ring, #4d68a2);
+    outline-offset: 2px;
+}
+
+.eval360-flag-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--rz-border-color, #d0d7de);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.eval360-flag-badge.is-boss {
+    border-color: var(--app-status-info, #005a9e);
+    color: var(--app-status-info, #005a9e);
+    background: var(--app-status-info-soft, #eff6fc);
+}
+
+.eval360-flag-badge.is-self {
+    border-color: var(--app-status-success, #0e700e);
+    color: var(--app-status-success, #0e700e);
+    background: var(--app-status-success-soft, #f1faf1);
+}
+
+.eval360-flag-badge.is-neutral {
+    color: var(--rz-text-secondary-color, #59636e);
+    background: var(--app-neutral-background-3, #f5f5f5);
+}
+
+.eval360-page ::deep .rz-textbox,
+.eval360-page ::deep .rz-spinner,
+.eval360-page ::deep .rz-dropdown,
+.eval360-page ::deep .rz-data-grid {
+    border-radius: var(--app-radius-medium, 8px);
+}
+
+.eval360-page ::deep .rz-spinner .rz-inputtext {
+    border-radius: var(--app-radius-medium, 8px) 0 0 var(--app-radius-medium, 8px);
+}
+
+.eval360-page ::deep .rz-data-grid-data {
+    border-radius: var(--app-radius-medium, 8px) var(--app-radius-medium, 8px) 0 0;
+}
+
+.eval360-page ::deep .rz-textbox:not(:disabled):hover,
+.eval360-page ::deep .rz-spinner:not(.rz-state-disabled):hover,
+.eval360-page ::deep .rz-dropdown:not(.rz-state-disabled):hover {
+    border-color: var(--app-brand-foreground);
+}
+
+.eval360-page ::deep .rz-textbox:focus,
+.eval360-page ::deep .rz-spinner:focus-within,
+.eval360-page ::deep .rz-dropdown:focus-within {
+    border-color: var(--app-brand-background);
+    box-shadow: 0 0 0 3px var(--app-brand-subtle);
+}
+
+.eval360-page ::deep .rz-textbox:focus-visible {
+    outline: 3px solid var(--app-focus-ring);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eval360-button {
+        transition: none;
+    }
+
+    .eval360-button-primary:not(:disabled):hover {
+        transform: none;
+    }
+}
+

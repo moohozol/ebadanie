@@ -282,14 +282,15 @@ The link is valid for up to 7 days after it is generated. Resending does not ext
   <data name="SidebarCommunicationHandbook" xml:space="preserve"><value>Handbook</value></data>
   <data name="SidebarCommunicationWorkshop" xml:space="preserve"><value>Workshop</value></data>
   <data name="SidebarCommunicationPurchase" xml:space="preserve"><value>Book a workshop</value></data>
-  <data name="SidebarEval180" xml:space="preserve"><value>180° Evaluation</value></data>
-  <data name="SidebarEval180Overview" xml:space="preserve"><value>Overview</value></data>
-  <data name="SidebarEval180RatingScales" xml:space="preserve"><value>Rating scales</value></data>
-  <data name="SidebarEval180Competencies" xml:space="preserve"><value>Competencies &amp; behaviors</value></data>
-  <data name="SidebarEval180Relations" xml:space="preserve"><value>Relations</value></data>
-  <data name="Eval180RelationFlagBoss" xml:space="preserve"><value>Supervisor</value></data>
-  <data name="Eval180RelationFlagSelfEsteem" xml:space="preserve"><value>Self-assessment</value></data>
-  <data name="Eval180RelationFlagStandard" xml:space="preserve"><value>Standard</value></data>
-  <data name="SidebarEval180Participants" xml:space="preserve"><value>Assessment participants</value></data>
-  <data name="SidebarEval180Departments" xml:space="preserve"><value>Departments</value></data>
+  <data name="SidebarEval360" xml:space="preserve"><value>180/270/360 Evaluation</value></data>
+  <data name="SidebarEval360Overview" xml:space="preserve"><value>Overview</value></data>
+  <data name="SidebarEval360RatingScales" xml:space="preserve"><value>Rating scales</value></data>
+  <data name="SidebarEval360Competencies" xml:space="preserve"><value>Competencies &amp; behaviors</value></data>
+  <data name="SidebarEval360Relations" xml:space="preserve"><value>Relations</value></data>
+  <data name="Eval360RelationFlagBoss" xml:space="preserve"><value>Supervisor</value></data>
+  <data name="Eval360RelationFlagSelfEsteem" xml:space="preserve"><value>Self-assessment</value></data>
+  <data name="Eval360RelationFlagStandard" xml:space="preserve"><value>Standard</value></data>
+  <data name="SidebarEval360Participants" xml:space="preserve"><value>Assessment participants</value></data>
+  <data name="SidebarEval360Departments" xml:space="preserve"><value>Departments</value></data>
+  <data name="SidebarEval360Invitations" xml:space="preserve"><value>Invitations &amp; sending</value></data>
 </root>

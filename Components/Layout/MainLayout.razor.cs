@@ -40,7 +40,7 @@ namespace Ebadanie.Components.Layout
         private bool mindColorsExpanded;
         private bool exercisesAndWorkshopsExpanded;
         private bool communicationExpanded;
-        private bool eval180Expanded;
+        private bool Eval360Expanded;
         private bool aboutExpanded;
 
         void SidebarToggleClick()

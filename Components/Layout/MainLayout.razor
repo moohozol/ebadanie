@@ -82,15 +82,16 @@
                 </RadzenPanelMenuItem>
                 <AuthorizeView>
                     <Authorized>
-                        <RadzenPanelMenuItem Text="@(L["SidebarEval180"])" Icon="fact_check" @bind-Expanded="@eval180Expanded">
-                            @if (eval180Expanded)
+                        <RadzenPanelMenuItem Text="@(L["SidebarEval360"])" Icon="fact_check" @bind-Expanded="@Eval360Expanded">
+                            @if (Eval360Expanded)
                             {
-                                <RadzenPanelMenuItem Text="@(L["SidebarEval180Overview"])" Path="eval180" Icon="dashboard" Match="NavLinkMatch.All" />
-                                <RadzenPanelMenuItem Text="@(L["SidebarEval180RatingScales"])" Path="eval180/admin/rating-scales" Icon="star_rate" Match="NavLinkMatch.All" />
-                                <RadzenPanelMenuItem Text="@(L["SidebarEval180Competencies"])" Path="eval180/admin/competencies" Icon="psychology" Match="NavLinkMatch.All" />
-                                <RadzenPanelMenuItem Text="@(L["SidebarEval180Departments"])" Path="eval180/admin/departments" Icon="apartment" Match="NavLinkMatch.All" />
-                                <RadzenPanelMenuItem Text="@(L["SidebarEval180Relations"])" Path="eval180/admin/relations" Icon="group" Match="NavLinkMatch.All" />
-                                <RadzenPanelMenuItem Text="@(L["SidebarEval180Participants"])" Path="eval180/admin/participants" Icon="badge" Match="NavLinkMatch.All" />
+                                <RadzenPanelMenuItem Text="@(L["SidebarEval360Overview"])" Path="eval360" Icon="dashboard" Match="NavLinkMatch.All" />
+                                <RadzenPanelMenuItem Text="@(L["SidebarEval360RatingScales"])" Path="eval360/admin/rating-scales" Icon="star_rate" Match="NavLinkMatch.All" />
+                                <RadzenPanelMenuItem Text="@(L["SidebarEval360Competencies"])" Path="eval360/admin/competencies" Icon="psychology" Match="NavLinkMatch.All" />
+                                <RadzenPanelMenuItem Text="@(L["SidebarEval360Departments"])" Path="eval360/admin/departments" Icon="apartment" Match="NavLinkMatch.All" />
+                                <RadzenPanelMenuItem Text="@(L["SidebarEval360Relations"])" Path="eval360/admin/relations" Icon="group" Match="NavLinkMatch.All" />
+                                <RadzenPanelMenuItem Text="@(L["SidebarEval360Participants"])" Path="eval360/admin/participants" Icon="badge" Match="NavLinkMatch.All" />
+                                <RadzenPanelMenuItem Text="@(L["SidebarEval360Invitations"])" Path="eval360/admin/invitations" Icon="mail" Match="NavLinkMatch.All" />
                             }
                         </RadzenPanelMenuItem>
                     </Authorized>

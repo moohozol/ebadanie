@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.59 - 2026-12-09
+
+- Przeprowadzono refaktoring modułu `Eval180` na `Eval360` w całym kodzie, trasach (`/eval360`), bazie danych (`Eval360`), klasach CSS (`eval360-*`), testach i dokumentacji; w menu bocznym oraz nagłówkach zmieniono teksty na „Ocena 180/270/360” i rozszerzono teksty lead na pełną szerokość bloków.
+- Rozszerzono słownik relacji o *Współpracownika* i *Podwładnego* oraz ustawiono w danych startowych wspólnego zwierzchnika (5 ankiet na liście zwierzchnika) i pełny zestaw relacji 360° dla Anny Kowalskiej (15 przypisań dla 11 unikalnych oceniających).
+- Dodano ekran zaproszeń i symulacji wysyłki e-mail (`/eval360/admin/invitations`) z kodami dostępu `AccessCode` (skróconymi w tabeli do 8 znaków), podglądem wiadomości oraz modalem wysyłki.
+- Dodano portal respondenta (`/eval360/surveys/{AccessCode}`) ze spisem przypisanych ankiet i statusami oraz formularz wypełniania ankiety (`/eval360/surveys/{AccessCode}/fill/{AssignmentId}`) filtrujący kompetencje według działu, z zapisem szkicu i wysyłką ukończonej oceny (`EvaluationAnswer`).
+
 ## 1.0.58 - 2026-12-09
 
 - Dodano hierarchiczne zarządzanie uczestnikami oceny 180° (`AssessedParticipant`, `ParticipantEvaluator`) pod `/eval180/admin/participants`, z danymi startowymi dla 5 osób ocenianych i 11 przypisań oceniających (samoocena, zwierzchnik oraz dodatkowa inna relacja).

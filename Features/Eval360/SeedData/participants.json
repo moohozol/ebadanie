@@ -1,0 +1,137 @@
+[
+  {
+    "displayOrder": 1,
+    "fullName": "Anna Kowalska",
+    "email": "anna.kowalska@firma.pl",
+    "department": "Dział Sprzedaży",
+    "position": "Kierownik Zespołu",
+    "evaluators": [
+      {
+        "displayOrder": 1,
+        "relationKey": "self",
+        "evaluatorName": "Anna Kowalska",
+        "evaluatorEmail": "anna.kowalska@firma.pl"
+      },
+      {
+        "displayOrder": 2,
+        "relationKey": "boss",
+        "evaluatorName": "Marek Zieliński",
+        "evaluatorEmail": "marek.zielinski@firma.pl"
+      },
+      {
+        "displayOrder": 3,
+        "relationKey": "peer",
+        "evaluatorName": "Karolina Mazur",
+        "evaluatorEmail": "karolina.mazur@firma.pl"
+      },
+      {
+        "displayOrder": 4,
+        "relationKey": "peer",
+        "evaluatorName": "Michał Szymański",
+        "evaluatorEmail": "michal.szymanski@firma.pl"
+      },
+      {
+        "displayOrder": 5,
+        "relationKey": "subordinate",
+        "evaluatorName": "Jakub Dąbrowski",
+        "evaluatorEmail": "jakub.dabrowski@firma.pl"
+      },
+      {
+        "displayOrder": 6,
+        "relationKey": "subordinate",
+        "evaluatorName": "Natalia Król",
+        "evaluatorEmail": "natalia.krol@firma.pl"
+      }
+    ]
+  },
+  {
+    "displayOrder": 2,
+    "fullName": "Piotr Nowak",
+    "email": "piotr.nowak@firma.pl",
+    "department": "Dział Produktu",
+    "position": "Starszy Specjalista",
+    "evaluators": [
+      {
+        "displayOrder": 1,
+        "relationKey": "self",
+        "evaluatorName": "Piotr Nowak",
+        "evaluatorEmail": "piotr.nowak@firma.pl"
+      },
+      {
+        "displayOrder": 2,
+        "relationKey": "boss",
+        "evaluatorName": "Marek Zieliński",
+        "evaluatorEmail": "marek.zielinski@firma.pl"
+      },
+      {
+        "displayOrder": 3,
+        "relationKey": "other",
+        "evaluatorName": "Tomasz Wójcik",
+        "evaluatorEmail": "tomasz.wojcik@firma.pl"
+      }
+    ]
+  },
+  {
+    "displayOrder": 3,
+    "fullName": "Magdalena Kaczmarek",
+    "email": "magdalena.kaczmarek@firma.pl",
+    "department": "Dział Jakości",
+    "position": "Specjalista ds. Jakości",
+    "evaluators": [
+      {
+        "displayOrder": 1,
+        "relationKey": "self",
+        "evaluatorName": "Magdalena Kaczmarek",
+        "evaluatorEmail": "magdalena.kaczmarek@firma.pl"
+      },
+      {
+        "displayOrder": 2,
+        "relationKey": "boss",
+        "evaluatorName": "Marek Zieliński",
+        "evaluatorEmail": "marek.zielinski@firma.pl"
+      }
+    ]
+  },
+  {
+    "displayOrder": 4,
+    "fullName": "Kamil Lewandowski",
+    "email": "kamil.lewandowski@firma.pl",
+    "department": "Dział IT",
+    "position": "Inżynier Oprogramowania",
+    "evaluators": [
+      {
+        "displayOrder": 1,
+        "relationKey": "self",
+        "evaluatorName": "Kamil Lewandowski",
+        "evaluatorEmail": "kamil.lewandowski@firma.pl"
+      },
+      {
+        "displayOrder": 2,
+        "relationKey": "boss",
+        "evaluatorName": "Marek Zieliński",
+        "evaluatorEmail": "marek.zielinski@firma.pl"
+      }
+    ]
+  },
+  {
+    "displayOrder": 5,
+    "fullName": "Zofia Zając",
+    "email": "zofia.zajac@firma.pl",
+    "department": "Dział HR",
+    "position": "HR Business Partner",
+    "evaluators": [
+      {
+        "displayOrder": 1,
+        "relationKey": "self",
+        "evaluatorName": "Zofia Zając",
+        "evaluatorEmail": "zofia.zajac@firma.pl"
+      },
+      {
+        "displayOrder": 2,
+        "relationKey": "boss",
+        "evaluatorName": "Marek Zieliński",
+        "evaluatorEmail": "marek.zielinski@firma.pl"
+      }
+    ]
+  }
+]

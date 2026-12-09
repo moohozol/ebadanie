@@ -1,0 +1,156 @@
+@page "/eval360/admin/invitations"
+@attribute [Authorize]
+@inject InvitationService InvitationService
+@inject NavigationManager Navigation
+@inject DialogService Dialog
+
+<PageTitle>Ocena 180/270/360 — Zaproszenia i wysyłka</PageTitle>
+
+<main class="app-page eval360-page">
+    <header class="eval360-header">
+        <a class="eval360-back-link" href="eval360">
+            <RadzenIcon Icon="arrow_back" aria-hidden="true" />
+            <span>Powrót do przeglądu Ocena 180/270/360</span>
+        </a>
+        <h1>Zaproszenia i wysyłka e-mail</h1>
+        <p class="eval360-intro">Lista osób oceniających wraz z kodami dostępu, podglądem wiadomości oraz symulacją wysyłki zaproszeń do zbioru ankiet.</p>
+        <div class="eval360-separator" aria-hidden="true"></div>
+    </header>
+
+    @if (_statusMessage is not null)
+    {
+        <div class="eval360-notice eval360-notice-success" role="status">
+            <RadzenIcon Icon="check_circle" aria-hidden="true" />
+            <span>@_statusMessage</span>
+            <button type="button" class="eval360-notice-close" aria-label="Zamknij komunikat" @onclick="() => _statusMessage = null">
+                <RadzenIcon Icon="close" aria-hidden="true" />
+            </button>
+        </div>
+    }
+
+    <section class="eval360-card app-glass-surface eval360-grid-card" aria-label="Lista zaproszeń do oceny">
+        <div class="eval360-toolbar">
+            <div class="app-form-field eval360-search-field">
+                <label for="invitation-search">Szukaj osoby oceniającej lub kodu dostępu</label>
+                <RadzenTextBox id="invitation-search" @bind-Value="_search" Immediate="true"
+                               Placeholder="Wpisz imię, nazwisko, e-mail lub GUID..." Style="width: 100%;" />
+            </div>
+            <p class="eval360-summary-pill">
+                Oceniający: <strong>@_items.Count</strong> · Ankiety łącznie: <strong>@_items.Sum(x => x.SurveyCount)</strong>
+            </p>
+        </div>
+
+        <RadzenDataGrid Data="@FilteredItems" TItem="EvaluatorInvitationDto" AllowPaging="false" AllowSorting="true">
+            <Columns>
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Property="EvaluatorName" Title="Osoba oceniająca" Width="180px" />
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Property="EvaluatorEmail" Title="E-mail">
+                    <Template Context="item">
+                        @if (string.IsNullOrWhiteSpace(item.EvaluatorEmail))
+                        {
+                            <span class="eval360-badge is-paper">Brak e-mail (wersja papierowa)</span>
+                        }
+                        else
+                        {
+                            @item.EvaluatorEmail
+                        }
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="Kod dostępu" Width="130px" Sortable="false">
+                    <Template Context="item">
+                        <code class="eval360-access-code" title="@item.AccessCode">@($"{item.AccessCode.ToString()[..8]}...")</code>
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Property="SurveyCount" Title="Ankiety" Width="90px" />
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="Status wysyłki" Width="135px" Sortable="false">
+                    <Template Context="item">
+                        @if (item.LastSentUtc is { } sentUtc)
+                        {
+                            <span class="eval360-badge is-sent" title="@sentUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm")">
+                                Wysłano (@item.SentCount)
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="eval360-badge is-pending">Do wysłania</span>
+                        }
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="Akcje" Width="260px" Sortable="false">
+                    <Template Context="item">
+                        <div class="eval360-row-actions">
+                            <button type="button"
+                                    class="eval360-button eval360-button-primary eval360-button-sm"
+                                    disabled="@string.IsNullOrWhiteSpace(item.EvaluatorEmail)"
+                                    title="@(string.IsNullOrWhiteSpace(item.EvaluatorEmail) ? "Osoba bez adresu e-mail — użyj podglądu lub wersji papierowej" : "Wyślij zaproszenie e-mail")"
+                                    @onclick="() => OpenModalAsync(item, isSendMode: true)">
+                                <RadzenIcon Icon="send" aria-hidden="true" />
+                                <span>Wyślij e-mail</span>
+                            </button>
+                            <button type="button"
+                                    class="eval360-button eval360-button-secondary eval360-button-sm"
+                                    @onclick="() => OpenModalAsync(item, isSendMode: false)">
+                                <RadzenIcon Icon="visibility" aria-hidden="true" />
+                                <span>Podgląd maila</span>
+                            </button>
+                        </div>
+                    </Template>
+                </RadzenDataGridColumn>
+            </Columns>
+        </RadzenDataGrid>
+    </section>
+</main>
+
+@code {
+#nullable enable
+    private IReadOnlyList<EvaluatorInvitationDto> _items = [];
+    private string _search = string.Empty;
+    private string? _statusMessage;
+
+    private IEnumerable<EvaluatorInvitationDto> FilteredItems =>
+        string.IsNullOrWhiteSpace(_search)
+            ? _items
+            : _items.Where(x =>
+                x.EvaluatorName.Contains(_search.Trim(), StringComparison.OrdinalIgnoreCase)
+                || (x.EvaluatorEmail?.Contains(_search.Trim(), StringComparison.OrdinalIgnoreCase) ?? false)
+                || x.AccessCode.ToString().Contains(_search.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _items = await InvitationService.GetAllAsync();
+    }
+
+    private async Task OpenModalAsync(EvaluatorInvitationDto item, bool isSendMode)
+    {
+        var emailContent = InvitationService.BuildEmailPreview(item, Navigation.BaseUri);
+        var title = isSendMode
+            ? $"Wyślij zaproszenie — {item.EvaluatorName}"
+            : $"Podgląd zaproszenia — {item.EvaluatorName}";
+
+        var result = await Dialog.OpenAsync<InvitationPreviewDialog>(
+            title,
+            new Dictionary<string, object>
+            {
+                [nameof(InvitationPreviewDialog.Invitation)] = item,
+                [nameof(InvitationPreviewDialog.EmailContent)] = emailContent,
+                [nameof(InvitationPreviewDialog.IsSendMode)] = isSendMode
+            },
+            new DialogOptions
+            {
+                Width = "min(640px, 95vw)",
+                CloseDialogOnOverlayClick = true,
+                CloseDialogOnEsc = true
+            });
+
+        if (result is true)
+        {
+            await LoadAsync();
+            _statusMessage = $"Zarejestrowano wysłanie zaproszenia do: {item.EvaluatorName} ({item.EvaluatorEmail}).";
+        }
+    }
+}
+

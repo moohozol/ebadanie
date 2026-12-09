@@ -1,0 +1,201 @@
+@page "/Eval360/admin/departments"
+@attribute [Authorize]
+@inject DepartmentService DepartmentService
+@inject DialogService Dialog
+
+<PageTitle>OCENA 180/270/360 — Działy</PageTitle>
+
+<main class="app-page eval360-page">
+    <header class="eval360-header">
+        <a class="eval360-back-link" href="Eval360">
+            <RadzenIcon Icon="arrow_back" aria-hidden="true" />
+            <span>Powrót do przeglądu OCENA 180/270/360</span>
+        </a>
+        <h1>Działy</h1>
+        <p class="eval360-intro">Słownik działów organizacji wykorzystywany do budowania profili kompetencyjnych.</p>
+        <div class="eval360-separator" aria-hidden="true"></div>
+    </header>
+
+    @if (_errorMessage is not null)
+    {
+        <div class="eval360-notice eval360-notice-error" role="alert">
+            <RadzenIcon Icon="error" aria-hidden="true" />
+            <span>@_errorMessage</span>
+            <button type="button" class="eval360-notice-close" aria-label="Zamknij komunikat" @onclick="() => _errorMessage = null">
+                <RadzenIcon Icon="close" aria-hidden="true" />
+            </button>
+        </div>
+    }
+
+    @if (_statusMessage is not null)
+    {
+        <div class="eval360-notice eval360-notice-success" role="status">
+            <RadzenIcon Icon="check_circle" aria-hidden="true" />
+            <span>@_statusMessage</span>
+            <button type="button" class="eval360-notice-close" aria-label="Zamknij komunikat" @onclick="() => _statusMessage = null">
+                <RadzenIcon Icon="close" aria-hidden="true" />
+            </button>
+        </div>
+    }
+
+    <section class="eval360-card app-glass-surface eval360-form-card" aria-labelledby="department-form-heading">
+        <h2 id="department-form-heading" class="eval360-section-heading">
+            @(_form.Id.HasValue ? $"Edycja działu „{_form.Name}”" : "Dodaj nowy dział")
+        </h2>
+        <div class="eval360-form-grid">
+            <div class="app-form-field eval360-field-order">
+                <label for="department-order">Kolejność</label>
+                <RadzenNumeric id="department-order" Name="department-order" TValue="int" @bind-Value="_form.DisplayOrder" Min="0" Style="width: 100%;" />
+            </div>
+            <div class="app-form-field eval360-field-name">
+                <label for="department-name">Nazwa działu</label>
+                <RadzenTextBox id="department-name" Name="department-name" @bind-Value="_form.Name" MaxLength="150" Style="width: 100%;" />
+            </div>
+            <div class="eval360-form-actions">
+                <button type="button" class="eval360-button eval360-button-primary" disabled="@_busy" @onclick="SaveAsync">
+                    <RadzenIcon Icon="save" aria-hidden="true" />
+                    <span>Zapisz</span>
+                </button>
+                @if (_form.Id.HasValue)
+                {
+                    <button type="button" class="eval360-button eval360-button-secondary" disabled="@_busy" @onclick="ResetForm">
+                        <span>Anuluj</span>
+                    </button>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="eval360-card app-glass-surface eval360-grid-card" aria-label="Lista działów">
+        <RadzenDataGrid Data="@_items" TItem="DepartmentListItemDto" AllowPaging="false" AllowSorting="true">
+            <Columns>
+                <RadzenDataGridColumn TItem="DepartmentListItemDto" Property="DisplayOrder" Title="Kolejność" Width="110px" />
+                <RadzenDataGridColumn TItem="DepartmentListItemDto" Property="Name" Title="Nazwa działu" />
+                <RadzenDataGridColumn TItem="DepartmentListItemDto" Property="CompetencyCount" Title="Przypisane kompetencje" Width="190px" />
+                <RadzenDataGridColumn TItem="DepartmentListItemDto" Title="Akcje" Width="120px" Sortable="false">
+                    <Template Context="item">
+                        <div class="eval360-row-actions">
+                            <button type="button" class="eval360-button eval360-button-secondary eval360-button-icon"
+                                    disabled="@_busy" title="Edytuj dział" aria-label="@($"Edytuj {item.Name}")"
+                                    @onclick="() => Edit(item)">
+                                <RadzenIcon Icon="edit" aria-hidden="true" />
+                            </button>
+                            <button type="button" class="eval360-button eval360-button-danger eval360-button-icon"
+                                    disabled="@(_busy || item.CompetencyCount > 0)"
+                                    title="@(item.CompetencyCount > 0 ? "Najpierw usuń powiązania tego działu w kompetencjach" : "Usuń dział")"
+                                    aria-label="@($"Usuń {item.Name}")"
+                                    @onclick="() => DeleteAsync(item)">
+                                <RadzenIcon Icon="delete" aria-hidden="true" />
+                            </button>
+                        </div>
+                    </Template>
+                </RadzenDataGridColumn>
+            </Columns>
+        </RadzenDataGrid>
+    </section>
+</main>
+
+@code {
+#nullable enable
+    private IReadOnlyList<DepartmentListItemDto> _items = [];
+    private SaveDepartmentRequest _form = new() { DisplayOrder = 1 };
+    private bool _busy;
+    private string? _errorMessage;
+    private string? _statusMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAsync();
+        ResetForm();
+    }
+
+    private async Task LoadAsync()
+    {
+        _items = await DepartmentService.GetAllAsync();
+    }
+
+    private void Edit(DepartmentListItemDto item)
+    {
+        _form = new SaveDepartmentRequest
+        {
+            Id = item.Id,
+            DisplayOrder = item.DisplayOrder,
+            Name = item.Name
+        };
+        _errorMessage = null;
+        _statusMessage = null;
+    }
+
+    private void ResetForm()
+    {
+        _form = new SaveDepartmentRequest
+        {
+            Id = null,
+            DisplayOrder = _items.Count == 0 ? 1 : _items.Max(x => x.DisplayOrder) + 1
+        };
+    }
+
+    private async Task SaveAsync()
+    {
+        _busy = true;
+        _errorMessage = null;
+        _statusMessage = null;
+
+        try
+        {
+            var result = await DepartmentService.SaveAsync(_form);
+            if (!result.IsSuccess)
+            {
+                _errorMessage = result.Error;
+                return;
+            }
+
+            await LoadAsync();
+            ResetForm();
+            _statusMessage = "Dział został zapisany.";
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task DeleteAsync(DepartmentListItemDto item)
+    {
+        var confirmed = await Dialog.Confirm(
+            $"Czy na pewno chcesz usunąć dział „{item.Name}”?",
+            "Usuwanie działu",
+            new ConfirmOptions { OkButtonText = "Usuń", CancelButtonText = "Anuluj" });
+
+        if (confirmed != true)
+        {
+            return;
+        }
+
+        _busy = true;
+        _errorMessage = null;
+        _statusMessage = null;
+
+        try
+        {
+            var result = await DepartmentService.DeleteAsync(item.Id);
+            if (!result.IsSuccess)
+            {
+                _errorMessage = result.Error;
+                return;
+            }
+
+            await LoadAsync();
+            if (_form.Id == item.Id)
+            {
+                ResetForm();
+            }
+            _statusMessage = "Dział został usunięty.";
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+}
+
