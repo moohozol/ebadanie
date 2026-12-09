@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.56 - 2026-12-09
+
+- Dodano katalog kompetencji i zachowań w module `Eval180` (`Competency`, `Behavior`, `CompetencyType` enum: `Other`, `Soft`, `Technical`) wraz z wielojęzycznymi tłumaczeniami (`pl`, `en`, `uk`), walidacją unikalności nazw/opisów oraz ochroną przed usunięciem kompetencji posiadającej zachowania.
+- Dodano ekran administracyjny `/eval180/admin/competencies` z wyszukiwarką, rozwijaną tabelą kompetencji i zagnieżdżonym edytorem zachowań oraz zaktualizowano podsumowanie na `/eval180` i menu boczne.
+- Przygotowano startowy zestaw 5 kompetencji po 10 zachowań oparty na psychologii pozytywnej w organizacji biznesowej (`Features/Eval180/SeedData/competencies.json`) oraz jego eksport tekstowy dla zespołu w `docs/eval180-kompetencje-i-zachowania.txt`.
+- Zaktualizowano odwołanie `Microsoft.Data.SqlClient` do `7.1.2` w `ebadanie.csproj`, eliminując błąd `NU1605`.
+
 ## 1.0.55 - 2026-12-09
 
 - Dodano relację klucza obcego (`FK_RatingLevelTranslations_SupportedLanguages_LanguageCode`, `ON DELETE RESTRICT`) w `Eval180DbContext`, wymuszającą spójność kodów języków na poziomie bazy danych.

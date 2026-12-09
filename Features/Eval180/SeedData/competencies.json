@@ -1,0 +1,367 @@
+[
+  {
+    "type": "Soft",
+    "displayOrder": 1,
+    "translations": [
+      {
+        "languageCode": "pl",
+        "name": "Wzmacnianie mocnych stron i potencjału",
+        "description": "Odkrywanie talentów w zespole, rozwijanie nastawienia na rozwój oraz docenianie postępów w codziennej pracy."
+      }
+    ],
+    "behaviors": [
+      {
+        "displayOrder": 1,
+        "translations": [
+          { "languageCode": "pl", "description": "Dostrzega i nazywa konkretne mocne strony współpracowników w codziennych zadaniach" }
+        ]
+      },
+      {
+        "displayOrder": 2,
+        "translations": [
+          { "languageCode": "pl", "description": "Przydziela zadania lub role w sposób pozwalający wykorzystać naturalne talenty członków zespołu" }
+        ]
+      },
+      {
+        "displayOrder": 3,
+        "translations": [
+          { "languageCode": "pl", "description": "Udziela doceniającej informacji zwrotnej opartej na faktach, wskazując co dokładnie zadziałało dobrze" }
+        ]
+      },
+      {
+        "displayOrder": 4,
+        "translations": [
+          { "languageCode": "pl", "description": "Świętuje z zespołem nie tylko końcowe sukcesy, ale też małe kroki i postępy w projektach" }
+        ]
+      },
+      {
+        "displayOrder": 5,
+        "translations": [
+          { "languageCode": "pl", "description": "Zachęca innych do podejmowania nowych wyzwań wykraczających poza obecną strefę komfortu" }
+        ]
+      },
+      {
+        "displayOrder": 6,
+        "translations": [
+          { "languageCode": "pl", "description": "Traktuje obszary rozwojowe jako szansę na naukę, unikając etykietowania i oceniania osób" }
+        ]
+      },
+      {
+        "displayOrder": 7,
+        "translations": [
+          { "languageCode": "pl", "description": "Dzieli się wiedzą, mentoringiem lub sprawdzonymi praktykami, wspierając rozwój innych" }
+        ]
+      },
+      {
+        "displayOrder": 8,
+        "translations": [
+          { "languageCode": "pl", "description": "Pyta współpracowników o ich aspiracje zawodowe i pomaga znajdować przestrzeń do ich realizacji" }
+        ]
+      },
+      {
+        "displayOrder": 9,
+        "translations": [
+          { "languageCode": "pl", "description": "Wspiera autonomię innych, dając przestrzeń na własne inicjatywy i pomysły usprawnień" }
+        ]
+      },
+      {
+        "displayOrder": 10,
+        "translations": [
+          { "languageCode": "pl", "description": "Świadomie rozwija własne mocne strony i otwarcie prosi o informację zwrotną" }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "Soft",
+    "displayOrder": 2,
+    "translations": [
+      {
+        "languageCode": "pl",
+        "name": "Bezpieczeństwo psychologiczne i otwarta komunikacja",
+        "description": "Tworzenie środowiska zaufania, w którym można bezpiecznie dzielić się opiniami, wątpliwościami i błędami."
+      }
+    ],
+    "behaviors": [
+      {
+        "displayOrder": 1,
+        "translations": [
+          { "languageCode": "pl", "description": "Uważnie słucha rozmówcy bez przerywania, okazując autentyczne zainteresowanie jego perspektywą" }
+        ]
+      },
+      {
+        "displayOrder": 2,
+        "translations": [
+          { "languageCode": "pl", "description": "Zachęca osoby o odmiennym zdaniu lub cichsze w zespole do zabrania głosu podczas spotkań" }
+        ]
+      },
+      {
+        "displayOrder": 3,
+        "translations": [
+          { "languageCode": "pl", "description": "Reaguje na błędy i potknięcia ciekawością oraz pytaniem o wnioski, zamiast szukaniem winnych" }
+        ]
+      },
+      {
+        "displayOrder": 4,
+        "translations": [
+          { "languageCode": "pl", "description": "Otwarcie przyznaje się do własnych błędów lub niewiedzy, dając innym przykład bezpiecznej komunikacji" }
+        ]
+      },
+      {
+        "displayOrder": 5,
+        "translations": [
+          { "languageCode": "pl", "description": "Przekazuje konstruktywną krytykę w sposób pełen szacunku, skupiając się na zachowaniach i faktach" }
+        ]
+      },
+      {
+        "displayOrder": 6,
+        "translations": [
+          { "languageCode": "pl", "description": "Wypowiada się spokojnym, rzeczowym tonem nawet w napiętych lub trudnych biznesowo sytuacjach" }
+        ]
+      },
+      {
+        "displayOrder": 7,
+        "translations": [
+          { "languageCode": "pl", "description": "Dba o jasność oczekiwań i upewnia się, że wszyscy rozmówcy podobnie rozumieją ustalenia" }
+        ]
+      },
+      {
+        "displayOrder": 8,
+        "translations": [
+          { "languageCode": "pl", "description": "Przyjmuje trudną informację zwrotną bez defensywności, dopytując o szczegóły i kontekst" }
+        ]
+      },
+      {
+        "displayOrder": 9,
+        "translations": [
+          { "languageCode": "pl", "description": "Tworzy atmosferę, w której zadawanie pytań i proszenie o pomoc jest odbierane jako naturalne" }
+        ]
+      },
+      {
+        "displayOrder": 10,
+        "translations": [
+          { "languageCode": "pl", "description": "Komunikuje się w sposób przejrzysty i terminowy, ograniczając domysły i niepotrzebną niepewność" }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "Soft",
+    "displayOrder": 3,
+    "translations": [
+      {
+        "languageCode": "pl",
+        "name": "Sens pracy i pozytywne zaangażowanie",
+        "description": "Łączenie codziennych zadań z szerszym celem organizacji, budowanie wewnętrznej motywacji i stanu zaangażowania."
+      }
+    ],
+    "behaviors": [
+      {
+        "displayOrder": 1,
+        "translations": [
+          { "languageCode": "pl", "description": "Pokazuje w rozmowach, jak codzienna praca zespołu przekłada się na realną wartość dla klientów i firmy" }
+        ]
+      },
+      {
+        "displayOrder": 2,
+        "translations": [
+          { "languageCode": "pl", "description": "Przejawia proaktywną inicjatywę, zgłaszając ulepszenia jeszcze zanim pojawią się problemy" }
+        ]
+      },
+      {
+        "displayOrder": 3,
+        "translations": [
+          { "languageCode": "pl", "description": "Pomaga porządkować priorytety tak, aby zespół mógł koncentrować się na zadaniach o największym wpływie" }
+        ]
+      },
+      {
+        "displayOrder": 4,
+        "translations": [
+          { "languageCode": "pl", "description": "Wnosi do zespołu realistyczny optymizm, łącząc wiarę w cel z trzeźwą oceną zasobów i ryzyk" }
+        ]
+      },
+      {
+        "displayOrder": 5,
+        "translations": [
+          { "languageCode": "pl", "description": "Bierze pełną odpowiedzialność za swoje zobowiązania i konsekwentnie doprowadza sprawy do końca" }
+        ]
+      },
+      {
+        "displayOrder": 6,
+        "translations": [
+          { "languageCode": "pl", "description": "Dba o skupienie i warunki do głębokiej pracy, ograniczając zbędne rozpraszacze swoje i innych" }
+        ]
+      },
+      {
+        "displayOrder": 7,
+        "translations": [
+          { "languageCode": "pl", "description": "Podsumowuje zrealizowane projekty pod kątem tego, co przyniosło największą satysfakcję i wartość" }
+        ]
+      },
+      {
+        "displayOrder": 8,
+        "translations": [
+          { "languageCode": "pl", "description": "Motywuje innych przez przykład własnego zaangażowania i rzetelności w działaniu" }
+        ]
+      },
+      {
+        "displayOrder": 9,
+        "translations": [
+          { "languageCode": "pl", "description": "Poszukuje sposobów na upraszczanie i usprawnianie powtarzalnych procesów w pracy" }
+        ]
+      },
+      {
+        "displayOrder": 10,
+        "translations": [
+          { "languageCode": "pl", "description": "Szanuje równowagę między intensywną pracą a regeneracją, przeciwdziałając wypaleniu w zespole" }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "Soft",
+    "displayOrder": 4,
+    "translations": [
+      {
+        "languageCode": "pl",
+        "name": "Współpraca i pozytywne relacje",
+        "description": "Budowanie wysokiej jakości relacji biznesowych opartych na zaufaniu, wdzięczności i wzajemnym wsparciu."
+      }
+    ],
+    "behaviors": [
+      {
+        "displayOrder": 1,
+        "translations": [
+          { "languageCode": "pl", "description": "Regularnie wyraża uznanie i wdzięczność za wkład innych osób oraz współpracujących działów" }
+        ]
+      },
+      {
+        "displayOrder": 2,
+        "translations": [
+          { "languageCode": "pl", "description": "Chętnie oferuje wsparcie współpracownikom w okresach zwiększonego obciążenia pracą" }
+        ]
+      },
+      {
+        "displayOrder": 3,
+        "translations": [
+          { "languageCode": "pl", "description": "Buduje porozumienie ponad podziałami działowymi, szukając wspólnych celów biznesowych" }
+        ]
+      },
+      {
+        "displayOrder": 4,
+        "translations": [
+          { "languageCode": "pl", "description": "Rozwiązuje różnice zdań w bezpośredniej rozmowie, dążąc do rozwiązań korzystnych dla obu stron" }
+        ]
+      },
+      {
+        "displayOrder": 5,
+        "translations": [
+          { "languageCode": "pl", "description": "Wita i aktywnie wspiera nowe osoby w zespole, ułatwiając im szybkie poczucie przynależności" }
+        ]
+      },
+      {
+        "displayOrder": 6,
+        "translations": [
+          { "languageCode": "pl", "description": "Dotrzymuje słowa i terminów wobec współpracowników, budując przewidywalność i zaufanie" }
+        ]
+      },
+      {
+        "displayOrder": 7,
+        "translations": [
+          { "languageCode": "pl", "description": "Mówi o nieobecnych współpracownikach z takim samym szacunkiem, jak w bezpośredniej rozmowie" }
+        ]
+      },
+      {
+        "displayOrder": 8,
+        "translations": [
+          { "languageCode": "pl", "description": "Dzieli się zasługami z zespołem i jasno wskazuje wkład innych osób w osiągnięte rezultaty" }
+        ]
+      },
+      {
+        "displayOrder": 9,
+        "translations": [
+          { "languageCode": "pl", "description": "Dba o życzliwą, opartą na szacunku atmosferę spotkań, nie rezygnując z wysokich standardów" }
+        ]
+      },
+      {
+        "displayOrder": 10,
+        "translations": [
+          { "languageCode": "pl", "description": "Uważnie reaguje na sygnały przeciążenia lub spadku energii u innych, okazując empatię i gotowość do pomocy" }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "Other",
+    "displayOrder": 5,
+    "translations": [
+      {
+        "languageCode": "pl",
+        "name": "Odporność psychiczna i podejście oparte na rozwiązaniach",
+        "description": "Konstruktywne radzenie sobie ze zmianą, presją i wyzwaniami biznesowymi z perspektywy sprawczości i zasobów."
+      }
+    ],
+    "behaviors": [
+      {
+        "displayOrder": 1,
+        "translations": [
+          { "languageCode": "pl", "description": "W sytuacjach kryzysowych szybko przechodzi od analizy problemu do poszukiwania możliwych rozwiązań" }
+        ]
+      },
+      {
+        "displayOrder": 2,
+        "translations": [
+          { "languageCode": "pl", "description": "Zachowuje spokój i klarowność myślenia pod presją czasu lub w niejednoznacznych warunkach" }
+        ]
+      },
+      {
+        "displayOrder": 3,
+        "translations": [
+          { "languageCode": "pl", "description": "Skupia uwagę zespołu na obszarach, na które macie realny wpływ, zamiast na bezproduktywnym narzekaniu" }
+        ]
+      },
+      {
+        "displayOrder": 4,
+        "translations": [
+          { "languageCode": "pl", "description": "Elastycznie dostosowuje plan działania, gdy zmieniają się priorytety biznesowe lub potrzeby klienta" }
+        ]
+      },
+      {
+        "displayOrder": 5,
+        "translations": [
+          { "languageCode": "pl", "description": "Wyciąga z trudnych doświadczeń konkretne lekcje i przekłada je na usprawnienia na przyszłość" }
+        ]
+      },
+      {
+        "displayOrder": 6,
+        "translations": [
+          { "languageCode": "pl", "description": "W obliczu przeszkód poszukuje alternatywnych ścieżek i zasobów, zamiast rezygnować przy pierwszej trudności" }
+        ]
+      },
+      {
+        "displayOrder": 7,
+        "translations": [
+          { "languageCode": "pl", "description": "Wnosi stabilność emocjonalną w czasie zmian organizacyjnych, pomagając innym oswoić nową sytuację" }
+        ]
+      },
+      {
+        "displayOrder": 8,
+        "translations": [
+          { "languageCode": "pl", "description": "Podejmuje przemyślane decyzje w warunkach niepewności, biorąc pod uwagę zarówno dane, jak i ludzi" }
+        ]
+      },
+      {
+        "displayOrder": 9,
+        "translations": [
+          { "languageCode": "pl", "description": "Wspiera zespół w szybkim odzyskiwaniu energii i pewności siebie po niepowodzeniu projektowym" }
+        ]
+      },
+      {
+        "displayOrder": 10,
+        "translations": [
+          { "languageCode": "pl", "description": "Testuje nowe rozwiązania małymi krokami, traktując zmianę jako naturalny element rozwoju biznesu" }
+        ]
+      }
+    ]
+  }
+]

@@ -28,6 +28,7 @@ public static class Eval180Seeder
 
         await SeedLanguagesAsync(db, Path.Combine(seedDataPath, "languages.json"), cancellationToken);
         await SeedRatingLevelsAsync(db, Path.Combine(seedDataPath, "rating-scales.json"), cancellationToken);
+        await SeedCompetenciesAsync(db, Path.Combine(seedDataPath, "competencies.json"), cancellationToken);
     }
 
     private static async Task SeedLanguagesAsync(
@@ -100,6 +101,54 @@ public static class Eval180Seeder
         await db.SaveChangesAsync(cancellationToken);
     }
 
+    private static async Task SeedCompetenciesAsync(
+        Eval180DbContext db,
+        string filePath,
+        CancellationToken cancellationToken)
+    {
+        if (!File.Exists(filePath) || await db.Competencies.IgnoreQueryFilters().AnyAsync(cancellationToken))
+        {
+            return;
+        }
+
+        await using var stream = File.OpenRead(filePath);
+        var items = await JsonSerializer.DeserializeAsync<List<SeedCompetencyItem>>(stream, JsonOptions, cancellationToken);
+        if (items is null || items.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var item in items)
+        {
+            var competency = new Competency
+            {
+                Id = Guid.NewGuid(),
+                Type = item.Type,
+                DisplayOrder = item.DisplayOrder,
+                Translations = item.Translations.Select(t => new CompetencyTranslation
+                {
+                    LanguageCode = t.LanguageCode.Trim().ToLowerInvariant(),
+                    Name = t.Name.Trim(),
+                    Description = string.IsNullOrWhiteSpace(t.Description) ? null : t.Description.Trim()
+                }).ToList(),
+                Behaviors = item.Behaviors.Select(b => new Behavior
+                {
+                    Id = Guid.NewGuid(),
+                    DisplayOrder = b.DisplayOrder,
+                    Translations = b.Translations.Select(bt => new BehaviorTranslation
+                    {
+                        LanguageCode = bt.LanguageCode.Trim().ToLowerInvariant(),
+                        Description = bt.Description.Trim()
+                    }).ToList()
+                }).ToList()
+            };
+
+            db.Competencies.Add(competency);
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
     private sealed record SeedLanguageItem(string Code, string Name, bool IsDefault, int DisplayOrder);
 
     private sealed record SeedRatingLevelItem(
@@ -109,4 +158,16 @@ public static class Eval180Seeder
         RatingLevelKind Kind = RatingLevelKind.Standard);
 
     private sealed record SeedRatingTranslationItem(string LanguageCode, string Label, string? Description);
+
+    private sealed record SeedCompetencyItem(
+        CompetencyType Type,
+        int DisplayOrder,
+        List<SeedCompetencyTranslationItem> Translations,
+        List<SeedBehaviorItem> Behaviors);
+
+    private sealed record SeedCompetencyTranslationItem(string LanguageCode, string Name, string? Description);
+
+    private sealed record SeedBehaviorItem(int DisplayOrder, List<SeedBehaviorTranslationItem> Translations);
+
+    private sealed record SeedBehaviorTranslationItem(string LanguageCode, string Description);
 }

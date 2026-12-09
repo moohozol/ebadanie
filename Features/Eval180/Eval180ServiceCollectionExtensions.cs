@@ -1,3 +1,4 @@
+using Ebadanie.Features.Eval180.Competencies;
 using Ebadanie.Features.Eval180.Infrastructure;
 using Ebadanie.Features.Eval180.Languages;
 using Ebadanie.Features.Eval180.RatingLevels;
@@ -26,6 +27,7 @@ public static class Eval180ServiceCollectionExtensions
         services.AddScoped<IEval180UserContext, ClaimsPrincipalEval180UserContext>();
         services.AddScoped<LanguageService>();
         services.AddScoped<RatingLevelService>();
+        services.AddScoped<CompetencyService>();
 
         return services;
     }

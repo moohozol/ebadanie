@@ -287,4 +287,5 @@
   <data name="SidebarEval180" xml:space="preserve"><value>Оцінка 180°</value></data>
   <data name="SidebarEval180Overview" xml:space="preserve"><value>Огляд</value></data>
   <data name="SidebarEval180RatingScales" xml:space="preserve"><value>Шкали оцінок</value></data>
+  <data name="SidebarEval180Competencies" xml:space="preserve"><value>Компетенції та поведінка</value></data>
 </root>

@@ -9,6 +9,13 @@ public enum RatingLevelKind
     UnableToObserve = 2
 }
 
+public enum CompetencyType
+{
+    Other = 0,
+    Soft = 1,
+    Technical = 2
+}
+
 public sealed class SupportedLanguage
 {
     public string Code { get; set; } = string.Empty;
@@ -34,4 +41,41 @@ public sealed class RatingLevelTranslation
     public string Label { get; set; } = string.Empty;
     public string? Description { get; set; }
     public RatingLevel RatingLevel { get; set; } = null!;
+}
+
+public sealed class Competency
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public CompetencyType Type { get; set; } = CompetencyType.Other;
+    public int DisplayOrder { get; set; }
+    public bool IsDeleted { get; set; }
+    public List<CompetencyTranslation> Translations { get; set; } = [];
+    public List<Behavior> Behaviors { get; set; } = [];
+}
+
+public sealed class CompetencyTranslation
+{
+    public Guid CompetencyId { get; set; }
+    public string LanguageCode { get; set; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
+    public string? Description { get; set; }
+    public Competency Competency { get; set; } = null!;
+}
+
+public sealed class Behavior
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public Guid CompetencyId { get; set; }
+    public int DisplayOrder { get; set; }
+    public bool IsDeleted { get; set; }
+    public Competency Competency { get; set; } = null!;
+    public List<BehaviorTranslation> Translations { get; set; } = [];
+}
+
+public sealed class BehaviorTranslation
+{
+    public Guid BehaviorId { get; set; }
+    public string LanguageCode { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public Behavior Behavior { get; set; } = null!;
 }

@@ -1,0 +1,473 @@
+@page "/eval180/admin/competencies"
+@attribute [Authorize]
+@using Ebadanie.Features.Eval180.Languages
+@inject CompetencyService CompetencyService
+@inject LanguageService LanguageService
+@inject DialogService Dialog
+
+<PageTitle>Ocena 180° — Kompetencje i zachowania</PageTitle>
+
+<main class="app-page eval180-page">
+    <header class="eval180-header">
+        <a class="eval180-back-link" href="eval180">
+            <RadzenIcon Icon="arrow_back" aria-hidden="true" />
+            <span>Powrót do przeglądu Ocena 180°</span>
+        </a>
+        <h1>Kompetencje i zachowania</h1>
+        <p class="eval180-intro">Katalog kompetencji, ich typów oraz obserwowalnych zachowań wykorzystywanych w ocenach 180°.</p>
+        <div class="eval180-separator" aria-hidden="true"></div>
+    </header>
+
+    @if (_errorMessage is not null)
+    {
+        <div class="eval180-notice eval180-notice-error" role="alert">
+            <RadzenIcon Icon="error" aria-hidden="true" />
+            <span>@_errorMessage</span>
+            <button type="button" class="eval180-notice-close" aria-label="Zamknij komunikat" @onclick="() => _errorMessage = null">
+                <RadzenIcon Icon="close" aria-hidden="true" />
+            </button>
+        </div>
+    }
+
+    @if (_statusMessage is not null)
+    {
+        <div class="eval180-notice eval180-notice-success" role="status">
+            <RadzenIcon Icon="check_circle" aria-hidden="true" />
+            <span>@_statusMessage</span>
+            <button type="button" class="eval180-notice-close" aria-label="Zamknij komunikat" @onclick="() => _statusMessage = null">
+                <RadzenIcon Icon="close" aria-hidden="true" />
+            </button>
+        </div>
+    }
+
+    <section class="eval180-card app-glass-surface eval180-form-card" aria-labelledby="competency-form-heading">
+        <h2 id="competency-form-heading" class="eval180-section-heading">
+            @(_competencyForm.Id.HasValue ? $"Edycja kompetencji „{_competencyForm.Name}”" : "Dodaj nową kompetencję")
+        </h2>
+        <div class="eval180-form-grid">
+            <div class="app-form-field eval180-field-name">
+                <label for="competency-name">Nazwa kompetencji</label>
+                <RadzenTextBox id="competency-name" Name="competency-name" @bind-Value="_competencyForm.Name" MaxLength="250" Style="width: 100%;" />
+            </div>
+            <div class="app-form-field eval180-field-type">
+                <label id="competency-type-label">Typ kompetencji</label>
+                <RadzenDropDown Name="competency-type" TValue="CompetencyType" Data="@CompetencyTypes.All"
+                                TextProperty="Label" ValueProperty="Type" @bind-Value="_competencyForm.Type"
+                                aria-labelledby="competency-type-label" Style="width: 100%;" />
+            </div>
+            <div class="app-form-field eval180-field-lang">
+                <label id="competency-lang-label">Język</label>
+                <RadzenDropDown Name="competency-lang" TValue="string" Data="@_languages"
+                                TextProperty="Name" ValueProperty="Code" @bind-Value="_competencyForm.LanguageCode"
+                                Change="@OnCompetencyLanguageChanged" aria-labelledby="competency-lang-label" Style="width: 100%;" />
+            </div>
+            <div class="app-form-field eval180-field-order">
+                <label for="competency-order">Kolejność</label>
+                <RadzenNumeric id="competency-order" Name="competency-order" TValue="int" @bind-Value="_competencyForm.DisplayOrder" Min="0" Style="width: 100%;" />
+            </div>
+            <div class="app-form-field eval180-field-desc">
+                <label for="competency-description">Opis</label>
+                <RadzenTextBox id="competency-description" Name="competency-description" @bind-Value="_competencyForm.Description" MaxLength="1000" Style="width: 100%;" />
+            </div>
+            <div class="eval180-form-actions">
+                <button type="button" class="eval180-button eval180-button-primary" disabled="@_busy" @onclick="SaveCompetencyAsync">
+                    <RadzenIcon Icon="save" aria-hidden="true" />
+                    <span>Zapisz</span>
+                </button>
+                @if (_competencyForm.Id.HasValue)
+                {
+                    <button type="button" class="eval180-button eval180-button-secondary" disabled="@_busy" @onclick="ResetCompetencyForm">
+                        <span>Anuluj</span>
+                    </button>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="eval180-card app-glass-surface eval180-grid-card" aria-label="Lista kompetencji i zachowań">
+        <div class="eval180-toolbar">
+            <div class="app-form-field eval180-search-field">
+                <label for="competency-search">Szukaj kompetencji lub zachowania</label>
+                <RadzenTextBox id="competency-search" @bind-Value="_search" Immediate="true"
+                               Placeholder="Wpisz frazę..." Style="width: 100%;" />
+            </div>
+        </div>
+
+        <RadzenDataGrid Data="@FilteredCompetencies" TItem="CompetencyDto" AllowPaging="false" AllowSorting="true"
+                        ExpandMode="DataGridExpandMode.Multiple">
+            <Template Context="competency">
+                <div class="eval180-behaviors-panel">
+                    <div class="eval180-behaviors-header">
+                        <h3>Zachowania — @competency.Name</h3>
+                        <button type="button" class="eval180-button eval180-button-primary" disabled="@_busy"
+                                @onclick="() => StartCreateBehavior(competency)">
+                            <RadzenIcon Icon="add" aria-hidden="true" />
+                            <span>Dodaj zachowanie</span>
+                        </button>
+                    </div>
+
+                    @if (_behaviorForm is not null && _behaviorForm.CompetencyId == competency.Id)
+                    {
+                        <div class="eval180-behavior-editor">
+                            <h4>@(_behaviorForm.Id.HasValue ? "Edycja zachowania" : "Nowe zachowanie")</h4>
+                            <div class="eval180-behavior-form-grid">
+                                <div class="app-form-field eval180-b-order">
+                                    <label for="@($"b-order-{competency.Id}")">Kolejność</label>
+                                    <RadzenNumeric id="@($"b-order-{competency.Id}")" TValue="int" @bind-Value="_behaviorForm.DisplayOrder" Min="0" Style="width: 100%;" />
+                                </div>
+                                <div class="app-form-field eval180-b-lang">
+                                    <label id="@($"b-lang-{competency.Id}")">Język</label>
+                                    <RadzenDropDown TValue="string" Data="@_languages" TextProperty="Name" ValueProperty="Code"
+                                                    @bind-Value="_behaviorForm.LanguageCode" Change="@(() => OnBehaviorLanguageChanged(competency))"
+                                                    aria-labelledby="@($"b-lang-{competency.Id}")" Style="width: 100%;" />
+                                </div>
+                                <div class="app-form-field eval180-b-desc">
+                                    <label for="@($"b-desc-{competency.Id}")">Opis zachowania</label>
+                                    <RadzenTextBox id="@($"b-desc-{competency.Id}")" @bind-Value="_behaviorForm.Description" MaxLength="1000" Style="width: 100%;" />
+                                </div>
+                                <div class="eval180-behavior-actions">
+                                    <button type="button" class="eval180-button eval180-button-primary" disabled="@_busy" @onclick="SaveBehaviorAsync">
+                                        <RadzenIcon Icon="save" aria-hidden="true" />
+                                        <span>Zapisz</span>
+                                    </button>
+                                    <button type="button" class="eval180-button eval180-button-secondary" disabled="@_busy" @onclick="CancelBehaviorEdit">
+                                        <span>Anuluj</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (competency.Behaviors.Count == 0)
+                    {
+                        <p class="eval180-empty-note">Brak zachowań przypisanych do tej kompetencji.</p>
+                    }
+                    else
+                    {
+                        <RadzenDataGrid Data="@competency.Behaviors" TItem="BehaviorDto" AllowPaging="false" AllowSorting="true">
+                            <Columns>
+                                <RadzenDataGridColumn TItem="BehaviorDto" Property="DisplayOrder" Title="Kolejność" Width="105px" />
+                                <RadzenDataGridColumn TItem="BehaviorDto" Property="Description" Title="Zachowanie (PL)" />
+                                <RadzenDataGridColumn TItem="BehaviorDto" Title="Akcje" Width="120px" Sortable="false">
+                                    <Template Context="behavior">
+                                        <div class="eval180-row-actions">
+                                            <button type="button" class="eval180-button eval180-button-secondary eval180-button-icon"
+                                                    disabled="@_busy" title="Edytuj zachowanie" aria-label="@($"Edytuj zachowanie: {behavior.Description}")"
+                                                    @onclick="() => StartEditBehavior(competency, behavior)">
+                                                <RadzenIcon Icon="edit" aria-hidden="true" />
+                                            </button>
+                                            <button type="button" class="eval180-button eval180-button-danger eval180-button-icon"
+                                                    disabled="@_busy" title="Usuń zachowanie" aria-label="@($"Usuń zachowanie: {behavior.Description}")"
+                                                    @onclick="() => DeleteBehaviorAsync(competency, behavior)">
+                                                <RadzenIcon Icon="delete" aria-hidden="true" />
+                                            </button>
+                                        </div>
+                                    </Template>
+                                </RadzenDataGridColumn>
+                            </Columns>
+                        </RadzenDataGrid>
+                    }
+                </div>
+            </Template>
+            <Columns>
+                <RadzenDataGridColumn TItem="CompetencyDto" Property="DisplayOrder" Title="Kolejność" Width="105px" />
+                <RadzenDataGridColumn TItem="CompetencyDto" Property="Name" Title="Kompetencja (PL)" Width="240px" />
+                <RadzenDataGridColumn TItem="CompetencyDto" Property="Type" Title="Typ" Width="200px">
+                    <Template Context="item">
+                        <span class="eval180-type-badge @TypeBadgeClass(item.Type)">
+                            @CompetencyTypes.GetLabel(item.Type)
+                        </span>
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="CompetencyDto" Title="Zachowania" Width="120px" Sortable="false">
+                    <Template Context="item">@item.Behaviors.Count</Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="CompetencyDto" Property="Description" Title="Opis" />
+                <RadzenDataGridColumn TItem="CompetencyDto" Title="Akcje" Width="120px" Sortable="false">
+                    <Template Context="item">
+                        <div class="eval180-row-actions">
+                            <button type="button" class="eval180-button eval180-button-secondary eval180-button-icon"
+                                    disabled="@_busy" title="Edytuj kompetencję" aria-label="@($"Edytuj {item.Name}")"
+                                    @onclick="() => EditCompetency(item)">
+                                <RadzenIcon Icon="edit" aria-hidden="true" />
+                            </button>
+                            <button type="button" class="eval180-button eval180-button-danger eval180-button-icon"
+                                    disabled="@(_busy || item.Behaviors.Count > 0)"
+                                    title="@(item.Behaviors.Count > 0 ? "Najpierw usuń zachowania tej kompetencji" : "Usuń kompetencję")"
+                                    aria-label="@($"Usuń {item.Name}")"
+                                    @onclick="() => DeleteCompetencyAsync(item)">
+                                <RadzenIcon Icon="delete" aria-hidden="true" />
+                            </button>
+                        </div>
+                    </Template>
+                </RadzenDataGridColumn>
+            </Columns>
+        </RadzenDataGrid>
+    </section>
+</main>
+
+@code {
+#nullable enable
+    private IReadOnlyList<CompetencyDto> _competencies = [];
+    private IReadOnlyList<LanguageDto> _languages = [];
+    private SaveCompetencyRequest _competencyForm = new() { Type = CompetencyType.Soft, DisplayOrder = 1, LanguageCode = "pl" };
+    private SaveBehaviorRequest? _behaviorForm;
+    private string _search = string.Empty;
+    private bool _busy;
+    private string? _errorMessage;
+    private string? _statusMessage;
+
+    private IEnumerable<CompetencyDto> FilteredCompetencies =>
+        string.IsNullOrWhiteSpace(_search)
+            ? _competencies
+            : _competencies.Where(c =>
+                c.Name.Contains(_search.Trim(), StringComparison.OrdinalIgnoreCase)
+                || (c.Description?.Contains(_search.Trim(), StringComparison.OrdinalIgnoreCase) ?? false)
+                || c.Behaviors.Any(b => b.Description.Contains(_search.Trim(), StringComparison.OrdinalIgnoreCase)));
+
+    protected override async Task OnInitializedAsync()
+    {
+        _languages = await LanguageService.GetAllAsync();
+        await LoadAsync();
+        ResetCompetencyForm();
+    }
+
+    private async Task LoadAsync()
+    {
+        _competencies = await CompetencyService.GetAllAsync("pl");
+    }
+
+    private void EditCompetency(CompetencyDto item)
+    {
+        var translation = item.Translations.FirstOrDefault(t => t.LanguageCode == _competencyForm.LanguageCode)
+            ?? item.Translations.FirstOrDefault(t => t.LanguageCode == "pl");
+
+        _competencyForm = new SaveCompetencyRequest
+        {
+            Id = item.Id,
+            Type = item.Type,
+            DisplayOrder = item.DisplayOrder,
+            LanguageCode = string.IsNullOrWhiteSpace(_competencyForm.LanguageCode) ? "pl" : _competencyForm.LanguageCode,
+            Name = translation?.Name ?? string.Empty,
+            Description = translation?.Description
+        };
+        _errorMessage = null;
+        _statusMessage = null;
+    }
+
+    private void OnCompetencyLanguageChanged()
+    {
+        if (!_competencyForm.Id.HasValue)
+        {
+            return;
+        }
+
+        var current = _competencies.FirstOrDefault(x => x.Id == _competencyForm.Id.Value);
+        if (current is null)
+        {
+            return;
+        }
+
+        var translation = current.Translations.FirstOrDefault(t => t.LanguageCode == _competencyForm.LanguageCode);
+        _competencyForm.Name = translation?.Name ?? string.Empty;
+        _competencyForm.Description = translation?.Description;
+    }
+
+    private void ResetCompetencyForm()
+    {
+        _competencyForm = new SaveCompetencyRequest
+        {
+            Id = null,
+            Type = CompetencyType.Soft,
+            DisplayOrder = _competencies.Count == 0 ? 1 : _competencies.Max(x => x.DisplayOrder) + 1,
+            LanguageCode = "pl"
+        };
+    }
+
+    private async Task SaveCompetencyAsync()
+    {
+        _busy = true;
+        _errorMessage = null;
+        _statusMessage = null;
+
+        try
+        {
+            var result = await CompetencyService.SaveCompetencyAsync(_competencyForm);
+            if (!result.IsSuccess)
+            {
+                _errorMessage = result.Error;
+                return;
+            }
+
+            await LoadAsync();
+            ResetCompetencyForm();
+            _statusMessage = "Kompetencja została zapisana.";
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task DeleteCompetencyAsync(CompetencyDto item)
+    {
+        var confirmed = await Dialog.Confirm(
+            $"Czy na pewno chcesz usunąć kompetencję „{item.Name}”?",
+            "Usuwanie kompetencji",
+            new ConfirmOptions { OkButtonText = "Usuń", CancelButtonText = "Anuluj" });
+
+        if (confirmed != true)
+        {
+            return;
+        }
+
+        _busy = true;
+        _errorMessage = null;
+        _statusMessage = null;
+
+        try
+        {
+            var result = await CompetencyService.DeleteCompetencyAsync(item.Id);
+            if (!result.IsSuccess)
+            {
+                _errorMessage = result.Error;
+                return;
+            }
+
+            await LoadAsync();
+            if (_competencyForm.Id == item.Id)
+            {
+                ResetCompetencyForm();
+            }
+            if (_behaviorForm?.CompetencyId == item.Id)
+            {
+                _behaviorForm = null;
+            }
+            _statusMessage = "Kompetencja została usunięta.";
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private void StartCreateBehavior(CompetencyDto competency)
+    {
+        var nextOrder = competency.Behaviors.Count == 0 ? 1 : competency.Behaviors.Max(b => b.DisplayOrder) + 1;
+        _behaviorForm = new SaveBehaviorRequest
+        {
+            CompetencyId = competency.Id,
+            DisplayOrder = nextOrder,
+            LanguageCode = "pl"
+        };
+        _errorMessage = null;
+        _statusMessage = null;
+    }
+
+    private void StartEditBehavior(CompetencyDto competency, BehaviorDto behavior)
+    {
+        var translation = behavior.Translations.FirstOrDefault(t => t.LanguageCode == "pl")
+            ?? behavior.Translations.FirstOrDefault();
+
+        _behaviorForm = new SaveBehaviorRequest
+        {
+            Id = behavior.Id,
+            CompetencyId = competency.Id,
+            DisplayOrder = behavior.DisplayOrder,
+            LanguageCode = translation?.LanguageCode ?? "pl",
+            Description = translation?.Description ?? string.Empty
+        };
+        _errorMessage = null;
+        _statusMessage = null;
+    }
+
+    private void OnBehaviorLanguageChanged(CompetencyDto competency)
+    {
+        if (_behaviorForm?.Id is not { } behaviorId)
+        {
+            return;
+        }
+
+        var behavior = competency.Behaviors.FirstOrDefault(b => b.Id == behaviorId);
+        var translation = behavior?.Translations.FirstOrDefault(t => t.LanguageCode == _behaviorForm.LanguageCode);
+        _behaviorForm.Description = translation?.Description ?? string.Empty;
+    }
+
+    private void CancelBehaviorEdit() => _behaviorForm = null;
+
+    private async Task SaveBehaviorAsync()
+    {
+        if (_behaviorForm is null)
+        {
+            return;
+        }
+
+        _busy = true;
+        _errorMessage = null;
+        _statusMessage = null;
+
+        try
+        {
+            var result = await CompetencyService.SaveBehaviorAsync(_behaviorForm);
+            if (!result.IsSuccess)
+            {
+                _errorMessage = result.Error;
+                return;
+            }
+
+            await LoadAsync();
+            _behaviorForm = null;
+            _statusMessage = "Zachowanie zostało zapisane.";
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task DeleteBehaviorAsync(CompetencyDto competency, BehaviorDto behavior)
+    {
+        var confirmed = await Dialog.Confirm(
+            $"Czy na pewno chcesz usunąć zachowanie „{behavior.Description}”?",
+            "Usuwanie zachowania",
+            new ConfirmOptions { OkButtonText = "Usuń", CancelButtonText = "Anuluj" });
+
+        if (confirmed != true)
+        {
+            return;
+        }
+
+        _busy = true;
+        _errorMessage = null;
+        _statusMessage = null;
+
+        try
+        {
+            var result = await CompetencyService.DeleteBehaviorAsync(competency.Id, behavior.Id);
+            if (!result.IsSuccess)
+            {
+                _errorMessage = result.Error;
+                return;
+            }
+
+            await LoadAsync();
+            if (_behaviorForm?.Id == behavior.Id)
+            {
+                _behaviorForm = null;
+            }
+            _statusMessage = "Zachowanie zostało usunięte.";
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private static string TypeBadgeClass(CompetencyType type) => type switch
+    {
+        CompetencyType.Soft => "is-soft",
+        CompetencyType.Technical => "is-technical",
+        _ => "is-other"
+    };
+}
+

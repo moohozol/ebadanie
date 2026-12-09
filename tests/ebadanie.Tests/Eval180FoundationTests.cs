@@ -1,3 +1,4 @@
+using Ebadanie.Features.Eval180.Competencies;
 using Ebadanie.Features.Eval180.Infrastructure;
 using Ebadanie.Features.Eval180.Languages;
 using Ebadanie.Features.Eval180.RatingLevels;
@@ -182,5 +183,65 @@ public sealed class Eval180FoundationTests
         });
 
         await Assert.ThrowsAsync<DbUpdateException>(() => db.SaveChangesAsync());
+    }
+
+    [Fact]
+    public async Task CompetencyServiceSeedsCatalogAndEnforcesBusinessRules()
+    {
+        await using var session = CreateSessionDatabase();
+        var service = new CompetencyService(session, new SaveCompetencyValidator(), new SaveBehaviorValidator());
+
+        var seeded = await service.GetAllAsync("pl");
+        Assert.Equal(5, seeded.Count);
+        Assert.Equal(50, seeded.Sum(x => x.Behaviors.Count));
+        Assert.All(seeded, c => Assert.Equal(10, c.Behaviors.Count));
+        Assert.Equal(CompetencyType.Soft, seeded.First(x => x.Name == "Wzmacnianie mocnych stron i potencjału").Type);
+        Assert.Equal(CompetencyType.Other, seeded.First(x => x.Name == "Odporność psychiczna i podejście oparte na rozwiązaniach").Type);
+
+        var duplicateName = await service.SaveCompetencyAsync(new SaveCompetencyRequest
+        {
+            Type = CompetencyType.Soft,
+            DisplayOrder = 6,
+            LanguageCode = "pl",
+            Name = "wzmacnianie mocnych stron i potencjału"
+        });
+        Assert.False(duplicateName.IsSuccess);
+
+        var createdCompetency = await service.SaveCompetencyAsync(new SaveCompetencyRequest
+        {
+            Type = CompetencyType.Other,
+            DisplayOrder = 5,
+            LanguageCode = "pl",
+            Name = "Zarządzanie czasem",
+            Description = "Planowanie i priorytetyzacja zadań."
+        });
+        Assert.True(createdCompetency.IsSuccess);
+
+        var createdBehavior = await service.SaveBehaviorAsync(new SaveBehaviorRequest
+        {
+            CompetencyId = createdCompetency.Value.Id,
+            DisplayOrder = 1,
+            LanguageCode = "pl",
+            Description = "Terminowo realizuje powierzone zadania"
+        });
+        Assert.True(createdBehavior.IsSuccess);
+
+        var duplicateBehavior = await service.SaveBehaviorAsync(new SaveBehaviorRequest
+        {
+            CompetencyId = createdCompetency.Value.Id,
+            DisplayOrder = 2,
+            LanguageCode = "pl",
+            Description = "terminowo realizuje powierzone zadania"
+        });
+        Assert.False(duplicateBehavior.IsSuccess);
+
+        var deleteWithBehaviors = await service.DeleteCompetencyAsync(createdCompetency.Value.Id);
+        Assert.False(deleteWithBehaviors.IsSuccess);
+
+        var deleteBehavior = await service.DeleteBehaviorAsync(createdCompetency.Value.Id, createdBehavior.Value.Id);
+        Assert.True(deleteBehavior.IsSuccess);
+
+        var deleteCompetency = await service.DeleteCompetencyAsync(createdCompetency.Value.Id);
+        Assert.True(deleteCompetency.IsSuccess);
     }
 }
