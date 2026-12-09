@@ -286,4 +286,8 @@ Link jest ważny do 7 dni od wygenerowania. Ponowne wysłanie nie przedłuża je
   <data name="SidebarEval180Overview" xml:space="preserve"><value>Przegląd</value></data>
   <data name="SidebarEval180RatingScales" xml:space="preserve"><value>Skale ocen</value></data>
   <data name="SidebarEval180Competencies" xml:space="preserve"><value>Kompetencje i zachowania</value></data>
+  <data name="SidebarEval180Relations" xml:space="preserve"><value>Relacje</value></data>
+  <data name="Eval180RelationFlagBoss" xml:space="preserve"><value>Przełożony</value></data>
+  <data name="Eval180RelationFlagSelfEsteem" xml:space="preserve"><value>Samoocena</value></data>
+  <data name="Eval180RelationFlagStandard" xml:space="preserve"><value>Standardowa</value></data>
 </root>

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.57 - 2026-12-09
+
+- Dodano słownik i tabelę relacji oceniających w module `Eval180` (`Relation`, `RelationTranslation`) z flagami `IsBoss` i `IsSelfEsteem`, walidacją unikalności nazw oraz flag specjalnych, a także startowymi pozycjami: *Zwierzchnik*, *Inna relacja*, *Samoocena*.
+- Dodano ekran administracyjny `/eval180/admin/relations`, podsumowanie na `/eval180`, pozycję w menu bocznym oraz wielojęzyczne tłumaczenia etykiet flag (`pl`, `en`, `uk`).
+
 ## 1.0.56 - 2026-12-09
 
 - Dodano katalog kompetencji i zachowań w module `Eval180` (`Competency`, `Behavior`, `CompetencyType` enum: `Other`, `Soft`, `Technical`) wraz z wielojęzycznymi tłumaczeniami (`pl`, `en`, `uk`), walidacją unikalności nazw/opisów oraz ochroną przed usunięciem kompetencji posiadającej zachowania.

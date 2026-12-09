@@ -79,3 +79,22 @@ public sealed class BehaviorTranslation
     public string Description { get; set; } = string.Empty;
     public Behavior Behavior { get; set; } = null!;
 }
+
+public sealed class Relation
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public int DisplayOrder { get; set; }
+    public bool IsBoss { get; set; }
+    public bool IsSelfEsteem { get; set; }
+    public bool IsDeleted { get; set; }
+    public List<RelationTranslation> Translations { get; set; } = [];
+}
+
+public sealed class RelationTranslation
+{
+    public Guid RelationId { get; set; }
+    public string LanguageCode { get; set; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
+    public string? Description { get; set; }
+    public Relation Relation { get; set; } = null!;
+}

@@ -286,4 +286,8 @@ The link is valid for up to 7 days after it is generated. Resending does not ext
   <data name="SidebarEval180Overview" xml:space="preserve"><value>Overview</value></data>
   <data name="SidebarEval180RatingScales" xml:space="preserve"><value>Rating scales</value></data>
   <data name="SidebarEval180Competencies" xml:space="preserve"><value>Competencies &amp; behaviors</value></data>
+  <data name="SidebarEval180Relations" xml:space="preserve"><value>Relations</value></data>
+  <data name="Eval180RelationFlagBoss" xml:space="preserve"><value>Supervisor</value></data>
+  <data name="Eval180RelationFlagSelfEsteem" xml:space="preserve"><value>Self-assessment</value></data>
+  <data name="Eval180RelationFlagStandard" xml:space="preserve"><value>Standard</value></data>
 </root>

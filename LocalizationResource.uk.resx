@@ -288,4 +288,8 @@
   <data name="SidebarEval180Overview" xml:space="preserve"><value>Огляд</value></data>
   <data name="SidebarEval180RatingScales" xml:space="preserve"><value>Шкали оцінок</value></data>
   <data name="SidebarEval180Competencies" xml:space="preserve"><value>Компетенції та поведінка</value></data>
+  <data name="SidebarEval180Relations" xml:space="preserve"><value>Відносини</value></data>
+  <data name="Eval180RelationFlagBoss" xml:space="preserve"><value>Керівник</value></data>
+  <data name="Eval180RelationFlagSelfEsteem" xml:space="preserve"><value>Самооцінка</value></data>
+  <data name="Eval180RelationFlagStandard" xml:space="preserve"><value>Стандартна</value></data>
 </root>

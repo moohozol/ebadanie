@@ -29,6 +29,7 @@ public static class Eval180Seeder
         await SeedLanguagesAsync(db, Path.Combine(seedDataPath, "languages.json"), cancellationToken);
         await SeedRatingLevelsAsync(db, Path.Combine(seedDataPath, "rating-scales.json"), cancellationToken);
         await SeedCompetenciesAsync(db, Path.Combine(seedDataPath, "competencies.json"), cancellationToken);
+        await SeedRelationsAsync(db, Path.Combine(seedDataPath, "relations.json"), cancellationToken);
     }
 
     private static async Task SeedLanguagesAsync(
@@ -149,6 +150,43 @@ public static class Eval180Seeder
         await db.SaveChangesAsync(cancellationToken);
     }
 
+    private static async Task SeedRelationsAsync(
+        Eval180DbContext db,
+        string filePath,
+        CancellationToken cancellationToken)
+    {
+        if (!File.Exists(filePath) || await db.Relations.IgnoreQueryFilters().AnyAsync(cancellationToken))
+        {
+            return;
+        }
+
+        await using var stream = File.OpenRead(filePath);
+        var items = await JsonSerializer.DeserializeAsync<List<SeedRelationItem>>(stream, JsonOptions, cancellationToken);
+        if (items is null || items.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var item in items)
+        {
+            db.Relations.Add(new Relation
+            {
+                Id = Guid.NewGuid(),
+                DisplayOrder = item.DisplayOrder,
+                IsBoss = item.IsBoss,
+                IsSelfEsteem = item.IsSelfEsteem,
+                Translations = item.Translations.Select(t => new RelationTranslation
+                {
+                    LanguageCode = t.LanguageCode.Trim().ToLowerInvariant(),
+                    Name = t.Name.Trim(),
+                    Description = string.IsNullOrWhiteSpace(t.Description) ? null : t.Description.Trim()
+                }).ToList()
+            });
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
     private sealed record SeedLanguageItem(string Code, string Name, bool IsDefault, int DisplayOrder);
 
     private sealed record SeedRatingLevelItem(
@@ -170,4 +208,12 @@ public static class Eval180Seeder
     private sealed record SeedBehaviorItem(int DisplayOrder, List<SeedBehaviorTranslationItem> Translations);
 
     private sealed record SeedBehaviorTranslationItem(string LanguageCode, string Description);
+
+    private sealed record SeedRelationItem(
+        int DisplayOrder,
+        bool IsBoss,
+        bool IsSelfEsteem,
+        List<SeedRelationTranslationItem> Translations);
+
+    private sealed record SeedRelationTranslationItem(string LanguageCode, string Name, string? Description);
 }

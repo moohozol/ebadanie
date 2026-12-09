@@ -13,6 +13,8 @@ public sealed class Eval180DbContext(DbContextOptions<Eval180DbContext> options)
     public DbSet<CompetencyTranslation> CompetencyTranslations => Set<CompetencyTranslation>();
     public DbSet<Behavior> Behaviors => Set<Behavior>();
     public DbSet<BehaviorTranslation> BehaviorTranslations => Set<BehaviorTranslation>();
+    public DbSet<Relation> Relations => Set<Relation>();
+    public DbSet<RelationTranslation> RelationTranslations => Set<RelationTranslation>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -106,6 +108,32 @@ public sealed class Eval180DbContext(DbContextOptions<Eval180DbContext> options)
             entity.HasOne(x => x.Behavior)
                 .WithMany(x => x.Translations)
                 .HasForeignKey(x => x.BehaviorId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne<SupportedLanguage>()
+                .WithMany()
+                .HasForeignKey(x => x.LanguageCode)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<Relation>(entity =>
+        {
+            entity.ToTable("Relations", Schema);
+            entity.HasKey(x => x.Id);
+            entity.HasQueryFilter(x => !x.IsDeleted);
+        });
+
+        modelBuilder.Entity<RelationTranslation>(entity =>
+        {
+            entity.ToTable("RelationTranslations", Schema);
+            entity.HasKey(x => new { x.RelationId, x.LanguageCode });
+            entity.Property(x => x.LanguageCode).HasMaxLength(5).IsRequired();
+            entity.Property(x => x.Name).HasMaxLength(100).IsRequired();
+            entity.Property(x => x.Description).HasMaxLength(500);
+
+            entity.HasOne(x => x.Relation)
+                .WithMany(x => x.Translations)
+                .HasForeignKey(x => x.RelationId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             entity.HasOne<SupportedLanguage>()

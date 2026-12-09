@@ -1,0 +1,38 @@
+[
+  {
+    "displayOrder": 1,
+    "isBoss": true,
+    "isSelfEsteem": false,
+    "translations": [
+      {
+        "languageCode": "pl",
+        "name": "Zwierzchnik",
+        "description": "Ocena dokonywana przez bezpośredniego przełożonego lub menedżera."
+      }
+    ]
+  },
+  {
+    "displayOrder": 2,
+    "isBoss": false,
+    "isSelfEsteem": false,
+    "translations": [
+      {
+        "languageCode": "pl",
+        "name": "Inna relacja",
+        "description": "Ocena ze strony współpracownika, partnera biznesowego lub innej osoby z otoczenia zawodowego."
+      }
+    ]
+  },
+  {
+    "displayOrder": 3,
+    "isBoss": false,
+    "isSelfEsteem": true,
+    "translations": [
+      {
+        "languageCode": "pl",
+        "name": "Samoocena",
+        "description": "Ocena własnych kompetencji i zachowań przez osobę ocenianą."
+      }
+    ]
+  }
+]

@@ -2,6 +2,7 @@ using Ebadanie.Features.Eval180.Competencies;
 using Ebadanie.Features.Eval180.Infrastructure;
 using Ebadanie.Features.Eval180.Languages;
 using Ebadanie.Features.Eval180.RatingLevels;
+using Ebadanie.Features.Eval180.Relations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -28,6 +29,7 @@ public static class Eval180ServiceCollectionExtensions
         services.AddScoped<LanguageService>();
         services.AddScoped<RatingLevelService>();
         services.AddScoped<CompetencyService>();
+        services.AddScoped<RelationService>();
 
         return services;
     }

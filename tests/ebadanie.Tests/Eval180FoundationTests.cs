@@ -2,6 +2,7 @@ using Ebadanie.Features.Eval180.Competencies;
 using Ebadanie.Features.Eval180.Infrastructure;
 using Ebadanie.Features.Eval180.Languages;
 using Ebadanie.Features.Eval180.RatingLevels;
+using Ebadanie.Features.Eval180.Relations;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
@@ -243,5 +244,79 @@ public sealed class Eval180FoundationTests
 
         var deleteCompetency = await service.DeleteCompetencyAsync(createdCompetency.Value.Id);
         Assert.True(deleteCompetency.IsSuccess);
+    }
+
+    [Fact]
+    public async Task RelationServiceSeedsRelationsAndEnforcesFlags()
+    {
+        await using var session = CreateSessionDatabase();
+        var service = new RelationService(session, new SaveRelationValidator());
+
+        var seeded = await service.GetAllAsync("pl");
+        Assert.Equal(3, seeded.Count);
+
+        var self = seeded.Single(x => x.IsSelfEsteem);
+        Assert.Equal("Samoocena", self.Name);
+        Assert.False(self.IsBoss);
+
+        var boss = seeded.Single(x => x.IsBoss);
+        Assert.Equal("Zwierzchnik", boss.Name);
+        Assert.False(boss.IsSelfEsteem);
+
+        Assert.Contains(seeded, x => x.Name == "Inna relacja" && !x.IsBoss && !x.IsSelfEsteem);
+
+        var bothFlags = await service.SaveAsync(new SaveRelationRequest
+        {
+            DisplayOrder = 5,
+            IsBoss = true,
+            IsSelfEsteem = true,
+            LanguageCode = "pl",
+            Name = "Niespójna"
+        });
+        Assert.False(bothFlags.IsSuccess);
+
+        var duplicateBoss = await service.SaveAsync(new SaveRelationRequest
+        {
+            DisplayOrder = 5,
+            IsBoss = true,
+            IsSelfEsteem = false,
+            LanguageCode = "pl",
+            Name = "Drugi przełożony"
+        });
+        Assert.False(duplicateBoss.IsSuccess);
+
+        var duplicateSelf = await service.SaveAsync(new SaveRelationRequest
+        {
+            DisplayOrder = 5,
+            IsBoss = false,
+            IsSelfEsteem = true,
+            LanguageCode = "pl",
+            Name = "Druga samoocena"
+        });
+        Assert.False(duplicateSelf.IsSuccess);
+
+        var duplicateName = await service.SaveAsync(new SaveRelationRequest
+        {
+            DisplayOrder = 5,
+            LanguageCode = "pl",
+            Name = "samoocena"
+        });
+        Assert.False(duplicateName.IsSuccess);
+
+        var created = await service.SaveAsync(new SaveRelationRequest
+        {
+            DisplayOrder = 5,
+            IsBoss = false,
+            IsSelfEsteem = false,
+            LanguageCode = "pl",
+            Name = "Klient wewnętrzny",
+            Description = "Ocena ze strony współpracującego działu."
+        });
+        Assert.True(created.IsSuccess);
+        Assert.Equal(4, (await service.GetAllAsync("pl")).Count);
+
+        var deleted = await service.DeleteAsync(created.Value.Id);
+        Assert.True(deleted.IsSuccess);
+        Assert.Equal(3, (await service.GetAllAsync("pl")).Count);
     }
 }

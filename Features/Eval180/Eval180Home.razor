@@ -3,11 +3,13 @@
 @using Ebadanie.Features.Eval180.Competencies
 @using Ebadanie.Features.Eval180.Languages
 @using Ebadanie.Features.Eval180.RatingLevels
+@using Ebadanie.Features.Eval180.Relations
 @inject IEval180DbContextFactory DbFactory
 @inject IEval180UserContext UserContext
 @inject LanguageService LanguageService
 @inject RatingLevelService RatingLevelService
 @inject CompetencyService CompetencyService
+@inject RelationService RelationService
 @inject DialogService Dialog
 
 <PageTitle>Ocena 180° — Przegląd</PageTitle>
@@ -78,6 +80,16 @@
                 </a>
             </p>
         </article>
+
+        <article class="eval180-card app-glass-surface">
+            <p class="eval180-card-label">Relacje oceniających</p>
+            <p class="eval180-card-value">@_relationsCount</p>
+            <p class="eval180-card-meta">
+                <a class="eval180-inline-link" href="eval180/admin/relations">
+                    Zarządzaj relacjami <span aria-hidden="true">→</span>
+                </a>
+            </p>
+        </article>
     </section>
 
     <section class="eval180-card app-glass-surface" aria-labelledby="eval180-admin-heading">
@@ -90,6 +102,10 @@
             <a class="app-link-button" href="eval180/admin/competencies">
                 <RadzenIcon Icon="psychology" aria-hidden="true" />
                 <span>Kompetencje i zachowania</span>
+            </a>
+            <a class="app-link-button" href="eval180/admin/relations">
+                <RadzenIcon Icon="group" aria-hidden="true" />
+                <span>Relacje</span>
             </a>
             @if (DbFactory.IsDemoMode)
             {
@@ -113,6 +129,7 @@
     private int _ratingLevelsCount;
     private int _competenciesCount;
     private int _behaviorsCount;
+    private int _relationsCount;
     private bool _busy;
     private string? _statusMessage;
 
@@ -127,11 +144,13 @@
         var languages = await LanguageService.GetAllAsync();
         var levels = await RatingLevelService.GetAllAsync();
         var competencies = await CompetencyService.GetAllAsync();
+        var relations = await RelationService.GetAllAsync();
         _languagesCount = languages.Count;
         _languagesSummary = string.Join(", ", languages.Select(x => x.Name));
         _ratingLevelsCount = levels.Count;
         _competenciesCount = competencies.Count;
         _behaviorsCount = competencies.Sum(x => x.Behaviors.Count);
+        _relationsCount = relations.Count;
     }
 
     private async Task ResetDemoAsync()
