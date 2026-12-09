@@ -531,4 +531,5 @@
   <data name="Eval360InvFillAllConfirmOk" xml:space="preserve"><value>Згенерувати дані</value></data>
   <data name="Eval360InvFillAllDone" xml:space="preserve"><value>Згенеровано штучні відповіді та завершено {0} анкет.</value></data>
   <data name="Eval360InvFillAllDoneNone" xml:space="preserve"><value>Усі анкети вже завершено.</value></data>
+  <data name="SidebarEval360Reports" xml:space="preserve"><value>Звіти</value></data>
 </root>

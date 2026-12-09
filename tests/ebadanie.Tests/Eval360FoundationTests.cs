@@ -7,6 +7,7 @@ using Ebadanie.Features.Eval360.Participants;
 using Ebadanie.Features.Eval360.Portal;
 using Ebadanie.Features.Eval360.RatingLevels;
 using Ebadanie.Features.Eval360.Relations;
+using Ebadanie.Features.Eval360.Reports;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
@@ -793,5 +794,145 @@ public sealed class Eval360FoundationTests
         var pdfBytes = pdfService.Generate([annaSurvey]);
         Assert.True(pdfBytes.Length > 500);
         Assert.StartsWith("%PDF-", System.Text.Encoding.ASCII.GetString(pdfBytes, 0, 5));
+    }
+
+    [Fact]
+    public async Task ReportServiceListsSelfAssessmentCandidatesSortedAndAggregatesSingleAndGroupReports()
+    {
+        await using var session = CreateSessionDatabase();
+        var surveyService = new EvaluationSurveyService(session);
+        var reportService = new ReportService(session);
+
+        var candidates = await reportService.GetCandidatesAsync();
+        Assert.Equal(5, candidates.Count);
+
+        // Sorted by Department ascending, then by last name ascending
+        var departments = candidates.Select(c => c.Department).ToList();
+        var expectedDepartments = departments
+            .OrderBy(d => d, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
+        Assert.Equal(expectedDepartments, departments);
+
+        // PDF generation also succeeds before any survey is completed (all scores null)
+        var emptyReportResult = await reportService.BuildReportAsync([candidates[0].ParticipantId], "pl");
+        Assert.True(emptyReportResult.IsSuccess);
+        var emptyPdf = new ReportPdfService().Generate(emptyReportResult.Value);
+        Assert.True(emptyPdf.Length > 1000);
+        Assert.StartsWith("%PDF-", System.Text.Encoding.ASCII.GetString(emptyPdf, 0, 5));
+
+        // Fill all surveys so we have full numeric and qualitative data
+        var filled = await surveyService.FillAllIncompleteRandomAsync();
+        Assert.True(filled > 0);
+
+        // Single participant report
+        var singleResult = await reportService.BuildReportAsync([candidates[0].ParticipantId], "pl");
+        Assert.True(singleResult.IsSuccess);
+        Assert.False(singleResult.Value.IsGroupReport);
+        Assert.Single(singleResult.Value.SelectedParticipants);
+        Assert.NotNull(singleResult.Value.SelfAssessmentAverage);
+        Assert.InRange(singleResult.Value.SelfAssessmentAverage!.Value, 3.0, 5.0);
+        Assert.NotNull(singleResult.Value.EnvironmentAverage);
+        Assert.InRange(singleResult.Value.EnvironmentAverage!.Value, 3.0, 5.0);
+        Assert.True(singleResult.Value.SelfAssessmentAnswersCount > 0);
+        Assert.True(singleResult.Value.EnvironmentAnswersCount > 0);
+        Assert.Equal(
+            singleResult.Value.StandardAnswersCount,
+            singleResult.Value.SelfAssessmentAnswersCount + singleResult.Value.EnvironmentAnswersCount);
+        Assert.All(singleResult.Value.Competencies, c =>
+        {
+            Assert.NotNull(c.SelfAssessmentAverage);
+            Assert.NotNull(c.EnvironmentAverage);
+        });
+        Assert.NotEmpty(singleResult.Value.Competencies);
+        Assert.NotEmpty(singleResult.Value.QualitativeEntries);
+
+        // Group report across all 5 participants
+        var groupResult = await reportService.BuildReportAsync(candidates.Select(c => c.ParticipantId).ToList(), "pl");
+        Assert.True(groupResult.IsSuccess);
+        Assert.True(groupResult.Value.IsGroupReport);
+        Assert.Equal(5, groupResult.Value.SelectedParticipants.Count);
+        Assert.Equal(groupResult.Value.TotalSurveysCount, groupResult.Value.CompletedSurveysCount);
+        Assert.NotNull(groupResult.Value.SelfAssessmentAverage);
+        Assert.InRange(groupResult.Value.SelfAssessmentAverage!.Value, 3.0, 5.0);
+        Assert.NotNull(groupResult.Value.EnvironmentAverage);
+        Assert.InRange(groupResult.Value.EnvironmentAverage!.Value, 3.0, 5.0);
+        Assert.Equal(
+            groupResult.Value.StandardAnswersCount,
+            groupResult.Value.SelfAssessmentAnswersCount + groupResult.Value.EnvironmentAnswersCount);
+        Assert.Equal(5, groupResult.Value.Competencies.Count);
+
+        // PDF generation for individual and group reports produces valid PDF documents
+        var reportPdfService = new ReportPdfService();
+        var singlePdf = reportPdfService.Generate(singleResult.Value);
+        Assert.True(singlePdf.Length > 1000);
+        Assert.StartsWith("%PDF-", System.Text.Encoding.ASCII.GetString(singlePdf, 0, 5));
+
+        var groupPdf = reportPdfService.Generate(groupResult.Value);
+        Assert.True(groupPdf.Length > 1000);
+        Assert.StartsWith("%PDF-", System.Text.Encoding.ASCII.GetString(groupPdf, 0, 5));
+    }
+
+    [Fact]
+    public async Task ReportServiceExcludesRefusalAndUnableToObserveFromAllAverages()
+    {
+        await using var session = CreateSessionDatabase();
+        var invitationService = new InvitationService(session);
+        var surveyService = new EvaluationSurveyService(session);
+        var reportService = new ReportService(session);
+
+        var candidates = await reportService.GetCandidatesAsync();
+        var target = candidates.First(c => c.FullName == "Kamil Lewandowski");
+
+        // Self-assessment: all behaviors rated 4, except 1 Refusal (0) and 1 UnableToObserve (6)
+        var invitations = await invitationService.GetAllAsync();
+        var kamilInv = invitations.Single(i => i.EvaluatorName == "Kamil Lewandowski");
+        var kamilPortal = await invitationService.GetPortalAsync(kamilInv.AccessCode, "pl");
+        Assert.NotNull(kamilPortal);
+        var selfItem = kamilPortal.Surveys.Single(s => s.AssessedFullName == "Kamil Lewandowski" && s.IsSelfEsteem);
+        var selfSurvey = await surveyService.GetSurveyAsync(kamilInv.AccessCode, selfItem.AssignmentId, "pl");
+        Assert.NotNull(selfSurvey);
+
+        var refusalId = selfSurvey.RatingOptions.Single(r => r.Kind == RatingLevelKind.Refusal).Id;
+        var unableId = selfSurvey.RatingOptions.Single(r => r.Kind == RatingLevelKind.UnableToObserve).Id;
+        var rating4Id = selfSurvey.RatingOptions.Single(r => r.Kind == RatingLevelKind.Standard && r.Value == 4).Id;
+
+        var selfBehaviors = selfSurvey.Competencies.SelectMany(c => c.Behaviors).ToList();
+        var selfAnswers = new Dictionary<Guid, Guid>();
+        for (var i = 0; i < selfBehaviors.Count; i++)
+        {
+            selfAnswers[selfBehaviors[i].Id] = i == 0 ? refusalId : i == 1 ? unableId : rating4Id;
+        }
+        var selfSave = await surveyService.SaveAnswersAsync(kamilInv.AccessCode, selfItem.AssignmentId, selfAnswers, submit: true);
+        Assert.True(selfSave.IsSuccess);
+
+        // Manager assessment (Marek Zieliński): all behaviors rated 2, except 1 Refusal (0)
+        var marekInv = invitations.Single(i => i.EvaluatorName == "Marek Zieliński");
+        var marekPortal = await invitationService.GetPortalAsync(marekInv.AccessCode, "pl");
+        Assert.NotNull(marekPortal);
+        var mgrItem = marekPortal.Surveys.Single(s => s.AssessedFullName == "Kamil Lewandowski");
+        var mgrSurvey = await surveyService.GetSurveyAsync(marekInv.AccessCode, mgrItem.AssignmentId, "pl");
+        Assert.NotNull(mgrSurvey);
+
+        var rating2Id = mgrSurvey.RatingOptions.Single(r => r.Kind == RatingLevelKind.Standard && r.Value == 2).Id;
+        var mgrBehaviors = mgrSurvey.Competencies.SelectMany(c => c.Behaviors).ToList();
+        var mgrAnswers = new Dictionary<Guid, Guid>();
+        for (var i = 0; i < mgrBehaviors.Count; i++)
+        {
+            mgrAnswers[mgrBehaviors[i].Id] = i == 0 ? refusalId : rating2Id;
+        }
+        var mgrSave = await surveyService.SaveAnswersAsync(marekInv.AccessCode, mgrItem.AssignmentId, mgrAnswers, submit: true);
+        Assert.True(mgrSave.IsSuccess);
+
+        var reportResult = await reportService.BuildReportAsync([target.ParticipantId], "pl");
+        Assert.True(reportResult.IsSuccess);
+        var report = reportResult.Value;
+
+        // Average MUST be exact 4.00 for self (ignoring 0 & 6) and exact 2.00 for environment (ignoring 0)
+        Assert.Equal(4.00, report.SelfAssessmentAverage);
+        Assert.Equal(2.00, report.EnvironmentAverage);
+        Assert.Equal(2, report.RefusalCount);
+        Assert.Equal(1, report.UnableToObserveCount);
+        Assert.Equal(selfBehaviors.Count - 2, report.SelfAssessmentAnswersCount);
+        Assert.Equal(mgrBehaviors.Count - 1, report.EnvironmentAnswersCount);
     }
 }

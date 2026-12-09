@@ -529,4 +529,5 @@ The link is valid for up to 7 days after it is generated. Resending does not ext
   <data name="Eval360InvFillAllConfirmOk" xml:space="preserve"><value>Generate data</value></data>
   <data name="Eval360InvFillAllDone" xml:space="preserve"><value>Generated synthetic answers and completed {0} surveys.</value></data>
   <data name="Eval360InvFillAllDoneNone" xml:space="preserve"><value>All surveys are already completed.</value></data>
+  <data name="SidebarEval360Reports" xml:space="preserve"><value>Reports</value></data>
 </root>

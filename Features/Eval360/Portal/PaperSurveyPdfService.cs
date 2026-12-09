@@ -19,6 +19,11 @@ public sealed class PaperSurveyPdfService
 
     public PaperSurveyPdfService()
     {
+        EnsureFontResolver();
+    }
+
+    internal static void EnsureFontResolver()
+    {
         lock (FontResolverSync)
         {
             if (GlobalFontSettings.FontResolver is null)

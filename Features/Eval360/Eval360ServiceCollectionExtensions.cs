@@ -7,6 +7,7 @@ using Ebadanie.Features.Eval360.Participants;
 using Ebadanie.Features.Eval360.Portal;
 using Ebadanie.Features.Eval360.RatingLevels;
 using Ebadanie.Features.Eval360.Relations;
+using Ebadanie.Features.Eval360.Reports;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -40,6 +41,8 @@ public static class Eval360ServiceCollectionExtensions
         services.AddScoped<InvitationService>();
         services.AddScoped<EvaluationSurveyService>();
         services.AddScoped<PaperSurveyPdfService>();
+        services.AddScoped<ReportService>();
+        services.AddScoped<ReportPdfService>();
 
         return services;
     }

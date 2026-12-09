@@ -529,4 +529,5 @@ Link jest ważny do 7 dni od wygenerowania. Ponowne wysłanie nie przedłuża je
   <data name="Eval360InvFillAllConfirmOk" xml:space="preserve"><value>Wygeneruj dane</value></data>
   <data name="Eval360InvFillAllDone" xml:space="preserve"><value>Wygenerowano sztuczne odpowiedzi i ukończono {0} kwestionariuszy.</value></data>
   <data name="Eval360InvFillAllDoneNone" xml:space="preserve"><value>Wszystkie kwestionariusze są już ukończone.</value></data>
+  <data name="SidebarEval360Reports" xml:space="preserve"><value>Raporty</value></data>
 </root>
