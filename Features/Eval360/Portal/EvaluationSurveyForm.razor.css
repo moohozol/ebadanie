@@ -194,10 +194,21 @@
     line-height: 1.45;
 }
 
+.eval360-rating-groups {
+    display: grid;
+    gap: 0.55rem;
+}
+
 .eval360-rating-options {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.45rem;
+}
+
+.eval360-rating-pill.is-special {
+    color: var(--rz-text-secondary-color, #59636e);
+    background: var(--app-neutral-background-3, #eef1f5);
 }
 
 .eval360-rating-pill {
@@ -257,12 +268,68 @@
     font-weight: 700;
 }
 
+.eval360-top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.eval360-footer-notice {
+    margin-top: 1.25rem;
+    margin-bottom: 0;
+}
+
+.eval360-dev-button {
+    border: 1px dashed var(--app-neutral-stroke-1, #d1d1d1);
+    color: var(--rz-text-secondary-color, #59636e);
+    background: var(--app-neutral-background-2, #fafafa);
+    font-size: 0.9rem;
+}
+
+.eval360-dev-button:not(:disabled):hover {
+    border-color: var(--app-brand-foreground, var(--rz-primary));
+    color: var(--rz-text-color, #1f2328);
+    background: var(--app-neutral-background-3, #f5f5f5);
+}
+
 .eval360-form-footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 0.75rem;
     margin-top: 1.5rem;
+}
+
+.eval360-qualitative-card {
+    margin-top: 1.25rem;
+}
+
+.eval360-qualitative-card h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.3rem;
+}
+
+.eval360-qualitative-grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+    .eval360-qualitative-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.eval360-qualitative-card ::deep .rz-textarea {
+    border-radius: var(--app-radius-medium, 8px);
+}
+
+.eval360-qualitative-card ::deep .rz-textarea:focus {
+    border-color: var(--app-brand-background);
+    box-shadow: 0 0 0 3px var(--app-brand-subtle);
 }
 
 .eval360-button {
@@ -279,6 +346,7 @@
     background: var(--app-neutral-background-1, #fff);
     font: inherit;
     font-weight: 600;
+    text-decoration: none;
     cursor: pointer;
     transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
 }

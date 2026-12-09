@@ -34,6 +34,24 @@
         </div>
     }
 
+    <section class="eval360-stats-grid" aria-label="Statystyka postępu prac">
+        <article class="eval360-card app-glass-surface eval360-stat-card">
+            <span class="eval360-stat-label">Wszystkie ankiety</span>
+            <strong class="eval360-stat-value">@TotalSurveys</strong>
+            <span class="eval360-stat-meta">dla @_items.Count osób oceniających</span>
+        </article>
+        <article class="eval360-card app-glass-surface eval360-stat-card">
+            <span class="eval360-stat-label">Wysłane zaproszenia</span>
+            <strong class="eval360-stat-value">@SentInvitationsCount</strong>
+            <span class="eval360-stat-meta">z @_items.Count zaproszeń na liście</span>
+        </article>
+        <article class="eval360-card app-glass-surface eval360-stat-card">
+            <span class="eval360-stat-label">Ukończone ankiety</span>
+            <strong class="eval360-stat-value">@CompletedSurveysCount</strong>
+            <span class="eval360-stat-meta">@CompletedPercent% ze wszystkich ankiet</span>
+        </article>
+    </section>
+
     <section class="eval360-card app-glass-surface eval360-grid-card" aria-label="Lista zaproszeń do oceny">
         <div class="eval360-toolbar">
             <div class="app-form-field eval360-search-field">
@@ -41,14 +59,24 @@
                 <RadzenTextBox id="invitation-search" @bind-Value="_search" Immediate="true"
                                Placeholder="Wpisz imię, nazwisko, e-mail lub GUID..." Style="width: 100%;" />
             </div>
-            <p class="eval360-summary-pill">
-                Oceniający: <strong>@_items.Count</strong> · Ankiety łącznie: <strong>@_items.Sum(x => x.SurveyCount)</strong>
-            </p>
+            <div class="eval360-toolbar-actions">
+                <p class="eval360-summary-pill">
+                    Oceniający: <strong>@_items.Count</strong> · Ankiety łącznie: <strong>@_items.Sum(x => x.SurveyCount)</strong>
+                </p>
+                <button type="button"
+                        class="eval360-button eval360-button-primary eval360-button-sm"
+                        disabled="@(_sendingAll || PendingEmailCount == 0)"
+                        title="@(PendingEmailCount == 0 ? "Wszyscy oceniający z adresem e-mail ukończyli swoje ankiety" : $"Zasymuluj wysyłkę e-mail do {PendingEmailCount} osób z nieukończonymi ankietami")"
+                        @onclick="SimulateSendToPendingAsync">
+                    <RadzenIcon Icon="forward_to_inbox" aria-hidden="true" />
+                    <span>Symuluj wysyłkę do niewypełnionych (@PendingEmailCount)</span>
+                </button>
+            </div>
         </div>
 
-        <RadzenDataGrid Data="@FilteredItems" TItem="EvaluatorInvitationDto" AllowPaging="false" AllowSorting="true">
+        <RadzenDataGrid Data="@FilteredItems" TItem="EvaluatorInvitationDto" AllowPaging="false" AllowSorting="true" ColumnWidth="auto">
             <Columns>
-                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Property="EvaluatorName" Title="Osoba oceniająca" Width="180px" />
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Property="EvaluatorName" Title="Osoba oceniająca" />
                 <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Property="EvaluatorEmail" Title="E-mail">
                     <Template Context="item">
                         @if (string.IsNullOrWhiteSpace(item.EvaluatorEmail))
@@ -61,13 +89,35 @@
                         }
                     </Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="Kod dostępu" Width="130px" Sortable="false">
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="Kod dostępu" Sortable="false">
                     <Template Context="item">
                         <code class="eval360-access-code" title="@item.AccessCode">@($"{item.AccessCode.ToString()[..8]}...")</code>
                     </Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Property="SurveyCount" Title="Ankiety" Width="90px" />
-                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="Status wysyłki" Width="135px" Sortable="false">
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Property="SurveyCount" Title="Ankiety" />
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="Realizacja" Sortable="false">
+                    <Template Context="item">
+                        @if (item.SurveyCount > 0 && item.CompletedCount >= item.SurveyCount)
+                        {
+                            <span class="eval360-badge is-completed">
+                                Ukończono (@item.CompletedCount/@item.SurveyCount)
+                            </span>
+                        }
+                        else if (item.CompletedCount > 0 || item.InProgressCount > 0)
+                        {
+                            <span class="eval360-badge is-in-progress">
+                                W trakcie (@item.CompletedCount/@item.SurveyCount)
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="eval360-badge is-pending">
+                                Oczekuje (0/@item.SurveyCount)
+                            </span>
+                        }
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="Status wysyłki" Sortable="false">
                     <Template Context="item">
                         @if (item.LastSentUtc is { } sentUtc)
                         {
@@ -81,7 +131,7 @@
                         }
                     </Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="Akcje" Width="320px" Sortable="false">
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="Akcje" Sortable="false">
                     <Template Context="item">
                         <div class="eval360-row-actions">
                             <button type="button"
@@ -120,6 +170,17 @@
     private string _search = string.Empty;
     private string? _statusMessage;
     private bool _downloading;
+    private bool _sendingAll;
+
+    private int PendingEmailCount =>
+        _items.Count(x => !string.IsNullOrWhiteSpace(x.EvaluatorEmail) && x.CompletedCount < x.SurveyCount);
+
+    private int TotalSurveys => _items.Sum(x => x.SurveyCount);
+    private int SentInvitationsCount => _items.Count(x => x.LastSentUtc is not null);
+    private int CompletedSurveysCount => _items.Sum(x => x.CompletedCount);
+    private int CompletedPercent => TotalSurveys == 0
+        ? 0
+        : (int)Math.Round(CompletedSurveysCount * 100.0 / TotalSurveys);
 
     private IEnumerable<EvaluatorInvitationDto> FilteredItems =>
         string.IsNullOrWhiteSpace(_search)
@@ -137,6 +198,39 @@
     private async Task LoadAsync()
     {
         _items = await InvitationService.GetAllAsync();
+    }
+
+    private async Task SimulateSendToPendingAsync()
+    {
+        var count = PendingEmailCount;
+        if (count == 0)
+        {
+            _statusMessage = "Brak osób z adresem e-mail, które nie ukończyły jeszcze swoich ankiet.";
+            return;
+        }
+
+        var confirmed = await Dialog.Confirm(
+            $"Czy chcesz zasymulować wysyłkę zaproszeń / przypomnień e-mail do {count} osób, które mają adres e-mail i nie ukończyły jeszcze wszystkich swoich ankiet?",
+            "Symulacja wysyłki do niewypełnionych",
+            new ConfirmOptions { OkButtonText = "Symuluj wysyłkę", CancelButtonText = "Anuluj" });
+        if (confirmed != true)
+        {
+            return;
+        }
+
+        _sendingAll = true;
+        try
+        {
+            var sentCount = await InvitationService.MarkAllPendingSentAsync();
+            await LoadAsync();
+            _statusMessage = sentCount > 0
+                ? $"Zasymulowano wysyłkę zaproszeń e-mail do {sentCount} osób z nieukończonymi ankietami."
+                : "Brak osób z adresem e-mail, które nie ukończyły jeszcze swoich ankiet.";
+        }
+        finally
+        {
+            _sendingAll = false;
+        }
     }
 
     private async Task OpenModalAsync(EvaluatorInvitationDto item, bool isSendMode)

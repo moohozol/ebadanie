@@ -52,7 +52,12 @@
 
     <section class="eval360-summary-grid" aria-label="Podsumowanie modułu Ocena 180/270/360">
         <article class="eval360-card app-glass-surface">
-            <p class="eval360-card-label">Zalogowany użytkownik</p>
+            <div class="eval360-card-head">
+                <p class="eval360-card-label">Zalogowany użytkownik</p>
+                <span class="eval360-card-icon" aria-hidden="true">
+                    <RadzenIcon Icon="account_circle" />
+                </span>
+            </div>
             <p class="eval360-card-value eval360-card-value-text">@(_user?.DisplayName ?? "—")</p>
             @if (!string.IsNullOrWhiteSpace(_user?.Email))
             {
@@ -61,13 +66,23 @@
         </article>
 
         <article class="eval360-card app-glass-surface">
-            <p class="eval360-card-label">Obsługiwane języki</p>
+            <div class="eval360-card-head">
+                <p class="eval360-card-label">Obsługiwane języki</p>
+                <span class="eval360-card-icon" aria-hidden="true">
+                    <RadzenIcon Icon="translate" />
+                </span>
+            </div>
             <p class="eval360-card-value">@_languagesCount</p>
             <p class="eval360-card-meta">@_languagesSummary</p>
         </article>
 
         <article class="eval360-card app-glass-surface">
-            <p class="eval360-card-label">Poziomy skali ocen</p>
+            <div class="eval360-card-head">
+                <p class="eval360-card-label">Poziomy skali ocen</p>
+                <span class="eval360-card-icon" aria-hidden="true">
+                    <RadzenIcon Icon="star_rate" />
+                </span>
+            </div>
             <p class="eval360-card-value">@_ratingLevelsCount</p>
             <p class="eval360-card-meta">
                 <a class="eval360-inline-link" href="eval360/admin/rating-scales">
@@ -77,7 +92,12 @@
         </article>
 
         <article class="eval360-card app-glass-surface">
-            <p class="eval360-card-label">Kompetencje i zachowania</p>
+            <div class="eval360-card-head">
+                <p class="eval360-card-label">Kompetencje i zachowania</p>
+                <span class="eval360-card-icon" aria-hidden="true">
+                    <RadzenIcon Icon="psychology" />
+                </span>
+            </div>
             <p class="eval360-card-value">@_competenciesCount</p>
             <p class="eval360-card-meta">
                 @_behaviorsCount zachowań ·
@@ -88,7 +108,12 @@
         </article>
 
         <article class="eval360-card app-glass-surface">
-            <p class="eval360-card-label">Relacje oceniających</p>
+            <div class="eval360-card-head">
+                <p class="eval360-card-label">Relacje oceniających</p>
+                <span class="eval360-card-icon" aria-hidden="true">
+                    <RadzenIcon Icon="group" />
+                </span>
+            </div>
             <p class="eval360-card-value">@_relationsCount</p>
             <p class="eval360-card-meta">
                 <a class="eval360-inline-link" href="eval360/admin/relations">
@@ -98,7 +123,12 @@
         </article>
 
         <article class="eval360-card app-glass-surface">
-            <p class="eval360-card-label">Uczestnicy oceny</p>
+            <div class="eval360-card-head">
+                <p class="eval360-card-label">Uczestnicy oceny</p>
+                <span class="eval360-card-icon" aria-hidden="true">
+                    <RadzenIcon Icon="badge" />
+                </span>
+            </div>
             <p class="eval360-card-value">@_participantsCount</p>
             <p class="eval360-card-meta">
                 @_evaluatorsCount przypisań ·
@@ -109,7 +139,12 @@
         </article>
 
         <article class="eval360-card app-glass-surface">
-            <p class="eval360-card-label">Działy</p>
+            <div class="eval360-card-head">
+                <p class="eval360-card-label">Działy</p>
+                <span class="eval360-card-icon" aria-hidden="true">
+                    <RadzenIcon Icon="apartment" />
+                </span>
+            </div>
             <p class="eval360-card-value">@_departmentsCount</p>
             <p class="eval360-card-meta">
                 <a class="eval360-inline-link" href="eval360/admin/departments">
@@ -119,7 +154,12 @@
         </article>
 
         <article class="eval360-card app-glass-surface">
-            <p class="eval360-card-label">Zaproszenia i wysyłka</p>
+            <div class="eval360-card-head">
+                <p class="eval360-card-label">Zaproszenia i wysyłka</p>
+                <span class="eval360-card-icon" aria-hidden="true">
+                    <RadzenIcon Icon="mail" />
+                </span>
+            </div>
             <p class="eval360-card-value">@_invitationsCount</p>
             <p class="eval360-card-meta">
                 @_sentInvitationsCount wysłanych ·

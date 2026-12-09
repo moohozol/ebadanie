@@ -102,13 +102,37 @@
     box-shadow: 0 10px 28px rgb(15 23 42 / 6%), var(--app-glass-shadow, 0 1px 2px rgb(27 31 36 / 6%));
 }
 
+.eval360-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.45rem;
+}
+
 .eval360-card-label {
-    margin: 0 0 0.4rem;
+    margin: 0;
     color: var(--rz-text-secondary-color, #59636e);
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+}
+
+.eval360-card-icon {
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: var(--app-radius-medium, 8px);
+    color: var(--app-brand-foreground, var(--rz-primary, #0969da));
+    background: var(--app-brand-subtle, rgb(0 120 212 / 10%));
+}
+
+.eval360-card-icon ::deep .rz-icon {
+    font-size: 1.25rem;
+    line-height: 1;
 }
 
 .eval360-card-value {

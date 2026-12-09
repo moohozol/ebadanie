@@ -190,6 +190,8 @@ public sealed class Eval360DbContext(DbContextOptions<Eval360DbContext> options)
             entity.HasKey(x => x.Id);
             entity.Property(x => x.EvaluatorName).HasMaxLength(150).IsRequired();
             entity.Property(x => x.EvaluatorEmail).HasMaxLength(254);
+            entity.Property(x => x.StrengthsComment).HasMaxLength(2000);
+            entity.Property(x => x.DevelopmentAreasComment).HasMaxLength(2000);
             entity.Property(x => x.Status)
                 .HasConversion<int>()
                 .HasDefaultValue(Eval360SurveyStatus.Pending);

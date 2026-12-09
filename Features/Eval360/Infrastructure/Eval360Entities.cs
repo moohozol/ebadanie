@@ -145,6 +145,8 @@ public sealed class ParticipantEvaluator
     public string? EvaluatorEmail { get; set; }
     public int DisplayOrder { get; set; }
     public Eval360SurveyStatus Status { get; set; } = Eval360SurveyStatus.Pending;
+    public string? StrengthsComment { get; set; }
+    public string? DevelopmentAreasComment { get; set; }
     public bool IsDeleted { get; set; }
     public AssessedParticipant AssessedParticipant { get; set; } = null!;
     public Relation Relation { get; set; } = null!;

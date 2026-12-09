@@ -234,6 +234,35 @@ public sealed class PaperSurveyPdfService
                 }
             }
         }
+
+        // Qualitative assessment section
+        section.AddParagraph("Ocena jakościowa", StyleNames.Heading1);
+        AddQualitativeBox(section, "Silne strony");
+        AddQualitativeBox(section, "Obszary rozwojowe");
+    }
+
+    private static void AddQualitativeBox(Section section, string title)
+    {
+        var boxTable = section.AddTable();
+        boxTable.Borders.Width = 0.5;
+        boxTable.Borders.Color = DocColor.FromRgb(208, 215, 222);
+        var col = boxTable.AddColumn(Unit.FromCentimeter(17.8));
+        col.LeftPadding = Unit.FromPoint(8);
+        col.RightPadding = Unit.FromPoint(8);
+
+        var titleRow = boxTable.AddRow();
+        titleRow.Shading.Color = DocColor.FromRgb(245, 247, 250);
+        titleRow.TopPadding = Unit.FromPoint(4);
+        titleRow.BottomPadding = Unit.FromPoint(4);
+        titleRow.Cells[0].AddParagraph(title).Format.Font.Bold = true;
+
+        var bodyRow = boxTable.AddRow();
+        bodyRow.Height = Unit.FromCentimeter(2.4);
+        bodyRow.HeightRule = RowHeightRule.AtLeast;
+        bodyRow.Cells[0].AddParagraph(string.Empty);
+
+        var spacer = section.AddParagraph();
+        spacer.Format.SpaceAfter = Unit.FromPoint(4);
     }
 
     private sealed class NotoSansFontResolver : IFontResolver

@@ -586,13 +586,58 @@ public sealed class Eval360FoundationTests
         Assert.Single(annaPortal.Surveys);
         Assert.True(annaPortal.Surveys[0].IsSelfEsteem);
 
+        var initialPreview = InvitationService.BuildEmailPreview(marek, "https://ebadanie.com/");
+        Assert.DoesNotContain("Przypomnienie", initialPreview.Subject);
+
         var sent = await invitationService.MarkSentAsync(marek.Id);
         Assert.True(sent.IsSuccess);
         Assert.Equal(1, sent.Value.SentCount);
         Assert.NotNull(sent.Value.LastSentUtc);
 
-        var preview = InvitationService.BuildEmailPreview(marek, "https://ebadanie.com/");
+        var preview = InvitationService.BuildEmailPreview(sent.Value, "https://ebadanie.com/");
         Assert.Contains(marek.AccessCode.ToString(), preview.PortalUrl);
+        Assert.Contains("Przypomnienie", preview.Subject);
+    }
+
+    [Fact]
+    public async Task MarkAllPendingSentAsyncTargetsOnlyIncompleteEvaluatorsWithEmail()
+    {
+        await using var session = CreateSessionDatabase();
+        var invitationService = new InvitationService(session);
+        var surveyService = new EvaluationSurveyService(session);
+
+        var invitations = await invitationService.GetAllAsync();
+        var anna = invitations.Single(x => x.EvaluatorEmail == "anna.kowalska@firma.pl");
+        var annaPortal = await invitationService.GetPortalAsync(anna.AccessCode, "pl");
+        Assert.NotNull(annaPortal);
+        var annaSurvey = await surveyService.GetSurveyAsync(anna.AccessCode, annaPortal.Surveys[0].AssignmentId, "pl");
+        Assert.NotNull(annaSurvey);
+
+        var ratingId = annaSurvey.RatingOptions.First(r => r.Kind == RatingLevelKind.Standard).Id;
+        var fullAnswers = annaSurvey.Competencies
+            .SelectMany(c => c.Behaviors)
+            .ToDictionary(b => b.Id, _ => ratingId);
+        var submitResult = await surveyService.SaveAnswersAsync(anna.AccessCode, annaSurvey.AssignmentId, fullAnswers, submit: true);
+        Assert.True(submitResult.IsSuccess);
+
+        var expectedRecipients = (await invitationService.GetAllAsync())
+            .Count(x => !string.IsNullOrWhiteSpace(x.EvaluatorEmail) && x.CompletedCount < x.SurveyCount);
+        Assert.True(expectedRecipients > 0);
+
+        var sentCount = await invitationService.MarkAllPendingSentAsync();
+        Assert.Equal(expectedRecipients, sentCount);
+
+        var updated = await invitationService.GetAllAsync();
+        var annaAfter = updated.Single(x => x.Id == anna.Id);
+        Assert.Equal(0, annaAfter.SentCount);
+        Assert.Null(annaAfter.LastSentUtc);
+
+        Assert.All(
+            updated.Where(x => !string.IsNullOrWhiteSpace(x.EvaluatorEmail) && x.CompletedCount < x.SurveyCount),
+            x => Assert.Equal(1, x.SentCount));
+        Assert.All(
+            updated.Where(x => string.IsNullOrWhiteSpace(x.EvaluatorEmail)),
+            x => Assert.Equal(0, x.SentCount));
     }
 
     [Fact]
@@ -646,7 +691,7 @@ public sealed class Eval360FoundationTests
             submit: true);
         Assert.False(incompleteSubmit.IsSuccess);
 
-        // Submitting all 30 behaviors succeeds and marks Completed
+        // Submitting all 30 behaviors with qualitative comments succeeds and marks Completed
         var fullAnswers = kamilSurvey.Competencies
             .SelectMany(c => c.Behaviors)
             .ToDictionary(b => b.Id, _ => standardRatingId);
@@ -654,14 +699,43 @@ public sealed class Eval360FoundationTests
             marek.AccessCode,
             kamilAssignment.AssignmentId,
             fullAnswers,
-            submit: true);
+            submit: true,
+            strengthsComment: "Świetna współpraca i samodzielność techniczna.",
+            developmentAreasComment: "Częstsze dzielenie się wiedzą z młodszymi członkami zespołu.");
         Assert.True(completeSubmit.IsSuccess);
         Assert.Equal(Eval360SurveyStatus.Completed, completeSubmit.Value);
+
+        var reloadedKamil = await surveyService.GetSurveyAsync(marek.AccessCode, kamilAssignment.AssignmentId, "pl");
+        Assert.NotNull(reloadedKamil);
+        Assert.Equal("Świetna współpraca i samodzielność techniczna.", reloadedKamil.StrengthsComment);
+        Assert.Equal("Częstsze dzielenie się wiedzą z młodszymi członkami zespołu.", reloadedKamil.DevelopmentAreasComment);
 
         // Portal reflects 1 completed out of 5
         var updatedPortal = await invitationService.GetPortalAsync(marek.AccessCode, "pl");
         Assert.NotNull(updatedPortal);
         Assert.Equal(1, updatedPortal.Surveys.Count(s => s.Status == Eval360SurveyStatus.Completed));
+
+        // Invitation list reflects CompletedCount and InProgressCount
+        var updatedInvitations = await invitationService.GetAllAsync();
+        var updatedMarekInvitation = Assert.Single(updatedInvitations, i => i.AccessCode == marek.AccessCode);
+        Assert.Equal(1, updatedMarekInvitation.CompletedCount);
+        Assert.Equal(0, updatedMarekInvitation.InProgressCount);
+
+        // Resetting completed survey clears answers, comments and restores Pending status
+        var resetSucceeded = await surveyService.ResetSurveyAsync(marek.AccessCode, kamilAssignment.AssignmentId);
+        Assert.True(resetSucceeded.IsSuccess);
+
+        var resetKamil = await surveyService.GetSurveyAsync(marek.AccessCode, kamilAssignment.AssignmentId, "pl");
+        Assert.NotNull(resetKamil);
+        Assert.Equal(Eval360SurveyStatus.Pending, resetKamil.Status);
+        Assert.Empty(resetKamil.ExistingAnswers);
+        Assert.True(string.IsNullOrEmpty(resetKamil.StrengthsComment));
+        Assert.True(string.IsNullOrEmpty(resetKamil.DevelopmentAreasComment));
+
+        var invitationsAfterReset = await invitationService.GetAllAsync();
+        var marekAfterReset = Assert.Single(invitationsAfterReset, i => i.AccessCode == marek.AccessCode);
+        Assert.Equal(0, marekAfterReset.CompletedCount);
+        Assert.Equal(0, marekAfterReset.InProgressCount);
 
         // Paper PDF generation produces a valid PDF document
         var pdfService = new PaperSurveyPdfService();

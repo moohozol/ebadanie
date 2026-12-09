@@ -3,16 +3,20 @@
 @using System.Globalization
 @using Ebadanie.Features.Eval360.Portal
 @inject EvaluationSurveyService SurveyService
+@inject DialogService Dialog
 @inject NavigationManager Navigation
 
 <PageTitle>@(_survey is null ? "Ankieta oceny 180/270/360" : $"Ocena: {_survey.AssessedFullName}")</PageTitle>
 
 <main class="app-page eval360-page">
     <header class="eval360-header">
-        <a class="eval360-back-link" href="@($"/eval360/surveys/{AccessCode}")">
-            <RadzenIcon Icon="arrow_back" aria-hidden="true" />
-            <span>Powrót do listy ankiet</span>
-        </a>
+        @if (!IsReadOnly)
+        {
+            <a class="eval360-back-link" href="@($"/eval360/surveys/{AccessCode}")">
+                <RadzenIcon Icon="arrow_back" aria-hidden="true" />
+                <span>Powrót do listy ankiet</span>
+            </a>
+        }
 
         @if (_survey is not null)
         {
@@ -89,6 +93,27 @@
             <progress value="@_answers.Count" max="@Math.Max(1, _totalBehaviors)" aria-label="Postęp wypełnienia ankiety"></progress>
         </section>
 
+        <div class="eval360-top-actions">
+            @if (!IsReadOnly)
+            {
+                <button type="button"
+                        class="eval360-button eval360-dev-button"
+                        disabled="@_busy"
+                        @onclick="FillRandomAnswers">
+                    <RadzenIcon Icon="casino" aria-hidden="true" />
+                    <span>Wypełnij danymi losowymi</span>
+                </button>
+            }
+            else
+            {
+                <a class="eval360-button eval360-button-primary"
+                   href="@($"/eval360/surveys/{AccessCode}")">
+                    <RadzenIcon Icon="arrow_back" aria-hidden="true" />
+                    <span>Powrót do listy ankiet</span>
+                </a>
+            }
+        </div>
+
         <div class="eval360-competencies">
             @foreach (var competency in _survey.Competencies)
             {
@@ -112,24 +137,45 @@
                             _answers.TryGetValue(behavior.Id, out var selectedRatingId);
                             <article class="eval360-behavior-item">
                                 <p class="eval360-behavior-text">@behavior.Description</p>
-                                <div class="eval360-rating-options" role="radiogroup" aria-label="@behavior.Description">
-                                    @foreach (var option in _survey.RatingOptions)
-                                    {
-                                        var isSelected = selectedRatingId == option.Id;
-                                        <button type="button"
-                                                role="radio"
-                                                aria-checked="@isSelected"
-                                                class="eval360-rating-pill @(isSelected ? "is-selected" : null) @KindClass(option.Kind)"
-                                                disabled="@(_busy || IsReadOnly)"
-                                                title="@option.Description"
-                                                @onclick="() => SelectRating(behavior.Id, option.Id)">
-                                            @if (option.Kind == RatingLevelKind.Standard)
-                                            {
-                                                <span class="eval360-rating-value">@option.Value</span>
-                                            }
-                                            <span>@option.Label</span>
-                                        </button>
+                                <div class="eval360-rating-groups" role="radiogroup" aria-label="@behavior.Description">
+                                    @{
+                                        var specialOptions = _survey.RatingOptions.Where(o => o.Kind != RatingLevelKind.Standard).ToList();
+                                        var standardOptions = _survey.RatingOptions.Where(o => o.Kind == RatingLevelKind.Standard).ToList();
                                     }
+                                    @if (specialOptions.Count > 0)
+                                    {
+                                        <div class="eval360-rating-options eval360-rating-special-row">
+                                            @foreach (var option in specialOptions)
+                                            {
+                                                var isSelected = selectedRatingId == option.Id;
+                                                <button type="button"
+                                                        role="radio"
+                                                        aria-checked="@isSelected"
+                                                        class="eval360-rating-pill is-special @(isSelected ? "is-selected" : null) @KindClass(option.Kind)"
+                                                        disabled="@(_busy || IsReadOnly)"
+                                                        title="@option.Description"
+                                                        @onclick="() => SelectRating(behavior.Id, option.Id)">
+                                                    <span>@option.Label</span>
+                                                </button>
+                                            }
+                                        </div>
+                                    }
+                                    <div class="eval360-rating-options eval360-rating-standard-row">
+                                        @foreach (var option in standardOptions)
+                                        {
+                                            var isSelected = selectedRatingId == option.Id;
+                                            <button type="button"
+                                                    role="radio"
+                                                    aria-checked="@isSelected"
+                                                    class="eval360-rating-pill @(isSelected ? "is-selected" : null) @KindClass(option.Kind)"
+                                                    disabled="@(_busy || IsReadOnly)"
+                                                    title="@option.Description"
+                                                    @onclick="() => SelectRating(behavior.Id, option.Id)">
+                                                <span class="eval360-rating-value">@option.Value</span>
+                                                <span>@option.Label</span>
+                                            </button>
+                                        }
+                                    </div>
                                 </div>
                             </article>
                         }
@@ -138,9 +184,65 @@
             }
         </div>
 
-        @if (!IsReadOnly)
+        <section class="eval360-card app-glass-surface eval360-qualitative-card" aria-labelledby="qualitative-heading">
+            <h2 id="qualitative-heading">Ocena jakościowa</h2>
+            <p class="eval360-competency-desc">Opcjonalne komentarze opisowe wspierające rozmowę rozwojową.</p>
+            <div class="eval360-qualitative-grid">
+                <div class="app-form-field">
+                    <label for="eval-strengths">Silne strony</label>
+                    <RadzenTextArea id="eval-strengths"
+                                    @bind-Value="_strengthsComment"
+                                    Rows="4"
+                                    MaxLength="2000"
+                                    Disabled="@(_busy || IsReadOnly)"
+                                    Placeholder="Jakie mocne strony i pozytywne zachowania warto wyróżnić i wzmacniać?"
+                                    Style="width: 100%;" />
+                </div>
+                <div class="app-form-field">
+                    <label for="eval-development">Obszary rozwojowe</label>
+                    <RadzenTextArea id="eval-development"
+                                    @bind-Value="_developmentAreasComment"
+                                    Rows="4"
+                                    MaxLength="2000"
+                                    Disabled="@(_busy || IsReadOnly)"
+                                    Placeholder="Jakie obszary lub nawyki warto rozwijać w kolejnym okresie?"
+                                    Style="width: 100%;" />
+                </div>
+            </div>
+        </section>
+
+        @if (_errorMessage is not null)
         {
-            <div class="eval360-form-footer">
+            <div class="eval360-notice eval360-notice-error eval360-footer-notice" role="alert">
+                <RadzenIcon Icon="error" aria-hidden="true" />
+                <span>@_errorMessage</span>
+                <button type="button" class="eval360-notice-close" aria-label="Zamknij komunikat" @onclick="() => _errorMessage = null">
+                    <RadzenIcon Icon="close" aria-hidden="true" />
+                </button>
+            </div>
+        }
+
+        @if (_statusMessage is not null)
+        {
+            <div class="eval360-notice eval360-notice-success eval360-footer-notice" role="status">
+                <RadzenIcon Icon="check_circle" aria-hidden="true" />
+                <span>@_statusMessage</span>
+                <button type="button" class="eval360-notice-close" aria-label="Zamknij komunikat" @onclick="() => _statusMessage = null">
+                    <RadzenIcon Icon="close" aria-hidden="true" />
+                </button>
+            </div>
+        }
+
+        <div class="eval360-form-footer">
+            @if (!IsReadOnly)
+            {
+                <button type="button"
+                        class="eval360-button eval360-dev-button"
+                        disabled="@_busy"
+                        @onclick="FillRandomAnswers">
+                    <RadzenIcon Icon="casino" aria-hidden="true" />
+                    <span>Wypełnij danymi losowymi</span>
+                </button>
                 <button type="button"
                         class="eval360-button eval360-button-secondary"
                         disabled="@_busy"
@@ -155,8 +257,23 @@
                     <RadzenIcon Icon="check_circle" aria-hidden="true" />
                     <span>Zakończ i wyślij ocenę</span>
                 </button>
-            </div>
-        }
+            }
+            else
+            {
+                <button type="button"
+                        class="eval360-button eval360-button-secondary"
+                        disabled="@_busy"
+                        @onclick="ResetSurveyAsync">
+                    <RadzenIcon Icon="restart_alt" aria-hidden="true" />
+                    <span>Wyczyść wynik</span>
+                </button>
+                <a class="eval360-button eval360-button-primary"
+                   href="@($"/eval360/surveys/{AccessCode}")">
+                    <RadzenIcon Icon="arrow_back" aria-hidden="true" />
+                    <span>Powrót do listy ankiet</span>
+                </a>
+            }
+        </div>
     }
 </main>
 
@@ -167,6 +284,8 @@
 
     private EvaluationSurveyViewDto? _survey;
     private readonly Dictionary<Guid, Guid> _answers = [];
+    private string _strengthsComment = string.Empty;
+    private string _developmentAreasComment = string.Empty;
     private int _totalBehaviors;
     private bool _loading = true;
     private bool _busy;
@@ -198,6 +317,8 @@
                 {
                     _answers[pair.Key] = pair.Value;
                 }
+                _strengthsComment = _survey.StrengthsComment ?? string.Empty;
+                _developmentAreasComment = _survey.DevelopmentAreasComment ?? string.Empty;
                 _totalBehaviors = _survey.Competencies.Sum(c => c.Behaviors.Count);
             }
         }
@@ -218,6 +339,80 @@
         _statusMessage = null;
     }
 
+    private void FillRandomAnswers()
+    {
+        if (_survey is null || IsReadOnly)
+        {
+            return;
+        }
+
+        var preferredLevels = _survey.RatingOptions
+            .Where(l => l.Kind == RatingLevelKind.Standard && l.Value is >= 3 and <= 5)
+            .ToList();
+
+        if (preferredLevels.Count == 0)
+        {
+            preferredLevels = _survey.RatingOptions
+                .Where(l => l.Kind == RatingLevelKind.Standard)
+                .ToList();
+        }
+
+        if (preferredLevels.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var competency in _survey.Competencies)
+        {
+            foreach (var behavior in competency.Behaviors)
+            {
+                var chosen = preferredLevels[Random.Shared.Next(preferredLevels.Count)];
+                _answers[behavior.Id] = chosen.Id;
+            }
+        }
+
+        _errorMessage = null;
+        _statusMessage = null;
+    }
+
+    private async Task ResetSurveyAsync()
+    {
+        if (_survey is null)
+        {
+            return;
+        }
+
+        var confirmed = await Dialog.Confirm(
+            $"Czy na pewno chcesz wyczyścić odpowiedzi dla osoby „{_survey.AssessedFullName}”? Ankieta wróci do statusu oczekiwania i będzie można ją wypełnić ponownie.",
+            "Wyczyść wynik ankiety",
+            new ConfirmOptions { OkButtonText = "Wyczyść wynik", CancelButtonText = "Anuluj" });
+        if (confirmed != true)
+        {
+            return;
+        }
+
+        _busy = true;
+        _errorMessage = null;
+        _statusMessage = null;
+        try
+        {
+            var reset = await SurveyService.ResetSurveyAsync(AccessCode, AssignmentId);
+            if (reset.IsSuccess)
+            {
+                await LoadAsync();
+                _statusMessage = "Wynik ankiety został wyczyszczony. Możesz ponownie wypełnić i wysłać ankietę.";
+            }
+            else if (!string.IsNullOrWhiteSpace(reset.Error))
+            {
+                _errorMessage = reset.Error;
+            }
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
     private async Task SaveAsync(bool submit)
     {
         if (_survey is null)
@@ -231,7 +426,13 @@
 
         try
         {
-            var result = await SurveyService.SaveAnswersAsync(AccessCode, AssignmentId, _answers, submit);
+            var result = await SurveyService.SaveAnswersAsync(
+                AccessCode,
+                AssignmentId,
+                _answers,
+                submit,
+                _strengthsComment,
+                _developmentAreasComment);
             if (!result.IsSuccess)
             {
                 _errorMessage = result.Error;

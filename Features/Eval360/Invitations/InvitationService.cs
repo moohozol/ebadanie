@@ -1,5 +1,7 @@
 #nullable enable
 
+using System.Security.Cryptography;
+using System.Text;
 using Ebadanie.Features.Eval360.Infrastructure;
 using Ebadanie.Models;
 using Microsoft.EntityFrameworkCore;
@@ -12,6 +14,7 @@ public sealed record EvaluatorInvitationDto(
     string EvaluatorName,
     string? EvaluatorEmail,
     int SurveyCount,
+    int InProgressCount,
     int CompletedCount,
     DateTimeOffset? LastSentUtc,
     int SentCount);
@@ -24,7 +27,9 @@ public sealed record EvaluatorSurveyItemDto(
     string RelationName,
     bool IsBoss,
     bool IsSelfEsteem,
-    Eval360SurveyStatus Status);
+    Eval360SurveyStatus Status,
+    int AnsweredCount,
+    int TotalCount);
 
 public sealed record EvaluatorPortalDto(
     Guid AccessCode,
@@ -70,7 +75,7 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
                 invitation = new EvaluatorInvitation
                 {
                     Id = Guid.NewGuid(),
-                    AccessCode = Guid.NewGuid(),
+                    AccessCode = CreateDeterministicAccessCode(group.Key),
                     EvaluatorName = sample.EvaluatorName,
                     EvaluatorEmail = sample.EvaluatorEmail
                 };
@@ -100,6 +105,7 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
                     invitation.EvaluatorName,
                     invitation.EvaluatorEmail,
                     group.Count(),
+                    group.Count(x => x.Status == Eval360SurveyStatus.InProgress),
                     group.Count(x => x.Status == Eval360SurveyStatus.Completed),
                     invitation.LastSentUtc,
                     invitation.SentCount);
@@ -139,9 +145,39 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
             invitation.EvaluatorName,
             invitation.EvaluatorEmail,
             assignments.Count,
+            assignments.Count(x => x.Status == Eval360SurveyStatus.InProgress),
             assignments.Count(x => x.Status == Eval360SurveyStatus.Completed),
             invitation.LastSentUtc,
             invitation.SentCount));
+    }
+
+    public async Task<int> MarkAllPendingSentAsync(CancellationToken cancellationToken = default)
+    {
+        var allInvitations = await GetAllAsync(cancellationToken);
+        var targetIds = allInvitations
+            .Where(x => !string.IsNullOrWhiteSpace(x.EvaluatorEmail) && x.CompletedCount < x.SurveyCount)
+            .Select(x => x.Id)
+            .ToList();
+
+        if (targetIds.Count == 0)
+        {
+            return 0;
+        }
+
+        await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
+        var invitations = await db.EvaluatorInvitations
+            .Where(x => targetIds.Contains(x.Id))
+            .ToListAsync(cancellationToken);
+
+        var now = DateTimeOffset.UtcNow;
+        foreach (var invitation in invitations)
+        {
+            invitation.LastSentUtc = now;
+            invitation.SentCount += 1;
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+        return invitations.Count;
     }
 
     public async Task<EvaluatorPortalDto?> GetPortalAsync(
@@ -158,10 +194,17 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
 
         await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
 
-        // Ensure invitations are synced before lookup in case participant data changed
         var invitation = await db.EvaluatorInvitations
             .AsNoTracking()
             .FirstOrDefaultAsync(x => x.AccessCode == accessCode, cancellationToken);
+
+        if (invitation is null)
+        {
+            await GetAllAsync(cancellationToken);
+            invitation = await db.EvaluatorInvitations
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.AccessCode == accessCode, cancellationToken);
+        }
 
         if (invitation is null)
         {
@@ -175,6 +218,7 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
                 .Include(e => e.AssessedParticipant)
                 .Include(e => e.Relation)
                     .ThenInclude(r => r.Translations)
+                .Include(e => e.Answers)
                 .Where(e => !e.AssessedParticipant.IsDeleted)
                 .OrderBy(e => e.AssessedParticipant.DisplayOrder)
                 .ThenBy(e => e.DisplayOrder)
@@ -182,11 +226,35 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
             .Where(e => string.Equals(BuildIdentityKey(e.EvaluatorEmail, e.EvaluatorName), key, StringComparison.OrdinalIgnoreCase))
             .ToList();
 
+        var competencies = await db.Competencies
+            .AsNoTracking()
+            .Include(c => c.Behaviors)
+            .Include(c => c.CompetencyDepartments)
+                .ThenInclude(cd => cd.Department)
+            .ToListAsync(cancellationToken);
+
         var surveys = assignments.Select(a =>
         {
             var preferredRelation = a.Relation.Translations.FirstOrDefault(t => t.LanguageCode == normalizedLanguage)
                 ?? a.Relation.Translations.FirstOrDefault(t => t.LanguageCode == "pl")
                 ?? a.Relation.Translations.FirstOrDefault();
+
+            var deptName = a.AssessedParticipant.Department?.Trim();
+            var matchingCompetencies = string.IsNullOrWhiteSpace(deptName)
+                ? competencies
+                : competencies
+                    .Where(c => c.CompetencyDepartments.Any(cd =>
+                        cd.Department is not null
+                        && !cd.Department.IsDeleted
+                        && string.Equals(cd.Department.Name, deptName, StringComparison.OrdinalIgnoreCase)))
+                    .ToList();
+
+            if (matchingCompetencies.Count == 0)
+            {
+                matchingCompetencies = competencies;
+            }
+
+            var totalCount = matchingCompetencies.Sum(c => c.Behaviors.Count(b => !b.IsDeleted));
 
             return new EvaluatorSurveyItemDto(
                 a.Id,
@@ -196,7 +264,9 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
                 preferredRelation?.Name ?? string.Empty,
                 a.Relation.IsBoss,
                 a.Relation.IsSelfEsteem,
-                a.Status);
+                a.Status,
+                a.Answers.Count,
+                totalCount);
         }).ToList();
 
         return new EvaluatorPortalDto(
@@ -215,10 +285,14 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
             : $"{invitation.EvaluatorName} <{invitation.EvaluatorEmail}>";
 
         var surveyWord = invitation.SurveyCount == 1 ? "ankietę" : invitation.SurveyCount < 5 ? "ankiety" : "ankiet";
+        var isReminder = invitation.SentCount > 0 || invitation.LastSentUtc is not null;
+        var subject = isReminder
+            ? "Przypomnienie: Zaproszenie do udziału w ocenie kompetencji i zachowań (180/270/360)"
+            : "Zaproszenie do udziału w ocenie kompetencji i zachowań (180/270/360)";
 
         return new InvitationEmailContent(
             Recipient: recipient,
-            Subject: "Zaproszenie do udziału w ocenie kompetencji i zachowań (180/270/360)",
+            Subject: subject,
             PortalUrl: portalUrl,
             IntroParagraph: $"Dzień dobry {invitation.EvaluatorName}, zapraszamy do udziału w badaniu kompetencji i zachowań pracowników. Masz przypisaną liczbę arkuszy do wypełnienia: {invitation.SurveyCount} ({surveyWord}).",
             InstructionParagraph: "Kliknij poniższy link, aby otworzyć swój indywidualny zbiór ankiet wraz z aktualnym statusem realizacji. Link jest przypisany wyłącznie do Ciebie:",
@@ -229,5 +303,11 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
         !string.IsNullOrWhiteSpace(email)
             ? $"email:{email.Trim().ToLowerInvariant()}"
             : $"name:{name.Trim().ToLowerInvariant()}";
+
+    private static Guid CreateDeterministicAccessCode(string identityKey)
+    {
+        var hash = SHA256.HashData(Encoding.UTF8.GetBytes($"eval360-access:{identityKey}"));
+        return new Guid(hash.AsSpan(0, 16));
+    }
 }
 

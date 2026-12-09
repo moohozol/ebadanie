@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.61 - 2026-12-09
+
+- Rozbudowano ankietę elektroniczną (`EvaluationSurveyForm`) oraz papierowy formularz PDF (`PaperSurveyPdfService`) o dwa pola oceny jakościowej: *Silne strony* i *Obszary rozwojowe*, zapisywane w `ParticipantEvaluator`.
+- Przeniesiono standardowe odpowiedzi (1–5) do osobnego wiersza poniżej opcji specjalnych (*Odmowa odpowiedzi*, *Nie mam opinii*) w ankiecie elektronicznej, dodano komunikaty walidacyjne także przy dolnych przyciskach akcji oraz przyciski **„Wypełnij danymi losowymi”** (wartości 3–5) u góry i na dole formularza.
+- Dodano funkcję **„Wyczyść wynik”** (`EvaluationSurveyService.ResetSurveyAsync`) na liście ankiet respondenta i w podglądzie ukończonej ankiety, ukryto przycisk **„Pobierz PDF”** dla ukończonych ankiet oraz zastąpiono górny link powrotu w podglądzie przyciskami **„Powrót do listy ankiet”** nad i pod ankietą.
+- Rozszerzono panel wysyłki (`/eval360/admin/invitations`) o statystyki postępu prac nad tabelą (wszystkie ankiety, wysłane zaproszenia, ukończone ankiety), kolumnę **„Realizacja”**, automatyczną szerokość kolumn, zbiorczą symulację wysyłki do osób z nieukończonymi ankietami oraz prefiks **„Przypomnienie:”** w tytule wiadomości przy ponownej wysyłce.
+- Dodano ikony z lewego menu (oraz nowe ikony dla użytkownika i języków) na kafelkach strony przeglądu `/eval360`.
+
 ## 1.0.60 - 2026-12-09
 
 - Dodano generowanie anonimowej ankiety papierowej w formacie PDF (`PaperSurveyPdfService`) dla modułu `Eval360`, z nagłówkiem wskazującym osobę ocenianą i relację z respondentem, legendą skali oraz tabelami kompetencji i zachowań.

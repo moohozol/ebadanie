@@ -106,6 +106,38 @@
     overflow: hidden;
 }
 
+.eval360-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.eval360-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1rem 1.25rem;
+}
+
+.eval360-stat-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--rz-text-secondary-color, #59636e);
+}
+
+.eval360-stat-value {
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    line-height: 1.15;
+    font-weight: 800;
+    color: var(--rz-text-color, #1f2328);
+}
+
+.eval360-stat-meta {
+    font-size: 0.85rem;
+    color: var(--rz-text-secondary-color, #59636e);
+}
+
 .eval360-toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -119,6 +151,13 @@
 .eval360-search-field {
     flex: 1 1 18rem;
     max-width: 26rem;
+}
+
+.eval360-toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
 }
 
 .eval360-summary-pill {
@@ -208,10 +247,17 @@
     white-space: nowrap;
 }
 
-.eval360-badge.is-sent {
+.eval360-badge.is-sent,
+.eval360-badge.is-completed {
     border-color: var(--app-status-success, #0e700e);
     color: var(--app-status-success, #0e700e);
     background: var(--app-status-success-soft, #f1faf1);
+}
+
+.eval360-badge.is-in-progress {
+    border-color: var(--app-status-warning, #9a6700);
+    color: var(--app-status-warning, #9a6700);
+    background: var(--app-status-warning-soft, #fff8c5);
 }
 
 .eval360-badge.is-pending {
@@ -232,6 +278,11 @@
 
 .eval360-page ::deep .rz-data-grid-data {
     border-radius: var(--app-radius-medium, 8px) var(--app-radius-medium, 8px) 0 0;
+}
+
+.eval360-page ::deep .rz-data-grid table {
+    table-layout: auto;
+    width: 100%;
 }
 
 .eval360-page ::deep .rz-textbox:not(:disabled):hover {

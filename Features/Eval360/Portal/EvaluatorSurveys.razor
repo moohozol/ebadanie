@@ -6,6 +6,7 @@
 @inject InvitationService InvitationService
 @inject EvaluationSurveyService SurveyService
 @inject PaperSurveyPdfService PdfService
+@inject DialogService Dialog
 @inject IJSRuntime JS
 
 <PageTitle>Ocena 180/270/360 — Twoje ankiety</PageTitle>
@@ -44,13 +45,18 @@
     }
     else
     {
-        <section class="eval360-summary-bar">
-            <span class="eval360-summary-pill">
-                Liczba ankiet: <strong>@_portal.Surveys.Count</strong>
+        var completedCount = _portal.Surveys.Count(x => x.Status == Eval360SurveyStatus.Completed);
+
+        <p class="eval360-notice eval360-notice-info">
+            <RadzenIcon Icon="lock" aria-hidden="true" />
+            <span>
+                Twoje odpowiedzi są poufne i służą wyłącznie przygotowaniu zbiorczego raportu rozwojowego. Możesz zapisać szkic ankiety i wrócić do niej w dowolnym momencie, lub pobrać wersję papierową PDF.
             </span>
-            <span class="eval360-summary-pill">
-                Ukończone: <strong>@_portal.Surveys.Count(x => x.Status == Eval360SurveyStatus.Completed)</strong> / @_portal.Surveys.Count
-            </span>
+        </p>
+
+        <section class="eval360-progress" aria-live="polite">
+            <span>Ukończone ankiety: <strong>@completedCount</strong> z <strong>@_portal.Surveys.Count</strong></span>
+            <progress value="@completedCount" max="@Math.Max(1, _portal.Surveys.Count)" aria-label="Postęp realizacji ankiet"></progress>
         </section>
 
         @if (_portal.Surveys.Count == 0)
@@ -69,6 +75,7 @@
                             <div class="eval360-survey-badges">
                                 <span class="eval360-badge @RelationBadgeClass(survey)">@survey.RelationName</span>
                                 <span class="eval360-badge @StatusBadgeClass(survey.Status)">@StatusLabel(survey.Status)</span>
+                                <span class="eval360-badge is-neutral">Odpowiedzi: @survey.AnsweredCount / @survey.TotalCount</span>
                             </div>
                             <h2>@survey.AssessedFullName</h2>
                             @if (!string.IsNullOrWhiteSpace(survey.Department) || !string.IsNullOrWhiteSpace(survey.Position))
@@ -79,13 +86,26 @@
                             }
                         </div>
                         <div class="eval360-survey-actions">
-                            <button type="button"
-                                    class="eval360-button eval360-button-secondary"
-                                    disabled="@_downloading"
-                                    @onclick="() => DownloadPdfAsync(survey)">
-                                <RadzenIcon Icon="picture_as_pdf" aria-hidden="true" />
-                                <span>Pobierz PDF</span>
-                            </button>
+                            @if (survey.Status != Eval360SurveyStatus.Completed)
+                            {
+                                <button type="button"
+                                        class="eval360-button eval360-button-secondary"
+                                        disabled="@_downloading"
+                                        @onclick="() => DownloadPdfAsync(survey)">
+                                    <RadzenIcon Icon="picture_as_pdf" aria-hidden="true" />
+                                    <span>Pobierz PDF</span>
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="button"
+                                        class="eval360-button eval360-button-secondary"
+                                        disabled="@_resetting"
+                                        @onclick="() => ResetSurveyAsync(survey)">
+                                    <RadzenIcon Icon="restart_alt" aria-hidden="true" />
+                                    <span>Wyczyść wynik</span>
+                                </button>
+                            }
                             <a class="eval360-button @(survey.Status == Eval360SurveyStatus.Completed ? "eval360-button-secondary" : "eval360-button-primary")"
                                href="@($"/eval360/surveys/{AccessCode}/fill/{survey.AssignmentId}")">
                                 <RadzenIcon Icon="@(survey.Status == Eval360SurveyStatus.Completed ? "visibility" : "edit_note")" aria-hidden="true" />
@@ -106,6 +126,7 @@
     private EvaluatorPortalDto? _portal;
     private bool _loading = true;
     private bool _downloading;
+    private bool _resetting;
 
     protected override async Task OnParametersSetAsync()
     {
@@ -118,6 +139,32 @@
         finally
         {
             _loading = false;
+        }
+    }
+
+    private async Task ResetSurveyAsync(EvaluatorSurveyItemDto item)
+    {
+        var confirmed = await Dialog.Confirm(
+            $"Czy na pewno chcesz wyczyścić odpowiedzi dla osoby „{item.AssessedFullName}”? Ankieta wróci do statusu oczekiwania i będzie można ją wypełnić ponownie.",
+            "Wyczyść wynik ankiety",
+            new ConfirmOptions { OkButtonText = "Wyczyść wynik", CancelButtonText = "Anuluj" });
+        if (confirmed != true)
+        {
+            return;
+        }
+
+        _resetting = true;
+        try
+        {
+            var reset = await SurveyService.ResetSurveyAsync(AccessCode, item.AssignmentId);
+            if (reset.IsSuccess)
+            {
+                _portal = await InvitationService.GetPortalAsync(AccessCode, CurrentLanguageCode());
+            }
+        }
+        finally
+        {
+            _resetting = false;
         }
     }
 

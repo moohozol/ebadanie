@@ -12,7 +12,7 @@
         <p>@EmailContent.IntroParagraph</p>
         <p>@EmailContent.InstructionParagraph</p>
         <p class="eval360-email-link-box">
-            <a href="@EmailContent.PortalUrl" target="_blank" rel="noopener noreferrer">@EmailContent.PortalUrl</a>
+            <a href="@($"/eval360/surveys/{Invitation.AccessCode}")" @onclick="() => Dialog.Close(false)">@EmailContent.PortalUrl</a>
         </p>
         <p>@EmailContent.ClosingParagraph</p>
     </div>
@@ -25,8 +25,7 @@
     <div class="eval360-modal-actions">
         <a class="eval360-button eval360-button-secondary eval360-modal-link"
            href="@($"/eval360/surveys/{Invitation.AccessCode}")"
-           target="_blank"
-           rel="noopener noreferrer">
+           @onclick="() => Dialog.Close(false)">
             <RadzenIcon Icon="open_in_new" aria-hidden="true" />
             <span>Otwórz zbiór ankiet</span>
         </a>

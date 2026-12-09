@@ -40,7 +40,9 @@ public sealed record EvaluationSurveyViewDto(
     Eval360SurveyStatus Status,
     IReadOnlyList<SurveyRatingOptionDto> RatingOptions,
     IReadOnlyList<SurveyCompetencyDto> Competencies,
-    IReadOnlyDictionary<Guid, Guid> ExistingAnswers);
+    IReadOnlyDictionary<Guid, Guid> ExistingAnswers,
+    string? StrengthsComment = null,
+    string? DevelopmentAreasComment = null);
 
 public sealed class EvaluationSurveyService(IEval360DbContextFactory dbFactory)
 {
@@ -125,7 +127,9 @@ public sealed class EvaluationSurveyService(IEval360DbContextFactory dbFactory)
             assignment.Status,
             ratingOptions,
             competencyDtos,
-            existingAnswers);
+            existingAnswers,
+            assignment.StrengthsComment,
+            assignment.DevelopmentAreasComment);
     }
 
     public async Task<Result<Eval360SurveyStatus>> SaveAnswersAsync(
@@ -133,11 +137,26 @@ public sealed class EvaluationSurveyService(IEval360DbContextFactory dbFactory)
         Guid assignmentId,
         IReadOnlyDictionary<Guid, Guid> answersByBehaviorId,
         bool submit,
+        string? strengthsComment = null,
+        string? developmentAreasComment = null,
         CancellationToken cancellationToken = default)
     {
         if (accessCode == Guid.Empty || assignmentId == Guid.Empty)
         {
             return Result<Eval360SurveyStatus>.Failure("Nieprawidłowy identyfikator ankiety lub kodu dostępu.");
+        }
+
+        var normalizedStrengths = string.IsNullOrWhiteSpace(strengthsComment) ? null : strengthsComment.Trim();
+        var normalizedDevelopment = string.IsNullOrWhiteSpace(developmentAreasComment) ? null : developmentAreasComment.Trim();
+
+        if (normalizedStrengths is { Length: > 2000 })
+        {
+            return Result<Eval360SurveyStatus>.Failure("Pole „Silne strony” może mieć maksymalnie 2000 znaków.");
+        }
+
+        if (normalizedDevelopment is { Length: > 2000 })
+        {
+            return Result<Eval360SurveyStatus>.Failure("Pole „Obszary rozwojowe” może mieć maksymalnie 2000 znaków.");
         }
 
         await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
@@ -207,14 +226,46 @@ public sealed class EvaluationSurveyService(IEval360DbContextFactory dbFactory)
             }
         }
 
+        assignment.StrengthsComment = normalizedStrengths;
+        assignment.DevelopmentAreasComment = normalizedDevelopment;
         assignment.Status = submit
             ? Eval360SurveyStatus.Completed
-            : filteredAnswers.Count > 0
+            : filteredAnswers.Count > 0 || normalizedStrengths is not null || normalizedDevelopment is not null
                 ? Eval360SurveyStatus.InProgress
                 : Eval360SurveyStatus.Pending;
 
         await db.SaveChangesAsync(cancellationToken);
         return Result<Eval360SurveyStatus>.Success(assignment.Status);
+    }
+
+    public async Task<Result<bool>> ResetSurveyAsync(
+        Guid accessCode,
+        Guid assignmentId,
+        CancellationToken cancellationToken = default)
+    {
+        if (accessCode == Guid.Empty || assignmentId == Guid.Empty)
+        {
+            return Result<bool>.Failure("Nieprawidłowy identyfikator ankiety lub kodu dostępu.");
+        }
+
+        await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
+        var assignment = await LoadAuthorizedAssignmentAsync(db, accessCode, assignmentId, cancellationToken);
+        if (assignment is null)
+        {
+            return Result<bool>.Failure("Nie znaleziono ankiety dla podanego kodu dostępu.");
+        }
+
+        if (assignment.Answers.Count > 0)
+        {
+            db.EvaluationAnswers.RemoveRange(assignment.Answers);
+        }
+
+        assignment.StrengthsComment = null;
+        assignment.DevelopmentAreasComment = null;
+        assignment.Status = Eval360SurveyStatus.Pending;
+
+        await db.SaveChangesAsync(cancellationToken);
+        return Result<bool>.Success(true);
     }
 
     private static async Task<ParticipantEvaluator?> LoadAuthorizedAssignmentAsync(
