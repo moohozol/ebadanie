@@ -500,4 +500,19 @@ Link jest ważny do 7 dni od wygenerowania. Ponowne wysłanie nie przedłuża je
   <data name="Eval360FormSubmit" xml:space="preserve"><value>Zakończ i wyślij ocenę</value></data>
   <data name="Eval360FormDraftSaved" xml:space="preserve"><value>Szkic odpowiedzi został zapisany. Możesz wrócić do kwestionariusza w dowolnym momencie.</value></data>
   <data name="Eval360FormResetDone" xml:space="preserve"><value>Wynik kwestionariusza został wyczyszczony. Możesz ponownie wypełnić i wysłać ocenę.</value></data>
+  <data name="Eval360EmailSubject" xml:space="preserve"><value>Zaproszenie do udziału w ocenie kompetencji i zachowań (180/270/360)</value></data>
+  <data name="Eval360EmailSubjectReminder" xml:space="preserve"><value>Przypomnienie: Zaproszenie do udziału w ocenie kompetencji i zachowań (180/270/360)</value></data>
+  <data name="Eval360EmailNoEmailTag" xml:space="preserve"><value>{0} (brak adresu e-mail — wersja papierowa)</value></data>
+  <data name="Eval360EmailSurveyWordOne" xml:space="preserve"><value>kwestionariusz</value></data>
+  <data name="Eval360EmailSurveyWordFew" xml:space="preserve"><value>kwestionariusze</value></data>
+  <data name="Eval360EmailSurveyWordMany" xml:space="preserve"><value>kwestionariuszy</value></data>
+  <data name="Eval360EmailIntro" xml:space="preserve"><value>Dzień dobry {0}, zapraszamy do udziału w badaniu kompetencji i zachowań pracowników. Masz przypisaną liczbę arkuszy do wypełnienia: {1} ({2}).</value></data>
+  <data name="Eval360EmailInstruction" xml:space="preserve"><value>Kliknij poniższy link, aby otworzyć swój indywidualny zbiór kwestionariuszy wraz z aktualnym statusem realizacji. Link jest przypisany wyłącznie do Ciebie:</value></data>
+  <data name="Eval360EmailClosing" xml:space="preserve"><value>Dziękujemy za rzetelną informację zwrotną wspierającą rozwój zespołu i organizacji.</value></data>
+  <data name="Eval360RatingKindStandard" xml:space="preserve"><value>Ocena standardowa</value></data>
+  <data name="Eval360RatingKindRefusal" xml:space="preserve"><value>Odmowa odpowiedzi</value></data>
+  <data name="Eval360RatingKindUnable" xml:space="preserve"><value>Brak możliwości obserwacji</value></data>
+  <data name="Eval360CompetencyTypeSoft" xml:space="preserve"><value>Kompetencje miękkie</value></data>
+  <data name="Eval360CompetencyTypeTechnical" xml:space="preserve"><value>Kompetencje techniczne</value></data>
+  <data name="Eval360CompetencyTypeOther" xml:space="preserve"><value>Inne</value></data>
 </root>

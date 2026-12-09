@@ -61,7 +61,7 @@
             </div>
             <div class="app-form-field eval360-field-sm-wide">
                 <label id="rating-kind-label">@L["Eval360RatingScaleKind"]</label>
-                <RadzenDropDown Name="rating-kind" TValue="RatingLevelKind" Data="@RatingLevelKinds.All"
+                <RadzenDropDown Name="rating-kind" TValue="RatingLevelKind" Data="@RatingKindOptions"
                                 TextProperty="Label" ValueProperty="Kind" @bind-Value="_form.Kind"
                                 aria-labelledby="rating-kind-label" Style="width: 100%;" />
             </div>
@@ -96,7 +96,7 @@
                 <RadzenDataGridColumn TItem="RatingLevelDto" Property="Kind" Title="@L["Eval360RatingScaleColKind"]" Width="210px">
                     <Template Context="item">
                         <span class="eval360-kind-badge @KindBadgeClass(item.Kind)">
-                            @RatingLevelKinds.GetLabel(item.Kind)
+                            @RatingKindLabel(item.Kind)
                         </span>
                     </Template>
                 </RadzenDataGridColumn>
@@ -141,8 +141,25 @@
 
     private async Task LoadAsync()
     {
-        _items = await RatingLevelService.GetAllAsync("pl");
+        var lang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is "pl" or "en" or "uk"
+            ? System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName
+            : "pl";
+        _items = await RatingLevelService.GetAllAsync(lang);
     }
+
+    private IReadOnlyList<RatingLevelKindOption> RatingKindOptions =>
+    [
+        new(RatingLevelKind.Standard, L["Eval360RatingKindStandard"], string.Empty),
+        new(RatingLevelKind.Refusal, L["Eval360RatingKindRefusal"], string.Empty),
+        new(RatingLevelKind.UnableToObserve, L["Eval360RatingKindUnable"], string.Empty)
+    ];
+
+    private string RatingKindLabel(RatingLevelKind kind) => kind switch
+    {
+        RatingLevelKind.Refusal => L["Eval360RatingKindRefusal"],
+        RatingLevelKind.UnableToObserve => L["Eval360RatingKindUnable"],
+        _ => L["Eval360RatingKindStandard"]
+    };
 
     private void Edit(RatingLevelDto item)
     {

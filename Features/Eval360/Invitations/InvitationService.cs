@@ -5,6 +5,7 @@ using System.Text;
 using Ebadanie.Features.Eval360.Infrastructure;
 using Ebadanie.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace Ebadanie.Features.Eval360.Invitations;
 
@@ -276,27 +277,56 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
             surveys);
     }
 
-    public static InvitationEmailContent BuildEmailPreview(EvaluatorInvitationDto invitation, string baseUri)
+    public static InvitationEmailContent BuildEmailPreview(EvaluatorInvitationDto invitation, string baseUri) =>
+        BuildEmailPreview(invitation, baseUri, localizer: null);
+
+    public static InvitationEmailContent BuildEmailPreview(
+        EvaluatorInvitationDto invitation,
+        string baseUri,
+        IStringLocalizer<LocalizationResource>? localizer)
     {
         var normalizedBase = baseUri.TrimEnd('/');
         var portalUrl = $"{normalizedBase}/eval360/surveys/{invitation.AccessCode}";
         var recipient = string.IsNullOrWhiteSpace(invitation.EvaluatorEmail)
-            ? $"{invitation.EvaluatorName} (brak adresu e-mail — wersja papierowa)"
+            ? (localizer is not null
+                ? string.Format(localizer["Eval360EmailNoEmailTag"], invitation.EvaluatorName)
+                : $"{invitation.EvaluatorName} (brak adresu e-mail — wersja papierowa)")
             : $"{invitation.EvaluatorName} <{invitation.EvaluatorEmail}>";
 
-        var surveyWord = invitation.SurveyCount == 1 ? "ankietę" : invitation.SurveyCount < 5 ? "ankiety" : "ankiet";
+        var surveyWord = localizer is not null
+            ? invitation.SurveyCount == 1
+                ? localizer["Eval360EmailSurveyWordOne"].Value
+                : invitation.SurveyCount < 5
+                    ? localizer["Eval360EmailSurveyWordFew"].Value
+                    : localizer["Eval360EmailSurveyWordMany"].Value
+            : invitation.SurveyCount == 1 ? "ankietę" : invitation.SurveyCount < 5 ? "ankiety" : "ankiet";
+
         var isReminder = invitation.SentCount > 0 || invitation.LastSentUtc is not null;
-        var subject = isReminder
-            ? "Przypomnienie: Zaproszenie do udziału w ocenie kompetencji i zachowań (180/270/360)"
-            : "Zaproszenie do udziału w ocenie kompetencji i zachowań (180/270/360)";
+        var subject = localizer is not null
+            ? (isReminder ? localizer["Eval360EmailSubjectReminder"].Value : localizer["Eval360EmailSubject"].Value)
+            : (isReminder
+                ? "Przypomnienie: Zaproszenie do udziału w ocenie kompetencji i zachowań (180/270/360)"
+                : "Zaproszenie do udziału w ocenie kompetencji i zachowań (180/270/360)");
+
+        var intro = localizer is not null
+            ? string.Format(localizer["Eval360EmailIntro"], invitation.EvaluatorName, invitation.SurveyCount, surveyWord)
+            : $"Dzień dobry {invitation.EvaluatorName}, zapraszamy do udziału w badaniu kompetencji i zachowań pracowników. Masz przypisaną liczbę arkuszy do wypełnienia: {invitation.SurveyCount} ({surveyWord}).";
+
+        var instruction = localizer is not null
+            ? localizer["Eval360EmailInstruction"].Value
+            : "Kliknij poniższy link, aby otwzyć swój indywidualny zbiór ankiet wraz z aktualnym statusem realizacji. Link jest przypisany wyłącznie do Ciebie:";
+
+        var closing = localizer is not null
+            ? localizer["Eval360EmailClosing"].Value
+            : "Dziękujemy za rzetelną informację zwrotną wspierającą rozwój zespołu i organizacji.";
 
         return new InvitationEmailContent(
             Recipient: recipient,
             Subject: subject,
             PortalUrl: portalUrl,
-            IntroParagraph: $"Dzień dobry {invitation.EvaluatorName}, zapraszamy do udziału w badaniu kompetencji i zachowań pracowników. Masz przypisaną liczbę arkuszy do wypełnienia: {invitation.SurveyCount} ({surveyWord}).",
-            InstructionParagraph: "Kliknij poniższy link, aby otworzyć swój indywidualny zbiór ankiet wraz z aktualnym statusem realizacji. Link jest przypisany wyłącznie do Ciebie:",
-            ClosingParagraph: "Dziękujemy za rzetelną informację zwrotną wspierającą rozwój zespołu i organizacji.");
+            IntroParagraph: intro,
+            InstructionParagraph: instruction,
+            ClosingParagraph: closing);
     }
 
     private static string BuildIdentityKey(string? email, string name) =>

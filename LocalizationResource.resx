@@ -500,4 +500,19 @@ The link is valid for up to 7 days after it is generated. Resending does not ext
   <data name="Eval360FormSubmit" xml:space="preserve"><value>Finish &amp; submit assessment</value></data>
   <data name="Eval360FormDraftSaved" xml:space="preserve"><value>Your draft answers have been saved. You can return to the survey at any time.</value></data>
   <data name="Eval360FormResetDone" xml:space="preserve"><value>The survey result has been cleared. You can fill in and submit the survey again.</value></data>
+  <data name="Eval360EmailSubject" xml:space="preserve"><value>Invitation to competencies and behaviors assessment (180/270/360)</value></data>
+  <data name="Eval360EmailSubjectReminder" xml:space="preserve"><value>Reminder: Invitation to competencies and behaviors assessment (180/270/360)</value></data>
+  <data name="Eval360EmailNoEmailTag" xml:space="preserve"><value>{0} (no email address — paper version)</value></data>
+  <data name="Eval360EmailSurveyWordOne" xml:space="preserve"><value>survey</value></data>
+  <data name="Eval360EmailSurveyWordFew" xml:space="preserve"><value>surveys</value></data>
+  <data name="Eval360EmailSurveyWordMany" xml:space="preserve"><value>surveys</value></data>
+  <data name="Eval360EmailIntro" xml:space="preserve"><value>Hello {0}, you are invited to participate in the employee competencies and behaviors assessment. You have {1} {2} assigned to complete.</value></data>
+  <data name="Eval360EmailInstruction" xml:space="preserve"><value>Click the link below to open your personal survey list with current completion status. This link is assigned exclusively to you:</value></data>
+  <data name="Eval360EmailClosing" xml:space="preserve"><value>Thank you for your thoughtful feedback supporting the development of the team and organization.</value></data>
+  <data name="Eval360RatingKindStandard" xml:space="preserve"><value>Standard rating</value></data>
+  <data name="Eval360RatingKindRefusal" xml:space="preserve"><value>Refusal to answer</value></data>
+  <data name="Eval360RatingKindUnable" xml:space="preserve"><value>Unable to observe</value></data>
+  <data name="Eval360CompetencyTypeSoft" xml:space="preserve"><value>Soft skills</value></data>
+  <data name="Eval360CompetencyTypeTechnical" xml:space="preserve"><value>Technical skills</value></data>
+  <data name="Eval360CompetencyTypeOther" xml:space="preserve"><value>Other</value></data>
 </root>

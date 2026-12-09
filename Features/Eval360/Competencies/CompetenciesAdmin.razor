@@ -51,7 +51,7 @@
             </div>
             <div class="app-form-field eval360-field-type">
                 <label id="competency-type-label">@L["Eval360CompetencyType"]</label>
-                <RadzenDropDown Name="competency-type" TValue="CompetencyType" Data="@CompetencyTypes.All"
+                <RadzenDropDown Name="competency-type" TValue="CompetencyType" Data="@CompetencyTypeOptions"
                                 TextProperty="Label" ValueProperty="Type" @bind-Value="_competencyForm.Type"
                                 aria-labelledby="competency-type-label" Style="width: 100%;" />
             </div>
@@ -182,7 +182,7 @@
                 <RadzenDataGridColumn TItem="CompetencyDto" Property="Type" Title="@L["Eval360CompetencyColType"]" Width="200px">
                     <Template Context="item">
                         <span class="eval360-type-badge @TypeBadgeClass(item.Type)">
-                            @CompetencyTypes.GetLabel(item.Type)
+                            @CompetencyTypeLabel(item.Type)
                         </span>
                     </Template>
                 </RadzenDataGridColumn>
@@ -261,8 +261,25 @@
 
     private async Task LoadAsync()
     {
-        _competencies = await CompetencyService.GetAllAsync("pl");
+        var lang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is "pl" or "en" or "uk"
+            ? System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName
+            : "pl";
+        _competencies = await CompetencyService.GetAllAsync(lang);
     }
+
+    private IReadOnlyList<CompetencyTypeOption> CompetencyTypeOptions =>
+    [
+        new(CompetencyType.Soft, L["Eval360CompetencyTypeSoft"]),
+        new(CompetencyType.Technical, L["Eval360CompetencyTypeTechnical"]),
+        new(CompetencyType.Other, L["Eval360CompetencyTypeOther"])
+    ];
+
+    private string CompetencyTypeLabel(CompetencyType type) => type switch
+    {
+        CompetencyType.Soft => L["Eval360CompetencyTypeSoft"],
+        CompetencyType.Technical => L["Eval360CompetencyTypeTechnical"],
+        _ => L["Eval360CompetencyTypeOther"]
+    };
 
     private void EditCompetency(CompetencyDto item)
     {

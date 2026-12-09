@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.63 - 2026-12-09
+
+- Zlokalizowano treść oraz temat podglądu wiadomości e-mail w `InvitationService.BuildEmailPreview` (`pl`, `en`, `uk`) i powiązano je z modalem zaproszeń w `InvitationsAdmin`.
+- Zlokalizowano etykiety typów poziomów skali (`RatingLevelKind`) oraz typów kompetencji (`CompetencyType`) i przełączono widoki administracyjne (`RatingLevelsAdmin`, `CompetenciesAdmin`, `RelationsAdmin`) na ładowanie tłumaczeń zgodnie z bieżącym językiem interfejsu.
+
 ## 1.0.62 - 2026-12-09
 
 - Zlokalizowano interfejs wszystkich stron i komponentów modułu `Eval360` (`Eval360Home`, `RatingLevelsAdmin`, `CompetenciesAdmin`, `DepartmentsAdmin`, `RelationsAdmin`, `ParticipantsAdmin`, `InvitationsAdmin`, `InvitationPreviewDialog`, `EvaluatorSurveys`, `EvaluationSurveyForm`) z użyciem `IStringLocalizer<LocalizationResource>`.

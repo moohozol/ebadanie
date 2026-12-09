@@ -151,7 +151,10 @@
 
     private async Task LoadAsync()
     {
-        _items = await RelationService.GetAllAsync("pl");
+        var lang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is "pl" or "en" or "uk"
+            ? System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName
+            : "pl";
+        _items = await RelationService.GetAllAsync(lang);
     }
 
     private void Edit(RelationDto item)

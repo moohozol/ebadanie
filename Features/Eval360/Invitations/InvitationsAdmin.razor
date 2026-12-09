@@ -232,10 +232,10 @@
 
     private async Task OpenModalAsync(EvaluatorInvitationDto item, bool isSendMode)
     {
-        var emailContent = InvitationService.BuildEmailPreview(item, Navigation.BaseUri);
+        var emailContent = InvitationService.BuildEmailPreview(item, Navigation.BaseUri, L);
         var title = isSendMode
-            ? $"Wyślij zaproszenie — {item.EvaluatorName}"
-            : $"Podgląd zaproszenia — {item.EvaluatorName}";
+            ? $"{L["Eval360InvBtnSend"]} — {item.EvaluatorName}"
+            : $"{L["Eval360InvBtnPreview"]} — {item.EvaluatorName}";
 
         var result = await Dialog.OpenAsync<InvitationPreviewDialog>(
             title,

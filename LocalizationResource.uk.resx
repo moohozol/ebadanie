@@ -502,4 +502,19 @@
   <data name="Eval360FormSubmit" xml:space="preserve"><value>Завершити та надіслати оцінку</value></data>
   <data name="Eval360FormDraftSaved" xml:space="preserve"><value>Чернетку відповідей збережено. Ви можете повернутися до анкети в будь-який момент.</value></data>
   <data name="Eval360FormResetDone" xml:space="preserve"><value>Результат анкети очищено. Ви можете знову заповнити та надіслати анкету.</value></data>
+  <data name="Eval360EmailSubject" xml:space="preserve"><value>Запрошення до оцінювання компетенцій та поведінки (180/270/360)</value></data>
+  <data name="Eval360EmailSubjectReminder" xml:space="preserve"><value>Нагадування: Запрошення до оцінювання компетенцій та поведінки (180/270/360)</value></data>
+  <data name="Eval360EmailNoEmailTag" xml:space="preserve"><value>{0} (без адреси e-mail — паперова версія)</value></data>
+  <data name="Eval360EmailSurveyWordOne" xml:space="preserve"><value>анкета</value></data>
+  <data name="Eval360EmailSurveyWordFew" xml:space="preserve"><value>анкети</value></data>
+  <data name="Eval360EmailSurveyWordMany" xml:space="preserve"><value>анкет</value></data>
+  <data name="Eval360EmailIntro" xml:space="preserve"><value>Вітаємо, {0}! Запрошуємо взяти участь в оцінюванні компетенцій та поведінки працівників. Вам призначено форм для заповнення: {1} ({2}).</value></data>
+  <data name="Eval360EmailInstruction" xml:space="preserve"><value>Натисніть посилання нижче, щоб відкрити свій індивідуальний список анкет із поточним статусом виконання. Це посилання призначене виключно для Вас:</value></data>
+  <data name="Eval360EmailClosing" xml:space="preserve"><value>Дякуємо за об’єктивний зворотний зв’язок, що підтримує розвиток команди та організації.</value></data>
+  <data name="Eval360RatingKindStandard" xml:space="preserve"><value>Стандартна оцінка</value></data>
+  <data name="Eval360RatingKindRefusal" xml:space="preserve"><value>Відмова від відповіді</value></data>
+  <data name="Eval360RatingKindUnable" xml:space="preserve"><value>Немає можливості спостерігати</value></data>
+  <data name="Eval360CompetencyTypeSoft" xml:space="preserve"><value>М’які навички (Soft)</value></data>
+  <data name="Eval360CompetencyTypeTechnical" xml:space="preserve"><value>Технічні навички</value></data>
+  <data name="Eval360CompetencyTypeOther" xml:space="preserve"><value>Інше</value></data>
 </root>
