@@ -293,4 +293,211 @@ The link is valid for up to 7 days after it is generated. Resending does not ext
   <data name="SidebarEval360Participants" xml:space="preserve"><value>Assessment participants</value></data>
   <data name="SidebarEval360Departments" xml:space="preserve"><value>Departments</value></data>
   <data name="SidebarEval360Invitations" xml:space="preserve"><value>Invitations &amp; sending</value></data>
+  <data name="Eval360BackToOverview" xml:space="preserve"><value>Back to 180/270/360 Assessment overview</value></data>
+  <data name="Eval360CloseNotice" xml:space="preserve"><value>Close notice</value></data>
+  <data name="Eval360Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Eval360Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Eval360Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Eval360Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Eval360Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Eval360Order" xml:space="preserve"><value>Order</value></data>
+  <data name="Eval360Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Eval360Description" xml:space="preserve"><value>Description</value></data>
+  <data name="Eval360SearchPhrase" xml:space="preserve"><value>Enter search phrase...</value></data>
+  <data name="Eval360Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Eval360EmailOptional" xml:space="preserve"><value>Email (optional)</value></data>
+  <data name="Eval360FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="Eval360NoEmailPaper" xml:space="preserve"><value>No email (paper version)</value></data>
+  <data name="Eval360StatusCompleted" xml:space="preserve"><value>Completed</value></data>
+  <data name="Eval360StatusInProgress" xml:space="preserve"><value>In progress</value></data>
+  <data name="Eval360StatusPending" xml:space="preserve"><value>Pending</value></data>
+  <data name="Eval360OverviewTitle" xml:space="preserve"><value>180/270/360 Assessment — Overview</value></data>
+  <data name="Eval360OverviewHeading" xml:space="preserve"><value>180/270/360 Assessment</value></data>
+  <data name="Eval360OverviewIntro" xml:space="preserve"><value>Employee competencies and behaviors assessment module (180/270/360).</value></data>
+  <data name="Eval360DemoNoticePrefix" xml:space="preserve"><value>Demo mode (in-memory session database):</value></data>
+  <data name="Eval360DemoNoticeBody" xml:space="preserve"><value>all changes are stored only in the current session memory and will be discarded when it ends. Production data remains untouched.</value></data>
+  <data name="Eval360SummaryLoggedUser" xml:space="preserve"><value>Signed-in user</value></data>
+  <data name="Eval360SummaryLanguages" xml:space="preserve"><value>Supported languages</value></data>
+  <data name="Eval360SummaryRatingScales" xml:space="preserve"><value>Rating scale levels</value></data>
+  <data name="Eval360SummaryManageRatingScales" xml:space="preserve"><value>Manage rating scale</value></data>
+  <data name="Eval360SummaryCompetencies" xml:space="preserve"><value>Competencies &amp; behaviors</value></data>
+  <data name="Eval360SummaryBehaviorsCount" xml:space="preserve"><value>{0} behaviors</value></data>
+  <data name="Eval360SummaryManageCatalog" xml:space="preserve"><value>Manage catalog</value></data>
+  <data name="Eval360SummaryRelations" xml:space="preserve"><value>Evaluator relations</value></data>
+  <data name="Eval360SummaryManageRelations" xml:space="preserve"><value>Manage relations</value></data>
+  <data name="Eval360SummaryParticipants" xml:space="preserve"><value>Assessment participants</value></data>
+  <data name="Eval360SummaryAssignmentsCount" xml:space="preserve"><value>{0} assignments</value></data>
+  <data name="Eval360SummaryManageParticipants" xml:space="preserve"><value>Manage participants</value></data>
+  <data name="Eval360SummaryDepartments" xml:space="preserve"><value>Departments</value></data>
+  <data name="Eval360SummaryManageDepartments" xml:space="preserve"><value>Manage departments</value></data>
+  <data name="Eval360SummaryInvitations" xml:space="preserve"><value>Invitations &amp; sending</value></data>
+  <data name="Eval360SummarySentCount" xml:space="preserve"><value>{0} sent</value></data>
+  <data name="Eval360SummaryManageInvitations" xml:space="preserve"><value>Manage sending</value></data>
+  <data name="Eval360AdminHeading" xml:space="preserve"><value>Administration</value></data>
+  <data name="Eval360ResetDemoButton" xml:space="preserve"><value>Reset demo data</value></data>
+  <data name="Eval360ResetDemoConfirmText" xml:space="preserve"><value>Are you sure you want to reset the session demo database and restore initial JSON seed data?</value></data>
+  <data name="Eval360ResetDemoConfirmTitle" xml:space="preserve"><value>Reset demo data</value></data>
+  <data name="Eval360ResetDemoConfirmOk" xml:space="preserve"><value>Reset</value></data>
+  <data name="Eval360ResetDemoDone" xml:space="preserve"><value>Demo data has been restored to its initial state.</value></data>
+  <data name="Eval360RatingScalesTitle" xml:space="preserve"><value>180/270/360 Assessment — Rating scales</value></data>
+  <data name="Eval360RatingScalesHeading" xml:space="preserve"><value>Rating scales</value></data>
+  <data name="Eval360RatingScalesIntro" xml:space="preserve"><value>Definition of rating levels used in 180/270/360 assessment forms.</value></data>
+  <data name="Eval360RatingScaleEditHeading" xml:space="preserve"><value>Edit level ({0})</value></data>
+  <data name="Eval360RatingScaleAddHeading" xml:space="preserve"><value>Add new scale level</value></data>
+  <data name="Eval360RatingScaleValue" xml:space="preserve"><value>Value</value></data>
+  <data name="Eval360RatingScaleLangDesc" xml:space="preserve"><value>Description language</value></data>
+  <data name="Eval360RatingScaleKind" xml:space="preserve"><value>Level kind</value></data>
+  <data name="Eval360RatingScaleLabel" xml:space="preserve"><value>Label</value></data>
+  <data name="Eval360RatingScaleGridAria" xml:space="preserve"><value>Rating scale levels list</value></data>
+  <data name="Eval360RatingScaleColKind" xml:space="preserve"><value>Kind</value></data>
+  <data name="Eval360RatingScaleColLabel" xml:space="preserve"><value>Label (PL)</value></data>
+  <data name="Eval360CompetenciesTitle" xml:space="preserve"><value>180/270/360 Assessment — Competencies &amp; behaviors</value></data>
+  <data name="Eval360CompetenciesHeading" xml:space="preserve"><value>Competencies &amp; behaviors</value></data>
+  <data name="Eval360CompetenciesIntro" xml:space="preserve"><value>Catalog of competencies, their types, and observable behaviors used in 180/270/360 assessments.</value></data>
+  <data name="Eval360CompetencyEditHeading" xml:space="preserve"><value>Edit competency “{0}”</value></data>
+  <data name="Eval360CompetencyAddHeading" xml:space="preserve"><value>Add new competency</value></data>
+  <data name="Eval360CompetencyName" xml:space="preserve"><value>Competency name</value></data>
+  <data name="Eval360CompetencyType" xml:space="preserve"><value>Competency type</value></data>
+  <data name="Eval360CompetencyDepts" xml:space="preserve"><value>Departments (competency profile)</value></data>
+  <data name="Eval360CompetencyDeptsPlaceholder" xml:space="preserve"><value>Select departments...</value></data>
+  <data name="Eval360CompetencySearchLabel" xml:space="preserve"><value>Search competency or behavior</value></data>
+  <data name="Eval360CompetencyGridAria" xml:space="preserve"><value>Competencies and behaviors list</value></data>
+  <data name="Eval360CompetencyBehaviorsHeading" xml:space="preserve"><value>Behaviors — {0}</value></data>
+  <data name="Eval360CompetencyAddBehavior" xml:space="preserve"><value>Add behavior</value></data>
+  <data name="Eval360BehaviorEditHeading" xml:space="preserve"><value>Edit behavior</value></data>
+  <data name="Eval360BehaviorNewHeading" xml:space="preserve"><value>New behavior</value></data>
+  <data name="Eval360BehaviorDesc" xml:space="preserve"><value>Behavior description</value></data>
+  <data name="Eval360BehaviorEmpty" xml:space="preserve"><value>No behaviors assigned to this competency.</value></data>
+  <data name="Eval360BehaviorColTitle" xml:space="preserve"><value>Behavior (PL)</value></data>
+  <data name="Eval360BehaviorEditTitle" xml:space="preserve"><value>Edit behavior</value></data>
+  <data name="Eval360BehaviorDeleteTitle" xml:space="preserve"><value>Delete behavior</value></data>
+  <data name="Eval360CompetencyColTitle" xml:space="preserve"><value>Competency (PL)</value></data>
+  <data name="Eval360CompetencyColBehaviors" xml:space="preserve"><value>Behaviors</value></data>
+  <data name="Eval360CompetencyColDepts" xml:space="preserve"><value>Departments</value></data>
+  <data name="Eval360CompetencyNoDepts" xml:space="preserve"><value>Unassigned</value></data>
+  <data name="Eval360CompetencyEditTitle" xml:space="preserve"><value>Edit competency</value></data>
+  <data name="Eval360CompetencyDeleteBlocked" xml:space="preserve"><value>Remove this competency's behaviors first</value></data>
+  <data name="Eval360CompetencyDeleteTitle" xml:space="preserve"><value>Delete competency</value></data>
+  <data name="Eval360DepartmentsTitle" xml:space="preserve"><value>180/270/360 Assessment — Departments</value></data>
+  <data name="Eval360DepartmentsHeading" xml:space="preserve"><value>Departments</value></data>
+  <data name="Eval360DepartmentsIntro" xml:space="preserve"><value>Organization departments dictionary used for building competency profiles.</value></data>
+  <data name="Eval360DepartmentEditHeading" xml:space="preserve"><value>Edit department “{0}”</value></data>
+  <data name="Eval360DepartmentAddHeading" xml:space="preserve"><value>Add new department</value></data>
+  <data name="Eval360DepartmentName" xml:space="preserve"><value>Department name</value></data>
+  <data name="Eval360DepartmentGridAria" xml:space="preserve"><value>Departments list</value></data>
+  <data name="Eval360DepartmentColAssigned" xml:space="preserve"><value>Assigned competencies</value></data>
+  <data name="Eval360DepartmentEditTitle" xml:space="preserve"><value>Edit department</value></data>
+  <data name="Eval360DepartmentDeleteBlocked" xml:space="preserve"><value>Remove competency links for this department first</value></data>
+  <data name="Eval360DepartmentDeleteTitle" xml:space="preserve"><value>Delete department</value></data>
+  <data name="Eval360DepartmentSaved" xml:space="preserve"><value>Department has been saved.</value></data>
+  <data name="Eval360RelationsTitle" xml:space="preserve"><value>180/270/360 Assessment — Relations</value></data>
+  <data name="Eval360RelationsHeading" xml:space="preserve"><value>Evaluator relations</value></data>
+  <data name="Eval360RelationsIntro" xml:space="preserve"><value>Dictionary of evaluator relations in 180/270/360 assessment surveys.</value></data>
+  <data name="Eval360RelationEditHeading" xml:space="preserve"><value>Edit relation “{0}”</value></data>
+  <data name="Eval360RelationAddHeading" xml:space="preserve"><value>Add new relation</value></data>
+  <data name="Eval360RelationName" xml:space="preserve"><value>Relation name</value></data>
+  <data name="Eval360RelationGridAria" xml:space="preserve"><value>Relations list</value></data>
+  <data name="Eval360RelationColName" xml:space="preserve"><value>Relation (PL)</value></data>
+  <data name="Eval360RelationColFlags" xml:space="preserve"><value>Flags</value></data>
+  <data name="Eval360ParticipantsTitle" xml:space="preserve"><value>180/270/360 Assessment — Participants</value></data>
+  <data name="Eval360ParticipantsHeading" xml:space="preserve"><value>Assessment participants</value></data>
+  <data name="Eval360ParticipantsIntro" xml:space="preserve"><value>List of assessed employees and their assigned evaluators (self-assessment, manager, and additional relations).</value></data>
+  <data name="Eval360ImportErrorsHeading" xml:space="preserve"><value>Excel import validation errors:</value></data>
+  <data name="Eval360ParticipantEditHeading" xml:space="preserve"><value>Edit assessed person “{0}”</value></data>
+  <data name="Eval360ParticipantAddHeading" xml:space="preserve"><value>Add assessed person</value></data>
+  <data name="Eval360ParticipantDept" xml:space="preserve"><value>Department</value></data>
+  <data name="Eval360ParticipantPos" xml:space="preserve"><value>Position</value></data>
+  <data name="Eval360ParticipantSearchLabel" xml:space="preserve"><value>Search assessed person or evaluator</value></data>
+  <data name="Eval360ParticipantSearchPlaceholder" xml:space="preserve"><value>Enter name, email, or department...</value></data>
+  <data name="Eval360ParticipantImportExcel" xml:space="preserve"><value>Import from Excel</value></data>
+  <data name="Eval360ParticipantDownloadTemplate" xml:space="preserve"><value>Download Excel template</value></data>
+  <data name="Eval360ParticipantSummary" xml:space="preserve"><value>Assessed: {0} · Evaluator assignments: {1}</value></data>
+  <data name="Eval360ParticipantGridAria" xml:space="preserve"><value>Assessed participants and evaluators list</value></data>
+  <data name="Eval360ParticipantEvaluatorsHeading" xml:space="preserve"><value>Evaluators — {0}</value></data>
+  <data name="Eval360ParticipantAddEvaluator" xml:space="preserve"><value>Add evaluator</value></data>
+  <data name="Eval360EvaluatorEditHeading" xml:space="preserve"><value>Edit evaluator</value></data>
+  <data name="Eval360EvaluatorNewHeading" xml:space="preserve"><value>New evaluator</value></data>
+  <data name="Eval360EvaluatorRelation" xml:space="preserve"><value>Relation</value></data>
+  <data name="Eval360EvaluatorEmpty" xml:space="preserve"><value>No evaluators assigned.</value></data>
+  <data name="Eval360EvaluatorColEmailMode" xml:space="preserve"><value>Email / mode</value></data>
+  <data name="Eval360EvaluatorEditTitle" xml:space="preserve"><value>Edit evaluator</value></data>
+  <data name="Eval360EvaluatorDeleteTitle" xml:space="preserve"><value>Delete evaluator</value></data>
+  <data name="Eval360ParticipantColName" xml:space="preserve"><value>Assessed person</value></data>
+  <data name="Eval360ParticipantColEvaluators" xml:space="preserve"><value>Evaluators</value></data>
+  <data name="Eval360ParticipantEditTitle" xml:space="preserve"><value>Edit assessed person</value></data>
+  <data name="Eval360ParticipantDeleteBlocked" xml:space="preserve"><value>Remove assigned evaluators first</value></data>
+  <data name="Eval360ParticipantDeleteTitle" xml:space="preserve"><value>Delete assessed person</value></data>
+  <data name="Eval360InvitationsTitle" xml:space="preserve"><value>180/270/360 Assessment — Invitations &amp; sending</value></data>
+  <data name="Eval360InvitationsHeading" xml:space="preserve"><value>Invitations &amp; email sending</value></data>
+  <data name="Eval360InvitationsIntro" xml:space="preserve"><value>List of evaluators with access codes, message previews, and simulated sending of survey portal invitations.</value></data>
+  <data name="Eval360InvStatAllSurveys" xml:space="preserve"><value>All surveys</value></data>
+  <data name="Eval360InvStatForEvaluators" xml:space="preserve"><value>for {0} evaluators</value></data>
+  <data name="Eval360InvStatSent" xml:space="preserve"><value>Sent invitations</value></data>
+  <data name="Eval360InvStatOutOfList" xml:space="preserve"><value>out of {0} on list</value></data>
+  <data name="Eval360InvStatCompleted" xml:space="preserve"><value>Completed surveys</value></data>
+  <data name="Eval360InvStatPercentOfAll" xml:space="preserve"><value>{0}% of all surveys</value></data>
+  <data name="Eval360InvSearchLabel" xml:space="preserve"><value>Search evaluator or access code</value></data>
+  <data name="Eval360InvSearchPlaceholder" xml:space="preserve"><value>Enter name, email, or GUID...</value></data>
+  <data name="Eval360InvSummaryPill" xml:space="preserve"><value>Evaluators: {0} · Total surveys: {1}</value></data>
+  <data name="Eval360InvSimulateAll" xml:space="preserve"><value>Simulate send to incomplete ({0})</value></data>
+  <data name="Eval360InvSimulateAllDoneNone" xml:space="preserve"><value>No evaluators with an email address have incomplete surveys.</value></data>
+  <data name="Eval360InvSimulateAllConfirm" xml:space="preserve"><value>Do you want to simulate sending email invitations / reminders to {0} evaluators who have an email address and have not yet completed all their surveys?</value></data>
+  <data name="Eval360InvSimulateAllConfirmTitle" xml:space="preserve"><value>Simulate sending to incomplete</value></data>
+  <data name="Eval360InvSimulateAllConfirmOk" xml:space="preserve"><value>Simulate send</value></data>
+  <data name="Eval360InvSimulateAllDone" xml:space="preserve"><value>Simulated sending email invitations to {0} evaluators with incomplete surveys.</value></data>
+  <data name="Eval360InvColEvaluator" xml:space="preserve"><value>Evaluator</value></data>
+  <data name="Eval360InvColAccessCode" xml:space="preserve"><value>Access code</value></data>
+  <data name="Eval360InvColSurveys" xml:space="preserve"><value>Surveys</value></data>
+  <data name="Eval360InvColProgress" xml:space="preserve"><value>Progress</value></data>
+  <data name="Eval360InvColSendStatus" xml:space="preserve"><value>Send status</value></data>
+  <data name="Eval360InvProgressCompleted" xml:space="preserve"><value>Completed ({0}/{1})</value></data>
+  <data name="Eval360InvProgressInProgress" xml:space="preserve"><value>In progress ({0}/{1})</value></data>
+  <data name="Eval360InvProgressPending" xml:space="preserve"><value>Pending (0/{0})</value></data>
+  <data name="Eval360InvStatusSent" xml:space="preserve"><value>Sent ({0})</value></data>
+  <data name="Eval360InvStatusPending" xml:space="preserve"><value>To send</value></data>
+  <data name="Eval360InvBtnSend" xml:space="preserve"><value>Send email</value></data>
+  <data name="Eval360InvBtnPreview" xml:space="preserve"><value>Preview email</value></data>
+  <data name="Eval360InvBtnPdf" xml:space="preserve"><value>Download PDF</value></data>
+  <data name="Eval360InvSentSingle" xml:space="preserve"><value>Recorded sending invitation to: {0} ({1}).</value></data>
+  <data name="Eval360InvModalTo" xml:space="preserve"><value>To:</value></data>
+  <data name="Eval360InvModalSubject" xml:space="preserve"><value>Subject:</value></data>
+  <data name="Eval360InvModalAccessCode" xml:space="preserve"><value>Access code:</value></data>
+  <data name="Eval360InvModalOpenPortal" xml:space="preserve"><value>Open survey list</value></data>
+  <data name="Eval360InvModalSendSim" xml:space="preserve"><value>Send invitation (simulation)</value></data>
+  <data name="Eval360InvModalClose" xml:space="preserve"><value>Close</value></data>
+  <data name="Eval360PortalTitle" xml:space="preserve"><value>180/270/360 Assessment — Your surveys</value></data>
+  <data name="Eval360PortalHeading" xml:space="preserve"><value>Your 180/270/360 assessment surveys</value></data>
+  <data name="Eval360PortalIntro" xml:space="preserve"><value>Your personal list of competency and behavior assessment surveys assigned to this access code.</value></data>
+  <data name="Eval360PortalLoading" xml:space="preserve"><value>Loading assigned surveys...</value></data>
+  <data name="Eval360PortalInvalidCode" xml:space="preserve"><value>The provided access code is invalid or does not exist in the current session.</value></data>
+  <data name="Eval360PortalProgressSummary" xml:space="preserve"><value>Completed surveys: {0} of {1}</value></data>
+  <data name="Eval360PortalEmpty" xml:space="preserve"><value>No surveys assigned for this access code.</value></data>
+  <data name="Eval360PortalAssessedProgress" xml:space="preserve"><value>Completed {0} of {1} behaviors</value></data>
+  <data name="Eval360PortalBtnReset" xml:space="preserve"><value>Clear result</value></data>
+  <data name="Eval360PortalActionView" xml:space="preserve"><value>View answers</value></data>
+  <data name="Eval360PortalActionContinue" xml:space="preserve"><value>Continue survey</value></data>
+  <data name="Eval360PortalActionFill" xml:space="preserve"><value>Fill survey</value></data>
+  <data name="Eval360PortalResetConfirm" xml:space="preserve"><value>Are you sure you want to clear the answers for “{0}”? The survey will return to pending status and can be submitted again.</value></data>
+  <data name="Eval360PortalResetTitle" xml:space="preserve"><value>Clear survey result</value></data>
+  <data name="Eval360FormTitleDefault" xml:space="preserve"><value>180/270/360 Assessment survey</value></data>
+  <data name="Eval360FormTitleFormat" xml:space="preserve"><value>Assessment: {0}</value></data>
+  <data name="Eval360FormBackToList" xml:space="preserve"><value>Back to survey list</value></data>
+  <data name="Eval360FormEvaluatorLabel" xml:space="preserve"><value>Evaluator:</value></data>
+  <data name="Eval360FormUnavailableHeading" xml:space="preserve"><value>Survey unavailable</value></data>
+  <data name="Eval360FormUnavailableIntro" xml:space="preserve"><value>No survey was found for the provided link.</value></data>
+  <data name="Eval360FormLoading" xml:space="preserve"><value>Loading assessment form...</value></data>
+  <data name="Eval360FormInvalidLink" xml:space="preserve"><value>The requested survey does not exist or does not belong to this access code.</value></data>
+  <data name="Eval360FormCompletedNotice" xml:space="preserve"><value>This survey has already been completed and submitted. You can review the submitted answers below.</value></data>
+  <data name="Eval360FormProgress" xml:space="preserve"><value>Progress: {0} of {1} behaviors</value></data>
+  <data name="Eval360FormFillRandom" xml:space="preserve"><value>Fill with random data</value></data>
+  <data name="Eval360FormQualitativeHeading" xml:space="preserve"><value>Qualitative feedback</value></data>
+  <data name="Eval360FormQualitativeIntro" xml:space="preserve"><value>Optional written comments supporting constructive feedback.</value></data>
+  <data name="Eval360FormStrengthsLabel" xml:space="preserve"><value>Strengths</value></data>
+  <data name="Eval360FormStrengthsPlaceholder" xml:space="preserve"><value>Which strengths and positive behaviors deserve special recognition?</value></data>
+  <data name="Eval360FormDevAreasLabel" xml:space="preserve"><value>Development areas</value></data>
+  <data name="Eval360FormDevAreasPlaceholder" xml:space="preserve"><value>Which areas or habits are worth developing in the upcoming period?</value></data>
+  <data name="Eval360FormSaveDraft" xml:space="preserve"><value>Save draft</value></data>
+  <data name="Eval360FormSubmit" xml:space="preserve"><value>Finish &amp; submit assessment</value></data>
+  <data name="Eval360FormDraftSaved" xml:space="preserve"><value>Your draft answers have been saved. You can return to the survey at any time.</value></data>
+  <data name="Eval360FormResetDone" xml:space="preserve"><value>The survey result has been cleared. You can fill in and submit the survey again.</value></data>
 </root>

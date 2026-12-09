@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.62 - 2026-12-09
+
+- Zlokalizowano interfejs wszystkich stron i komponentów modułu `Eval360` (`Eval360Home`, `RatingLevelsAdmin`, `CompetenciesAdmin`, `DepartmentsAdmin`, `RelationsAdmin`, `ParticipantsAdmin`, `InvitationsAdmin`, `InvitationPreviewDialog`, `EvaluatorSurveys`, `EvaluationSurveyForm`) z użyciem `IStringLocalizer<LocalizationResource>`.
+- Dodano komplet kluczy `Eval360*` w językach polskim (`LocalizationResource.pl.resx`), angielskim (`LocalizationResource.resx`) oraz ukraińskim (`LocalizationResource.uk.resx`), z zachowaniem terminologii *kwestionariusz* w polskiej wersji językowej.
+
 ## 1.0.61 - 2026-12-09
 
 - Rozbudowano ankietę elektroniczną (`EvaluationSurveyForm`) oraz papierowy formularz PDF (`PaperSurveyPdfService`) o dwa pola oceny jakościowej: *Silne strony* i *Obszary rozwojowe*, zapisywane w `ParticipantEvaluator`.

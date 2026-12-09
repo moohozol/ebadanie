@@ -4,18 +4,17 @@
 @inject RelationService RelationService
 @inject LanguageService LanguageService
 @inject DialogService Dialog
-@inject Microsoft.Extensions.Localization.IStringLocalizer<LocalizationResource> L
 
-<PageTitle>OCENA 180/270/360 — Relacje</PageTitle>
+<PageTitle>@L["Eval360RelationsTitle"]</PageTitle>
 
 <main class="app-page eval360-page">
     <header class="eval360-header">
         <a class="eval360-back-link" href="Eval360">
             <RadzenIcon Icon="arrow_back" aria-hidden="true" />
-            <span>Powrót do przeglądu OCENA 180/270/360</span>
+            <span>@L["Eval360BackToOverview"]</span>
         </a>
-        <h1>Relacje oceniających</h1>
-        <p class="eval360-intro">Słownik relacji osób oceniających w badaniu oceny 180/270/360.</p>
+        <h1>@L["Eval360RelationsHeading"]</h1>
+        <p class="eval360-intro">@L["Eval360RelationsIntro"]</p>
         <div class="eval360-separator" aria-hidden="true"></div>
     </header>
 
@@ -24,7 +23,7 @@
         <div class="eval360-notice eval360-notice-error" role="alert">
             <RadzenIcon Icon="error" aria-hidden="true" />
             <span>@_errorMessage</span>
-            <button type="button" class="eval360-notice-close" aria-label="Zamknij komunikat" @onclick="() => _errorMessage = null">
+            <button type="button" class="eval360-notice-close" aria-label="@L["Eval360CloseNotice"]" @onclick="() => _errorMessage = null">
                 <RadzenIcon Icon="close" aria-hidden="true" />
             </button>
         </div>
@@ -35,7 +34,7 @@
         <div class="eval360-notice eval360-notice-success" role="status">
             <RadzenIcon Icon="check_circle" aria-hidden="true" />
             <span>@_statusMessage</span>
-            <button type="button" class="eval360-notice-close" aria-label="Zamknij komunikat" @onclick="() => _statusMessage = null">
+            <button type="button" class="eval360-notice-close" aria-label="@L["Eval360CloseNotice"]" @onclick="() => _statusMessage = null">
                 <RadzenIcon Icon="close" aria-hidden="true" />
             </button>
         </div>
@@ -43,21 +42,21 @@
 
     <section class="eval360-card app-glass-surface eval360-form-card" aria-labelledby="relation-form-heading">
         <h2 id="relation-form-heading" class="eval360-section-heading">
-            @(_form.Id.HasValue ? $"Edycja relacji „{_form.Name}”" : "Dodaj nową relację")
+            @(_form.Id.HasValue ? string.Format(L["Eval360RelationEditHeading"], _form.Name) : L["Eval360RelationAddHeading"])
         </h2>
         <div class="eval360-form-grid">
             <div class="app-form-field eval360-field-order">
-                <label for="relation-order">Kolejność</label>
+                <label for="relation-order">@L["Eval360Order"]</label>
                 <RadzenNumeric id="relation-order" Name="relation-order" TValue="int" @bind-Value="_form.DisplayOrder" Min="0" Style="width: 100%;" />
             </div>
             <div class="app-form-field eval360-field-lang">
-                <label id="relation-lang-label">Język</label>
+                <label id="relation-lang-label">@L["Eval360Language"]</label>
                 <RadzenDropDown Name="relation-lang" TValue="string" Data="@_languages" TextProperty="Name" ValueProperty="Code"
                                 @bind-Value="_form.LanguageCode" Change="@OnFormLanguageChanged"
                                 aria-labelledby="relation-lang-label" Style="width: 100%;" />
             </div>
             <div class="app-form-field eval360-field-name">
-                <label for="relation-name">Nazwa relacji</label>
+                <label for="relation-name">@L["Eval360RelationName"]</label>
                 <RadzenTextBox id="relation-name" Name="relation-name" @bind-Value="_form.Name" MaxLength="100" Style="width: 100%;" />
             </div>
             <div class="eval360-field-flags">
@@ -71,30 +70,30 @@
                 </label>
             </div>
             <div class="app-form-field eval360-field-desc">
-                <label for="relation-description">Opis</label>
+                <label for="relation-description">@L["Eval360Description"]</label>
                 <RadzenTextBox id="relation-description" Name="relation-description" @bind-Value="_form.Description" MaxLength="500" Style="width: 100%;" />
             </div>
             <div class="eval360-form-actions">
                 <button type="button" class="eval360-button eval360-button-primary" disabled="@_busy" @onclick="SaveAsync">
                     <RadzenIcon Icon="save" aria-hidden="true" />
-                    <span>Zapisz</span>
+                    <span>@L["Eval360Save"]</span>
                 </button>
                 @if (_form.Id.HasValue)
                 {
                     <button type="button" class="eval360-button eval360-button-secondary" disabled="@_busy" @onclick="ResetForm">
-                        <span>Anuluj</span>
+                        <span>@L["Eval360Cancel"]</span>
                     </button>
                 }
             </div>
         </div>
     </section>
 
-    <section class="eval360-card app-glass-surface eval360-grid-card" aria-label="Lista relacji">
+    <section class="eval360-card app-glass-surface eval360-grid-card" aria-label="@L["Eval360RelationGridAria"]">
         <RadzenDataGrid Data="@_items" TItem="RelationDto" AllowPaging="false" AllowSorting="true">
             <Columns>
-                <RadzenDataGridColumn TItem="RelationDto" Property="DisplayOrder" Title="Kolejność" Width="105px" />
-                <RadzenDataGridColumn TItem="RelationDto" Property="Name" Title="Relacja (PL)" Width="200px" />
-                <RadzenDataGridColumn TItem="RelationDto" Title="Flagi" Width="230px" Sortable="false">
+                <RadzenDataGridColumn TItem="RelationDto" Property="DisplayOrder" Title="@L["Eval360Order"]" Width="105px" />
+                <RadzenDataGridColumn TItem="RelationDto" Property="Name" Title="@L["Eval360RelationColName"]" Width="200px" />
+                <RadzenDataGridColumn TItem="RelationDto" Title="@L["Eval360RelationColFlags"]" Width="230px" Sortable="false">
                     <Template Context="item">
                         <div class="eval360-flag-badges">
                             @if (item.IsBoss)
@@ -112,17 +111,17 @@
                         </div>
                     </Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="RelationDto" Property="Description" Title="Opis" />
-                <RadzenDataGridColumn TItem="RelationDto" Title="Akcje" Width="120px" Sortable="false">
+                <RadzenDataGridColumn TItem="RelationDto" Property="Description" Title="@L["Eval360Description"]" />
+                <RadzenDataGridColumn TItem="RelationDto" Title="@L["Eval360Actions"]" Width="120px" Sortable="false">
                     <Template Context="item">
                         <div class="eval360-row-actions">
                             <button type="button" class="eval360-button eval360-button-secondary eval360-button-icon"
-                                    disabled="@_busy" title="Edytuj" aria-label="@($"Edytuj {item.Name}")"
+                                    disabled="@_busy" title="@L["Eval360Edit"]" aria-label="@($"{L["Eval360Edit"]} {item.Name}")"
                                     @onclick="() => Edit(item)">
                                 <RadzenIcon Icon="edit" aria-hidden="true" />
                             </button>
                             <button type="button" class="eval360-button eval360-button-danger eval360-button-icon"
-                                    disabled="@_busy" title="Usuń" aria-label="@($"Usuń {item.Name}")"
+                                    disabled="@_busy" title="@L["Eval360Delete"]" aria-label="@($"{L["Eval360Delete"]} {item.Name}")"
                                     @onclick="() => DeleteAsync(item)">
                                 <RadzenIcon Icon="delete" aria-hidden="true" />
                             </button>

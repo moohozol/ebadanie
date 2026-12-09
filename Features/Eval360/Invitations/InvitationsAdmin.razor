@@ -10,16 +10,16 @@
 @inject DialogService Dialog
 @inject IJSRuntime JS
 
-<PageTitle>Ocena 180/270/360 — Zaproszenia i wysyłka</PageTitle>
+<PageTitle>@L["Eval360InvitationsTitle"]</PageTitle>
 
 <main class="app-page eval360-page">
     <header class="eval360-header">
         <a class="eval360-back-link" href="eval360">
             <RadzenIcon Icon="arrow_back" aria-hidden="true" />
-            <span>Powrót do przeglądu Ocena 180/270/360</span>
+            <span>@L["Eval360BackToOverview"]</span>
         </a>
-        <h1>Zaproszenia i wysyłka e-mail</h1>
-        <p class="eval360-intro">Lista osób oceniających wraz z kodami dostępu, podglądem wiadomości oraz symulacją wysyłki zaproszeń do zbioru ankiet.</p>
+        <h1>@L["Eval360InvitationsHeading"]</h1>
+        <p class="eval360-intro">@L["Eval360InvitationsIntro"]</p>
         <div class="eval360-separator" aria-hidden="true"></div>
     </header>
 
@@ -28,60 +28,59 @@
         <div class="eval360-notice eval360-notice-success" role="status">
             <RadzenIcon Icon="check_circle" aria-hidden="true" />
             <span>@_statusMessage</span>
-            <button type="button" class="eval360-notice-close" aria-label="Zamknij komunikat" @onclick="() => _statusMessage = null">
+            <button type="button" class="eval360-notice-close" aria-label="@L["Eval360CloseNotice"]" @onclick="() => _statusMessage = null">
                 <RadzenIcon Icon="close" aria-hidden="true" />
             </button>
         </div>
     }
 
-    <section class="eval360-stats-grid" aria-label="Statystyka postępu prac">
+    <section class="eval360-stats-grid" aria-label="@L["Eval360InvitationsHeading"]">
         <article class="eval360-card app-glass-surface eval360-stat-card">
-            <span class="eval360-stat-label">Wszystkie ankiety</span>
+            <span class="eval360-stat-label">@L["Eval360InvStatAllSurveys"]</span>
             <strong class="eval360-stat-value">@TotalSurveys</strong>
-            <span class="eval360-stat-meta">dla @_items.Count osób oceniających</span>
+            <span class="eval360-stat-meta">@string.Format(L["Eval360InvStatForEvaluators"], _items.Count)</span>
         </article>
         <article class="eval360-card app-glass-surface eval360-stat-card">
-            <span class="eval360-stat-label">Wysłane zaproszenia</span>
+            <span class="eval360-stat-label">@L["Eval360InvStatSent"]</span>
             <strong class="eval360-stat-value">@SentInvitationsCount</strong>
-            <span class="eval360-stat-meta">z @_items.Count zaproszeń na liście</span>
+            <span class="eval360-stat-meta">@string.Format(L["Eval360InvStatOutOfList"], _items.Count)</span>
         </article>
         <article class="eval360-card app-glass-surface eval360-stat-card">
-            <span class="eval360-stat-label">Ukończone ankiety</span>
+            <span class="eval360-stat-label">@L["Eval360InvStatCompleted"]</span>
             <strong class="eval360-stat-value">@CompletedSurveysCount</strong>
-            <span class="eval360-stat-meta">@CompletedPercent% ze wszystkich ankiet</span>
+            <span class="eval360-stat-meta">@string.Format(L["Eval360InvStatPercentOfAll"], CompletedPercent)</span>
         </article>
     </section>
 
-    <section class="eval360-card app-glass-surface eval360-grid-card" aria-label="Lista zaproszeń do oceny">
+    <section class="eval360-card app-glass-surface eval360-grid-card" aria-label="@L["Eval360InvitationsHeading"]">
         <div class="eval360-toolbar">
             <div class="app-form-field eval360-search-field">
-                <label for="invitation-search">Szukaj osoby oceniającej lub kodu dostępu</label>
+                <label for="invitation-search">@L["Eval360InvSearchLabel"]</label>
                 <RadzenTextBox id="invitation-search" @bind-Value="_search" Immediate="true"
-                               Placeholder="Wpisz imię, nazwisko, e-mail lub GUID..." Style="width: 100%;" />
+                               Placeholder="@L["Eval360InvSearchPlaceholder"]" Style="width: 100%;" />
             </div>
             <div class="eval360-toolbar-actions">
                 <p class="eval360-summary-pill">
-                    Oceniający: <strong>@_items.Count</strong> · Ankiety łącznie: <strong>@_items.Sum(x => x.SurveyCount)</strong>
+                    @string.Format(L["Eval360InvSummaryPill"], _items.Count, _items.Sum(x => x.SurveyCount))
                 </p>
                 <button type="button"
                         class="eval360-button eval360-button-primary eval360-button-sm"
                         disabled="@(_sendingAll || PendingEmailCount == 0)"
-                        title="@(PendingEmailCount == 0 ? "Wszyscy oceniający z adresem e-mail ukończyli swoje ankiety" : $"Zasymuluj wysyłkę e-mail do {PendingEmailCount} osób z nieukończonymi ankietami")"
                         @onclick="SimulateSendToPendingAsync">
                     <RadzenIcon Icon="forward_to_inbox" aria-hidden="true" />
-                    <span>Symuluj wysyłkę do niewypełnionych (@PendingEmailCount)</span>
+                    <span>@string.Format(L["Eval360InvSimulateAll"], PendingEmailCount)</span>
                 </button>
             </div>
         </div>
 
         <RadzenDataGrid Data="@FilteredItems" TItem="EvaluatorInvitationDto" AllowPaging="false" AllowSorting="true" ColumnWidth="auto">
             <Columns>
-                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Property="EvaluatorName" Title="Osoba oceniająca" />
-                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Property="EvaluatorEmail" Title="E-mail">
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Property="EvaluatorName" Title="@L["Eval360InvColEvaluator"]" />
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Property="EvaluatorEmail" Title="@L["Eval360Email"]">
                     <Template Context="item">
                         @if (string.IsNullOrWhiteSpace(item.EvaluatorEmail))
                         {
-                            <span class="eval360-badge is-paper">Brak e-mail (wersja papierowa)</span>
+                            <span class="eval360-badge is-paper">@L["Eval360NoEmailPaper"]</span>
                         }
                         else
                         {
@@ -89,72 +88,70 @@
                         }
                     </Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="Kod dostępu" Sortable="false">
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="@L["Eval360InvColAccessCode"]" Sortable="false">
                     <Template Context="item">
                         <code class="eval360-access-code" title="@item.AccessCode">@($"{item.AccessCode.ToString()[..8]}...")</code>
                     </Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Property="SurveyCount" Title="Ankiety" />
-                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="Realizacja" Sortable="false">
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Property="SurveyCount" Title="@L["Eval360InvColSurveys"]" />
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="@L["Eval360InvColProgress"]" Sortable="false">
                     <Template Context="item">
                         @if (item.SurveyCount > 0 && item.CompletedCount >= item.SurveyCount)
                         {
                             <span class="eval360-badge is-completed">
-                                Ukończono (@item.CompletedCount/@item.SurveyCount)
+                                @string.Format(L["Eval360InvProgressCompleted"], item.CompletedCount, item.SurveyCount)
                             </span>
                         }
                         else if (item.CompletedCount > 0 || item.InProgressCount > 0)
                         {
                             <span class="eval360-badge is-in-progress">
-                                W trakcie (@item.CompletedCount/@item.SurveyCount)
+                                @string.Format(L["Eval360InvProgressInProgress"], item.CompletedCount, item.SurveyCount)
                             </span>
                         }
                         else
                         {
                             <span class="eval360-badge is-pending">
-                                Oczekuje (0/@item.SurveyCount)
+                                @string.Format(L["Eval360InvProgressPending"], item.SurveyCount)
                             </span>
                         }
                     </Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="Status wysyłki" Sortable="false">
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="@L["Eval360InvColSendStatus"]" Sortable="false">
                     <Template Context="item">
                         @if (item.LastSentUtc is { } sentUtc)
                         {
                             <span class="eval360-badge is-sent" title="@sentUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm")">
-                                Wysłano (@item.SentCount)
+                                @string.Format(L["Eval360InvStatusSent"], item.SentCount)
                             </span>
                         }
                         else
                         {
-                            <span class="eval360-badge is-pending">Do wysłania</span>
+                            <span class="eval360-badge is-pending">@L["Eval360InvStatusPending"]</span>
                         }
                     </Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="Akcje" Sortable="false">
+                <RadzenDataGridColumn TItem="EvaluatorInvitationDto" Title="@L["Eval360Actions"]" Sortable="false">
                     <Template Context="item">
                         <div class="eval360-row-actions">
                             <button type="button"
                                     class="eval360-button eval360-button-primary eval360-button-sm"
                                     disabled="@string.IsNullOrWhiteSpace(item.EvaluatorEmail)"
-                                    title="@(string.IsNullOrWhiteSpace(item.EvaluatorEmail) ? "Osoba bez adresu e-mail — użyj podglądu lub wersji papierowej" : "Wyślij zaproszenie e-mail")"
                                     @onclick="() => OpenModalAsync(item, isSendMode: true)">
                                 <RadzenIcon Icon="send" aria-hidden="true" />
-                                <span>Wyślij e-mail</span>
+                                <span>@L["Eval360InvBtnSend"]</span>
                             </button>
                             <button type="button"
                                     class="eval360-button eval360-button-secondary eval360-button-sm"
                                     @onclick="() => OpenModalAsync(item, isSendMode: false)">
                                 <RadzenIcon Icon="visibility" aria-hidden="true" />
-                                <span>Podgląd maila</span>
+                                <span>@L["Eval360InvBtnPreview"]</span>
                             </button>
                             <button type="button"
                                     class="eval360-button eval360-button-secondary eval360-button-sm"
                                     disabled="@_downloading"
-                                    title="Pobierz ankietę papierową w formacie PDF"
                                     @onclick="() => DownloadPaperPackAsync(item)">
                                 <RadzenIcon Icon="picture_as_pdf" aria-hidden="true" />
-                                <span>Pobierz PDF</span>
+                                <span>@L["Eval360InvBtnPdf"]</span>
                             </button>
                         </div>
                     </Template>
@@ -205,14 +202,14 @@
         var count = PendingEmailCount;
         if (count == 0)
         {
-            _statusMessage = "Brak osób z adresem e-mail, które nie ukończyły jeszcze swoich ankiet.";
+            _statusMessage = L["Eval360InvSimulateAllDoneNone"];
             return;
         }
 
         var confirmed = await Dialog.Confirm(
-            $"Czy chcesz zasymulować wysyłkę zaproszeń / przypomnień e-mail do {count} osób, które mają adres e-mail i nie ukończyły jeszcze wszystkich swoich ankiet?",
-            "Symulacja wysyłki do niewypełnionych",
-            new ConfirmOptions { OkButtonText = "Symuluj wysyłkę", CancelButtonText = "Anuluj" });
+            string.Format(L["Eval360InvSimulateAllConfirm"], count),
+            L["Eval360InvSimulateAllConfirmTitle"],
+            new ConfirmOptions { OkButtonText = L["Eval360InvSimulateAllConfirmOk"], CancelButtonText = L["Eval360Cancel"] });
         if (confirmed != true)
         {
             return;
@@ -224,8 +221,8 @@
             var sentCount = await InvitationService.MarkAllPendingSentAsync();
             await LoadAsync();
             _statusMessage = sentCount > 0
-                ? $"Zasymulowano wysyłkę zaproszeń e-mail do {sentCount} osób z nieukończonymi ankietami."
-                : "Brak osób z adresem e-mail, które nie ukończyły jeszcze swoich ankiet.";
+                ? string.Format(L["Eval360InvSimulateAllDone"], sentCount)
+                : L["Eval360InvSimulateAllDoneNone"];
         }
         finally
         {
@@ -258,7 +255,7 @@
         if (result is true)
         {
             await LoadAsync();
-            _statusMessage = $"Zarejestrowano wysłanie zaproszenia do: {item.EvaluatorName} ({item.EvaluatorEmail}).";
+            _statusMessage = string.Format(L["Eval360InvSentSingle"], item.EvaluatorName, item.EvaluatorEmail);
         }
     }
 

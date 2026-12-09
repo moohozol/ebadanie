@@ -5,16 +5,16 @@
 @inject LanguageService LanguageService
 @inject DialogService Dialog
 
-<PageTitle>OCENA 180/270/360 — Skale ocen</PageTitle>
+<PageTitle>@L["Eval360RatingScalesTitle"]</PageTitle>
 
 <main class="app-page eval360-page">
     <header class="eval360-header">
         <a class="eval360-back-link" href="Eval360">
             <RadzenIcon Icon="arrow_back" aria-hidden="true" />
-            <span>Powrót do przeglądu OCENA 180/270/360</span>
+            <span>@L["Eval360BackToOverview"]</span>
         </a>
-        <h1>Skale ocen</h1>
-        <p class="eval360-intro">Definicja poziomów oceny używanych w formularzach oceny 180/270/360.</p>
+        <h1>@L["Eval360RatingScalesHeading"]</h1>
+        <p class="eval360-intro">@L["Eval360RatingScalesIntro"]</p>
         <div class="eval360-separator" aria-hidden="true"></div>
     </header>
 
@@ -23,7 +23,7 @@
         <div class="eval360-notice eval360-notice-error" role="alert">
             <RadzenIcon Icon="error" aria-hidden="true" />
             <span>@_errorMessage</span>
-            <button type="button" class="eval360-notice-close" aria-label="Zamknij komunikat" @onclick="() => _errorMessage = null">
+            <button type="button" class="eval360-notice-close" aria-label="@L["Eval360CloseNotice"]" @onclick="() => _errorMessage = null">
                 <RadzenIcon Icon="close" aria-hidden="true" />
             </button>
         </div>
@@ -34,7 +34,7 @@
         <div class="eval360-notice eval360-notice-success" role="status">
             <RadzenIcon Icon="check_circle" aria-hidden="true" />
             <span>@_statusMessage</span>
-            <button type="button" class="eval360-notice-close" aria-label="Zamknij komunikat" @onclick="() => _statusMessage = null">
+            <button type="button" class="eval360-notice-close" aria-label="@L["Eval360CloseNotice"]" @onclick="() => _statusMessage = null">
                 <RadzenIcon Icon="close" aria-hidden="true" />
             </button>
         </div>
@@ -42,76 +42,76 @@
 
     <section class="eval360-card app-glass-surface eval360-form-card" aria-labelledby="rating-scale-form-heading">
         <h2 id="rating-scale-form-heading" class="eval360-section-heading">
-            @(_form.Id.HasValue ? $"Edycja poziomu ({_form.Value})" : "Dodaj nowy poziom skali")
+            @(_form.Id.HasValue ? string.Format(L["Eval360RatingScaleEditHeading"], _form.Value) : L["Eval360RatingScaleAddHeading"])
         </h2>
         <div class="eval360-form-grid">
             <div class="app-form-field eval360-field-sm">
-                <label for="rating-value">Wartość</label>
+                <label for="rating-value">@L["Eval360RatingScaleValue"]</label>
                 <RadzenNumeric id="rating-value" Name="rating-value" TValue="int" @bind-Value="_form.Value" Min="0" Style="width: 100%;" />
             </div>
             <div class="app-form-field eval360-field-sm">
-                <label for="rating-order">Kolejność</label>
+                <label for="rating-order">@L["Eval360Order"]</label>
                 <RadzenNumeric id="rating-order" Name="rating-order" TValue="int" @bind-Value="_form.DisplayOrder" Min="0" Style="width: 100%;" />
             </div>
             <div class="app-form-field eval360-field-sm">
-                <label id="rating-lang-label">Język opisu</label>
+                <label id="rating-lang-label">@L["Eval360RatingScaleLangDesc"]</label>
                 <RadzenDropDown Name="rating-lang" TValue="string" Data="@_languages" TextProperty="Name" ValueProperty="Code"
                                 @bind-Value="_form.LanguageCode" Change="@OnFormLanguageChanged"
                                 aria-labelledby="rating-lang-label" Style="width: 100%;" />
             </div>
             <div class="app-form-field eval360-field-sm-wide">
-                <label id="rating-kind-label">Typ poziomu</label>
+                <label id="rating-kind-label">@L["Eval360RatingScaleKind"]</label>
                 <RadzenDropDown Name="rating-kind" TValue="RatingLevelKind" Data="@RatingLevelKinds.All"
                                 TextProperty="Label" ValueProperty="Kind" @bind-Value="_form.Kind"
                                 aria-labelledby="rating-kind-label" Style="width: 100%;" />
             </div>
             <div class="app-form-field eval360-field-md">
-                <label for="rating-label">Etykieta</label>
+                <label for="rating-label">@L["Eval360RatingScaleLabel"]</label>
                 <RadzenTextBox id="rating-label" Name="rating-label" @bind-Value="_form.Label" MaxLength="100" Style="width: 100%;" />
             </div>
             <div class="app-form-field eval360-field-lg">
-                <label for="rating-description">Opis</label>
+                <label for="rating-description">@L["Eval360Description"]</label>
                 <RadzenTextBox id="rating-description" Name="rating-description" @bind-Value="_form.Description" MaxLength="500" Style="width: 100%;" />
             </div>
             <div class="eval360-form-actions">
                 <button type="button" class="eval360-button eval360-button-primary" disabled="@_busy" @onclick="SaveAsync">
                     <RadzenIcon Icon="save" aria-hidden="true" />
-                    <span>Zapisz</span>
+                    <span>@L["Eval360Save"]</span>
                 </button>
                 @if (_form.Id.HasValue)
                 {
                     <button type="button" class="eval360-button eval360-button-secondary" disabled="@_busy" @onclick="ResetForm">
-                        <span>Anuluj</span>
+                        <span>@L["Eval360Cancel"]</span>
                     </button>
                 }
             </div>
         </div>
     </section>
 
-    <section class="eval360-card app-glass-surface eval360-grid-card" aria-label="Lista poziomów skali ocen">
+    <section class="eval360-card app-glass-surface eval360-grid-card" aria-label="@L["Eval360RatingScaleGridAria"]">
         <RadzenDataGrid Data="@_items" TItem="RatingLevelDto" AllowPaging="false" AllowSorting="true">
             <Columns>
-                <RadzenDataGridColumn TItem="RatingLevelDto" Property="Value" Title="Wartość" Width="90px" />
-                <RadzenDataGridColumn TItem="RatingLevelDto" Property="DisplayOrder" Title="Kolejność" Width="105px" />
-                <RadzenDataGridColumn TItem="RatingLevelDto" Property="Kind" Title="Typ" Width="210px">
+                <RadzenDataGridColumn TItem="RatingLevelDto" Property="Value" Title="@L["Eval360RatingScaleValue"]" Width="90px" />
+                <RadzenDataGridColumn TItem="RatingLevelDto" Property="DisplayOrder" Title="@L["Eval360Order"]" Width="105px" />
+                <RadzenDataGridColumn TItem="RatingLevelDto" Property="Kind" Title="@L["Eval360RatingScaleColKind"]" Width="210px">
                     <Template Context="item">
                         <span class="eval360-kind-badge @KindBadgeClass(item.Kind)">
                             @RatingLevelKinds.GetLabel(item.Kind)
                         </span>
                     </Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="RatingLevelDto" Property="Label" Title="Etykieta (PL)" Width="200px" />
-                <RadzenDataGridColumn TItem="RatingLevelDto" Property="Description" Title="Opis" />
-                <RadzenDataGridColumn TItem="RatingLevelDto" Title="Akcje" Width="130px" Sortable="false">
+                <RadzenDataGridColumn TItem="RatingLevelDto" Property="Label" Title="@L["Eval360RatingScaleColLabel"]" Width="200px" />
+                <RadzenDataGridColumn TItem="RatingLevelDto" Property="Description" Title="@L["Eval360Description"]" />
+                <RadzenDataGridColumn TItem="RatingLevelDto" Title="@L["Eval360Actions"]" Width="130px" Sortable="false">
                     <Template Context="item">
                         <div class="eval360-row-actions">
                             <button type="button" class="eval360-button eval360-button-secondary eval360-button-icon"
-                                    disabled="@_busy" title="Edytuj" aria-label="@($"Edytuj {item.Label}")"
+                                    disabled="@_busy" title="@L["Eval360Edit"]" aria-label="@($"{L["Eval360Edit"]} {item.Label}")"
                                     @onclick="() => Edit(item)">
                                 <RadzenIcon Icon="edit" aria-hidden="true" />
                             </button>
                             <button type="button" class="eval360-button eval360-button-danger eval360-button-icon"
-                                    disabled="@_busy" title="Usuń" aria-label="@($"Usuń {item.Label}")"
+                                    disabled="@_busy" title="@L["Eval360Delete"]" aria-label="@($"{L["Eval360Delete"]} {item.Label}")"
                                     @onclick="() => DeleteAsync(item)">
                                 <RadzenIcon Icon="delete" aria-hidden="true" />
                             </button>

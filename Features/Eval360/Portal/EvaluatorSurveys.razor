@@ -9,21 +9,21 @@
 @inject DialogService Dialog
 @inject IJSRuntime JS
 
-<PageTitle>Ocena 180/270/360 — Twoje ankiety</PageTitle>
+<PageTitle>@L["Eval360PortalTitle"]</PageTitle>
 
 <main class="app-page eval360-page">
     <header class="eval360-header">
-        <h1>Twoje ankiety oceny 180/270/360</h1>
+        <h1>@L["Eval360PortalHeading"]</h1>
         @if (_portal is not null)
         {
             <p class="eval360-intro">
-                Witaj, <strong>@_portal.EvaluatorName</strong>. Poniżej znajduje się lista arkuszy oceny przypisanych do Twojego kodu dostępu.
+                @L["Eval360PortalIntro"] (<strong>@_portal.EvaluatorName</strong>)
             </p>
         }
         else if (!_loading)
         {
             <p class="eval360-intro">
-                Podany link lub kod dostępu jest nieprawidłowy albo wygasł.
+                @L["Eval360PortalInvalidCode"]
             </p>
         }
         <div class="eval360-separator" aria-hidden="true"></div>
@@ -33,41 +33,34 @@
     {
         <p class="eval360-notice eval360-notice-info">
             <RadzenIcon Icon="hourglass_empty" aria-hidden="true" />
-            <span>Wczytywanie przypisanych ankiet...</span>
+            <span>@L["Eval360PortalLoading"]</span>
         </p>
     }
     else if (_portal is null)
     {
         <div class="eval360-notice eval360-notice-error" role="alert">
             <RadzenIcon Icon="error" aria-hidden="true" />
-            <span>Nie znaleziono zbioru ankiet dla kodu <code>@AccessCode</code>. Skontaktuj się z administratorem badania.</span>
+            <span>@L["Eval360PortalInvalidCode"] (<code>@AccessCode</code>)</span>
         </div>
     }
     else
     {
         var completedCount = _portal.Surveys.Count(x => x.Status == Eval360SurveyStatus.Completed);
 
-        <p class="eval360-notice eval360-notice-info">
-            <RadzenIcon Icon="lock" aria-hidden="true" />
-            <span>
-                Twoje odpowiedzi są poufne i służą wyłącznie przygotowaniu zbiorczego raportu rozwojowego. Możesz zapisać szkic ankiety i wrócić do niej w dowolnym momencie, lub pobrać wersję papierową PDF.
-            </span>
-        </p>
-
         <section class="eval360-progress" aria-live="polite">
-            <span>Ukończone ankiety: <strong>@completedCount</strong> z <strong>@_portal.Surveys.Count</strong></span>
-            <progress value="@completedCount" max="@Math.Max(1, _portal.Surveys.Count)" aria-label="Postęp realizacji ankiet"></progress>
+            <span>@string.Format(L["Eval360PortalProgressSummary"], completedCount, _portal.Surveys.Count)</span>
+            <progress value="@completedCount" max="@Math.Max(1, _portal.Surveys.Count)" aria-label="@L["Eval360PortalHeading"]"></progress>
         </section>
 
         @if (_portal.Surveys.Count == 0)
         {
             <section class="eval360-card app-glass-surface">
-                <p class="eval360-empty-note">Brak aktywnych ankiet przypisanych do tego kodu dostępu.</p>
+                <p class="eval360-empty-note">@L["Eval360PortalEmpty"]</p>
             </section>
         }
         else
         {
-            <section class="eval360-survey-list" aria-label="Lista ankiet do wypełnienia">
+            <section class="eval360-survey-list" aria-label="@L["Eval360PortalHeading"]">
                 @foreach (var survey in _portal.Surveys)
                 {
                     <article class="eval360-card app-glass-surface eval360-survey-item">
@@ -75,7 +68,7 @@
                             <div class="eval360-survey-badges">
                                 <span class="eval360-badge @RelationBadgeClass(survey)">@survey.RelationName</span>
                                 <span class="eval360-badge @StatusBadgeClass(survey.Status)">@StatusLabel(survey.Status)</span>
-                                <span class="eval360-badge is-neutral">Odpowiedzi: @survey.AnsweredCount / @survey.TotalCount</span>
+                                <span class="eval360-badge is-neutral">@string.Format(L["Eval360PortalAssessedProgress"], survey.AnsweredCount, survey.TotalCount)</span>
                             </div>
                             <h2>@survey.AssessedFullName</h2>
                             @if (!string.IsNullOrWhiteSpace(survey.Department) || !string.IsNullOrWhiteSpace(survey.Position))
@@ -93,7 +86,7 @@
                                         disabled="@_downloading"
                                         @onclick="() => DownloadPdfAsync(survey)">
                                     <RadzenIcon Icon="picture_as_pdf" aria-hidden="true" />
-                                    <span>Pobierz PDF</span>
+                                    <span>@L["Eval360InvBtnPdf"]</span>
                                 </button>
                             }
                             else
@@ -103,7 +96,7 @@
                                         disabled="@_resetting"
                                         @onclick="() => ResetSurveyAsync(survey)">
                                     <RadzenIcon Icon="restart_alt" aria-hidden="true" />
-                                    <span>Wyczyść wynik</span>
+                                    <span>@L["Eval360PortalBtnReset"]</span>
                                 </button>
                             }
                             <a class="eval360-button @(survey.Status == Eval360SurveyStatus.Completed ? "eval360-button-secondary" : "eval360-button-primary")"
@@ -145,9 +138,9 @@
     private async Task ResetSurveyAsync(EvaluatorSurveyItemDto item)
     {
         var confirmed = await Dialog.Confirm(
-            $"Czy na pewno chcesz wyczyścić odpowiedzi dla osoby „{item.AssessedFullName}”? Ankieta wróci do statusu oczekiwania i będzie można ją wypełnić ponownie.",
-            "Wyczyść wynik ankiety",
-            new ConfirmOptions { OkButtonText = "Wyczyść wynik", CancelButtonText = "Anuluj" });
+            string.Format(L["Eval360PortalResetConfirm"], item.AssessedFullName),
+            L["Eval360PortalResetTitle"],
+            new ConfirmOptions { OkButtonText = L["Eval360PortalBtnReset"], CancelButtonText = L["Eval360Cancel"] });
         if (confirmed != true)
         {
             return;
@@ -219,18 +212,18 @@
         _ => "is-pending"
     };
 
-    private static string StatusLabel(Eval360SurveyStatus status) => status switch
+    private string StatusLabel(Eval360SurveyStatus status) => status switch
     {
-        Eval360SurveyStatus.Completed => "Ukończona",
-        Eval360SurveyStatus.InProgress => "W trakcie",
-        _ => "Oczekuje na wypełnienie"
+        Eval360SurveyStatus.Completed => L["Eval360StatusCompleted"],
+        Eval360SurveyStatus.InProgress => L["Eval360StatusInProgress"],
+        _ => L["Eval360StatusPending"]
     };
 
-    private static string ActionLabel(Eval360SurveyStatus status) => status switch
+    private string ActionLabel(Eval360SurveyStatus status) => status switch
     {
-        Eval360SurveyStatus.Completed => "Podgląd odpowiedzi",
-        Eval360SurveyStatus.InProgress => "Kontynuuj ankietę",
-        _ => "Wypełnij ankietę"
+        Eval360SurveyStatus.Completed => L["Eval360PortalActionView"],
+        Eval360SurveyStatus.InProgress => L["Eval360PortalActionContinue"],
+        _ => L["Eval360PortalActionFill"]
     };
 }
 

@@ -295,4 +295,211 @@
   <data name="SidebarEval360Participants" xml:space="preserve"><value>Учасники оцінювання</value></data>
   <data name="SidebarEval360Departments" xml:space="preserve"><value>Відділи</value></data>
   <data name="SidebarEval360Invitations" xml:space="preserve"><value>Запрошення та розсилка</value></data>
+  <data name="Eval360BackToOverview" xml:space="preserve"><value>Повернутися до огляду Оцінка 180/270/360</value></data>
+  <data name="Eval360CloseNotice" xml:space="preserve"><value>Закрити повідомлення</value></data>
+  <data name="Eval360Save" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="Eval360Cancel" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="Eval360Edit" xml:space="preserve"><value>Редагувати</value></data>
+  <data name="Eval360Delete" xml:space="preserve"><value>Видалити</value></data>
+  <data name="Eval360Actions" xml:space="preserve"><value>Дії</value></data>
+  <data name="Eval360Order" xml:space="preserve"><value>Порядок</value></data>
+  <data name="Eval360Language" xml:space="preserve"><value>Мова</value></data>
+  <data name="Eval360Description" xml:space="preserve"><value>Опис</value></data>
+  <data name="Eval360SearchPhrase" xml:space="preserve"><value>Введіть фразу...</value></data>
+  <data name="Eval360Email" xml:space="preserve"><value>E-mail</value></data>
+  <data name="Eval360EmailOptional" xml:space="preserve"><value>E-mail (необов’язково)</value></data>
+  <data name="Eval360FullName" xml:space="preserve"><value>Ім’я та прізвище</value></data>
+  <data name="Eval360NoEmailPaper" xml:space="preserve"><value>Без e-mail (паперова версія)</value></data>
+  <data name="Eval360StatusCompleted" xml:space="preserve"><value>Завершено</value></data>
+  <data name="Eval360StatusInProgress" xml:space="preserve"><value>У процесі</value></data>
+  <data name="Eval360StatusPending" xml:space="preserve"><value>Очікує заповнення</value></data>
+  <data name="Eval360OverviewTitle" xml:space="preserve"><value>Оцінка 180/270/360 — Огляд</value></data>
+  <data name="Eval360OverviewHeading" xml:space="preserve"><value>Оцінка 180/270/360</value></data>
+  <data name="Eval360OverviewIntro" xml:space="preserve"><value>Модуль оцінювання компетенцій та поведінки працівників (180/270/360).</value></data>
+  <data name="Eval360DemoNoticePrefix" xml:space="preserve"><value>Демо-режим (сесійна база в пам’яті):</value></data>
+  <data name="Eval360DemoNoticeBody" xml:space="preserve"><value>усі зміни зберігаються лише в пам’яті поточної сесії та зникнуть після її завершення. Робочі дані залишаються недоторканими.</value></data>
+  <data name="Eval360SummaryLoggedUser" xml:space="preserve"><value>Авторизований користувач</value></data>
+  <data name="Eval360SummaryLanguages" xml:space="preserve"><value>Підтримувані мови</value></data>
+  <data name="Eval360SummaryRatingScales" xml:space="preserve"><value>Рівні шкали оцінок</value></data>
+  <data name="Eval360SummaryManageRatingScales" xml:space="preserve"><value>Керувати шкалою</value></data>
+  <data name="Eval360SummaryCompetencies" xml:space="preserve"><value>Компетенції та поведінка</value></data>
+  <data name="Eval360SummaryBehaviorsCount" xml:space="preserve"><value>{0} проявів</value></data>
+  <data name="Eval360SummaryManageCatalog" xml:space="preserve"><value>Керувати каталогом</value></data>
+  <data name="Eval360SummaryRelations" xml:space="preserve"><value>Ролі оцінювачів</value></data>
+  <data name="Eval360SummaryManageRelations" xml:space="preserve"><value>Керувати ролями</value></data>
+  <data name="Eval360SummaryParticipants" xml:space="preserve"><value>Учасники оцінювання</value></data>
+  <data name="Eval360SummaryAssignmentsCount" xml:space="preserve"><value>{0} призначень</value></data>
+  <data name="Eval360SummaryManageParticipants" xml:space="preserve"><value>Керувати учасниками</value></data>
+  <data name="Eval360SummaryDepartments" xml:space="preserve"><value>Відділи</value></data>
+  <data name="Eval360SummaryManageDepartments" xml:space="preserve"><value>Керувати відділами</value></data>
+  <data name="Eval360SummaryInvitations" xml:space="preserve"><value>Запрошення та розсилка</value></data>
+  <data name="Eval360SummarySentCount" xml:space="preserve"><value>{0} надіслано</value></data>
+  <data name="Eval360SummaryManageInvitations" xml:space="preserve"><value>Керувати розсилкою</value></data>
+  <data name="Eval360AdminHeading" xml:space="preserve"><value>Адміністрування</value></data>
+  <data name="Eval360ResetDemoButton" xml:space="preserve"><value>Скинути демо-дані</value></data>
+  <data name="Eval360ResetDemoConfirmText" xml:space="preserve"><value>Ви впевнені, що хочете скинути сесійну демо-базу та відновити початкові дані з JSON?</value></data>
+  <data name="Eval360ResetDemoConfirmTitle" xml:space="preserve"><value>Скинути демо-дані</value></data>
+  <data name="Eval360ResetDemoConfirmOk" xml:space="preserve"><value>Скинути</value></data>
+  <data name="Eval360ResetDemoDone" xml:space="preserve"><value>Демо-дані відновлено до початкового стану.</value></data>
+  <data name="Eval360RatingScalesTitle" xml:space="preserve"><value>Оцінка 180/270/360 — Шкали оцінок</value></data>
+  <data name="Eval360RatingScalesHeading" xml:space="preserve"><value>Шкали оцінок</value></data>
+  <data name="Eval360RatingScalesIntro" xml:space="preserve"><value>Визначення рівнів оцінювання, що використовуються у формах 180/270/360.</value></data>
+  <data name="Eval360RatingScaleEditHeading" xml:space="preserve"><value>Редагування рівня ({0})</value></data>
+  <data name="Eval360RatingScaleAddHeading" xml:space="preserve"><value>Додати новий рівень шкали</value></data>
+  <data name="Eval360RatingScaleValue" xml:space="preserve"><value>Значення</value></data>
+  <data name="Eval360RatingScaleLangDesc" xml:space="preserve"><value>Мова опису</value></data>
+  <data name="Eval360RatingScaleKind" xml:space="preserve"><value>Тип рівня</value></data>
+  <data name="Eval360RatingScaleLabel" xml:space="preserve"><value>Позначка</value></data>
+  <data name="Eval360RatingScaleGridAria" xml:space="preserve"><value>Список рівнів шкали оцінок</value></data>
+  <data name="Eval360RatingScaleColKind" xml:space="preserve"><value>Тип</value></data>
+  <data name="Eval360RatingScaleColLabel" xml:space="preserve"><value>Позначка (PL)</value></data>
+  <data name="Eval360CompetenciesTitle" xml:space="preserve"><value>Оцінка 180/270/360 — Компетенції та поведінка</value></data>
+  <data name="Eval360CompetenciesHeading" xml:space="preserve"><value>Компетенції та поведінка</value></data>
+  <data name="Eval360CompetenciesIntro" xml:space="preserve"><value>Каталог компетенцій, їх типів та спостережуваних проявів поведінки для оцінювання 180/270/360.</value></data>
+  <data name="Eval360CompetencyEditHeading" xml:space="preserve"><value>Редагування компетенції «{0}»</value></data>
+  <data name="Eval360CompetencyAddHeading" xml:space="preserve"><value>Додати нову компетенцію</value></data>
+  <data name="Eval360CompetencyName" xml:space="preserve"><value>Назва компетенції</value></data>
+  <data name="Eval360CompetencyType" xml:space="preserve"><value>Тип компетенції</value></data>
+  <data name="Eval360CompetencyDepts" xml:space="preserve"><value>Відділи (профіль компетенцій)</value></data>
+  <data name="Eval360CompetencyDeptsPlaceholder" xml:space="preserve"><value>Оберіть відділи...</value></data>
+  <data name="Eval360CompetencySearchLabel" xml:space="preserve"><value>Пошук компетенції або поведінки</value></data>
+  <data name="Eval360CompetencyGridAria" xml:space="preserve"><value>Список компетенцій та поведінки</value></data>
+  <data name="Eval360CompetencyBehaviorsHeading" xml:space="preserve"><value>Поведінка — {0}</value></data>
+  <data name="Eval360CompetencyAddBehavior" xml:space="preserve"><value>Додати прояв</value></data>
+  <data name="Eval360BehaviorEditHeading" xml:space="preserve"><value>Редагування прояву</value></data>
+  <data name="Eval360BehaviorNewHeading" xml:space="preserve"><value>Новий прояв</value></data>
+  <data name="Eval360BehaviorDesc" xml:space="preserve"><value>Опис поведінки</value></data>
+  <data name="Eval360BehaviorEmpty" xml:space="preserve"><value>Для цієї компетенції ще не додано проявів поведінки.</value></data>
+  <data name="Eval360BehaviorColTitle" xml:space="preserve"><value>Поведінка (PL)</value></data>
+  <data name="Eval360BehaviorEditTitle" xml:space="preserve"><value>Редагувати прояв</value></data>
+  <data name="Eval360BehaviorDeleteTitle" xml:space="preserve"><value>Видалити прояв</value></data>
+  <data name="Eval360CompetencyColTitle" xml:space="preserve"><value>Компетенція (PL)</value></data>
+  <data name="Eval360CompetencyColBehaviors" xml:space="preserve"><value>Прояви</value></data>
+  <data name="Eval360CompetencyColDepts" xml:space="preserve"><value>Відділи</value></data>
+  <data name="Eval360CompetencyNoDepts" xml:space="preserve"><value>Без призначень</value></data>
+  <data name="Eval360CompetencyEditTitle" xml:space="preserve"><value>Редагувати компетенцію</value></data>
+  <data name="Eval360CompetencyDeleteBlocked" xml:space="preserve"><value>Спочатку видаліть прояви цієї компетенції</value></data>
+  <data name="Eval360CompetencyDeleteTitle" xml:space="preserve"><value>Видалити компетенцію</value></data>
+  <data name="Eval360DepartmentsTitle" xml:space="preserve"><value>Оцінка 180/270/360 — Відділи</value></data>
+  <data name="Eval360DepartmentsHeading" xml:space="preserve"><value>Відділи</value></data>
+  <data name="Eval360DepartmentsIntro" xml:space="preserve"><value>Довідник відділів організації для формування профілів компетенцій.</value></data>
+  <data name="Eval360DepartmentEditHeading" xml:space="preserve"><value>Редагування відділу «{0}»</value></data>
+  <data name="Eval360DepartmentAddHeading" xml:space="preserve"><value>Додати новий відділ</value></data>
+  <data name="Eval360DepartmentName" xml:space="preserve"><value>Назва відділу</value></data>
+  <data name="Eval360DepartmentGridAria" xml:space="preserve"><value>Список відділів</value></data>
+  <data name="Eval360DepartmentColAssigned" xml:space="preserve"><value>Призначені компетенції</value></data>
+  <data name="Eval360DepartmentEditTitle" xml:space="preserve"><value>Редагувати відділ</value></data>
+  <data name="Eval360DepartmentDeleteBlocked" xml:space="preserve"><value>Спочатку видаліть прив’язки цього відділу в компетенціях</value></data>
+  <data name="Eval360DepartmentDeleteTitle" xml:space="preserve"><value>Видалити відділ</value></data>
+  <data name="Eval360DepartmentSaved" xml:space="preserve"><value>Відділ збережено.</value></data>
+  <data name="Eval360RelationsTitle" xml:space="preserve"><value>Оцінка 180/270/360 — Ролі</value></data>
+  <data name="Eval360RelationsHeading" xml:space="preserve"><value>Ролі оцінювачів</value></data>
+  <data name="Eval360RelationsIntro" xml:space="preserve"><value>Довідник ролей оцінювачів у дослідженні 180/270/360.</value></data>
+  <data name="Eval360RelationEditHeading" xml:space="preserve"><value>Редагування ролі «{0}»</value></data>
+  <data name="Eval360RelationAddHeading" xml:space="preserve"><value>Додати нову роль</value></data>
+  <data name="Eval360RelationName" xml:space="preserve"><value>Назва ролі</value></data>
+  <data name="Eval360RelationGridAria" xml:space="preserve"><value>Список ролей</value></data>
+  <data name="Eval360RelationColName" xml:space="preserve"><value>Роль (PL)</value></data>
+  <data name="Eval360RelationColFlags" xml:space="preserve"><value>Прапорці</value></data>
+  <data name="Eval360ParticipantsTitle" xml:space="preserve"><value>Оцінка 180/270/360 — Учасники</value></data>
+  <data name="Eval360ParticipantsHeading" xml:space="preserve"><value>Учасники оцінювання</value></data>
+  <data name="Eval360ParticipantsIntro" xml:space="preserve"><value>Список оцінюваних осіб та призначених оцінювачів (самооцінка, керівник та інші ролі).</value></data>
+  <data name="Eval360ImportErrorsHeading" xml:space="preserve"><value>Помилки валідації імпортованого файлу Excel:</value></data>
+  <data name="Eval360ParticipantEditHeading" xml:space="preserve"><value>Редагування особи «{0}»</value></data>
+  <data name="Eval360ParticipantAddHeading" xml:space="preserve"><value>Додати оцінювану особу</value></data>
+  <data name="Eval360ParticipantDept" xml:space="preserve"><value>Відділ</value></data>
+  <data name="Eval360ParticipantPos" xml:space="preserve"><value>Посада</value></data>
+  <data name="Eval360ParticipantSearchLabel" xml:space="preserve"><value>Пошук оцінюваного або оцінювача</value></data>
+  <data name="Eval360ParticipantSearchPlaceholder" xml:space="preserve"><value>Введіть ім’я, прізвище, e-mail або відділ...</value></data>
+  <data name="Eval360ParticipantImportExcel" xml:space="preserve"><value>Імпортувати з Excel</value></data>
+  <data name="Eval360ParticipantDownloadTemplate" xml:space="preserve"><value>Завантажити шаблон Excel</value></data>
+  <data name="Eval360ParticipantSummary" xml:space="preserve"><value>Оцінювані: {0} · Призначення: {1}</value></data>
+  <data name="Eval360ParticipantGridAria" xml:space="preserve"><value>Список оцінюваних та оцінювачів</value></data>
+  <data name="Eval360ParticipantEvaluatorsHeading" xml:space="preserve"><value>Оцінювачі — {0}</value></data>
+  <data name="Eval360ParticipantAddEvaluator" xml:space="preserve"><value>Додати оцінювача</value></data>
+  <data name="Eval360EvaluatorEditHeading" xml:space="preserve"><value>Редагування оцінювача</value></data>
+  <data name="Eval360EvaluatorNewHeading" xml:space="preserve"><value>Новий оцінювач</value></data>
+  <data name="Eval360EvaluatorRelation" xml:space="preserve"><value>Роль</value></data>
+  <data name="Eval360EvaluatorEmpty" xml:space="preserve"><value>Немає призначених оцінювачів.</value></data>
+  <data name="Eval360EvaluatorColEmailMode" xml:space="preserve"><value>E-mail / режим</value></data>
+  <data name="Eval360EvaluatorEditTitle" xml:space="preserve"><value>Редагувати оцінювача</value></data>
+  <data name="Eval360EvaluatorDeleteTitle" xml:space="preserve"><value>Видалити оцінювача</value></data>
+  <data name="Eval360ParticipantColName" xml:space="preserve"><value>Оцінювана особа</value></data>
+  <data name="Eval360ParticipantColEvaluators" xml:space="preserve"><value>Оцінювачі</value></data>
+  <data name="Eval360ParticipantEditTitle" xml:space="preserve"><value>Редагувати особу</value></data>
+  <data name="Eval360ParticipantDeleteBlocked" xml:space="preserve"><value>Спочатку видаліть призначених оцінювачів</value></data>
+  <data name="Eval360ParticipantDeleteTitle" xml:space="preserve"><value>Видалити особу</value></data>
+  <data name="Eval360InvitationsTitle" xml:space="preserve"><value>Оцінка 180/270/360 — Запрошення та розсилка</value></data>
+  <data name="Eval360InvitationsHeading" xml:space="preserve"><value>Запрошення та розсилка e-mail</value></data>
+  <data name="Eval360InvitationsIntro" xml:space="preserve"><value>Список оцінювачів із кодами доступу, попереднім переглядом листів та симуляцією розсилки запрошень.</value></data>
+  <data name="Eval360InvStatAllSurveys" xml:space="preserve"><value>Усі анкети</value></data>
+  <data name="Eval360InvStatForEvaluators" xml:space="preserve"><value>для {0} оцінювачів</value></data>
+  <data name="Eval360InvStatSent" xml:space="preserve"><value>Надіслані запрошення</value></data>
+  <data name="Eval360InvStatOutOfList" xml:space="preserve"><value>з {0} у списку</value></data>
+  <data name="Eval360InvStatCompleted" xml:space="preserve"><value>Завершені анкети</value></data>
+  <data name="Eval360InvStatPercentOfAll" xml:space="preserve"><value>{0}% від усіх анкет</value></data>
+  <data name="Eval360InvSearchLabel" xml:space="preserve"><value>Пошук оцінювача або коду доступу</value></data>
+  <data name="Eval360InvSearchPlaceholder" xml:space="preserve"><value>Введіть ім’я, прізвище, e-mail або GUID...</value></data>
+  <data name="Eval360InvSummaryPill" xml:space="preserve"><value>Оцінювачі: {0} · Усього анкет: {1}</value></data>
+  <data name="Eval360InvSimulateAll" xml:space="preserve"><value>Симулювати розсилку незавершеним ({0})</value></data>
+  <data name="Eval360InvSimulateAllDoneNone" xml:space="preserve"><value>Немає оцінювачів з e-mail, які ще не завершили свої анкети.</value></data>
+  <data name="Eval360InvSimulateAllConfirm" xml:space="preserve"><value>Симулювати надсилання запрошень / нагадувань e-mail для {0} оцінювачів, які мають адресу e-mail і ще не завершили всі анкети?</value></data>
+  <data name="Eval360InvSimulateAllConfirmTitle" xml:space="preserve"><value>Симуляція розсилки незавершеним</value></data>
+  <data name="Eval360InvSimulateAllConfirmOk" xml:space="preserve"><value>Симулювати розсилку</value></data>
+  <data name="Eval360InvSimulateAllDone" xml:space="preserve"><value>Симульовано надсилання запрошень e-mail для {0} оцінювачів із незавершеними анкетами.</value></data>
+  <data name="Eval360InvColEvaluator" xml:space="preserve"><value>Оцінювач</value></data>
+  <data name="Eval360InvColAccessCode" xml:space="preserve"><value>Код доступу</value></data>
+  <data name="Eval360InvColSurveys" xml:space="preserve"><value>Анкети</value></data>
+  <data name="Eval360InvColProgress" xml:space="preserve"><value>Виконання</value></data>
+  <data name="Eval360InvColSendStatus" xml:space="preserve"><value>Статус розсилки</value></data>
+  <data name="Eval360InvProgressCompleted" xml:space="preserve"><value>Завершено ({0}/{1})</value></data>
+  <data name="Eval360InvProgressInProgress" xml:space="preserve"><value>У процесі ({0}/{1})</value></data>
+  <data name="Eval360InvProgressPending" xml:space="preserve"><value>Очікує (0/{0})</value></data>
+  <data name="Eval360InvStatusSent" xml:space="preserve"><value>Надіслано ({0})</value></data>
+  <data name="Eval360InvStatusPending" xml:space="preserve"><value>До надсилання</value></data>
+  <data name="Eval360InvBtnSend" xml:space="preserve"><value>Надіслати e-mail</value></data>
+  <data name="Eval360InvBtnPreview" xml:space="preserve"><value>Перегляд листа</value></data>
+  <data name="Eval360InvBtnPdf" xml:space="preserve"><value>Завантажити PDF</value></data>
+  <data name="Eval360InvSentSingle" xml:space="preserve"><value>Зареєстровано надсилання запрошення для: {0} ({1}).</value></data>
+  <data name="Eval360InvModalTo" xml:space="preserve"><value>Кому:</value></data>
+  <data name="Eval360InvModalSubject" xml:space="preserve"><value>Тема:</value></data>
+  <data name="Eval360InvModalAccessCode" xml:space="preserve"><value>Код доступу:</value></data>
+  <data name="Eval360InvModalOpenPortal" xml:space="preserve"><value>Відкрити список анкет</value></data>
+  <data name="Eval360InvModalSendSim" xml:space="preserve"><value>Надіслати запрошення (симуляція)</value></data>
+  <data name="Eval360InvModalClose" xml:space="preserve"><value>Закрити</value></data>
+  <data name="Eval360PortalTitle" xml:space="preserve"><value>Оцінка 180/270/360 — Ваші анкети</value></data>
+  <data name="Eval360PortalHeading" xml:space="preserve"><value>Ваші анкети оцінки 180/270/360</value></data>
+  <data name="Eval360PortalIntro" xml:space="preserve"><value>Ваш індивідуальний набір анкет оцінки компетенцій та поведінки, закріплений за цим кодом доступу.</value></data>
+  <data name="Eval360PortalLoading" xml:space="preserve"><value>Завантаження призначених анкет...</value></data>
+  <data name="Eval360PortalInvalidCode" xml:space="preserve"><value>Вказаний код доступу недійсний або не існує в поточній сесії.</value></data>
+  <data name="Eval360PortalProgressSummary" xml:space="preserve"><value>Завершені анкети: {0} з {1}</value></data>
+  <data name="Eval360PortalEmpty" xml:space="preserve"><value>Немає анкет, призначених для цього коду доступу.</value></data>
+  <data name="Eval360PortalAssessedProgress" xml:space="preserve"><value>Заповнено {0} з {1} проявів</value></data>
+  <data name="Eval360PortalBtnReset" xml:space="preserve"><value>Очистити результат</value></data>
+  <data name="Eval360PortalActionView" xml:space="preserve"><value>Перегляд відповідей</value></data>
+  <data name="Eval360PortalActionContinue" xml:space="preserve"><value>Продовжити анкету</value></data>
+  <data name="Eval360PortalActionFill" xml:space="preserve"><value>Заповнити анкету</value></data>
+  <data name="Eval360PortalResetConfirm" xml:space="preserve"><value>Ви впевнені, що хочете очистити відповіді для «{0}»? Анкета повернеться до статусу очікування і її можна буде заповнити знову.</value></data>
+  <data name="Eval360PortalResetTitle" xml:space="preserve"><value>Очистити результат анкети</value></data>
+  <data name="Eval360FormTitleDefault" xml:space="preserve"><value>Анкета оцінки 180/270/360</value></data>
+  <data name="Eval360FormTitleFormat" xml:space="preserve"><value>Оцінка: {0}</value></data>
+  <data name="Eval360FormBackToList" xml:space="preserve"><value>Повернутися до списку анкет</value></data>
+  <data name="Eval360FormEvaluatorLabel" xml:space="preserve"><value>Оцінювач:</value></data>
+  <data name="Eval360FormUnavailableHeading" xml:space="preserve"><value>Анкета недоступна</value></data>
+  <data name="Eval360FormUnavailableIntro" xml:space="preserve"><value>Анкету за вказаним посиланням не знайдено.</value></data>
+  <data name="Eval360FormLoading" xml:space="preserve"><value>Завантаження форми оцінювання...</value></data>
+  <data name="Eval360FormInvalidLink" xml:space="preserve"><value>Вказана анкета не існує або не належить до цього коду доступу.</value></data>
+  <data name="Eval360FormCompletedNotice" xml:space="preserve"><value>Цю анкету вже завершено та надіслано. Нижче можна переглянути надані відповіді.</value></data>
+  <data name="Eval360FormProgress" xml:space="preserve"><value>Прогрес: {0} з {1} проявів</value></data>
+  <data name="Eval360FormFillRandom" xml:space="preserve"><value>Заповнити випадковими даними</value></data>
+  <data name="Eval360FormQualitativeHeading" xml:space="preserve"><value>Якісна оцінка</value></data>
+  <data name="Eval360FormQualitativeIntro" xml:space="preserve"><value>Необов’язковий описовий коментар для зворотного зв’язку.</value></data>
+  <data name="Eval360FormStrengthsLabel" xml:space="preserve"><value>Сильні сторони</value></data>
+  <data name="Eval360FormStrengthsPlaceholder" xml:space="preserve"><value>Які сильні сторони та позитивну поведінку варто особливо відзначити?</value></data>
+  <data name="Eval360FormDevAreasLabel" xml:space="preserve"><value>Сфери розвитку</value></data>
+  <data name="Eval360FormDevAreasPlaceholder" xml:space="preserve"><value>Які сфери або звички варто розвивати в наступному періоді?</value></data>
+  <data name="Eval360FormSaveDraft" xml:space="preserve"><value>Зберегти чернетку</value></data>
+  <data name="Eval360FormSubmit" xml:space="preserve"><value>Завершити та надіслати оцінку</value></data>
+  <data name="Eval360FormDraftSaved" xml:space="preserve"><value>Чернетку відповідей збережено. Ви можете повернутися до анкети в будь-який момент.</value></data>
+  <data name="Eval360FormResetDone" xml:space="preserve"><value>Результат анкети очищено. Ви можете знову заповнити та надіслати анкету.</value></data>
 </root>

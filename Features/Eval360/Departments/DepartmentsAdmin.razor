@@ -3,16 +3,16 @@
 @inject DepartmentService DepartmentService
 @inject DialogService Dialog
 
-<PageTitle>OCENA 180/270/360 — Działy</PageTitle>
+<PageTitle>@L["Eval360DepartmentsTitle"]</PageTitle>
 
 <main class="app-page eval360-page">
     <header class="eval360-header">
         <a class="eval360-back-link" href="Eval360">
             <RadzenIcon Icon="arrow_back" aria-hidden="true" />
-            <span>Powrót do przeglądu OCENA 180/270/360</span>
+            <span>@L["Eval360BackToOverview"]</span>
         </a>
-        <h1>Działy</h1>
-        <p class="eval360-intro">Słownik działów organizacji wykorzystywany do budowania profili kompetencyjnych.</p>
+        <h1>@L["Eval360DepartmentsHeading"]</h1>
+        <p class="eval360-intro">@L["Eval360DepartmentsIntro"]</p>
         <div class="eval360-separator" aria-hidden="true"></div>
     </header>
 
@@ -21,7 +21,7 @@
         <div class="eval360-notice eval360-notice-error" role="alert">
             <RadzenIcon Icon="error" aria-hidden="true" />
             <span>@_errorMessage</span>
-            <button type="button" class="eval360-notice-close" aria-label="Zamknij komunikat" @onclick="() => _errorMessage = null">
+            <button type="button" class="eval360-notice-close" aria-label="@L["Eval360CloseNotice"]" @onclick="() => _errorMessage = null">
                 <RadzenIcon Icon="close" aria-hidden="true" />
             </button>
         </div>
@@ -32,7 +32,7 @@
         <div class="eval360-notice eval360-notice-success" role="status">
             <RadzenIcon Icon="check_circle" aria-hidden="true" />
             <span>@_statusMessage</span>
-            <button type="button" class="eval360-notice-close" aria-label="Zamknij komunikat" @onclick="() => _statusMessage = null">
+            <button type="button" class="eval360-notice-close" aria-label="@L["Eval360CloseNotice"]" @onclick="() => _statusMessage = null">
                 <RadzenIcon Icon="close" aria-hidden="true" />
             </button>
         </div>
@@ -40,50 +40,50 @@
 
     <section class="eval360-card app-glass-surface eval360-form-card" aria-labelledby="department-form-heading">
         <h2 id="department-form-heading" class="eval360-section-heading">
-            @(_form.Id.HasValue ? $"Edycja działu „{_form.Name}”" : "Dodaj nowy dział")
+            @(_form.Id.HasValue ? string.Format(L["Eval360DepartmentEditHeading"], _form.Name) : L["Eval360DepartmentAddHeading"])
         </h2>
         <div class="eval360-form-grid">
             <div class="app-form-field eval360-field-order">
-                <label for="department-order">Kolejność</label>
+                <label for="department-order">@L["Eval360Order"]</label>
                 <RadzenNumeric id="department-order" Name="department-order" TValue="int" @bind-Value="_form.DisplayOrder" Min="0" Style="width: 100%;" />
             </div>
             <div class="app-form-field eval360-field-name">
-                <label for="department-name">Nazwa działu</label>
+                <label for="department-name">@L["Eval360DepartmentName"]</label>
                 <RadzenTextBox id="department-name" Name="department-name" @bind-Value="_form.Name" MaxLength="150" Style="width: 100%;" />
             </div>
             <div class="eval360-form-actions">
                 <button type="button" class="eval360-button eval360-button-primary" disabled="@_busy" @onclick="SaveAsync">
                     <RadzenIcon Icon="save" aria-hidden="true" />
-                    <span>Zapisz</span>
+                    <span>@L["Eval360Save"]</span>
                 </button>
                 @if (_form.Id.HasValue)
                 {
                     <button type="button" class="eval360-button eval360-button-secondary" disabled="@_busy" @onclick="ResetForm">
-                        <span>Anuluj</span>
+                        <span>@L["Eval360Cancel"]</span>
                     </button>
                 }
             </div>
         </div>
     </section>
 
-    <section class="eval360-card app-glass-surface eval360-grid-card" aria-label="Lista działów">
+    <section class="eval360-card app-glass-surface eval360-grid-card" aria-label="@L["Eval360DepartmentGridAria"]">
         <RadzenDataGrid Data="@_items" TItem="DepartmentListItemDto" AllowPaging="false" AllowSorting="true">
             <Columns>
-                <RadzenDataGridColumn TItem="DepartmentListItemDto" Property="DisplayOrder" Title="Kolejność" Width="110px" />
-                <RadzenDataGridColumn TItem="DepartmentListItemDto" Property="Name" Title="Nazwa działu" />
-                <RadzenDataGridColumn TItem="DepartmentListItemDto" Property="CompetencyCount" Title="Przypisane kompetencje" Width="190px" />
-                <RadzenDataGridColumn TItem="DepartmentListItemDto" Title="Akcje" Width="120px" Sortable="false">
+                <RadzenDataGridColumn TItem="DepartmentListItemDto" Property="DisplayOrder" Title="@L["Eval360Order"]" Width="110px" />
+                <RadzenDataGridColumn TItem="DepartmentListItemDto" Property="Name" Title="@L["Eval360DepartmentName"]" />
+                <RadzenDataGridColumn TItem="DepartmentListItemDto" Property="CompetencyCount" Title="@L["Eval360DepartmentColAssigned"]" Width="190px" />
+                <RadzenDataGridColumn TItem="DepartmentListItemDto" Title="@L["Eval360Actions"]" Width="120px" Sortable="false">
                     <Template Context="item">
                         <div class="eval360-row-actions">
                             <button type="button" class="eval360-button eval360-button-secondary eval360-button-icon"
-                                    disabled="@_busy" title="Edytuj dział" aria-label="@($"Edytuj {item.Name}")"
+                                    disabled="@_busy" title="@L["Eval360DepartmentEditTitle"]" aria-label="@($"{L["Eval360Edit"]} {item.Name}")"
                                     @onclick="() => Edit(item)">
                                 <RadzenIcon Icon="edit" aria-hidden="true" />
                             </button>
                             <button type="button" class="eval360-button eval360-button-danger eval360-button-icon"
                                     disabled="@(_busy || item.CompetencyCount > 0)"
-                                    title="@(item.CompetencyCount > 0 ? "Najpierw usuń powiązania tego działu w kompetencjach" : "Usuń dział")"
-                                    aria-label="@($"Usuń {item.Name}")"
+                                    title="@(item.CompetencyCount > 0 ? L["Eval360DepartmentDeleteBlocked"] : L["Eval360DepartmentDeleteTitle"])"
+                                    aria-label="@($"{L["Eval360Delete"]} {item.Name}")"
                                     @onclick="() => DeleteAsync(item)">
                                 <RadzenIcon Icon="delete" aria-hidden="true" />
                             </button>
@@ -152,7 +152,7 @@
 
             await LoadAsync();
             ResetForm();
-            _statusMessage = "Dział został zapisany.";
+            _statusMessage = L["Eval360DepartmentSaved"];
         }
         finally
         {

@@ -18,13 +18,13 @@
 @inject InvitationService InvitationService
 @inject DialogService Dialog
 
-<PageTitle>Ocena 180/270/360 — Przegląd</PageTitle>
+<PageTitle>@L["Eval360OverviewTitle"]</PageTitle>
 
 <main class="app-page eval360-page">
     <header class="eval360-header">
-        <h1>Ocena 180/270/360</h1>
+        <h1>@L["Eval360OverviewHeading"]</h1>
         <p class="eval360-intro">
-            Moduł oceny kompetencji i zachowań pracowników (180/270/360).
+            @L["Eval360OverviewIntro"]
         </p>
         <div class="eval360-separator" aria-hidden="true"></div>
     </header>
@@ -34,7 +34,7 @@
         <p class="eval360-notice eval360-notice-info">
             <RadzenIcon Icon="info" aria-hidden="true" />
             <span>
-                <strong>Tryb demo (baza sesyjna w pamięci):</strong> wszystkie zmiany są zapisywane wyłącznie w pamięci bieżącej sesji i znikną po jej zamknięciu. Dane produkcyjne pozostają nietknięte.
+                <strong>@L["Eval360DemoNoticePrefix"]</strong> @L["Eval360DemoNoticeBody"]
             </span>
         </p>
     }
@@ -44,16 +44,16 @@
         <div class="eval360-notice eval360-notice-success" role="status">
             <RadzenIcon Icon="check_circle" aria-hidden="true" />
             <span>@_statusMessage</span>
-            <button type="button" class="eval360-notice-close" aria-label="Zamknij komunikat" @onclick="() => _statusMessage = null">
+            <button type="button" class="eval360-notice-close" aria-label="@L["Eval360CloseNotice"]" @onclick="() => _statusMessage = null">
                 <RadzenIcon Icon="close" aria-hidden="true" />
             </button>
         </div>
     }
 
-    <section class="eval360-summary-grid" aria-label="Podsumowanie modułu Ocena 180/270/360">
+    <section class="eval360-summary-grid" aria-label="@L["Eval360OverviewTitle"]">
         <article class="eval360-card app-glass-surface">
             <div class="eval360-card-head">
-                <p class="eval360-card-label">Zalogowany użytkownik</p>
+                <p class="eval360-card-label">@L["Eval360SummaryLoggedUser"]</p>
                 <span class="eval360-card-icon" aria-hidden="true">
                     <RadzenIcon Icon="account_circle" />
                 </span>
@@ -67,7 +67,7 @@
 
         <article class="eval360-card app-glass-surface">
             <div class="eval360-card-head">
-                <p class="eval360-card-label">Obsługiwane języki</p>
+                <p class="eval360-card-label">@L["Eval360SummaryLanguages"]</p>
                 <span class="eval360-card-icon" aria-hidden="true">
                     <RadzenIcon Icon="translate" />
                 </span>
@@ -78,7 +78,7 @@
 
         <article class="eval360-card app-glass-surface">
             <div class="eval360-card-head">
-                <p class="eval360-card-label">Poziomy skali ocen</p>
+                <p class="eval360-card-label">@L["Eval360SummaryRatingScales"]</p>
                 <span class="eval360-card-icon" aria-hidden="true">
                     <RadzenIcon Icon="star_rate" />
                 </span>
@@ -86,30 +86,30 @@
             <p class="eval360-card-value">@_ratingLevelsCount</p>
             <p class="eval360-card-meta">
                 <a class="eval360-inline-link" href="eval360/admin/rating-scales">
-                    Zarządzaj skalą ocen <span aria-hidden="true">→</span>
+                    @L["Eval360SummaryManageRatingScales"] <span aria-hidden="true">→</span>
                 </a>
             </p>
         </article>
 
         <article class="eval360-card app-glass-surface">
             <div class="eval360-card-head">
-                <p class="eval360-card-label">Kompetencje i zachowania</p>
+                <p class="eval360-card-label">@L["Eval360SummaryCompetencies"]</p>
                 <span class="eval360-card-icon" aria-hidden="true">
                     <RadzenIcon Icon="psychology" />
                 </span>
             </div>
             <p class="eval360-card-value">@_competenciesCount</p>
             <p class="eval360-card-meta">
-                @_behaviorsCount zachowań ·
+                @string.Format(L["Eval360SummaryBehaviorsCount"], _behaviorsCount) ·
                 <a class="eval360-inline-link" href="eval360/admin/competencies">
-                    Zarządzaj katalogiem <span aria-hidden="true">→</span>
+                    @L["Eval360SummaryManageCatalog"] <span aria-hidden="true">→</span>
                 </a>
             </p>
         </article>
 
         <article class="eval360-card app-glass-surface">
             <div class="eval360-card-head">
-                <p class="eval360-card-label">Relacje oceniających</p>
+                <p class="eval360-card-label">@L["Eval360SummaryRelations"]</p>
                 <span class="eval360-card-icon" aria-hidden="true">
                     <RadzenIcon Icon="group" />
                 </span>
@@ -117,30 +117,30 @@
             <p class="eval360-card-value">@_relationsCount</p>
             <p class="eval360-card-meta">
                 <a class="eval360-inline-link" href="eval360/admin/relations">
-                    Zarządzaj relacjami <span aria-hidden="true">→</span>
+                    @L["Eval360SummaryManageRelations"] <span aria-hidden="true">→</span>
                 </a>
             </p>
         </article>
 
         <article class="eval360-card app-glass-surface">
             <div class="eval360-card-head">
-                <p class="eval360-card-label">Uczestnicy oceny</p>
+                <p class="eval360-card-label">@L["Eval360SummaryParticipants"]</p>
                 <span class="eval360-card-icon" aria-hidden="true">
                     <RadzenIcon Icon="badge" />
                 </span>
             </div>
             <p class="eval360-card-value">@_participantsCount</p>
             <p class="eval360-card-meta">
-                @_evaluatorsCount przypisań ·
+                @string.Format(L["Eval360SummaryAssignmentsCount"], _evaluatorsCount) ·
                 <a class="eval360-inline-link" href="eval360/admin/participants">
-                    Zarządzaj uczestnikami <span aria-hidden="true">→</span>
+                    @L["Eval360SummaryManageParticipants"] <span aria-hidden="true">→</span>
                 </a>
             </p>
         </article>
 
         <article class="eval360-card app-glass-surface">
             <div class="eval360-card-head">
-                <p class="eval360-card-label">Działy</p>
+                <p class="eval360-card-label">@L["Eval360SummaryDepartments"]</p>
                 <span class="eval360-card-icon" aria-hidden="true">
                     <RadzenIcon Icon="apartment" />
                 </span>
@@ -148,54 +148,54 @@
             <p class="eval360-card-value">@_departmentsCount</p>
             <p class="eval360-card-meta">
                 <a class="eval360-inline-link" href="eval360/admin/departments">
-                    Zarządzaj działami <span aria-hidden="true">→</span>
+                    @L["Eval360SummaryManageDepartments"] <span aria-hidden="true">→</span>
                 </a>
             </p>
         </article>
 
         <article class="eval360-card app-glass-surface">
             <div class="eval360-card-head">
-                <p class="eval360-card-label">Zaproszenia i wysyłka</p>
+                <p class="eval360-card-label">@L["Eval360SummaryInvitations"]</p>
                 <span class="eval360-card-icon" aria-hidden="true">
                     <RadzenIcon Icon="mail" />
                 </span>
             </div>
             <p class="eval360-card-value">@_invitationsCount</p>
             <p class="eval360-card-meta">
-                @_sentInvitationsCount wysłanych ·
+                @string.Format(L["Eval360SummarySentCount"], _sentInvitationsCount) ·
                 <a class="eval360-inline-link" href="eval360/admin/invitations">
-                    Zarządzaj wysyłką <span aria-hidden="true">→</span>
+                    @L["Eval360SummaryManageInvitations"] <span aria-hidden="true">→</span>
                 </a>
             </p>
         </article>
     </section>
 
     <section class="eval360-card app-glass-surface" aria-labelledby="eval360-admin-heading">
-        <h2 id="eval360-admin-heading" class="eval360-section-heading">Administracja (budowane organicznie)</h2>
+        <h2 id="eval360-admin-heading" class="eval360-section-heading">@L["Eval360AdminHeading"]</h2>
         <div class="eval360-actions">
             <a class="app-link-button" href="eval360/admin/rating-scales">
                 <RadzenIcon Icon="star_rate" aria-hidden="true" />
-                <span>Skale ocen</span>
+                <span>@L["SidebarEval360RatingScales"]</span>
             </a>
             <a class="app-link-button" href="eval360/admin/competencies">
                 <RadzenIcon Icon="psychology" aria-hidden="true" />
-                <span>Kompetencje i zachowania</span>
+                <span>@L["SidebarEval360Competencies"]</span>
             </a>
             <a class="app-link-button" href="eval360/admin/departments">
                 <RadzenIcon Icon="apartment" aria-hidden="true" />
-                <span>Działy</span>
+                <span>@L["SidebarEval360Departments"]</span>
             </a>
             <a class="app-link-button" href="eval360/admin/relations">
                 <RadzenIcon Icon="group" aria-hidden="true" />
-                <span>Relacje</span>
+                <span>@L["SidebarEval360Relations"]</span>
             </a>
             <a class="app-link-button" href="eval360/admin/participants">
                 <RadzenIcon Icon="badge" aria-hidden="true" />
-                <span>Uczestnicy oceny</span>
+                <span>@L["SidebarEval360Participants"]</span>
             </a>
             <a class="app-link-button" href="eval360/admin/invitations">
                 <RadzenIcon Icon="mail" aria-hidden="true" />
-                <span>Zaproszenia i wysyłka</span>
+                <span>@L["SidebarEval360Invitations"]</span>
             </a>
             @if (DbFactory.IsDemoMode)
             {
@@ -204,7 +204,7 @@
                         disabled="@_busy"
                         @onclick="ResetDemoAsync">
                     <RadzenIcon Icon="refresh" aria-hidden="true" />
-                    <span>Resetuj dane demo</span>
+                    <span>@L["Eval360ResetDemoButton"]</span>
                 </button>
             }
         </div>
@@ -259,9 +259,9 @@
     private async Task ResetDemoAsync()
     {
         var confirmed = await Dialog.Confirm(
-            "Czy na pewno chcesz zresetować sesyjną bazę demo do danych początkowych z plików JSON?",
-            "Reset danych demo",
-            new ConfirmOptions { OkButtonText = "Resetuj", CancelButtonText = "Anuluj" });
+            L["Eval360ResetDemoConfirmText"],
+            L["Eval360ResetDemoConfirmTitle"],
+            new ConfirmOptions { OkButtonText = L["Eval360ResetDemoConfirmOk"], CancelButtonText = L["Eval360Cancel"] });
 
         if (confirmed != true)
         {
@@ -273,7 +273,7 @@
         {
             await DbFactory.ResetDemoAsync();
             await LoadSummaryAsync();
-            _statusMessage = "Sesyjna baza demo została przywrócona do stanu początkowego.";
+            _statusMessage = L["Eval360ResetDemoDone"];
         }
         finally
         {

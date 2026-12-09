@@ -3,9 +3,9 @@
 
 <div class="eval360-email-modal">
     <div class="eval360-email-meta">
-        <div><strong>Do:</strong> @EmailContent.Recipient</div>
-        <div><strong>Temat:</strong> @EmailContent.Subject</div>
-        <div><strong>Kod dostępu:</strong> <code>@Invitation.AccessCode</code></div>
+        <div><strong>@L["Eval360InvModalTo"]</strong> @EmailContent.Recipient</div>
+        <div><strong>@L["Eval360InvModalSubject"]</strong> @EmailContent.Subject</div>
+        <div><strong>@L["Eval360InvModalAccessCode"]</strong> <code>@Invitation.AccessCode</code></div>
     </div>
 
     <div class="eval360-email-body">
@@ -27,7 +27,7 @@
            href="@($"/eval360/surveys/{Invitation.AccessCode}")"
            @onclick="() => Dialog.Close(false)">
             <RadzenIcon Icon="open_in_new" aria-hidden="true" />
-            <span>Otwórz zbiór ankiet</span>
+            <span>@L["Eval360InvModalOpenPortal"]</span>
         </a>
 
         @if (IsSendMode)
@@ -37,12 +37,12 @@
                     disabled="@(_busy || string.IsNullOrWhiteSpace(Invitation.EvaluatorEmail))"
                     @onclick="SendAsync">
                 <RadzenIcon Icon="send" aria-hidden="true" />
-                <span>Wyślij zaproszenie (symulacja)</span>
+                <span>@L["Eval360InvModalSendSim"]</span>
             </button>
         }
 
         <button type="button" class="eval360-button eval360-button-secondary" disabled="@_busy" @onclick="() => Dialog.Close(false)">
-            <span>Zamknij</span>
+            <span>@L["Eval360InvModalClose"]</span>
         </button>
     </div>
 </div>

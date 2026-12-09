@@ -6,7 +6,7 @@
 @inject DialogService Dialog
 @inject NavigationManager Navigation
 
-<PageTitle>@(_survey is null ? "Ankieta oceny 180/270/360" : $"Ocena: {_survey.AssessedFullName}")</PageTitle>
+<PageTitle>@(_survey is null ? L["Eval360FormTitleDefault"] : string.Format(L["Eval360FormTitleFormat"], _survey.AssessedFullName))</PageTitle>
 
 <main class="app-page eval360-page">
     <header class="eval360-header">
@@ -14,7 +14,7 @@
         {
             <a class="eval360-back-link" href="@($"/eval360/surveys/{AccessCode}")">
                 <RadzenIcon Icon="arrow_back" aria-hidden="true" />
-                <span>Powrót do listy ankiet</span>
+                <span>@L["Eval360FormBackToList"]</span>
             </a>
         }
 
@@ -30,13 +30,13 @@
                 {
                     <span>@string.Join(" · ", new[] { _survey.Department, _survey.Position }.Where(s => !string.IsNullOrWhiteSpace(s))) · </span>
                 }
-                <span>Osoba oceniająca: <strong>@_survey.EvaluatorName</strong></span>
+                <span>@L["Eval360FormEvaluatorLabel"] <strong>@_survey.EvaluatorName</strong></span>
             </p>
         }
         else if (!_loading)
         {
-            <h1>Ankieta niedostępna</h1>
-            <p class="eval360-intro">Nie znaleziono ankiety dla podanego linku.</p>
+            <h1>@L["Eval360FormUnavailableHeading"]</h1>
+            <p class="eval360-intro">@L["Eval360FormUnavailableIntro"]</p>
         }
 
         <div class="eval360-separator" aria-hidden="true"></div>
@@ -46,14 +46,14 @@
     {
         <p class="eval360-notice eval360-notice-info">
             <RadzenIcon Icon="hourglass_empty" aria-hidden="true" />
-            <span>Wczytywanie formularza oceny...</span>
+            <span>@L["Eval360FormLoading"]</span>
         </p>
     }
     else if (_survey is null)
     {
         <div class="eval360-notice eval360-notice-error" role="alert">
             <RadzenIcon Icon="error" aria-hidden="true" />
-            <span>Podana ankieta nie istnieje lub nie należy do tego kodu dostępu.</span>
+            <span>@L["Eval360FormInvalidLink"]</span>
         </div>
     }
     else
@@ -62,7 +62,7 @@
         {
             <p class="eval360-notice eval360-notice-success" role="status">
                 <RadzenIcon Icon="check_circle" aria-hidden="true" />
-                <span>Ta ankieta została już ukończona i wysłana. Poniżej możesz podejrzeć udzielone odpowiedzi.</span>
+                <span>@L["Eval360FormCompletedNotice"]</span>
             </p>
         }
 
@@ -71,7 +71,7 @@
             <div class="eval360-notice eval360-notice-error" role="alert">
                 <RadzenIcon Icon="error" aria-hidden="true" />
                 <span>@_errorMessage</span>
-                <button type="button" class="eval360-notice-close" aria-label="Zamknij komunikat" @onclick="() => _errorMessage = null">
+                <button type="button" class="eval360-notice-close" aria-label="@L["Eval360CloseNotice"]" @onclick="() => _errorMessage = null">
                     <RadzenIcon Icon="close" aria-hidden="true" />
                 </button>
             </div>
@@ -82,15 +82,15 @@
             <div class="eval360-notice eval360-notice-success" role="status">
                 <RadzenIcon Icon="check_circle" aria-hidden="true" />
                 <span>@_statusMessage</span>
-                <button type="button" class="eval360-notice-close" aria-label="Zamknij komunikat" @onclick="() => _statusMessage = null">
+                <button type="button" class="eval360-notice-close" aria-label="@L["Eval360CloseNotice"]" @onclick="() => _statusMessage = null">
                     <RadzenIcon Icon="close" aria-hidden="true" />
                 </button>
             </div>
         }
 
         <section class="eval360-progress" aria-live="polite">
-            <span>Postęp: <strong>@_answers.Count</strong> z <strong>@_totalBehaviors</strong> zachowań</span>
-            <progress value="@_answers.Count" max="@Math.Max(1, _totalBehaviors)" aria-label="Postęp wypełnienia ankiety"></progress>
+            <span>@string.Format(L["Eval360FormProgress"], _answers.Count, _totalBehaviors)</span>
+            <progress value="@_answers.Count" max="@Math.Max(1, _totalBehaviors)" aria-label="@L["Eval360FormTitleDefault"]"></progress>
         </section>
 
         <div class="eval360-top-actions">
@@ -101,7 +101,7 @@
                         disabled="@_busy"
                         @onclick="FillRandomAnswers">
                     <RadzenIcon Icon="casino" aria-hidden="true" />
-                    <span>Wypełnij danymi losowymi</span>
+                    <span>@L["Eval360FormFillRandom"]</span>
                 </button>
             }
             else
@@ -109,7 +109,7 @@
                 <a class="eval360-button eval360-button-primary"
                    href="@($"/eval360/surveys/{AccessCode}")">
                     <RadzenIcon Icon="arrow_back" aria-hidden="true" />
-                    <span>Powrót do listy ankiet</span>
+                    <span>@L["Eval360FormBackToList"]</span>
                 </a>
             }
         </div>
@@ -185,27 +185,27 @@
         </div>
 
         <section class="eval360-card app-glass-surface eval360-qualitative-card" aria-labelledby="qualitative-heading">
-            <h2 id="qualitative-heading">Ocena jakościowa</h2>
-            <p class="eval360-competency-desc">Opcjonalne komentarze opisowe wspierające rozmowę rozwojową.</p>
+            <h2 id="qualitative-heading">@L["Eval360FormQualitativeHeading"]</h2>
+            <p class="eval360-competency-desc">@L["Eval360FormQualitativeIntro"]</p>
             <div class="eval360-qualitative-grid">
                 <div class="app-form-field">
-                    <label for="eval-strengths">Silne strony</label>
+                    <label for="eval-strengths">@L["Eval360FormStrengthsLabel"]</label>
                     <RadzenTextArea id="eval-strengths"
                                     @bind-Value="_strengthsComment"
                                     Rows="4"
                                     MaxLength="2000"
                                     Disabled="@(_busy || IsReadOnly)"
-                                    Placeholder="Jakie mocne strony i pozytywne zachowania warto wyróżnić i wzmacniać?"
+                                    Placeholder="@L["Eval360FormStrengthsPlaceholder"]"
                                     Style="width: 100%;" />
                 </div>
                 <div class="app-form-field">
-                    <label for="eval-development">Obszary rozwojowe</label>
+                    <label for="eval-development">@L["Eval360FormDevAreasLabel"]</label>
                     <RadzenTextArea id="eval-development"
                                     @bind-Value="_developmentAreasComment"
                                     Rows="4"
                                     MaxLength="2000"
                                     Disabled="@(_busy || IsReadOnly)"
-                                    Placeholder="Jakie obszary lub nawyki warto rozwijać w kolejnym okresie?"
+                                    Placeholder="@L["Eval360FormDevAreasPlaceholder"]"
                                     Style="width: 100%;" />
                 </div>
             </div>
@@ -216,7 +216,7 @@
             <div class="eval360-notice eval360-notice-error eval360-footer-notice" role="alert">
                 <RadzenIcon Icon="error" aria-hidden="true" />
                 <span>@_errorMessage</span>
-                <button type="button" class="eval360-notice-close" aria-label="Zamknij komunikat" @onclick="() => _errorMessage = null">
+                <button type="button" class="eval360-notice-close" aria-label="@L["Eval360CloseNotice"]" @onclick="() => _errorMessage = null">
                     <RadzenIcon Icon="close" aria-hidden="true" />
                 </button>
             </div>
@@ -227,7 +227,7 @@
             <div class="eval360-notice eval360-notice-success eval360-footer-notice" role="status">
                 <RadzenIcon Icon="check_circle" aria-hidden="true" />
                 <span>@_statusMessage</span>
-                <button type="button" class="eval360-notice-close" aria-label="Zamknij komunikat" @onclick="() => _statusMessage = null">
+                <button type="button" class="eval360-notice-close" aria-label="@L["Eval360CloseNotice"]" @onclick="() => _statusMessage = null">
                     <RadzenIcon Icon="close" aria-hidden="true" />
                 </button>
             </div>
@@ -241,21 +241,21 @@
                         disabled="@_busy"
                         @onclick="FillRandomAnswers">
                     <RadzenIcon Icon="casino" aria-hidden="true" />
-                    <span>Wypełnij danymi losowymi</span>
+                    <span>@L["Eval360FormFillRandom"]</span>
                 </button>
                 <button type="button"
                         class="eval360-button eval360-button-secondary"
                         disabled="@_busy"
                         @onclick="() => SaveAsync(submit: false)">
                     <RadzenIcon Icon="save" aria-hidden="true" />
-                    <span>Zapisz szkic</span>
+                    <span>@L["Eval360FormSaveDraft"]</span>
                 </button>
                 <button type="button"
                         class="eval360-button eval360-button-primary"
                         disabled="@_busy"
                         @onclick="() => SaveAsync(submit: true)">
                     <RadzenIcon Icon="check_circle" aria-hidden="true" />
-                    <span>Zakończ i wyślij ocenę</span>
+                    <span>@L["Eval360FormSubmit"]</span>
                 </button>
             }
             else
@@ -265,12 +265,12 @@
                         disabled="@_busy"
                         @onclick="ResetSurveyAsync">
                     <RadzenIcon Icon="restart_alt" aria-hidden="true" />
-                    <span>Wyczyść wynik</span>
+                    <span>@L["Eval360PortalBtnReset"]</span>
                 </button>
                 <a class="eval360-button eval360-button-primary"
                    href="@($"/eval360/surveys/{AccessCode}")">
                     <RadzenIcon Icon="arrow_back" aria-hidden="true" />
-                    <span>Powrót do listy ankiet</span>
+                    <span>@L["Eval360FormBackToList"]</span>
                 </a>
             }
         </div>
@@ -383,9 +383,9 @@
         }
 
         var confirmed = await Dialog.Confirm(
-            $"Czy na pewno chcesz wyczyścić odpowiedzi dla osoby „{_survey.AssessedFullName}”? Ankieta wróci do statusu oczekiwania i będzie można ją wypełnić ponownie.",
-            "Wyczyść wynik ankiety",
-            new ConfirmOptions { OkButtonText = "Wyczyść wynik", CancelButtonText = "Anuluj" });
+            string.Format(L["Eval360PortalResetConfirm"], _survey.AssessedFullName),
+            L["Eval360PortalResetTitle"],
+            new ConfirmOptions { OkButtonText = L["Eval360PortalBtnReset"], CancelButtonText = L["Eval360Cancel"] });
         if (confirmed != true)
         {
             return;
@@ -400,7 +400,7 @@
             if (reset.IsSuccess)
             {
                 await LoadAsync();
-                _statusMessage = "Wynik ankiety został wyczyszczony. Możesz ponownie wypełnić i wysłać ankietę.";
+                _statusMessage = L["Eval360FormResetDone"];
             }
             else if (!string.IsNullOrWhiteSpace(reset.Error))
             {
@@ -446,7 +446,7 @@
             }
 
             await LoadAsync();
-            _statusMessage = "Szkic odpowiedzi został zapisany. Możesz wrócić do ankiety w dowolnym momencie.";
+            _statusMessage = L["Eval360FormDraftSaved"];
         }
         finally
         {
@@ -471,11 +471,11 @@
         _ => "is-pending"
     };
 
-    private static string StatusLabel(Eval360SurveyStatus status) => status switch
+    private string StatusLabel(Eval360SurveyStatus status) => status switch
     {
-        Eval360SurveyStatus.Completed => "Ukończona",
-        Eval360SurveyStatus.InProgress => "W trakcie",
-        _ => "Oczekuje na wypełnienie"
+        Eval360SurveyStatus.Completed => L["Eval360StatusCompleted"],
+        Eval360SurveyStatus.InProgress => L["Eval360StatusInProgress"],
+        _ => L["Eval360StatusPending"]
     };
 }
 
