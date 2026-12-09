@@ -1,0 +1,8 @@
+[
+  { "displayOrder": 1, "name": "Dział Sprzedaży" },
+  { "displayOrder": 2, "name": "Dział Produktu" },
+  { "displayOrder": 3, "name": "Dział Jakości" },
+  { "displayOrder": 4, "name": "Dział IT" },
+  { "displayOrder": 5, "name": "Dział HR" }
+]
+

@@ -2,6 +2,7 @@
   {
     "type": "Soft",
     "displayOrder": 1,
+    "departments": ["Dział Sprzedaży", "Dział Produktu", "Dział Jakości", "Dział IT", "Dział HR"],
     "translations": [
       {
         "languageCode": "pl",
@@ -75,6 +76,7 @@
   {
     "type": "Soft",
     "displayOrder": 2,
+    "departments": ["Dział Sprzedaży", "Dział Produktu", "Dział Jakości", "Dział IT", "Dział HR"],
     "translations": [
       {
         "languageCode": "pl",
@@ -148,6 +150,7 @@
   {
     "type": "Soft",
     "displayOrder": 3,
+    "departments": ["Dział Sprzedaży", "Dział Produktu", "Dział HR"],
     "translations": [
       {
         "languageCode": "pl",
@@ -221,6 +224,7 @@
   {
     "type": "Soft",
     "displayOrder": 4,
+    "departments": ["Dział Sprzedaży", "Dział Jakości", "Dział HR"],
     "translations": [
       {
         "languageCode": "pl",
@@ -294,6 +298,7 @@
   {
     "type": "Other",
     "displayOrder": 5,
+    "departments": ["Dział Produktu", "Dział Jakości", "Dział IT"],
     "translations": [
       {
         "languageCode": "pl",

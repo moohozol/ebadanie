@@ -11,10 +11,14 @@ public sealed class Eval180DbContext(DbContextOptions<Eval180DbContext> options)
     public DbSet<RatingLevelTranslation> RatingLevelTranslations => Set<RatingLevelTranslation>();
     public DbSet<Competency> Competencies => Set<Competency>();
     public DbSet<CompetencyTranslation> CompetencyTranslations => Set<CompetencyTranslation>();
+    public DbSet<Department> Departments => Set<Department>();
+    public DbSet<CompetencyDepartment> CompetencyDepartments => Set<CompetencyDepartment>();
     public DbSet<Behavior> Behaviors => Set<Behavior>();
     public DbSet<BehaviorTranslation> BehaviorTranslations => Set<BehaviorTranslation>();
     public DbSet<Relation> Relations => Set<Relation>();
     public DbSet<RelationTranslation> RelationTranslations => Set<RelationTranslation>();
+    public DbSet<AssessedParticipant> AssessedParticipants => Set<AssessedParticipant>();
+    public DbSet<ParticipantEvaluator> ParticipantEvaluators => Set<ParticipantEvaluator>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -65,6 +69,31 @@ public sealed class Eval180DbContext(DbContextOptions<Eval180DbContext> options)
                 .HasConversion<int>()
                 .HasDefaultValue(CompetencyType.Other);
             entity.HasQueryFilter(x => !x.IsDeleted);
+        });
+
+        modelBuilder.Entity<Department>(entity =>
+        {
+            entity.ToTable("Departments", Schema);
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Name).HasMaxLength(150).IsRequired();
+            entity.HasQueryFilter(x => !x.IsDeleted);
+        });
+
+        modelBuilder.Entity<CompetencyDepartment>(entity =>
+        {
+            entity.ToTable("CompetencyDepartments", Schema);
+            entity.HasKey(x => new { x.CompetencyId, x.DepartmentId });
+            entity.HasQueryFilter(x => !x.Competency.IsDeleted && !x.Department.IsDeleted);
+
+            entity.HasOne(x => x.Competency)
+                .WithMany(x => x.CompetencyDepartments)
+                .HasForeignKey(x => x.CompetencyId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(x => x.Department)
+                .WithMany(x => x.CompetencyDepartments)
+                .HasForeignKey(x => x.DepartmentId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
 
         modelBuilder.Entity<CompetencyTranslation>(entity =>
@@ -139,6 +168,36 @@ public sealed class Eval180DbContext(DbContextOptions<Eval180DbContext> options)
             entity.HasOne<SupportedLanguage>()
                 .WithMany()
                 .HasForeignKey(x => x.LanguageCode)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<AssessedParticipant>(entity =>
+        {
+            entity.ToTable("AssessedParticipants", Schema);
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.FullName).HasMaxLength(150).IsRequired();
+            entity.Property(x => x.Email).HasMaxLength(254);
+            entity.Property(x => x.Department).HasMaxLength(150);
+            entity.Property(x => x.Position).HasMaxLength(150);
+            entity.HasQueryFilter(x => !x.IsDeleted);
+        });
+
+        modelBuilder.Entity<ParticipantEvaluator>(entity =>
+        {
+            entity.ToTable("ParticipantEvaluators", Schema);
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.EvaluatorName).HasMaxLength(150).IsRequired();
+            entity.Property(x => x.EvaluatorEmail).HasMaxLength(254);
+            entity.HasQueryFilter(x => !x.IsDeleted);
+
+            entity.HasOne(x => x.AssessedParticipant)
+                .WithMany(x => x.Evaluators)
+                .HasForeignKey(x => x.AssessedParticipantId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(x => x.Relation)
+                .WithMany()
+                .HasForeignKey(x => x.RelationId)
                 .OnDelete(DeleteBehavior.Restrict);
         });
     }

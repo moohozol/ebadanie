@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.58 - 2026-12-09
+
+- Dodano hierarchiczne zarządzanie uczestnikami oceny 180° (`AssessedParticipant`, `ParticipantEvaluator`) pod `/eval180/admin/participants`, z danymi startowymi dla 5 osób ocenianych i 11 przypisań oceniających (samoocena, zwierzchnik oraz dodatkowa inna relacja).
+- Dodano pobieranie szablonu Excel (`GET /eval180/admin/participants/template.xlsx` z 3 przykładowymi pozycjami) oraz import z pliku `.xlsx` (`ParticipantExcelImporter`) z walidacją struktury/wierszy, pomijaniem powtarzających się pozycji i opcjonalnym adresem e-mail (dla wersji papierowej).
+- Dodano słownik działów (`Department`) i tabelę wiążącą profile kompetencyjne działów (`CompetencyDepartment`), z wielokrotnym wyborem działów przy edycji kompetencji oraz osobnym ekranem CRUD dla działów (`/eval180/admin/departments`).
+
 ## 1.0.57 - 2026-12-09
 
 - Dodano słownik i tabelę relacji oceniających w module `Eval180` (`Relation`, `RelationTranslation`) z flagami `IsBoss` i `IsSelfEsteem`, walidacją unikalności nazw oraz flag specjalnych, a także startowymi pozycjami: *Zwierzchnik*, *Inna relacja*, *Samoocena*.

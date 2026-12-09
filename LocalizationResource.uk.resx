@@ -292,4 +292,6 @@
   <data name="Eval180RelationFlagBoss" xml:space="preserve"><value>Керівник</value></data>
   <data name="Eval180RelationFlagSelfEsteem" xml:space="preserve"><value>Самооцінка</value></data>
   <data name="Eval180RelationFlagStandard" xml:space="preserve"><value>Стандартна</value></data>
+  <data name="SidebarEval180Participants" xml:space="preserve"><value>Учасники оцінювання</value></data>
+  <data name="SidebarEval180Departments" xml:space="preserve"><value>Відділи</value></data>
 </root>

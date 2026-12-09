@@ -37,6 +37,8 @@ public sealed record BehaviorDto(
 
 public sealed record CompetencyTranslationDto(string LanguageCode, string Name, string? Description);
 
+public sealed record DepartmentDto(Guid Id, string Name, int DisplayOrder);
+
 public sealed record CompetencyDto(
     Guid Id,
     CompetencyType Type,
@@ -44,7 +46,8 @@ public sealed record CompetencyDto(
     string Name,
     string? Description,
     IReadOnlyList<CompetencyTranslationDto> Translations,
-    IReadOnlyList<BehaviorDto> Behaviors);
+    IReadOnlyList<BehaviorDto> Behaviors,
+    IReadOnlyList<DepartmentDto> Departments);
 
 public sealed class SaveCompetencyRequest
 {
@@ -54,6 +57,7 @@ public sealed class SaveCompetencyRequest
     public string LanguageCode { get; set; } = "pl";
     public string Name { get; set; } = string.Empty;
     public string? Description { get; set; }
+    public List<Guid> DepartmentIds { get; set; } = [];
 }
 
 public sealed class SaveBehaviorRequest
@@ -113,6 +117,18 @@ public sealed class CompetencyService(
     IValidator<SaveCompetencyRequest> competencyValidator,
     IValidator<SaveBehaviorRequest> behaviorValidator)
 {
+    public async Task<IReadOnlyList<DepartmentDto>> GetDepartmentsAsync(
+        CancellationToken cancellationToken = default)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
+        return await db.Departments
+            .AsNoTracking()
+            .OrderBy(d => d.DisplayOrder)
+            .ThenBy(d => d.Name)
+            .Select(d => new DepartmentDto(d.Id, d.Name, d.DisplayOrder))
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task<IReadOnlyList<CompetencyDto>> GetAllAsync(
         string languageCode = "pl",
         CancellationToken cancellationToken = default)
@@ -125,6 +141,8 @@ public sealed class CompetencyService(
             .Include(x => x.Translations)
             .Include(x => x.Behaviors)
                 .ThenInclude(b => b.Translations)
+            .Include(x => x.CompetencyDepartments)
+                .ThenInclude(cd => cd.Department)
             .OrderBy(x => x.DisplayOrder)
             .ToListAsync(cancellationToken);
 
@@ -163,6 +181,22 @@ public sealed class CompetencyService(
             return Result<CompetencyDto>.Failure($"Kompetencja „{normalizedName}” już istnieje.");
         }
 
+        var requestedDepartmentIds = (request.DepartmentIds ?? [])
+            .Where(id => id != Guid.Empty)
+            .Distinct()
+            .ToList();
+
+        var departments = requestedDepartmentIds.Count == 0
+            ? []
+            : await db.Departments
+                .Where(d => requestedDepartmentIds.Contains(d.Id))
+                .ToListAsync(cancellationToken);
+
+        if (departments.Count != requestedDepartmentIds.Count)
+        {
+            return Result<CompetencyDto>.Failure("Wybrano nieistniejący dział.");
+        }
+
         Competency? entity = null;
         if (request.Id.HasValue && request.Id.Value != Guid.Empty)
         {
@@ -170,6 +204,8 @@ public sealed class CompetencyService(
                 .Include(x => x.Translations)
                 .Include(x => x.Behaviors)
                     .ThenInclude(b => b.Translations)
+                .Include(x => x.CompetencyDepartments)
+                    .ThenInclude(cd => cd.Department)
                 .FirstOrDefaultAsync(x => x.Id == request.Id.Value, cancellationToken);
         }
 
@@ -212,6 +248,21 @@ public sealed class CompetencyService(
             {
                 translation.Name = normalizedName;
                 translation.Description = normalizedDescription;
+            }
+        }
+
+        entity.CompetencyDepartments.RemoveAll(cd => !requestedDepartmentIds.Contains(cd.DepartmentId));
+        var existingDeptIds = entity.CompetencyDepartments.Select(cd => cd.DepartmentId).ToHashSet();
+        foreach (var dept in departments)
+        {
+            if (existingDeptIds.Add(dept.Id))
+            {
+                entity.CompetencyDepartments.Add(new CompetencyDepartment
+                {
+                    CompetencyId = entity.Id,
+                    DepartmentId = dept.Id,
+                    Department = dept
+                });
             }
         }
 
@@ -359,6 +410,13 @@ public sealed class CompetencyService(
             .Select(b => ToBehaviorDto(b, languageCode))
             .ToList();
 
+        var departments = entity.CompetencyDepartments
+            .Where(cd => cd.Department is not null && !cd.Department.IsDeleted)
+            .OrderBy(cd => cd.Department.DisplayOrder)
+            .ThenBy(cd => cd.Department.Name)
+            .Select(cd => new DepartmentDto(cd.Department.Id, cd.Department.Name, cd.Department.DisplayOrder))
+            .ToList();
+
         return new CompetencyDto(
             entity.Id,
             entity.Type,
@@ -369,7 +427,8 @@ public sealed class CompetencyService(
                 .OrderBy(t => t.LanguageCode)
                 .Select(t => new CompetencyTranslationDto(t.LanguageCode, t.Name, t.Description))
                 .ToList(),
-            behaviors);
+            behaviors,
+            departments);
     }
 
     private static BehaviorDto ToBehaviorDto(Behavior entity, string languageCode)

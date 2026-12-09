@@ -290,4 +290,6 @@ Link jest ważny do 7 dni od wygenerowania. Ponowne wysłanie nie przedłuża je
   <data name="Eval180RelationFlagBoss" xml:space="preserve"><value>Przełożony</value></data>
   <data name="Eval180RelationFlagSelfEsteem" xml:space="preserve"><value>Samoocena</value></data>
   <data name="Eval180RelationFlagStandard" xml:space="preserve"><value>Standardowa</value></data>
+  <data name="SidebarEval180Participants" xml:space="preserve"><value>Uczestnicy oceny</value></data>
+  <data name="SidebarEval180Departments" xml:space="preserve"><value>Działy</value></data>
 </root>

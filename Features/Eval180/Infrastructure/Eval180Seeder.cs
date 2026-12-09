@@ -28,8 +28,10 @@ public static class Eval180Seeder
 
         await SeedLanguagesAsync(db, Path.Combine(seedDataPath, "languages.json"), cancellationToken);
         await SeedRatingLevelsAsync(db, Path.Combine(seedDataPath, "rating-scales.json"), cancellationToken);
+        await SeedDepartmentsAsync(db, Path.Combine(seedDataPath, "departments.json"), cancellationToken);
         await SeedCompetenciesAsync(db, Path.Combine(seedDataPath, "competencies.json"), cancellationToken);
         await SeedRelationsAsync(db, Path.Combine(seedDataPath, "relations.json"), cancellationToken);
+        await SeedParticipantsAsync(db, Path.Combine(seedDataPath, "participants.json"), cancellationToken);
     }
 
     private static async Task SeedLanguagesAsync(
@@ -102,6 +104,36 @@ public static class Eval180Seeder
         await db.SaveChangesAsync(cancellationToken);
     }
 
+    private static async Task SeedDepartmentsAsync(
+        Eval180DbContext db,
+        string filePath,
+        CancellationToken cancellationToken)
+    {
+        if (!File.Exists(filePath) || await db.Departments.IgnoreQueryFilters().AnyAsync(cancellationToken))
+        {
+            return;
+        }
+
+        await using var stream = File.OpenRead(filePath);
+        var items = await JsonSerializer.DeserializeAsync<List<SeedDepartmentItem>>(stream, JsonOptions, cancellationToken);
+        if (items is null || items.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var item in items)
+        {
+            db.Departments.Add(new Department
+            {
+                Id = Guid.NewGuid(),
+                DisplayOrder = item.DisplayOrder,
+                Name = item.Name.Trim()
+            });
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
     private static async Task SeedCompetenciesAsync(
         Eval180DbContext db,
         string filePath,
@@ -118,6 +150,9 @@ public static class Eval180Seeder
         {
             return;
         }
+
+        var departmentsByName = (await db.Departments.ToListAsync(cancellationToken))
+            .ToDictionary(d => d.Name, StringComparer.OrdinalIgnoreCase);
 
         foreach (var item in items)
         {
@@ -143,6 +178,20 @@ public static class Eval180Seeder
                     }).ToList()
                 }).ToList()
             };
+
+            if (item.Departments is { Count: > 0 })
+            {
+                foreach (var deptName in item.Departments.Distinct(StringComparer.OrdinalIgnoreCase))
+                {
+                    if (departmentsByName.TryGetValue(deptName.Trim(), out var dept))
+                    {
+                        competency.CompetencyDepartments.Add(new CompetencyDepartment
+                        {
+                            DepartmentId = dept.Id
+                        });
+                    }
+                }
+            }
 
             db.Competencies.Add(competency);
         }
@@ -187,6 +236,70 @@ public static class Eval180Seeder
         await db.SaveChangesAsync(cancellationToken);
     }
 
+    private static async Task SeedParticipantsAsync(
+        Eval180DbContext db,
+        string filePath,
+        CancellationToken cancellationToken)
+    {
+        if (!File.Exists(filePath) || await db.AssessedParticipants.IgnoreQueryFilters().AnyAsync(cancellationToken))
+        {
+            return;
+        }
+
+        await using var stream = File.OpenRead(filePath);
+        var items = await JsonSerializer.DeserializeAsync<List<SeedParticipantItem>>(stream, JsonOptions, cancellationToken);
+        if (items is null || items.Count == 0)
+        {
+            return;
+        }
+
+        var relations = await db.Relations.ToListAsync(cancellationToken);
+        var selfRelation = relations.FirstOrDefault(r => r.IsSelfEsteem);
+        var bossRelation = relations.FirstOrDefault(r => r.IsBoss);
+        var otherRelation = relations.FirstOrDefault(r => !r.IsSelfEsteem && !r.IsBoss);
+
+        foreach (var item in items)
+        {
+            var participant = new AssessedParticipant
+            {
+                Id = Guid.NewGuid(),
+                DisplayOrder = item.DisplayOrder,
+                FullName = item.FullName.Trim(),
+                Email = item.Email.Trim().ToLowerInvariant(),
+                Department = string.IsNullOrWhiteSpace(item.Department) ? null : item.Department.Trim(),
+                Position = string.IsNullOrWhiteSpace(item.Position) ? null : item.Position.Trim()
+            };
+
+            foreach (var eval in item.Evaluators)
+            {
+                var relation = eval.RelationKey.Trim().ToLowerInvariant() switch
+                {
+                    "self" => selfRelation,
+                    "boss" => bossRelation,
+                    _ => otherRelation
+                };
+
+                if (relation is null)
+                {
+                    continue;
+                }
+
+                participant.Evaluators.Add(new ParticipantEvaluator
+                {
+                    Id = Guid.NewGuid(),
+                    RelationId = relation.Id,
+                    DisplayOrder = eval.DisplayOrder,
+                    EvaluatorName = eval.EvaluatorName.Trim(),
+                    EvaluatorEmail = eval.EvaluatorEmail.Trim().ToLowerInvariant()
+                });
+            }
+
+            db.AssessedParticipants.Add(participant);
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
     private sealed record SeedLanguageItem(string Code, string Name, bool IsDefault, int DisplayOrder);
 
     private sealed record SeedRatingLevelItem(
@@ -197,11 +310,14 @@ public static class Eval180Seeder
 
     private sealed record SeedRatingTranslationItem(string LanguageCode, string Label, string? Description);
 
+    private sealed record SeedDepartmentItem(int DisplayOrder, string Name);
+
     private sealed record SeedCompetencyItem(
         CompetencyType Type,
         int DisplayOrder,
         List<SeedCompetencyTranslationItem> Translations,
-        List<SeedBehaviorItem> Behaviors);
+        List<SeedBehaviorItem> Behaviors,
+        List<string>? Departments = null);
 
     private sealed record SeedCompetencyTranslationItem(string LanguageCode, string Name, string? Description);
 
@@ -216,4 +332,18 @@ public static class Eval180Seeder
         List<SeedRelationTranslationItem> Translations);
 
     private sealed record SeedRelationTranslationItem(string LanguageCode, string Name, string? Description);
+
+    private sealed record SeedParticipantItem(
+        int DisplayOrder,
+        string FullName,
+        string Email,
+        string? Department,
+        string? Position,
+        List<SeedEvaluatorItem> Evaluators);
+
+    private sealed record SeedEvaluatorItem(
+        int DisplayOrder,
+        string RelationKey,
+        string EvaluatorName,
+        string EvaluatorEmail);
 }

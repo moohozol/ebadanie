@@ -69,6 +69,13 @@
                 <label for="competency-description">Opis</label>
                 <RadzenTextBox id="competency-description" Name="competency-description" @bind-Value="_competencyForm.Description" MaxLength="1000" Style="width: 100%;" />
             </div>
+            <div class="app-form-field eval180-field-depts">
+                <label id="competency-depts-label">Działy (profil kompetencyjny)</label>
+                <RadzenDropDown Name="competency-depts" TValue="IEnumerable<Guid>" Data="@_departments"
+                                TextProperty="Name" ValueProperty="Id" @bind-Value="_selectedDepartmentIds"
+                                Multiple="true" AllowClear="true" Chips="true"
+                                Placeholder="Wybierz działy..." aria-labelledby="competency-depts-label" Style="width: 100%;" />
+            </div>
             <div class="eval180-form-actions">
                 <button type="button" class="eval180-button eval180-button-primary" disabled="@_busy" @onclick="SaveCompetencyAsync">
                     <RadzenIcon Icon="save" aria-hidden="true" />
@@ -179,8 +186,25 @@
                         </span>
                     </Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="CompetencyDto" Title="Zachowania" Width="120px" Sortable="false">
+                <RadzenDataGridColumn TItem="CompetencyDto" Title="Zachowania" Width="110px" Sortable="false">
                     <Template Context="item">@item.Behaviors.Count</Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="CompetencyDto" Title="Działy" Width="240px" Sortable="false">
+                    <Template Context="item">
+                        @if (item.Departments.Count == 0)
+                        {
+                            <span class="eval180-dept-empty">Brak przypisań</span>
+                        }
+                        else
+                        {
+                            <div class="eval180-dept-badges">
+                                @foreach (var dept in item.Departments)
+                                {
+                                    <span class="eval180-dept-badge">@dept.Name</span>
+                                }
+                            </div>
+                        }
+                    </Template>
                 </RadzenDataGridColumn>
                 <RadzenDataGridColumn TItem="CompetencyDto" Property="Description" Title="Opis" />
                 <RadzenDataGridColumn TItem="CompetencyDto" Title="Akcje" Width="120px" Sortable="false">
@@ -210,6 +234,8 @@
 #nullable enable
     private IReadOnlyList<CompetencyDto> _competencies = [];
     private IReadOnlyList<LanguageDto> _languages = [];
+    private IReadOnlyList<DepartmentDto> _departments = [];
+    private IEnumerable<Guid> _selectedDepartmentIds = [];
     private SaveCompetencyRequest _competencyForm = new() { Type = CompetencyType.Soft, DisplayOrder = 1, LanguageCode = "pl" };
     private SaveBehaviorRequest? _behaviorForm;
     private string _search = string.Empty;
@@ -228,6 +254,7 @@
     protected override async Task OnInitializedAsync()
     {
         _languages = await LanguageService.GetAllAsync();
+        _departments = await CompetencyService.GetDepartmentsAsync();
         await LoadAsync();
         ResetCompetencyForm();
     }
@@ -249,8 +276,10 @@
             DisplayOrder = item.DisplayOrder,
             LanguageCode = string.IsNullOrWhiteSpace(_competencyForm.LanguageCode) ? "pl" : _competencyForm.LanguageCode,
             Name = translation?.Name ?? string.Empty,
-            Description = translation?.Description
+            Description = translation?.Description,
+            DepartmentIds = item.Departments.Select(d => d.Id).ToList()
         };
+        _selectedDepartmentIds = _competencyForm.DepartmentIds;
         _errorMessage = null;
         _statusMessage = null;
     }
@@ -275,6 +304,7 @@
 
     private void ResetCompetencyForm()
     {
+        _selectedDepartmentIds = [];
         _competencyForm = new SaveCompetencyRequest
         {
             Id = null,
@@ -292,6 +322,7 @@
 
         try
         {
+            _competencyForm.DepartmentIds = _selectedDepartmentIds?.ToList() ?? [];
             var result = await CompetencyService.SaveCompetencyAsync(_competencyForm);
             if (!result.IsSuccess)
             {

@@ -1,7 +1,9 @@
 @page "/eval180"
 @attribute [Authorize]
 @using Ebadanie.Features.Eval180.Competencies
+@using Ebadanie.Features.Eval180.Departments
 @using Ebadanie.Features.Eval180.Languages
+@using Ebadanie.Features.Eval180.Participants
 @using Ebadanie.Features.Eval180.RatingLevels
 @using Ebadanie.Features.Eval180.Relations
 @inject IEval180DbContextFactory DbFactory
@@ -9,7 +11,9 @@
 @inject LanguageService LanguageService
 @inject RatingLevelService RatingLevelService
 @inject CompetencyService CompetencyService
+@inject DepartmentService DepartmentService
 @inject RelationService RelationService
+@inject ParticipantService ParticipantService
 @inject DialogService Dialog
 
 <PageTitle>Ocena 180° — Przegląd</PageTitle>
@@ -90,6 +94,27 @@
                 </a>
             </p>
         </article>
+
+        <article class="eval180-card app-glass-surface">
+            <p class="eval180-card-label">Uczestnicy oceny</p>
+            <p class="eval180-card-value">@_participantsCount</p>
+            <p class="eval180-card-meta">
+                @_evaluatorsCount przypisań ·
+                <a class="eval180-inline-link" href="eval180/admin/participants">
+                    Zarządzaj uczestnikami <span aria-hidden="true">→</span>
+                </a>
+            </p>
+        </article>
+
+        <article class="eval180-card app-glass-surface">
+            <p class="eval180-card-label">Działy</p>
+            <p class="eval180-card-value">@_departmentsCount</p>
+            <p class="eval180-card-meta">
+                <a class="eval180-inline-link" href="eval180/admin/departments">
+                    Zarządzaj działami <span aria-hidden="true">→</span>
+                </a>
+            </p>
+        </article>
     </section>
 
     <section class="eval180-card app-glass-surface" aria-labelledby="eval180-admin-heading">
@@ -103,9 +128,17 @@
                 <RadzenIcon Icon="psychology" aria-hidden="true" />
                 <span>Kompetencje i zachowania</span>
             </a>
+            <a class="app-link-button" href="eval180/admin/departments">
+                <RadzenIcon Icon="apartment" aria-hidden="true" />
+                <span>Działy</span>
+            </a>
             <a class="app-link-button" href="eval180/admin/relations">
                 <RadzenIcon Icon="group" aria-hidden="true" />
                 <span>Relacje</span>
+            </a>
+            <a class="app-link-button" href="eval180/admin/participants">
+                <RadzenIcon Icon="badge" aria-hidden="true" />
+                <span>Uczestnicy oceny</span>
             </a>
             @if (DbFactory.IsDemoMode)
             {
@@ -129,7 +162,10 @@
     private int _ratingLevelsCount;
     private int _competenciesCount;
     private int _behaviorsCount;
+    private int _departmentsCount;
     private int _relationsCount;
+    private int _participantsCount;
+    private int _evaluatorsCount;
     private bool _busy;
     private string? _statusMessage;
 
@@ -144,13 +180,18 @@
         var languages = await LanguageService.GetAllAsync();
         var levels = await RatingLevelService.GetAllAsync();
         var competencies = await CompetencyService.GetAllAsync();
+        var departments = await DepartmentService.GetAllAsync();
         var relations = await RelationService.GetAllAsync();
+        var participants = await ParticipantService.GetAllAsync();
         _languagesCount = languages.Count;
         _languagesSummary = string.Join(", ", languages.Select(x => x.Name));
         _ratingLevelsCount = levels.Count;
         _competenciesCount = competencies.Count;
         _behaviorsCount = competencies.Sum(x => x.Behaviors.Count);
+        _departmentsCount = departments.Count;
         _relationsCount = relations.Count;
+        _participantsCount = participants.Count;
+        _evaluatorsCount = participants.Sum(x => x.Evaluators.Count);
     }
 
     private async Task ResetDemoAsync()

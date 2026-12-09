@@ -193,6 +193,11 @@ public sealed class RelationService(
             return Result<bool>.Failure("Nie znaleziono relacji.");
         }
 
+        if (await db.ParticipantEvaluators.AnyAsync(x => x.RelationId == id, cancellationToken))
+        {
+            return Result<bool>.Failure("Nie można usunąć relacji przypisanej do uczestników oceny.");
+        }
+
         entity.IsDeleted = true;
         await db.SaveChangesAsync(cancellationToken);
         return Result<bool>.Success(true);

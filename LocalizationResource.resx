@@ -290,4 +290,6 @@ The link is valid for up to 7 days after it is generated. Resending does not ext
   <data name="Eval180RelationFlagBoss" xml:space="preserve"><value>Supervisor</value></data>
   <data name="Eval180RelationFlagSelfEsteem" xml:space="preserve"><value>Self-assessment</value></data>
   <data name="Eval180RelationFlagStandard" xml:space="preserve"><value>Standard</value></data>
+  <data name="SidebarEval180Participants" xml:space="preserve"><value>Assessment participants</value></data>
+  <data name="SidebarEval180Departments" xml:space="preserve"><value>Departments</value></data>
 </root>
