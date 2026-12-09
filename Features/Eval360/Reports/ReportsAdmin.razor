@@ -7,17 +7,17 @@
 @inject ReportPdfService ReportPdfService
 @inject IJSRuntime JS
 
-<PageTitle>Ocena 180/270/360 — Raporty</PageTitle>
+<PageTitle>@L["Eval360ReportTitle"]</PageTitle>
 
 <main class="app-page eval360-page">
     <header class="eval360-header">
         <a class="eval360-back-link" href="eval360">
             <RadzenIcon Icon="arrow_back" aria-hidden="true" />
-            <span>Powrót do przeglądu Ocena 180/270/360</span>
+            <span>@L["Eval360BackToOverview"]</span>
         </a>
-        <h1>Raporty oceny 180/270/360</h1>
+        <h1>@L["Eval360ReportHeading"]</h1>
         <p class="eval360-intro">
-            Wybierz jedną osobę (raport indywidualny) lub wiele osób (raport grupowy / zespołowy), aby zagregować wyniki z ukończonych kwestionariuszy.
+            @L["Eval360ReportIntro"]
         </p>
         <div class="eval360-separator" aria-hidden="true"></div>
     </header>
@@ -27,62 +27,62 @@
         <div class="eval360-notice eval360-notice-error" role="alert">
             <RadzenIcon Icon="error" aria-hidden="true" />
             <span>@_errorMessage</span>
-            <button type="button" class="eval360-notice-close" aria-label="Zamknij komunikat" @onclick="() => _errorMessage = null">
+            <button type="button" class="eval360-notice-close" aria-label="@L["Eval360CloseNotice"]" @onclick="() => _errorMessage = null">
                 <RadzenIcon Icon="close" aria-hidden="true" />
             </button>
         </div>
     }
 
-    <section class="eval360-card app-glass-surface eval360-grid-card" aria-label="Lista osób do raportu">
+    <section class="eval360-card app-glass-surface eval360-grid-card" aria-label="@L["Eval360ReportCandidatesAria"]">
         <div class="eval360-toolbar">
             <div class="app-form-field eval360-search-field">
-                <label for="report-search">Szukaj osoby, e-maila lub działu</label>
+                <label for="report-search">@L["Eval360ReportSearchLabel"]</label>
                 <RadzenTextBox id="report-search" @bind-Value="_search" Immediate="true"
-                               Placeholder="Wpisz imię, nazwisko, e-mail lub dział..." Style="width: 100%;" />
+                               Placeholder="@L["Eval360ReportSearchPlaceholder"]" Style="width: 100%;" />
             </div>
             <div class="app-form-field eval360-dept-filter">
-                <label id="report-dept-label">Filtruj według działu</label>
+                <label id="report-dept-label">@L["Eval360ReportDeptFilterLabel"]</label>
                 <RadzenDropDown TValue="string" Data="@DepartmentFilterOptions" @bind-Value="_selectedDepartment"
-                                AllowClear="true" Placeholder="Wszystkie działy"
+                                AllowClear="true" Placeholder="@L["Eval360ReportDeptFilterAll"]"
                                 aria-labelledby="report-dept-label" Style="width: 100%;" />
             </div>
             <div class="eval360-toolbar-actions">
                 <button type="button" class="eval360-button eval360-button-secondary eval360-button-sm"
                         disabled="@(!FilteredCandidates.Any())" @onclick="SelectAllVisible">
-                    <span>Zaznacz widoczne (@FilteredCandidates.Count())</span>
+                    <span>@string.Format(L["Eval360ReportSelectVisible"], FilteredCandidates.Count())</span>
                 </button>
                 <button type="button" class="eval360-button eval360-button-secondary eval360-button-sm"
                         disabled="@(_selectedIds.Count == 0)" @onclick="ClearSelection">
-                    <span>Wyczyść zaznaczenie</span>
+                    <span>@L["Eval360ReportClearSelection"]</span>
                 </button>
                 <button type="button" class="eval360-button eval360-button-primary eval360-button-sm"
                         disabled="@(_busy || _selectedIds.Count == 0)" @onclick="GenerateReportAsync">
                     <RadzenIcon Icon="assessment" aria-hidden="true" />
-                    <span>Generuj raport (@_selectedIds.Count)</span>
+                    <span>@string.Format(L["Eval360ReportGenerateBtn"], _selectedIds.Count)</span>
                 </button>
             </div>
         </div>
 
         <RadzenDataGrid Data="@FilteredCandidates" TItem="ReportCandidateDto" AllowPaging="false" AllowSorting="true" ColumnWidth="auto">
             <Columns>
-                <RadzenDataGridColumn TItem="ReportCandidateDto" Title="Zaznacz" Sortable="false" Width="76px">
+                <RadzenDataGridColumn TItem="ReportCandidateDto" Title="@L["Eval360ReportColSelect"]" Sortable="false" Width="76px">
                     <HeaderTemplate>
                         <RadzenCheckBox TValue="bool" Value="@AreAllVisibleSelected"
                                         Change="@(args => ToggleAllVisible(args))"
-                                        aria-label="Zaznacz wszystkie widoczne" />
+                                        aria-label="@L["Eval360ReportSelectAllAria"]" />
                     </HeaderTemplate>
                     <Template Context="item">
                         <RadzenCheckBox TValue="bool" Value="@_selectedIds.Contains(item.ParticipantId)"
                                         Change="@(args => ToggleCandidate(item.ParticipantId, args))"
-                                        aria-label="@($"Zaznacz {item.FullName}")" />
+                                        aria-label="@($"{L["Eval360ReportColSelect"]} {item.FullName}")" />
                     </Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="ReportCandidateDto" Property="FullName" Title="Imię i nazwisko" />
-                <RadzenDataGridColumn TItem="ReportCandidateDto" Property="Email" Title="E-mail">
+                <RadzenDataGridColumn TItem="ReportCandidateDto" Property="FullName" Title="@L["Eval360FullName"]" />
+                <RadzenDataGridColumn TItem="ReportCandidateDto" Property="Email" Title="@L["Eval360Email"]">
                     <Template Context="item">
                         @if (string.IsNullOrWhiteSpace(item.Email))
                         {
-                            <span class="eval360-badge is-neutral">Brak e-mail</span>
+                            <span class="eval360-badge is-neutral">@L["Eval360ReportNoEmail"]</span>
                         }
                         else
                         {
@@ -90,19 +90,19 @@
                         }
                     </Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="ReportCandidateDto" Property="Department" Title="Dział">
+                <RadzenDataGridColumn TItem="ReportCandidateDto" Property="Department" Title="@L["Eval360ParticipantDept"]">
                     <Template Context="item">
                         @(string.IsNullOrWhiteSpace(item.Department) ? "—" : item.Department)
                     </Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="ReportCandidateDto" Title="Samoocena" Sortable="false">
+                <RadzenDataGridColumn TItem="ReportCandidateDto" Title="@L["Eval360ReportColSelf"]" Sortable="false">
                     <Template Context="item">
                         <span class="eval360-badge @StatusBadgeClass(item.SelfAssessmentStatus)">
                             @StatusLabel(item.SelfAssessmentStatus)
                         </span>
                     </Template>
                 </RadzenDataGridColumn>
-                <RadzenDataGridColumn TItem="ReportCandidateDto" Title="Ukończone oceny" Sortable="false">
+                <RadzenDataGridColumn TItem="ReportCandidateDto" Title="@L["Eval360ReportColCompleted"]" Sortable="false">
                     <Template Context="item">
                         <span class="eval360-badge @(item.CompletedSurveysCount >= item.TotalSurveysCount && item.TotalSurveysCount > 0 ? "is-completed" : item.CompletedSurveysCount > 0 ? "is-in-progress" : "is-pending")">
                             @item.CompletedSurveysCount / @item.TotalSurveysCount
@@ -115,16 +115,16 @@
 
     @if (_report is not null)
     {
-        <section class="eval360-report-section" aria-label="Wygenerowany raport">
+        <section class="eval360-report-section" aria-label="@L["SidebarEval360Reports"]">
             <div class="eval360-card app-glass-surface eval360-report-header-card">
                 <div class="eval360-report-title-row">
                     <div>
                         <span class="eval360-badge @(_report.IsGroupReport ? "is-in-progress" : "is-completed")">
-                            @(_report.IsGroupReport ? $"Raport grupowy ({_report.SelectedParticipants.Count} osób)" : "Raport indywidualny")
+                            @(_report.IsGroupReport ? string.Format(L["Eval360ReportBadgeGroup"], _report.SelectedParticipants.Count) : L["Eval360ReportBadgeSingle"])
                         </span>
                         <h2>
                             @(_report.IsGroupReport
-                                ? $"Zestawienie zagregowane — {_report.SelectedParticipants.Count} osób"
+                                ? string.Format(L["Eval360ReportGroupTitle"], _report.SelectedParticipants.Count)
                                 : _report.SelectedParticipants[0].FullName)
                         </h2>
                         <p class="eval360-report-subtitle">
@@ -136,35 +136,35 @@
                             disabled="@_downloading"
                             @onclick="DownloadPdfAsync">
                         <RadzenIcon Icon="picture_as_pdf" aria-hidden="true" />
-                        <span>Pobierz PDF</span>
+                        <span>@L["Eval360InvBtnPdf"]</span>
                     </button>
                 </div>
 
                 <div class="eval360-stats-grid">
                     <article class="eval360-stat-box">
-                        <span class="eval360-stat-label">Średnia otoczenia</span>
+                        <span class="eval360-stat-label">@L["Eval360ReportStatEnv"]</span>
                         <strong class="eval360-stat-value">@FormatScore(_report.EnvironmentAverage)</strong>
-                        <span class="eval360-stat-meta">@_report.EnvironmentAnswersCount ocen (bez samooceny)</span>
+                        <span class="eval360-stat-meta">@string.Format(L["Eval360ReportStatEnvMeta"], _report.EnvironmentAnswersCount)</span>
                     </article>
                     <article class="eval360-stat-box">
-                        <span class="eval360-stat-label">Samoocena</span>
+                        <span class="eval360-stat-label">@L["Eval360ReportColSelf"]</span>
                         <strong class="eval360-stat-value">@FormatScore(_report.SelfAssessmentAverage)</strong>
-                        <span class="eval360-stat-meta">@_report.SelfAssessmentAnswersCount ocen własnych</span>
+                        <span class="eval360-stat-meta">@string.Format(L["Eval360ReportStatSelfMeta"], _report.SelfAssessmentAnswersCount)</span>
                     </article>
                     <article class="eval360-stat-box">
-                        <span class="eval360-stat-label">Różnica (Otoczenie − Samoocena)</span>
+                        <span class="eval360-stat-label">@L["Eval360ReportStatGap"]</span>
                         <strong class="eval360-stat-value">@FormatGap(_report.EnvironmentAverage, _report.SelfAssessmentAverage)</strong>
-                        <span class="eval360-stat-meta">konfrontacja perspektyw</span>
+                        <span class="eval360-stat-meta">@L["Eval360ReportStatGapMeta"]</span>
                     </article>
                     <article class="eval360-stat-box">
-                        <span class="eval360-stat-label">Ukończone kwestionariusze</span>
+                        <span class="eval360-stat-label">@L["Eval360ReportStatCompleted"]</span>
                         <strong class="eval360-stat-value">@_report.CompletedSurveysCount / @_report.TotalSurveysCount</strong>
-                        <span class="eval360-stat-meta">wszystkie przypisania wybranych osób</span>
+                        <span class="eval360-stat-meta">@L["Eval360ReportStatCompletedMeta"]</span>
                     </article>
                     <article class="eval360-stat-box">
-                        <span class="eval360-stat-label">Odmowy / Brak obserwacji</span>
+                        <span class="eval360-stat-label">@L["Eval360ReportStatSpecial"]</span>
                         <strong class="eval360-stat-value">@_report.RefusalCount / @_report.UnableToObserveCount</strong>
-                        <span class="eval360-stat-meta">wyłączone ze średniej</span>
+                        <span class="eval360-stat-meta">@L["Eval360ReportStatSpecialMeta"]</span>
                     </article>
                 </div>
             </div>
@@ -173,38 +173,38 @@
             {
                 <p class="eval360-notice eval360-notice-info">
                     <RadzenIcon Icon="info" aria-hidden="true" />
-                    <span>Wybrane osoby nie mają jeszcze żadnego ukończonego kwestionariusza. Wypełnij kwestionariusze lub użyj przycisku „Uzupełnij wszystkie” na ekranie zaproszeń, aby zobaczyć wyniki liczbowe.</span>
+                    <span>@L["Eval360ReportEmptyNotice"]</span>
                 </p>
             }
 
             <section class="eval360-card app-glass-surface">
                 <div class="eval360-chart-header">
                     <div>
-                        <h3 class="eval360-section-heading">Konfrontacja: Średnia otoczenia vs Samoocena</h3>
-                        <p class="eval360-chart-subtitle">Średnia otoczenia obejmuje wszystkie relacje poza samooceną (skala 1–@_report.MaxStandardRatingValue).</p>
+                        <h3 class="eval360-section-heading">@L["Eval360ReportComparisonHeading"]</h3>
+                        <p class="eval360-chart-subtitle">@string.Format(L["Eval360ReportComparisonSubtitle"], _report.MaxStandardRatingValue)</p>
                     </div>
-                    <div class="eval360-chart-legend" aria-label="Legenda wykresu">
-                        <span class="eval360-legend-item"><span class="eval360-legend-dot is-env"></span>Średnia otoczenia</span>
-                        <span class="eval360-legend-item"><span class="eval360-legend-dot is-self"></span>Samoocena</span>
+                    <div class="eval360-chart-legend" aria-label="@L["Eval360ReportComparisonHeading"]">
+                        <span class="eval360-legend-item"><span class="eval360-legend-dot is-env"></span>@L["Eval360ReportStatEnv"]</span>
+                        <span class="eval360-legend-item"><span class="eval360-legend-dot is-self"></span>@L["Eval360ReportColSelf"]</span>
                     </div>
                 </div>
 
-                <div class="eval360-row-chart" role="region" aria-label="Wykres porównania średniej otoczenia i samooceny">
+                <div class="eval360-row-chart" role="region" aria-label="@L["Eval360ReportComparisonHeading"]">
                     <div class="eval360-chart-row is-summary">
                         <div class="eval360-chart-label">
-                            <strong>Ogółem (wszystkie kompetencje)</strong>
+                            <strong>@L["Eval360ReportChartTotalAll"]</strong>
                             <span class="eval360-chart-delta">Δ @FormatGap(_report.EnvironmentAverage, _report.SelfAssessmentAverage)</span>
                         </div>
                         <div class="eval360-chart-bars">
                             <div class="eval360-bar-line">
-                                <span class="eval360-bar-tag">Otoczenie</span>
+                                <span class="eval360-bar-tag">@L["Eval360ReportChartEnvLabel"]</span>
                                 <div class="eval360-bar-track">
                                     <div class="eval360-bar-fill is-env" style="width: @BarPercent(_report.EnvironmentAverage, _report.MaxStandardRatingValue)%;"></div>
                                 </div>
                                 <strong class="eval360-bar-val">@FormatScore(_report.EnvironmentAverage)</strong>
                             </div>
                             <div class="eval360-bar-line">
-                                <span class="eval360-bar-tag">Samoocena</span>
+                                <span class="eval360-bar-tag">@L["Eval360ReportColSelf"]</span>
                                 <div class="eval360-bar-track">
                                     <div class="eval360-bar-fill is-self" style="width: @BarPercent(_report.SelfAssessmentAverage, _report.MaxStandardRatingValue)%;"></div>
                                 </div>
@@ -222,14 +222,14 @@
                             </div>
                             <div class="eval360-chart-bars">
                                 <div class="eval360-bar-line">
-                                    <span class="eval360-bar-tag">Otoczenie</span>
+                                    <span class="eval360-bar-tag">@L["Eval360ReportChartEnvLabel"]</span>
                                     <div class="eval360-bar-track">
                                         <div class="eval360-bar-fill is-env" style="width: @BarPercent(comp.EnvironmentAverage, _report.MaxStandardRatingValue)%;"></div>
                                     </div>
                                     <strong class="eval360-bar-val">@FormatScore(comp.EnvironmentAverage)</strong>
                                 </div>
                                 <div class="eval360-bar-line">
-                                    <span class="eval360-bar-tag">Samoocena</span>
+                                    <span class="eval360-bar-tag">@L["Eval360ReportColSelf"]</span>
                                     <div class="eval360-bar-track">
                                         <div class="eval360-bar-fill is-self" style="width: @BarPercent(comp.SelfAssessmentAverage, _report.MaxStandardRatingValue)%;"></div>
                                     </div>
@@ -242,26 +242,26 @@
             </section>
 
             <section class="eval360-card app-glass-surface eval360-grid-card">
-                <h3 class="eval360-section-heading">Podsumowanie według pozycji percepcyjnych</h3>
+                <h3 class="eval360-section-heading">@L["Eval360ReportPositionsHeading"]</h3>
                 <RadzenDataGrid Data="@_report.RelationSummaries" TItem="ReportRelationSummaryDto" AllowPaging="false" AllowSorting="false" ColumnWidth="auto">
                     <Columns>
-                        <RadzenDataGridColumn TItem="ReportRelationSummaryDto" Property="RelationName" Title="Pozycja percepcyjna (relacja)" />
-                        <RadzenDataGridColumn TItem="ReportRelationSummaryDto" Title="Ukończone">
+                        <RadzenDataGridColumn TItem="ReportRelationSummaryDto" Property="RelationName" Title="@L["Eval360ReportPositionsColRel"]" />
+                        <RadzenDataGridColumn TItem="ReportRelationSummaryDto" Title="@L["Eval360ReportPositionsColDone"]">
                             <Template Context="rel">@rel.CompletedCount / @rel.TotalCount</Template>
                         </RadzenDataGridColumn>
-                        <RadzenDataGridColumn TItem="ReportRelationSummaryDto" Title="Średnia ocena">
+                        <RadzenDataGridColumn TItem="ReportRelationSummaryDto" Title="@L["Eval360ReportPositionsColAvg"]">
                             <Template Context="rel"><strong>@FormatScore(rel.AverageScore)</strong></Template>
                         </RadzenDataGridColumn>
-                        <RadzenDataGridColumn TItem="ReportRelationSummaryDto" Property="StandardAnswersCount" Title="Oceny standardowe" />
-                        <RadzenDataGridColumn TItem="ReportRelationSummaryDto" Property="RefusalCount" Title="Odmowy" />
-                        <RadzenDataGridColumn TItem="ReportRelationSummaryDto" Property="UnableToObserveCount" Title="Brak obserwacji" />
+                        <RadzenDataGridColumn TItem="ReportRelationSummaryDto" Property="StandardAnswersCount" Title="@L["Eval360ReportPositionsColStd"]" />
+                        <RadzenDataGridColumn TItem="ReportRelationSummaryDto" Property="RefusalCount" Title="@L["Eval360ReportPositionsColRef"]" />
+                        <RadzenDataGridColumn TItem="ReportRelationSummaryDto" Property="UnableToObserveCount" Title="@L["Eval360ReportPositionsColUnable"]" />
                     </Columns>
                 </RadzenDataGrid>
 
                 <div class="eval360-subchart-block">
                     <div class="eval360-chart-header">
-                        <h4 class="eval360-subsection-heading">Wykres średnich dla pozycji percepcyjnych</h4>
-                        <div class="eval360-chart-legend" aria-label="Legenda pozycji percepcyjnych">
+                        <h4 class="eval360-subsection-heading">@L["Eval360ReportPositionsChartHeading"]</h4>
+                        <div class="eval360-chart-legend" aria-label="@L["Eval360ReportPositionsChartHeading"]">
                             @for (var rIdx = 0; rIdx < _report.RelationSummaries.Count; rIdx++)
                             {
                                 var rel = _report.RelationSummaries[rIdx];
@@ -273,10 +273,10 @@
                         </div>
                     </div>
 
-                    <div class="eval360-row-chart" role="region" aria-label="Wykres średnich według pozycji percepcyjnych">
+                    <div class="eval360-row-chart" role="region" aria-label="@L["Eval360ReportPositionsChartHeading"]">
                         <div class="eval360-chart-row is-summary">
                             <div class="eval360-chart-label">
-                                <strong>Ogółem (pozycje percepcyjne)</strong>
+                                <strong>@L["Eval360ReportPositionsChartTotal"]</strong>
                             </div>
                             <div class="eval360-chart-bars">
                                 @for (var rIdx = 0; rIdx < _report.RelationSummaries.Count; rIdx++)
@@ -320,19 +320,19 @@
             </section>
 
             <section class="eval360-card app-glass-surface eval360-grid-card">
-                <h3 class="eval360-section-heading">Wyniki kompetencji i zachowań</h3>
+                <h3 class="eval360-section-heading">@L["Eval360ReportCompResultsHeading"]</h3>
                 <RadzenDataGrid Data="@_report.Competencies" TItem="ReportCompetencyRowDto" AllowPaging="false" AllowSorting="false"
                                 ExpandMode="DataGridExpandMode.Multiple" ColumnWidth="auto">
                     <Template Context="comp">
                         <div class="eval360-behaviors-panel">
                             <RadzenDataGrid Data="@comp.Behaviors" TItem="ReportBehaviorRowDto" AllowPaging="false" AllowSorting="false" ColumnWidth="auto">
                                 <Columns>
-                                    <RadzenDataGridColumn TItem="ReportBehaviorRowDto" Property="DisplayOrder" Title="Lp." Width="60px" />
-                                    <RadzenDataGridColumn TItem="ReportBehaviorRowDto" Property="Description" Title="Zachowanie" />
-                                    <RadzenDataGridColumn TItem="ReportBehaviorRowDto" Title="Otoczenie/Zwierzchnik">
+                                    <RadzenDataGridColumn TItem="ReportBehaviorRowDto" Property="DisplayOrder" Title="@L["Eval360PdfColNo"]" Width="60px" />
+                                    <RadzenDataGridColumn TItem="ReportBehaviorRowDto" Property="Description" Title="@L["Eval360PdfColBehavior"]" />
+                                    <RadzenDataGridColumn TItem="ReportBehaviorRowDto" Title="@L["Eval360ReportCompColEnv"]">
                                         <Template Context="b"><strong>@FormatScore(b.EnvironmentAverage)</strong></Template>
                                     </RadzenDataGridColumn>
-                                    <RadzenDataGridColumn TItem="ReportBehaviorRowDto" Title="Samoocena">
+                                    <RadzenDataGridColumn TItem="ReportBehaviorRowDto" Title="@L["Eval360ReportColSelf"]">
                                         <Template Context="b"><strong>@FormatScore(b.SelfAssessmentAverage)</strong></Template>
                                     </RadzenDataGridColumn>
                                 </Columns>
@@ -340,11 +340,11 @@
                         </div>
                     </Template>
                     <Columns>
-                        <RadzenDataGridColumn TItem="ReportCompetencyRowDto" Property="Name" Title="Kompetencja" />
-                        <RadzenDataGridColumn TItem="ReportCompetencyRowDto" Title="Otoczenie/Zwierzchnik">
+                        <RadzenDataGridColumn TItem="ReportCompetencyRowDto" Property="Name" Title="@L["Eval360ReportCompColName"]" />
+                        <RadzenDataGridColumn TItem="ReportCompetencyRowDto" Title="@L["Eval360ReportCompColEnv"]">
                             <Template Context="comp"><strong>@FormatScore(comp.EnvironmentAverage)</strong></Template>
                         </RadzenDataGridColumn>
-                        <RadzenDataGridColumn TItem="ReportCompetencyRowDto" Title="Samoocena">
+                        <RadzenDataGridColumn TItem="ReportCompetencyRowDto" Title="@L["Eval360ReportColSelf"]">
                             <Template Context="comp"><strong>@FormatScore(comp.SelfAssessmentAverage)</strong></Template>
                         </RadzenDataGridColumn>
                     </Columns>
@@ -365,13 +365,13 @@
                     .ToList();
 
                 <section class="eval360-card app-glass-surface">
-                    <h3 class="eval360-section-heading">Ocena jakościowa</h3>
+                    <h3 class="eval360-section-heading">@L["Eval360FormQualitativeHeading"]</h3>
                     <div class="eval360-qualitative-columns">
                         <div class="eval360-qualitative-box">
-                            <h4 class="eval360-subsection-heading">Silne strony</h4>
+                            <h4 class="eval360-subsection-heading">@L["Eval360FormStrengthsLabel"]</h4>
                             @if (strengthsEntries.Count == 0)
                             {
-                                <p class="eval360-qualitative-empty">Brak wpisów w tej kategorii.</p>
+                                <p class="eval360-qualitative-empty">@L["Eval360ReportQualitativeEmpty"]</p>
                             }
                             else
                             {
@@ -385,10 +385,10 @@
                         </div>
 
                         <div class="eval360-qualitative-box">
-                            <h4 class="eval360-subsection-heading">Obszary rozwojowe</h4>
+                            <h4 class="eval360-subsection-heading">@L["Eval360FormDevAreasLabel"]</h4>
                             @if (developmentEntries.Count == 0)
                             {
-                                <p class="eval360-qualitative-empty">Brak wpisów w tej kategorii.</p>
+                                <p class="eval360-qualitative-empty">@L["Eval360ReportQualitativeEmpty"]</p>
                             }
                             else
                             {
@@ -515,7 +515,7 @@
         _downloading = true;
         try
         {
-            var pdf = await Task.Run(() => ReportPdfService.Generate(_report));
+            var pdf = await Task.Run(() => ReportPdfService.Generate(_report, L));
             await using var stream = new MemoryStream(pdf);
             using var streamReference = new DotNetStreamReference(stream);
             var fileName = _report.IsGroupReport
@@ -593,11 +593,11 @@
         _ => "is-pending"
     };
 
-    private static string StatusLabel(Eval360SurveyStatus status) => status switch
+    private string StatusLabel(Eval360SurveyStatus status) => status switch
     {
-        Eval360SurveyStatus.Completed => "Ukończona",
-        Eval360SurveyStatus.InProgress => "W trakcie",
-        _ => "Oczekuje"
+        Eval360SurveyStatus.Completed => L["Eval360StatusCompleted"],
+        Eval360SurveyStatus.InProgress => L["Eval360StatusInProgress"],
+        _ => L["Eval360ReportStatusPendingShort"]
     };
 }
 

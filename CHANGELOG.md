@@ -1,10 +1,16 @@
 # Changelog
 
+## 1.0.66 - 2026-12-09
+
+- Zastąpiono słowo „Konfrontacja” słowem „Porównanie” na stronie raportów (`ReportsAdmin`), w generatorze PDF (`ReportPdfService`) oraz w dokumentacji.
+- Zlokalizowano interfejs strony raportów oraz eksportu PDF raportu (`ReportPdfService`) dla wszystkich obsługiwanych języków (`pl`, `en`, `uk`) w `LocalizationResource*.resx`.
+- Zaktualizowano wersję projektu w `ebadanie.csproj` do `1.0.66`.
+
 ## 1.0.65 - 2026-12-09
 
 - Dodano moduł raportowania oceny 180/270/360 (`Features/Eval360/Reports`: `ReportService`, `ReportPdfService`, `/eval360/admin/reports`) oraz pozycję **„Raporty”** w menu bocznym i na stronie przeglądu `/eval360`.
 - Dodano tabelę kandydatów z przypisaną samooceną (sortowaną domyślnie po dziale, następnie po nazwisku i imieniu), z filtrem po dziale, wyszukiwarką i wielokrotnym wyborem do generowania raportu indywidualnego lub zagregowanego raportu grupowego.
-- Zaimplementowano analizę danych z wyraźnym rozdzieleniem i konfrontacją **Średniej otoczenia** (z wyłączeniem samooceny) oraz **Samooceny** w kafelkach Hero i na poziomym wykresie w wierszach, podsumowanie i wykres dla poszczególnych pozycji percepcyjnych, tabelę kompetencji i zachowań (*Otoczenie/Zwierzchnik* i *Samoocena*) oraz dwie anonimowe, alfabetycznie posortowane ramki oceny jakościowej (*Silne strony*, *Obszary rozwojowe*).
+- Zaimplementowano analizę danych z wyraźnym rozdzieleniem i porównaniem **Średniej otoczenia** (z wyłączeniem samooceny) oraz **Samooceny** w kafelkach Hero i na poziomym wykresie w wierszach, podsumowanie i wykres dla poszczególnych pozycji percepcyjnych, tabelę kompetencji i zachowań (*Otoczenie/Zwierzchnik* i *Samoocena*) oraz dwie anonimowe, alfabetycznie posortowane ramki oceny jakościowej (*Silne strony*, *Obszary rozwojowe*).
 - Wszelkie średnie w raportach wyliczane są wyłącznie z ocen standardowych (`RatingLevelKind.Standard`), z pominięciem odmów odpowiedzi i braku obserwacji.
 - Dodano eksport raportu do pliku PDF (`ReportPdfService`) z wyeksponowanymi wskaźnikami Hero, spójnymi wykresami w wierszach zabezpieczonymi przed podziałem strony A4 oraz przyciskiem **„Pobierz PDF”**.
 - Zaktualizowano wersję projektu w `ebadanie.csproj` do `1.0.65`.

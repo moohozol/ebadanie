@@ -2,6 +2,7 @@
 
 using System.Globalization;
 using Ebadanie.Features.Eval360.Portal;
+using Microsoft.Extensions.Localization;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Tables;
 using MigraDoc.Rendering;
@@ -19,14 +20,18 @@ public sealed class ReportPdfService
         PaperSurveyPdfService.EnsureFontResolver();
     }
 
-    public byte[] Generate(Eval360ReportDto report)
+    public byte[] Generate(Eval360ReportDto report, IStringLocalizer<LocalizationResource>? localizer = null)
     {
         ArgumentNullException.ThrowIfNull(report);
 
         var document = new Document();
         document.Info.Title = report.IsGroupReport
-            ? $"Raport grupowy 180/270/360 ({report.SelectedParticipants.Count} osób)"
-            : $"Raport oceny 180/270/360 — {report.SelectedParticipants[0].FullName}";
+            ? (localizer is not null
+                ? string.Format(localizer["Eval360ReportPdfTitleGroup"], report.SelectedParticipants.Count)
+                : $"Raport grupowy 180/270/360 ({report.SelectedParticipants.Count} osób)")
+            : (localizer is not null
+                ? string.Format(localizer["Eval360ReportPdfTitleSingle"], report.SelectedParticipants[0].FullName)
+                : $"Raport oceny 180/270/360 — {report.SelectedParticipants[0].FullName}");
 
         var normal = document.Styles[StyleNames.Normal]!;
         normal.Font.Name = FontFamily;
@@ -49,11 +54,11 @@ public sealed class ReportPdfService
         section.PageSetup.LeftMargin = Unit.FromCentimeter(1.5);
         section.PageSetup.RightMargin = Unit.FromCentimeter(1.5);
 
-        AddHeaderBox(section, report);
-        AddEnvironmentVsSelfSection(section, report);
-        AddPerceptualPositionsSection(section, report);
-        AddCompetenciesAndBehaviorsSection(section, report);
-        AddQualitativeSection(section, report);
+        AddHeaderBox(section, report, localizer);
+        AddEnvironmentVsSelfSection(section, report, localizer);
+        AddPerceptualPositionsSection(section, report, localizer);
+        AddCompetenciesAndBehaviorsSection(section, report, localizer);
+        AddQualitativeSection(section, report, localizer);
 
         var renderer = new PdfDocumentRenderer
         {
@@ -66,7 +71,7 @@ public sealed class ReportPdfService
         return stream.ToArray();
     }
 
-    private static void AddHeaderBox(Section section, Eval360ReportDto report)
+    private static void AddHeaderBox(Section section, Eval360ReportDto report, IStringLocalizer<LocalizationResource>? localizer)
     {
         var headerTable = section.AddTable();
         headerTable.Borders.Width = 0.75;
@@ -82,15 +87,19 @@ public sealed class ReportPdfService
 
         var cell = row.Cells[0];
         var titlePara = cell.AddParagraph(report.IsGroupReport
-            ? $"Raport grupowy oceny 180/270/360 ({report.SelectedParticipants.Count} osób)"
-            : $"Raport indywidualny oceny 180/270/360 — {report.SelectedParticipants[0].FullName}");
+            ? (localizer is not null
+                ? string.Format(localizer["Eval360ReportPdfTitleGroup"], report.SelectedParticipants.Count)
+                : $"Raport grupowy oceny 180/270/360 ({report.SelectedParticipants.Count} osób)")
+            : (localizer is not null
+                ? string.Format(localizer["Eval360ReportPdfTitleSingle"], report.SelectedParticipants[0].FullName)
+                : $"Raport indywidualny oceny 180/270/360 — {report.SelectedParticipants[0].FullName}"));
         titlePara.Format.Font.Size = Unit.FromPoint(13.5);
         titlePara.Format.Font.Bold = true;
         titlePara.Format.Font.Color = DocColor.FromRgb(32, 44, 66);
         titlePara.Format.SpaceAfter = Unit.FromPoint(4);
 
         var peoplePara = cell.AddParagraph();
-        peoplePara.AddFormattedText("Zakres raportu: ", TextFormat.Bold);
+        peoplePara.AddFormattedText(localizer is not null ? localizer["Eval360ReportPdfScopeLabel"].Value : "Zakres raportu: ", TextFormat.Bold);
         peoplePara.AddText(string.Join(", ", report.SelectedParticipants.Select(p =>
             string.IsNullOrWhiteSpace(p.Department) ? p.FullName : $"{p.FullName} ({p.Department})")));
         peoplePara.Format.Font.Size = Unit.FromPoint(8.5);
@@ -116,37 +125,37 @@ public sealed class ReportPdfService
 
         AddHeroKpiCell(
             kpiRow.Cells[0],
-            "ŚREDNIA OTOCZENIA",
+            localizer is not null ? localizer["Eval360ReportPdfKpiEnv"].Value : "ŚREDNIA OTOCZENIA",
             FormatScore(report.EnvironmentAverage),
-            $"{report.EnvironmentAnswersCount} ocen (bez samooceny)",
+            localizer is not null ? string.Format(localizer["Eval360ReportStatEnvMeta"], report.EnvironmentAnswersCount) : $"{report.EnvironmentAnswersCount} ocen (bez samooceny)",
             DocColor.FromRgb(0, 120, 212));
 
         AddHeroKpiCell(
             kpiRow.Cells[1],
-            "SAMOOCENA",
+            localizer is not null ? localizer["Eval360ReportPdfKpiSelf"].Value : "SAMOOCENA",
             FormatScore(report.SelfAssessmentAverage),
-            $"{report.SelfAssessmentAnswersCount} ocen własnych",
+            localizer is not null ? string.Format(localizer["Eval360ReportStatSelfMeta"], report.SelfAssessmentAnswersCount) : $"{report.SelfAssessmentAnswersCount} ocen własnych",
             DocColor.FromRgb(14, 112, 14));
 
         AddHeroKpiCell(
             kpiRow.Cells[2],
-            "RÓŻNICA",
+            localizer is not null ? localizer["Eval360ReportPdfKpiGap"].Value : "RÓŻNICA",
             FormatGap(report.EnvironmentAverage, report.SelfAssessmentAverage),
-            "Otoczenie − Samoocena",
+            localizer is not null ? localizer["Eval360ReportPdfKpiGapSub"].Value : "Otoczenie − Samoocena",
             DocColor.FromRgb(32, 44, 66));
 
         AddHeroKpiCell(
             kpiRow.Cells[3],
-            "UKOŃCZONE",
+            localizer is not null ? localizer["Eval360ReportPdfKpiDone"].Value : "UKOŃCZONE",
             $"{report.CompletedSurveysCount}/{report.TotalSurveysCount}",
-            "kwestionariusze",
+            localizer is not null ? localizer["Eval360ReportPdfKpiDoneSub"].Value : "kwestionariusze",
             DocColor.FromRgb(32, 44, 66));
 
         AddHeroKpiCell(
             kpiRow.Cells[4],
-            "ODMOWY / BRAK OBS.",
+            localizer is not null ? localizer["Eval360ReportPdfKpiSpec"].Value : "ODMOWY / BRAK OBS.",
             $"{report.RefusalCount}/{report.UnableToObserveCount}",
-            "wyłączone ze średniej",
+            localizer is not null ? localizer["Eval360ReportStatSpecialMeta"].Value : "wyłączone ze średniej",
             DocColor.FromRgb(32, 44, 66));
     }
 
@@ -177,22 +186,29 @@ public sealed class ReportPdfService
         subP.Format.Alignment = ParagraphAlignment.Center;
     }
 
-    private static void AddEnvironmentVsSelfSection(Section section, Eval360ReportDto report)
+    private static void AddEnvironmentVsSelfSection(Section section, Eval360ReportDto report, IStringLocalizer<LocalizationResource>? localizer)
     {
-        section.AddParagraph("Konfrontacja: Średnia otoczenia vs Samoocena", StyleNames.Heading1);
+        section.AddParagraph(
+            localizer is not null ? localizer["Eval360ReportComparisonHeading"].Value : "Porównanie: Średnia otoczenia vs Samoocena",
+            StyleNames.Heading1);
 
-        var note = section.AddParagraph($"Średnia otoczenia obejmuje wszystkie relacje poza samooceną (skala 1–{report.MaxStandardRatingValue}).");
+        var note = section.AddParagraph(localizer is not null
+            ? string.Format(localizer["Eval360ReportComparisonSubtitle"], report.MaxStandardRatingValue)
+            : $"Średnia otoczenia obejmuje wszystkie relacje poza samooceną (skala 1–{report.MaxStandardRatingValue}).");
         note.Format.Font.Size = Unit.FromPoint(8);
         note.Format.Font.Color = DocColor.FromRgb(89, 99, 110);
         note.Format.SpaceAfter = Unit.FromPoint(4);
 
+        var envLabel = localizer is not null ? localizer["Eval360ReportChartEnvLabel"].Value : "Otoczenie";
+        var selfLabel = localizer is not null ? localizer["Eval360ReportColSelf"].Value : "Samoocena";
+
         AddBarComparisonRow(
             section,
-            "Ogółem (wszystkie kompetencje)",
+            localizer is not null ? localizer["Eval360ReportChartTotalAll"].Value : "Ogółem (wszystkie kompetencje)",
             $"Δ {FormatGap(report.EnvironmentAverage, report.SelfAssessmentAverage)}",
             [
-                ("Otoczenie", report.EnvironmentAverage, DocColor.FromRgb(0, 120, 212)),
-                ("Samoocena", report.SelfAssessmentAverage, DocColor.FromRgb(14, 112, 14))
+                (envLabel, report.EnvironmentAverage, DocColor.FromRgb(0, 120, 212)),
+                (selfLabel, report.SelfAssessmentAverage, DocColor.FromRgb(14, 112, 14))
             ],
             report.MaxStandardRatingValue,
             highlightSummary: true);
@@ -204,17 +220,19 @@ public sealed class ReportPdfService
                 comp.Name,
                 $"Δ {FormatGap(comp.EnvironmentAverage, comp.SelfAssessmentAverage)}",
                 [
-                    ("Otoczenie", comp.EnvironmentAverage, DocColor.FromRgb(0, 120, 212)),
-                    ("Samoocena", comp.SelfAssessmentAverage, DocColor.FromRgb(14, 112, 14))
+                    (envLabel, comp.EnvironmentAverage, DocColor.FromRgb(0, 120, 212)),
+                    (selfLabel, comp.SelfAssessmentAverage, DocColor.FromRgb(14, 112, 14))
                 ],
                 report.MaxStandardRatingValue,
                 highlightSummary: false);
         }
     }
 
-    private static void AddPerceptualPositionsSection(Section section, Eval360ReportDto report)
+    private static void AddPerceptualPositionsSection(Section section, Eval360ReportDto report, IStringLocalizer<LocalizationResource>? localizer)
     {
-        section.AddParagraph("Podsumowanie według pozycji percepcyjnych", StyleNames.Heading1);
+        section.AddParagraph(
+            localizer is not null ? localizer["Eval360ReportPositionsHeading"].Value : "Podsumowanie według pozycji percepcyjnych",
+            StyleNames.Heading1);
 
         var table = section.AddTable();
         table.Borders.Width = 0.5;
@@ -231,7 +249,15 @@ public sealed class ReportPdfService
         head.Shading.Color = DocColor.FromRgb(245, 247, 250);
         head.TopPadding = Unit.FromPoint(4);
         head.BottomPadding = Unit.FromPoint(4);
-        string[] headers = ["Pozycja percepcyjna", "Ukończone", "Średnia ocena", "Oceny standardowe", "Odmowy", "Brak obs."];
+        string[] headers =
+        [
+            localizer is not null ? localizer["Eval360ReportPositionsColRel"].Value : "Pozycja percepcyjna",
+            localizer is not null ? localizer["Eval360ReportPositionsColDone"].Value : "Ukończone",
+            localizer is not null ? localizer["Eval360ReportPositionsColAvg"].Value : "Średnia ocena",
+            localizer is not null ? localizer["Eval360ReportPositionsColStd"].Value : "Oceny standardowe",
+            localizer is not null ? localizer["Eval360ReportPositionsColRef"].Value : "Odmowy",
+            localizer is not null ? localizer["Eval360ReportPositionsColUnable"].Value : "Brak obserwacji"
+        ];
         for (var i = 0; i < headers.Length; i++)
         {
             var p = head.Cells[i].AddParagraph(headers[i]);
@@ -254,7 +280,7 @@ public sealed class ReportPdfService
             row.Cells[5].AddParagraph(rel.UnableToObserveCount.ToString()).Format.Alignment = ParagraphAlignment.Center;
         }
 
-        var subHead = section.AddParagraph("Wykres średnich dla pozycji percepcyjnych");
+        var subHead = section.AddParagraph(localizer is not null ? localizer["Eval360ReportPositionsChartHeading"].Value : "Wykres średnich dla pozycji percepcyjnych");
         subHead.Format.Font.Bold = true;
         subHead.Format.Font.Size = Unit.FromPoint(10);
         subHead.Format.SpaceBefore = Unit.FromPoint(8);
@@ -267,7 +293,7 @@ public sealed class ReportPdfService
 
         AddBarComparisonRow(
             section,
-            "Ogółem (pozycje percepcyjne)",
+            localizer is not null ? localizer["Eval360ReportPositionsChartTotal"].Value : "Ogółem (pozycje percepcyjne)",
             null,
             overallSeries,
             report.MaxStandardRatingValue,
@@ -293,9 +319,14 @@ public sealed class ReportPdfService
         }
     }
 
-    private static void AddCompetenciesAndBehaviorsSection(Section section, Eval360ReportDto report)
+    private static void AddCompetenciesAndBehaviorsSection(Section section, Eval360ReportDto report, IStringLocalizer<LocalizationResource>? localizer)
     {
-        section.AddParagraph("Wyniki kompetencji i zachowań", StyleNames.Heading1);
+        section.AddParagraph(
+            localizer is not null ? localizer["Eval360ReportCompResultsHeading"].Value : "Wyniki kompetencji i zachowań",
+            StyleNames.Heading1);
+
+        var envColLabel = localizer is not null ? localizer["Eval360ReportCompColEnv"].Value : "Otoczenie/Zwierzchnik";
+        var selfColLabel = localizer is not null ? localizer["Eval360ReportColSelf"].Value : "Samoocena";
 
         var summaryTable = section.AddTable();
         summaryTable.Borders.Width = 0.5;
@@ -309,11 +340,11 @@ public sealed class ReportPdfService
         head.Shading.Color = DocColor.FromRgb(245, 247, 250);
         head.TopPadding = Unit.FromPoint(4);
         head.BottomPadding = Unit.FromPoint(4);
-        head.Cells[0].AddParagraph("Kompetencja").Format.Font.Bold = true;
-        var envH = head.Cells[1].AddParagraph("Otoczenie/Zwierzchnik");
+        head.Cells[0].AddParagraph(localizer is not null ? localizer["Eval360ReportCompColName"].Value : "Kompetencja").Format.Font.Bold = true;
+        var envH = head.Cells[1].AddParagraph(envColLabel);
         envH.Format.Font.Bold = true;
         envH.Format.Alignment = ParagraphAlignment.Center;
-        var selfH = head.Cells[2].AddParagraph("Samoocena");
+        var selfH = head.Cells[2].AddParagraph(selfColLabel);
         selfH.Format.Font.Bold = true;
         selfH.Format.Alignment = ParagraphAlignment.Center;
 
@@ -333,7 +364,9 @@ public sealed class ReportPdfService
 
         foreach (var comp in report.Competencies)
         {
-            var cTitle = section.AddParagraph($"{comp.Name} — zachowania");
+            var cTitle = section.AddParagraph(localizer is not null
+                ? string.Format(localizer["Eval360ReportPdfCompBehaviors"], comp.Name)
+                : $"{comp.Name} — zachowania");
             cTitle.Format.Font.Bold = true;
             cTitle.Format.Font.Size = Unit.FromPoint(10);
             cTitle.Format.SpaceBefore = Unit.FromPoint(8);
@@ -353,12 +386,12 @@ public sealed class ReportPdfService
             bHead.Shading.Color = DocColor.FromRgb(245, 247, 250);
             bHead.TopPadding = Unit.FromPoint(3.5);
             bHead.BottomPadding = Unit.FromPoint(3.5);
-            bHead.Cells[0].AddParagraph("Lp.").Format.Font.Bold = true;
-            bHead.Cells[1].AddParagraph("Zachowanie").Format.Font.Bold = true;
-            var bEnvH = bHead.Cells[2].AddParagraph("Otoczenie/Zwierzchnik");
+            bHead.Cells[0].AddParagraph(localizer is not null ? localizer["Eval360PdfColNo"].Value : "Lp.").Format.Font.Bold = true;
+            bHead.Cells[1].AddParagraph(localizer is not null ? localizer["Eval360PdfColBehavior"].Value : "Zachowanie").Format.Font.Bold = true;
+            var bEnvH = bHead.Cells[2].AddParagraph(envColLabel);
             bEnvH.Format.Font.Bold = true;
             bEnvH.Format.Alignment = ParagraphAlignment.Center;
-            var bSelfH = bHead.Cells[3].AddParagraph("Samoocena");
+            var bSelfH = bHead.Cells[3].AddParagraph(selfColLabel);
             bSelfH.Format.Font.Bold = true;
             bSelfH.Format.Alignment = ParagraphAlignment.Center;
 
@@ -380,7 +413,7 @@ public sealed class ReportPdfService
         }
     }
 
-    private static void AddQualitativeSection(Section section, Eval360ReportDto report)
+    private static void AddQualitativeSection(Section section, Eval360ReportDto report, IStringLocalizer<LocalizationResource>? localizer)
     {
         if (report.QualitativeEntries.Count == 0)
         {
@@ -399,12 +432,16 @@ public sealed class ReportPdfService
             .OrderBy(t => t, StringComparer.CurrentCultureIgnoreCase)
             .ToList();
 
-        section.AddParagraph("Ocena jakościowa", StyleNames.Heading1);
-        AddQualitativeListBox(section, "Silne strony", strengths);
-        AddQualitativeListBox(section, "Obszary rozwojowe", development);
+        var emptyLabel = localizer is not null ? localizer["Eval360ReportQualitativeEmpty"].Value : "Brak wpisów w tej kategorii.";
+
+        section.AddParagraph(
+            localizer is not null ? localizer["Eval360FormQualitativeHeading"].Value : "Ocena jakościowa",
+            StyleNames.Heading1);
+        AddQualitativeListBox(section, localizer is not null ? localizer["Eval360FormStrengthsLabel"].Value : "Silne strony", strengths, emptyLabel);
+        AddQualitativeListBox(section, localizer is not null ? localizer["Eval360FormDevAreasLabel"].Value : "Obszary rozwojowe", development, emptyLabel);
     }
 
-    private static void AddQualitativeListBox(Section section, string title, IReadOnlyList<string> items)
+    private static void AddQualitativeListBox(Section section, string title, IReadOnlyList<string> items, string emptyLabel)
     {
         var table = section.AddTable();
         table.Borders.Width = 0.5;
@@ -424,7 +461,7 @@ public sealed class ReportPdfService
         body.BottomPadding = Unit.FromPoint(5);
         if (items.Count == 0)
         {
-            body.Cells[0].AddParagraph("Brak wpisów w tej kategorii.");
+            body.Cells[0].AddParagraph(emptyLabel);
         }
         else
         {

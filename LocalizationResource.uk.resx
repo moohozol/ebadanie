@@ -532,4 +532,64 @@
   <data name="Eval360InvFillAllDone" xml:space="preserve"><value>Згенеровано штучні відповіді та завершено {0} анкет.</value></data>
   <data name="Eval360InvFillAllDoneNone" xml:space="preserve"><value>Усі анкети вже завершено.</value></data>
   <data name="SidebarEval360Reports" xml:space="preserve"><value>Звіти</value></data>
+  <data name="Eval360ReportTitle" xml:space="preserve"><value>Оцінка 180/270/360 — Звіти</value></data>
+  <data name="Eval360ReportHeading" xml:space="preserve"><value>Звіти оцінки 180/270/360</value></data>
+  <data name="Eval360ReportIntro" xml:space="preserve"><value>Оберіть одну особу (індивідуальний звіт) або кілька осіб (груповий / командний звіт), щоб агрегувати результати завершених анкет.</value></data>
+  <data name="Eval360ReportCandidatesAria" xml:space="preserve"><value>Список осіб для звіту</value></data>
+  <data name="Eval360ReportSearchLabel" xml:space="preserve"><value>Пошук особи, e-mail або відділу</value></data>
+  <data name="Eval360ReportSearchPlaceholder" xml:space="preserve"><value>Введіть ім’я, прізвище, e-mail або відділ...</value></data>
+  <data name="Eval360ReportDeptFilterLabel" xml:space="preserve"><value>Фільтр за відділом</value></data>
+  <data name="Eval360ReportDeptFilterAll" xml:space="preserve"><value>Усі відділи</value></data>
+  <data name="Eval360ReportSelectVisible" xml:space="preserve"><value>Позначити видимі ({0})</value></data>
+  <data name="Eval360ReportClearSelection" xml:space="preserve"><value>Очистити вибір</value></data>
+  <data name="Eval360ReportGenerateBtn" xml:space="preserve"><value>Згенерувати звіт ({0})</value></data>
+  <data name="Eval360ReportColSelect" xml:space="preserve"><value>Обрати</value></data>
+  <data name="Eval360ReportSelectAllAria" xml:space="preserve"><value>Обрати всі видимі</value></data>
+  <data name="Eval360ReportNoEmail" xml:space="preserve"><value>Без e-mail</value></data>
+  <data name="Eval360ReportColSelf" xml:space="preserve"><value>Самооцінка</value></data>
+  <data name="Eval360ReportColCompleted" xml:space="preserve"><value>Завершені оцінки</value></data>
+  <data name="Eval360ReportStatusPendingShort" xml:space="preserve"><value>Очікує</value></data>
+  <data name="Eval360ReportBadgeGroup" xml:space="preserve"><value>Груповий звіт ({0} осіб)</value></data>
+  <data name="Eval360ReportBadgeSingle" xml:space="preserve"><value>Індивідуальний звіт</value></data>
+  <data name="Eval360ReportGroupTitle" xml:space="preserve"><value>Агреговане зведення — {0} осіб</value></data>
+  <data name="Eval360ReportStatEnv" xml:space="preserve"><value>Середня оцінка оточення</value></data>
+  <data name="Eval360ReportStatEnvMeta" xml:space="preserve"><value>{0} оцінок (без самооцінки)</value></data>
+  <data name="Eval360ReportStatSelfMeta" xml:space="preserve"><value>{0} власних оцінок</value></data>
+  <data name="Eval360ReportStatGap" xml:space="preserve"><value>Різниця (Оточення − Самооцінка)</value></data>
+  <data name="Eval360ReportStatGapMeta" xml:space="preserve"><value>порівняння перспектив</value></data>
+  <data name="Eval360ReportStatCompleted" xml:space="preserve"><value>Завершені анкети</value></data>
+  <data name="Eval360ReportStatCompletedMeta" xml:space="preserve"><value>усі призначення обраних осіб</value></data>
+  <data name="Eval360ReportStatSpecial" xml:space="preserve"><value>Відмови / Немає спостережень</value></data>
+  <data name="Eval360ReportStatSpecialMeta" xml:space="preserve"><value>виключено із середнього</value></data>
+  <data name="Eval360ReportEmptyNotice" xml:space="preserve"><value>Обрані особи ще не мають жодної завершеної анкети. Заповніть анкети або скористайтеся кнопкою «Заповнити всі» на сторінці запрошень, щоб побачити числові результати.</value></data>
+  <data name="Eval360ReportComparisonHeading" xml:space="preserve"><value>Порівняння: Середня оцінка оточення vs Самооцінка</value></data>
+  <data name="Eval360ReportComparisonSubtitle" xml:space="preserve"><value>Середня оцінка оточення охоплює всі ролі, крім самооцінки (шкала 1–{0}).</value></data>
+  <data name="Eval360ReportChartTotalAll" xml:space="preserve"><value>Загалом (усі компетенції)</value></data>
+  <data name="Eval360ReportChartEnvLabel" xml:space="preserve"><value>Оточення</value></data>
+  <data name="Eval360ReportPositionsHeading" xml:space="preserve"><value>Зведення за позиціями сприйняття</value></data>
+  <data name="Eval360ReportPositionsColRel" xml:space="preserve"><value>Позиція сприйняття (роль)</value></data>
+  <data name="Eval360ReportPositionsColDone" xml:space="preserve"><value>Завершено</value></data>
+  <data name="Eval360ReportPositionsColAvg" xml:space="preserve"><value>Середня оцінка</value></data>
+  <data name="Eval360ReportPositionsColStd" xml:space="preserve"><value>Стандартні оцінки</value></data>
+  <data name="Eval360ReportPositionsColRef" xml:space="preserve"><value>Відмови</value></data>
+  <data name="Eval360ReportPositionsColUnable" xml:space="preserve"><value>Немає спост.</value></data>
+  <data name="Eval360ReportPositionsChartHeading" xml:space="preserve"><value>Графік середніх значень за позиціями сприйняття</value></data>
+  <data name="Eval360ReportPositionsChartTotal" xml:space="preserve"><value>Загалом (позиції сприйняття)</value></data>
+  <data name="Eval360ReportCompResultsHeading" xml:space="preserve"><value>Результати компетенцій і поведінки</value></data>
+  <data name="Eval360ReportCompColName" xml:space="preserve"><value>Компетенція</value></data>
+  <data name="Eval360ReportCompColEnv" xml:space="preserve"><value>Оточення/Керівник</value></data>
+  <data name="Eval360ReportQualitativeEmpty" xml:space="preserve"><value>Немає записів у цій категорії.</value></data>
+  <data name="Eval360ReportPdfTitleGroup" xml:space="preserve"><value>Груповий звіт оцінки 180/270/360 ({0} осіб)</value></data>
+  <data name="Eval360ReportPdfTitleSingle" xml:space="preserve"><value>Індивідуальний звіт оцінки 180/270/360 — {0}</value></data>
+  <data name="Eval360ReportPdfScopeLabel" xml:space="preserve"><value>Охоплення звіту: </value></data>
+  <data name="Eval360ReportPdfKpiEnv" xml:space="preserve"><value>СЕРЕДНЯ ОТОЧЕННЯ</value></data>
+  <data name="Eval360ReportPdfKpiEnvSub" xml:space="preserve"><value>без самооцінки</value></data>
+  <data name="Eval360ReportPdfKpiSelf" xml:space="preserve"><value>САМООЦІНКА</value></data>
+  <data name="Eval360ReportPdfKpiSelfSub" xml:space="preserve"><value>власні оцінки</value></data>
+  <data name="Eval360ReportPdfKpiGap" xml:space="preserve"><value>РІЗНИЦЯ</value></data>
+  <data name="Eval360ReportPdfKpiGapSub" xml:space="preserve"><value>Оточення − Самооцінка</value></data>
+  <data name="Eval360ReportPdfKpiDone" xml:space="preserve"><value>ЗАВЕРШЕНО</value></data>
+  <data name="Eval360ReportPdfKpiDoneSub" xml:space="preserve"><value>анкети</value></data>
+  <data name="Eval360ReportPdfKpiSpec" xml:space="preserve"><value>ВІДМОВИ / НЕМАЄ СПОСТ.</value></data>
+  <data name="Eval360ReportPdfCompBehaviors" xml:space="preserve"><value>{0} — поведінка</value></data>
 </root>

@@ -530,4 +530,64 @@ Link jest ważny do 7 dni od wygenerowania. Ponowne wysłanie nie przedłuża je
   <data name="Eval360InvFillAllDone" xml:space="preserve"><value>Wygenerowano sztuczne odpowiedzi i ukończono {0} kwestionariuszy.</value></data>
   <data name="Eval360InvFillAllDoneNone" xml:space="preserve"><value>Wszystkie kwestionariusze są już ukończone.</value></data>
   <data name="SidebarEval360Reports" xml:space="preserve"><value>Raporty</value></data>
+  <data name="Eval360ReportTitle" xml:space="preserve"><value>Ocena 180/270/360 — Raporty</value></data>
+  <data name="Eval360ReportHeading" xml:space="preserve"><value>Raporty oceny 180/270/360</value></data>
+  <data name="Eval360ReportIntro" xml:space="preserve"><value>Wybierz jedną osobę (raport indywidualny) lub wiele osób (raport grupowy / zespołowy), aby zagregować wyniki z ukończonych kwestionariuszy.</value></data>
+  <data name="Eval360ReportCandidatesAria" xml:space="preserve"><value>Lista osób do raportu</value></data>
+  <data name="Eval360ReportSearchLabel" xml:space="preserve"><value>Szukaj osoby, e-maila lub działu</value></data>
+  <data name="Eval360ReportSearchPlaceholder" xml:space="preserve"><value>Wpisz imię, nazwisko, e-mail lub dział...</value></data>
+  <data name="Eval360ReportDeptFilterLabel" xml:space="preserve"><value>Filtruj według działu</value></data>
+  <data name="Eval360ReportDeptFilterAll" xml:space="preserve"><value>Wszystkie działy</value></data>
+  <data name="Eval360ReportSelectVisible" xml:space="preserve"><value>Zaznacz widoczne ({0})</value></data>
+  <data name="Eval360ReportClearSelection" xml:space="preserve"><value>Wyczyść zaznaczenie</value></data>
+  <data name="Eval360ReportGenerateBtn" xml:space="preserve"><value>Generuj raport ({0})</value></data>
+  <data name="Eval360ReportColSelect" xml:space="preserve"><value>Zaznacz</value></data>
+  <data name="Eval360ReportSelectAllAria" xml:space="preserve"><value>Zaznacz wszystkie widoczne</value></data>
+  <data name="Eval360ReportNoEmail" xml:space="preserve"><value>Brak e-mail</value></data>
+  <data name="Eval360ReportColSelf" xml:space="preserve"><value>Samoocena</value></data>
+  <data name="Eval360ReportColCompleted" xml:space="preserve"><value>Ukończone oceny</value></data>
+  <data name="Eval360ReportStatusPendingShort" xml:space="preserve"><value>Oczekuje</value></data>
+  <data name="Eval360ReportBadgeGroup" xml:space="preserve"><value>Raport grupowy ({0} osób)</value></data>
+  <data name="Eval360ReportBadgeSingle" xml:space="preserve"><value>Raport indywidualny</value></data>
+  <data name="Eval360ReportGroupTitle" xml:space="preserve"><value>Zestawienie zagregowane — {0} osób</value></data>
+  <data name="Eval360ReportStatEnv" xml:space="preserve"><value>Średnia otoczenia</value></data>
+  <data name="Eval360ReportStatEnvMeta" xml:space="preserve"><value>{0} ocen (bez samooceny)</value></data>
+  <data name="Eval360ReportStatSelfMeta" xml:space="preserve"><value>{0} ocen własnych</value></data>
+  <data name="Eval360ReportStatGap" xml:space="preserve"><value>Różnica (Otoczenie − Samoocena)</value></data>
+  <data name="Eval360ReportStatGapMeta" xml:space="preserve"><value>porównanie perspektyw</value></data>
+  <data name="Eval360ReportStatCompleted" xml:space="preserve"><value>Ukończone kwestionariusze</value></data>
+  <data name="Eval360ReportStatCompletedMeta" xml:space="preserve"><value>wszystkie przypisania wybranych osób</value></data>
+  <data name="Eval360ReportStatSpecial" xml:space="preserve"><value>Odmowy / Brak obserwacji</value></data>
+  <data name="Eval360ReportStatSpecialMeta" xml:space="preserve"><value>wyłączone ze średniej</value></data>
+  <data name="Eval360ReportEmptyNotice" xml:space="preserve"><value>Wybrane osoby nie mają jeszcze żadnego ukończonego kwestionariusza. Wypełnij kwestionariusze lub użyj przycisku „Uzupełnij wszystkie” na ekranie zaproszeń, aby zobaczyć wyniki liczbowe.</value></data>
+  <data name="Eval360ReportComparisonHeading" xml:space="preserve"><value>Porównanie: Średnia otoczenia vs Samoocena</value></data>
+  <data name="Eval360ReportComparisonSubtitle" xml:space="preserve"><value>Średnia otoczenia obejmuje wszystkie relacje poza samooceną (skala 1–{0}).</value></data>
+  <data name="Eval360ReportChartTotalAll" xml:space="preserve"><value>Ogółem (wszystkie kompetencje)</value></data>
+  <data name="Eval360ReportChartEnvLabel" xml:space="preserve"><value>Otoczenie</value></data>
+  <data name="Eval360ReportPositionsHeading" xml:space="preserve"><value>Podsumowanie według pozycji percepcyjnych</value></data>
+  <data name="Eval360ReportPositionsColRel" xml:space="preserve"><value>Pozycja percepcyjna (relacja)</value></data>
+  <data name="Eval360ReportPositionsColDone" xml:space="preserve"><value>Ukończone</value></data>
+  <data name="Eval360ReportPositionsColAvg" xml:space="preserve"><value>Średnia ocena</value></data>
+  <data name="Eval360ReportPositionsColStd" xml:space="preserve"><value>Oceny standardowe</value></data>
+  <data name="Eval360ReportPositionsColRef" xml:space="preserve"><value>Odmowy</value></data>
+  <data name="Eval360ReportPositionsColUnable" xml:space="preserve"><value>Brak obserwacji</value></data>
+  <data name="Eval360ReportPositionsChartHeading" xml:space="preserve"><value>Wykres średnich dla pozycji percepcyjnych</value></data>
+  <data name="Eval360ReportPositionsChartTotal" xml:space="preserve"><value>Ogółem (pozycje percepcyjne)</value></data>
+  <data name="Eval360ReportCompResultsHeading" xml:space="preserve"><value>Wyniki kompetencji i zachowań</value></data>
+  <data name="Eval360ReportCompColName" xml:space="preserve"><value>Kompetencja</value></data>
+  <data name="Eval360ReportCompColEnv" xml:space="preserve"><value>Otoczenie/Zwierzchnik</value></data>
+  <data name="Eval360ReportQualitativeEmpty" xml:space="preserve"><value>Brak wpisów w tej kategorii.</value></data>
+  <data name="Eval360ReportPdfTitleGroup" xml:space="preserve"><value>Raport grupowy oceny 180/270/360 ({0} osób)</value></data>
+  <data name="Eval360ReportPdfTitleSingle" xml:space="preserve"><value>Raport indywidualny oceny 180/270/360 — {0}</value></data>
+  <data name="Eval360ReportPdfScopeLabel" xml:space="preserve"><value>Zakres raportu: </value></data>
+  <data name="Eval360ReportPdfKpiEnv" xml:space="preserve"><value>ŚREDNIA OTOCZENIA</value></data>
+  <data name="Eval360ReportPdfKpiEnvSub" xml:space="preserve"><value>bez samooceny</value></data>
+  <data name="Eval360ReportPdfKpiSelf" xml:space="preserve"><value>SAMOOCENA</value></data>
+  <data name="Eval360ReportPdfKpiSelfSub" xml:space="preserve"><value>oceny własne</value></data>
+  <data name="Eval360ReportPdfKpiGap" xml:space="preserve"><value>RÓŻNICA</value></data>
+  <data name="Eval360ReportPdfKpiGapSub" xml:space="preserve"><value>Otoczenie − Samoocena</value></data>
+  <data name="Eval360ReportPdfKpiDone" xml:space="preserve"><value>UKOŃCZONE</value></data>
+  <data name="Eval360ReportPdfKpiDoneSub" xml:space="preserve"><value>kwestionariusze</value></data>
+  <data name="Eval360ReportPdfKpiSpec" xml:space="preserve"><value>ODMOWY / BRAK OBS.</value></data>
+  <data name="Eval360ReportPdfCompBehaviors" xml:space="preserve"><value>{0} — zachowania</value></data>
 </root>

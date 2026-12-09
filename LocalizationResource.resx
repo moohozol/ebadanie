@@ -530,4 +530,64 @@ The link is valid for up to 7 days after it is generated. Resending does not ext
   <data name="Eval360InvFillAllDone" xml:space="preserve"><value>Generated synthetic answers and completed {0} surveys.</value></data>
   <data name="Eval360InvFillAllDoneNone" xml:space="preserve"><value>All surveys are already completed.</value></data>
   <data name="SidebarEval360Reports" xml:space="preserve"><value>Reports</value></data>
+  <data name="Eval360ReportTitle" xml:space="preserve"><value>180/270/360 Assessment — Reports</value></data>
+  <data name="Eval360ReportHeading" xml:space="preserve"><value>180/270/360 Assessment Reports</value></data>
+  <data name="Eval360ReportIntro" xml:space="preserve"><value>Select one person (individual report) or multiple people (group / team report) to aggregate results from completed surveys.</value></data>
+  <data name="Eval360ReportCandidatesAria" xml:space="preserve"><value>Report candidates list</value></data>
+  <data name="Eval360ReportSearchLabel" xml:space="preserve"><value>Search person, email, or department</value></data>
+  <data name="Eval360ReportSearchPlaceholder" xml:space="preserve"><value>Enter name, email, or department...</value></data>
+  <data name="Eval360ReportDeptFilterLabel" xml:space="preserve"><value>Filter by department</value></data>
+  <data name="Eval360ReportDeptFilterAll" xml:space="preserve"><value>All departments</value></data>
+  <data name="Eval360ReportSelectVisible" xml:space="preserve"><value>Select visible ({0})</value></data>
+  <data name="Eval360ReportClearSelection" xml:space="preserve"><value>Clear selection</value></data>
+  <data name="Eval360ReportGenerateBtn" xml:space="preserve"><value>Generate report ({0})</value></data>
+  <data name="Eval360ReportColSelect" xml:space="preserve"><value>Select</value></data>
+  <data name="Eval360ReportSelectAllAria" xml:space="preserve"><value>Select all visible</value></data>
+  <data name="Eval360ReportNoEmail" xml:space="preserve"><value>No email</value></data>
+  <data name="Eval360ReportColSelf" xml:space="preserve"><value>Self-assessment</value></data>
+  <data name="Eval360ReportColCompleted" xml:space="preserve"><value>Completed surveys</value></data>
+  <data name="Eval360ReportStatusPendingShort" xml:space="preserve"><value>Pending</value></data>
+  <data name="Eval360ReportBadgeGroup" xml:space="preserve"><value>Group report ({0} people)</value></data>
+  <data name="Eval360ReportBadgeSingle" xml:space="preserve"><value>Individual report</value></data>
+  <data name="Eval360ReportGroupTitle" xml:space="preserve"><value>Aggregated summary — {0} people</value></data>
+  <data name="Eval360ReportStatEnv" xml:space="preserve"><value>Environment average</value></data>
+  <data name="Eval360ReportStatEnvMeta" xml:space="preserve"><value>{0} ratings (excluding self)</value></data>
+  <data name="Eval360ReportStatSelfMeta" xml:space="preserve"><value>{0} self-ratings</value></data>
+  <data name="Eval360ReportStatGap" xml:space="preserve"><value>Difference (Environment − Self)</value></data>
+  <data name="Eval360ReportStatGapMeta" xml:space="preserve"><value>perspective comparison</value></data>
+  <data name="Eval360ReportStatCompleted" xml:space="preserve"><value>Completed surveys</value></data>
+  <data name="Eval360ReportStatCompletedMeta" xml:space="preserve"><value>all assignments for selected people</value></data>
+  <data name="Eval360ReportStatSpecial" xml:space="preserve"><value>Refusals / Unable to observe</value></data>
+  <data name="Eval360ReportStatSpecialMeta" xml:space="preserve"><value>excluded from averages</value></data>
+  <data name="Eval360ReportEmptyNotice" xml:space="preserve"><value>The selected people do not have any completed surveys yet. Complete surveys or use the “Fill all” button on the invitations page to see numeric results.</value></data>
+  <data name="Eval360ReportComparisonHeading" xml:space="preserve"><value>Comparison: Environment average vs Self-assessment</value></data>
+  <data name="Eval360ReportComparisonSubtitle" xml:space="preserve"><value>Environment average includes all relations except self-assessment (scale 1–{0}).</value></data>
+  <data name="Eval360ReportChartTotalAll" xml:space="preserve"><value>Overall (all competencies)</value></data>
+  <data name="Eval360ReportChartEnvLabel" xml:space="preserve"><value>Environment</value></data>
+  <data name="Eval360ReportPositionsHeading" xml:space="preserve"><value>Summary by perceptual positions</value></data>
+  <data name="Eval360ReportPositionsColRel" xml:space="preserve"><value>Perceptual position (relation)</value></data>
+  <data name="Eval360ReportPositionsColDone" xml:space="preserve"><value>Completed</value></data>
+  <data name="Eval360ReportPositionsColAvg" xml:space="preserve"><value>Average score</value></data>
+  <data name="Eval360ReportPositionsColStd" xml:space="preserve"><value>Standard ratings</value></data>
+  <data name="Eval360ReportPositionsColRef" xml:space="preserve"><value>Refusals</value></data>
+  <data name="Eval360ReportPositionsColUnable" xml:space="preserve"><value>Unable to observe</value></data>
+  <data name="Eval360ReportPositionsChartHeading" xml:space="preserve"><value>Average scores chart by perceptual position</value></data>
+  <data name="Eval360ReportPositionsChartTotal" xml:space="preserve"><value>Overall (perceptual positions)</value></data>
+  <data name="Eval360ReportCompResultsHeading" xml:space="preserve"><value>Competencies and behaviors results</value></data>
+  <data name="Eval360ReportCompColName" xml:space="preserve"><value>Competency</value></data>
+  <data name="Eval360ReportCompColEnv" xml:space="preserve"><value>Environment/Manager</value></data>
+  <data name="Eval360ReportQualitativeEmpty" xml:space="preserve"><value>No entries in this category.</value></data>
+  <data name="Eval360ReportPdfTitleGroup" xml:space="preserve"><value>180/270/360 Group assessment report ({0} people)</value></data>
+  <data name="Eval360ReportPdfTitleSingle" xml:space="preserve"><value>180/270/360 Individual assessment report — {0}</value></data>
+  <data name="Eval360ReportPdfScopeLabel" xml:space="preserve"><value>Report scope: </value></data>
+  <data name="Eval360ReportPdfKpiEnv" xml:space="preserve"><value>ENVIRONMENT AVG</value></data>
+  <data name="Eval360ReportPdfKpiEnvSub" xml:space="preserve"><value>excluding self</value></data>
+  <data name="Eval360ReportPdfKpiSelf" xml:space="preserve"><value>SELF-ASSESSMENT</value></data>
+  <data name="Eval360ReportPdfKpiSelfSub" xml:space="preserve"><value>self-ratings</value></data>
+  <data name="Eval360ReportPdfKpiGap" xml:space="preserve"><value>DIFFERENCE</value></data>
+  <data name="Eval360ReportPdfKpiGapSub" xml:space="preserve"><value>Environment − Self</value></data>
+  <data name="Eval360ReportPdfKpiDone" xml:space="preserve"><value>COMPLETED</value></data>
+  <data name="Eval360ReportPdfKpiDoneSub" xml:space="preserve"><value>surveys</value></data>
+  <data name="Eval360ReportPdfKpiSpec" xml:space="preserve"><value>REFUSALS / UNABLE</value></data>
+  <data name="Eval360ReportPdfCompBehaviors" xml:space="preserve"><value>{0} — behaviors</value></data>
 </root>
