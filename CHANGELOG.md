@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2 - 2026-12-10
+
+- Dodano telemetrię i analitykę **Azure Application Insights** (`Microsoft.ApplicationInsights.AspNetCore` `3.2.0`): konfiguracja serwerowa w `Program.cs` (aktywowana po ustawieniu `ApplicationInsights:ConnectionString` lub `APPLICATIONINSIGHTS_CONNECTION_STRING`) oraz skrypt przeglądarkowy `JavaScriptSnippet` w `Components/App.razor` do zbierania statystyk odwiedzin, żądań HTTP, zależności SQL/HTTP i wyjątków.
+- Zaktualizowano wersję projektu w `ebadanie.csproj` do `1.2.2` oraz dokumentację w `README.md`.
+
 ## 1.2.1 - 2026-12-10
 
 - Przeprowadzono refaktoryzację zestawu testów (`tests/ebadanie.Tests`): usunięto zbędne i kruche testy powielające dosłowne ciągi tłumaczeń oraz sprawdzające pojedyncze reguły CSS z plików źródłowych (`UkrainianLocalizationTests` zastąpione zwięzłym `LocalizationParityTests`, odchudzone `HomePageTests`, `AboutPageTests`, `ContactPageTests`, `PageLayoutConsistencyTests`, `SurveyIntroductionPageTests`, `InterpersonalCommunicationPageTests`, `AdventCalendarTests`).

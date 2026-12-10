@@ -1,4 +1,5 @@
 @inject NavigationManager NavigationManager
+@inject IServiceProvider Services
 <!DOCTYPE html>
 <html lang="@System.Globalization.CultureInfo.CurrentUICulture.Name">
 
@@ -12,6 +13,10 @@
     <link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/svg+xml" href="images/mindcolors-assessment.svg?v=2" sizes="any" />
     <HeadOutlet @rendermode="@InteractiveServer" />
+    @if (Services.GetService<Microsoft.ApplicationInsights.AspNetCore.JavaScriptSnippet>() is { } aiSnippet)
+    {
+        @((MarkupString)aiSnippet.FullScript)
+    }
 </head>
 
 <body>
