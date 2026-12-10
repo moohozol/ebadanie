@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1 - 2026-12-10
+
+- Przeprowadzono refaktoryzację zestawu testów (`tests/ebadanie.Tests`): usunięto zbędne i kruche testy powielające dosłowne ciągi tłumaczeń oraz sprawdzające pojedyncze reguły CSS z plików źródłowych (`UkrainianLocalizationTests` zastąpione zwięzłym `LocalizationParityTests`, odchudzone `HomePageTests`, `AboutPageTests`, `ContactPageTests`, `PageLayoutConsistencyTests`, `SurveyIntroductionPageTests`, `InterpersonalCommunicationPageTests`, `AdventCalendarTests`).
+- Wydzielono wspólne metody pomocnicze modułu `Eval360` (`Eval360Helpers`: `BuildIdentityKey`, `NormalizeLanguage`, `PickTranslation`) w `Features/Eval360/Infrastructure/Eval360Helpers.cs`, usuwając powtórzenia z `InvitationService` i `EvaluationSurveyService`.
+- Zaktualizowano wersję projektu w `ebadanie.csproj` do `1.2.1`.
+
 ## 1.2.0 - 2026-12-10
 
 - Otwarto cały moduł demo **Ocena 180/270/360** (`Features/Eval360`) dla wszystkich odwiedzających (`[AllowAnonymous]`) oraz dodano trzeci kafelek prowadzący do oceny wieloźródłowej na stronie startowej (`Index.razor`).

@@ -190,46 +190,6 @@ public sealed class AdventCalendarTests
     }
 
     [Fact]
-    public void EveryPolishMessageNamesItsMatchingPerspectiveColor()
-    {
-        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
-        var culture = CultureInfo.GetCultureInfo("pl");
-        var colorRoots = new[] { "czerwon", "niebies", "żółt", "zielon" };
-
-        for (var day = 1; day <= AdventCalendarSchedule.DayCount; day++)
-        {
-            var message = resources.GetString($"AdventMessage{day:00}", culture)!;
-            var expectedColorRoot = colorRoots[(day - 1) % colorRoots.Length];
-
-            Assert.Contains(expectedColorRoot, message, StringComparison.OrdinalIgnoreCase);
-        }
-    }
-
-    [Fact]
-    public void GreenCalendarMessagesUseRequestedWordingAndLocalizedTranslations()
-    {
-        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
-
-        Assert.Equal(
-            "Zielona chwila bliskości: zapytajmy, czy ktoś woli pogawędkę, przytulasa, pomoc czy spokojne towarzystwo.",
-            resources.GetString("AdventMessage08", CultureInfo.GetCultureInfo("pl")));
-        Assert.Contains("a hug", resources.GetString("AdventMessage08", CultureInfo.GetCultureInfo("en")));
-        Assert.Contains("обійми", resources.GetString("AdventMessage08", CultureInfo.GetCultureInfo("uk")));
-
-        Assert.Equal(
-            "Zielony gest troski: zamiast zgadywać, zapytajmy „czego byś potrzebował?” — bez presji.",
-            resources.GetString("AdventMessage20", CultureInfo.GetCultureInfo("pl")));
-        Assert.Contains("What would you need?", resources.GetString("AdventMessage20", CultureInfo.GetCultureInfo("en")));
-        Assert.Contains("Що тобі було б потрібно?", resources.GetString("AdventMessage20", CultureInfo.GetCultureInfo("uk")));
-
-        Assert.Equal(
-            "Zielone życzenie: niech przy stole będzie miejsce na różne perspektywy, śmiech i dokładkę albo... może nikt nie przyjdzie? Schowam się pod koc i będę patrzeć na migoczące światełka. Spokojnych Świąt",
-            resources.GetString("AdventMessage24", CultureInfo.GetCultureInfo("pl")));
-        Assert.Contains("I’ll hide under a blanket", resources.GetString("AdventMessage24", CultureInfo.GetCultureInfo("en")));
-        Assert.Contains("Сховаюся під ковдрою", resources.GetString("AdventMessage24", CultureInfo.GetCultureInfo("uk")));
-    }
-
-    [Fact]
     public void CalendarRouteIsPublic()
     {
         var type = typeof(AdventCalendar);

@@ -67,20 +67,16 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
             .Select(e => e.AssessedParticipantId)
             .ToHashSet();
 
-        var lang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-        if (string.IsNullOrWhiteSpace(lang))
-        {
-            lang = "pl";
-        }
+        var lang = Eval360Helpers.NormalizeLanguage(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
 
         var existingInvitations = await db.EvaluatorInvitations.ToListAsync(cancellationToken);
 
         var invitationByKey = existingInvitations.ToDictionary(
-            i => BuildIdentityKey(i.EvaluatorEmail, i.EvaluatorName),
+            i => Eval360Helpers.BuildIdentityKey(i.EvaluatorEmail, i.EvaluatorName),
             StringComparer.OrdinalIgnoreCase);
 
         var grouped = activeEvaluators
-            .GroupBy(e => BuildIdentityKey(e.EvaluatorEmail, e.EvaluatorName), StringComparer.OrdinalIgnoreCase)
+            .GroupBy(e => Eval360Helpers.BuildIdentityKey(e.EvaluatorEmail, e.EvaluatorName), StringComparer.OrdinalIgnoreCase)
             .ToList();
 
         var dirty = false;
@@ -117,13 +113,7 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
             {
                 var invitation = invitationByKey[group.Key];
                 var relationNames = group
-                    .Select(x =>
-                    {
-                        var tr = x.Relation.Translations.FirstOrDefault(t => string.Equals(t.LanguageCode, lang, StringComparison.OrdinalIgnoreCase))
-                              ?? x.Relation.Translations.FirstOrDefault(t => string.Equals(t.LanguageCode, "pl", StringComparison.OrdinalIgnoreCase))
-                              ?? x.Relation.Translations.FirstOrDefault();
-                        return tr?.Name;
-                    })
+                    .Select(x => Eval360Helpers.PickTranslation(x.Relation.Translations, lang, t => t.LanguageCode)?.Name)
                     .Where(n => !string.IsNullOrWhiteSpace(n))
                     .Distinct(StringComparer.CurrentCultureIgnoreCase)
                     .ToList();
@@ -166,12 +156,12 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
         invitation.SentCount += 1;
         await db.SaveChangesAsync(cancellationToken);
 
-        var key = BuildIdentityKey(invitation.EvaluatorEmail, invitation.EvaluatorName);
+        var key = Eval360Helpers.BuildIdentityKey(invitation.EvaluatorEmail, invitation.EvaluatorName);
         var assignments = (await db.ParticipantEvaluators
                 .AsNoTracking()
                 .Where(e => !e.AssessedParticipant.IsDeleted)
                 .ToListAsync(cancellationToken))
-            .Where(e => string.Equals(BuildIdentityKey(e.EvaluatorEmail, e.EvaluatorName), key, StringComparison.OrdinalIgnoreCase))
+            .Where(e => string.Equals(Eval360Helpers.BuildIdentityKey(e.EvaluatorEmail, e.EvaluatorName), key, StringComparison.OrdinalIgnoreCase))
             .ToList();
 
         return Result<EvaluatorInvitationDto>.Success(new EvaluatorInvitationDto(
@@ -225,7 +215,7 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
             return null;
         }
 
-        var normalizedLanguage = string.IsNullOrWhiteSpace(languageCode) ? "pl" : languageCode.Trim().ToLowerInvariant();
+        var normalizedLanguage = Eval360Helpers.NormalizeLanguage(languageCode);
 
         await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
 
@@ -246,7 +236,7 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
             return null;
         }
 
-        var key = BuildIdentityKey(invitation.EvaluatorEmail, invitation.EvaluatorName);
+        var key = Eval360Helpers.BuildIdentityKey(invitation.EvaluatorEmail, invitation.EvaluatorName);
 
         var assignments = (await db.ParticipantEvaluators
                 .AsNoTracking()
@@ -258,7 +248,7 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
                 .OrderBy(e => e.AssessedParticipant.DisplayOrder)
                 .ThenBy(e => e.DisplayOrder)
                 .ToListAsync(cancellationToken))
-            .Where(e => string.Equals(BuildIdentityKey(e.EvaluatorEmail, e.EvaluatorName), key, StringComparison.OrdinalIgnoreCase))
+            .Where(e => string.Equals(Eval360Helpers.BuildIdentityKey(e.EvaluatorEmail, e.EvaluatorName), key, StringComparison.OrdinalIgnoreCase))
             .ToList();
 
         var competencies = await db.Competencies
@@ -270,9 +260,7 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
 
         var surveys = assignments.Select(a =>
         {
-            var preferredRelation = a.Relation.Translations.FirstOrDefault(t => t.LanguageCode == normalizedLanguage)
-                ?? a.Relation.Translations.FirstOrDefault(t => t.LanguageCode == "pl")
-                ?? a.Relation.Translations.FirstOrDefault();
+            var preferredRelation = Eval360Helpers.PickTranslation(a.Relation.Translations, normalizedLanguage, t => t.LanguageCode);
 
             var deptName = a.AssessedParticipant.Department?.Trim();
             var matchingCompetencies = string.IsNullOrWhiteSpace(deptName)
@@ -363,11 +351,6 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
             InstructionParagraph: instruction,
             ClosingParagraph: closing);
     }
-
-    private static string BuildIdentityKey(string? email, string name) =>
-        !string.IsNullOrWhiteSpace(email)
-            ? $"email:{email.Trim().ToLowerInvariant()}"
-            : $"name:{name.Trim().ToLowerInvariant()}";
 
     private static Guid CreateDeterministicAccessCode(string identityKey)
     {

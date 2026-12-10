@@ -57,7 +57,7 @@ public sealed class EvaluationSurveyService(IEval360DbContextFactory dbFactory)
             return null;
         }
 
-        var lang = NormalizeLanguage(languageCode);
+        var lang = Eval360Helpers.NormalizeLanguage(languageCode);
         await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
 
         var assignment = await LoadAuthorizedAssignmentAsync(db, accessCode, assignmentId, cancellationToken);
@@ -75,7 +75,7 @@ public sealed class EvaluationSurveyService(IEval360DbContextFactory dbFactory)
 
         var ratingOptions = ratingLevels.Select(r =>
         {
-            var tr = PickTranslation(r.Translations, lang, t => t.LanguageCode);
+            var tr = Eval360Helpers.PickTranslation(r.Translations, lang, t => t.LanguageCode);
             return new SurveyRatingOptionDto(
                 r.Id,
                 r.Value,
@@ -89,13 +89,13 @@ public sealed class EvaluationSurveyService(IEval360DbContextFactory dbFactory)
 
         var competencyDtos = competencies.Select(c =>
         {
-            var tr = PickTranslation(c.Translations, lang, t => t.LanguageCode);
+            var tr = Eval360Helpers.PickTranslation(c.Translations, lang, t => t.LanguageCode);
             var behaviors = c.Behaviors
                 .Where(b => !b.IsDeleted)
                 .OrderBy(b => b.DisplayOrder)
                 .Select(b =>
                 {
-                    var btr = PickTranslation(b.Translations, lang, t => t.LanguageCode);
+                    var btr = Eval360Helpers.PickTranslation(b.Translations, lang, t => t.LanguageCode);
                     return new SurveyBehaviorDto(b.Id, b.DisplayOrder, btr?.Description ?? string.Empty);
                 })
                 .ToList();
@@ -112,7 +112,7 @@ public sealed class EvaluationSurveyService(IEval360DbContextFactory dbFactory)
         var existingAnswers = assignment.Answers
             .ToDictionary(a => a.BehaviorId, a => a.RatingLevelId);
 
-        var relTr = PickTranslation(assignment.Relation.Translations, lang, t => t.LanguageCode);
+        var relTr = Eval360Helpers.PickTranslation(assignment.Relation.Translations, lang, t => t.LanguageCode);
 
         return new EvaluationSurveyViewDto(
             assignment.Id,
@@ -289,7 +289,7 @@ public sealed class EvaluationSurveyService(IEval360DbContextFactory dbFactory)
                 return 0;
             }
 
-            targetIdentityKey = BuildIdentityKey(invitation.EvaluatorEmail, invitation.EvaluatorName);
+            targetIdentityKey = Eval360Helpers.BuildIdentityKey(invitation.EvaluatorEmail, invitation.EvaluatorName);
         }
 
         var incompleteAssignments = await db.ParticipantEvaluators
@@ -301,7 +301,7 @@ public sealed class EvaluationSurveyService(IEval360DbContextFactory dbFactory)
         if (targetIdentityKey is not null)
         {
             incompleteAssignments = incompleteAssignments
-                .Where(e => BuildIdentityKey(e.EvaluatorEmail, e.EvaluatorName) == targetIdentityKey)
+                .Where(e => Eval360Helpers.BuildIdentityKey(e.EvaluatorEmail, e.EvaluatorName) == targetIdentityKey)
                 .ToList();
         }
 
@@ -429,8 +429,8 @@ public sealed class EvaluationSurveyService(IEval360DbContextFactory dbFactory)
             return null;
         }
 
-        var invitationKey = BuildIdentityKey(invitation.EvaluatorEmail, invitation.EvaluatorName);
-        var assignmentKey = BuildIdentityKey(assignment.EvaluatorEmail, assignment.EvaluatorName);
+        var invitationKey = Eval360Helpers.BuildIdentityKey(invitation.EvaluatorEmail, invitation.EvaluatorName);
+        var assignmentKey = Eval360Helpers.BuildIdentityKey(assignment.EvaluatorEmail, assignment.EvaluatorName);
 
         return string.Equals(invitationKey, assignmentKey, StringComparison.OrdinalIgnoreCase)
             ? assignment
@@ -470,19 +470,5 @@ public sealed class EvaluationSurveyService(IEval360DbContextFactory dbFactory)
             ? matching
             : allCompetencies.Where(c => c.Behaviors.Any(b => !b.IsDeleted)).ToList();
     }
-
-    private static string BuildIdentityKey(string? email, string name) =>
-        !string.IsNullOrWhiteSpace(email)
-            ? $"email:{email.Trim().ToLowerInvariant()}"
-            : $"name:{name.Trim().ToLowerInvariant()}";
-
-    private static string NormalizeLanguage(string? languageCode) =>
-        string.IsNullOrWhiteSpace(languageCode) ? "pl" : languageCode.Trim().ToLowerInvariant();
-
-    private static T? PickTranslation<T>(IReadOnlyList<T> items, string languageCode, Func<T, string> getCode)
-        where T : class =>
-        items.FirstOrDefault(t => getCode(t) == languageCode)
-        ?? items.FirstOrDefault(t => getCode(t) == "pl")
-        ?? items.FirstOrDefault();
 }
 

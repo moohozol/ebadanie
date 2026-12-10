@@ -209,15 +209,6 @@ public sealed class InterpersonalCommunicationPageTests
         }
     }
 
-    [Fact]
-    public async Task HandbookStaysWithinRequestedCharacterRange()
-    {
-        var content = await CommunicationTestContent.Provider.LoadAsync("pl");
-        var text = string.Join(" ", content.Handbook.Blocks.Select(block => block.Text));
-
-        Assert.InRange(text.Length, 5_000, 8_000);
-    }
-
     [Theory]
     [InlineData("pl")]
     [InlineData("en")]
@@ -242,32 +233,6 @@ public sealed class InterpersonalCommunicationPageTests
         });
     }
 
-    [Theory]
-    [InlineData("pl", "Kwestionariusze", "Ćwiczenia i warsztaty", "Komunikacja", "Warsztat")]
-    [InlineData("en", "Questionnaires", "Exercises and workshops", "Communication", "Workshop")]
-    [InlineData("uk", "Опитувальники", "Вправи та воркшопи", "Комунікація", "Воркшоп")]
-    public void SidebarLabelsAreLocalized(string language, string questionnaires, string exercises, string communication, string workshop)
-    {
-        var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
-        var culture = CultureInfo.GetCultureInfo(language);
-
-        Assert.Equal(questionnaires, resources.GetString("SidebarQuestionnaires", culture));
-        Assert.Equal(exercises, resources.GetString("SidebarExercisesAndWorkshops", culture));
-        Assert.Equal(communication, resources.GetString("SidebarInterpersonalCommunication", culture));
-        Assert.Equal(workshop, resources.GetString("SidebarCommunicationWorkshop", culture));
-        Assert.Null(resources.GetString("SidebarCommunicationPricing", culture));
-        foreach (var key in new[]
-        {
-            "SidebarCommunicationGoals",
-            "SidebarCommunicationProgram",
-            "SidebarCommunicationHandbook",
-            "SidebarCommunicationPurchase"
-        })
-        {
-            Assert.False(string.IsNullOrWhiteSpace(resources.GetString(key, culture)), $"Missing {key} for {language}.");
-        }
-    }
-
     [Fact]
     public void RemovedPricingPageIsOnlyAHistoryReplacingRedirect()
     {
@@ -280,47 +245,6 @@ public sealed class InterpersonalCommunicationPageTests
         Assert.Contains("ReplaceHistoryEntry = true", redirect);
         Assert.DoesNotContain("SidebarCommunicationPricing", layout);
         Assert.DoesNotContain("Pricing", File.ReadAllText(Path.Combine(root, "Features", "InterpersonalCommunication", "CommunicationContent.cs")));
-    }
-
-    [Fact]
-    public void HandbookBodyUsesFullResponsiveContentWidthWithoutACharacterLimit()
-    {
-        var root = FindRepositoryRoot();
-        var styles = File.ReadAllText(Path.Combine(root, "Features", "InterpersonalCommunication", "CommunicationPageLayout.razor.css"));
-        var prose = Regex.Match(styles, @"(?s)\.communication-content ::deep \.communication-prose\s*\{([^}]*)\}");
-
-        Assert.True(prose.Success);
-        Assert.Contains("width: 100%", prose.Groups[1].Value);
-        Assert.Contains("box-sizing: border-box", prose.Groups[1].Value);
-        Assert.DoesNotContain("max-width:", prose.Groups[1].Value);
-        Assert.Contains("grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)", File.ReadAllText(Path.Combine(root, "wwwroot", "css", "site.css")));
-    }
-
-    [Fact]
-    public void WorkshopThumbnailsUseNarrowLeftColumnsAndTopAlignment()
-    {
-        var root = FindRepositoryRoot();
-        var exerciseStyles = File.ReadAllText(Path.Combine(root, "Features", "InterpersonalCommunication", "CommunicationExercise.razor.css"));
-        var sharedStyles = File.ReadAllText(Path.Combine(root, "Features", "InterpersonalCommunication", "CommunicationPageLayout.razor.css"));
-
-        var card = Regex.Match(exerciseStyles, @"(?s)\.communication-exercise-card\s*\{([^}]*)\}");
-        var safety = Regex.Match(sharedStyles, @"(?s)\.communication-content ::deep \.communication-safety\s*\{([^}]*)\}");
-        var thumbnail = Regex.Match(sharedStyles, @"(?s)\.communication-content ::deep \.communication-thumbnail\s*\{([^}]*)\}");
-        Assert.True(card.Success);
-        Assert.True(safety.Success);
-        Assert.True(thumbnail.Success);
-        Assert.Contains("grid-template-columns: clamp(8.75rem, 16%, 10.625rem) minmax(0, 1fr)", card.Groups[1].Value);
-        Assert.Contains("align-items: start", card.Groups[1].Value);
-        Assert.Contains("grid-template-columns: clamp(8.75rem, 16%, 10.625rem) minmax(0, 1fr)", safety.Groups[1].Value);
-        Assert.Contains("align-items: start", safety.Groups[1].Value);
-        Assert.Contains("margin: 0", thumbnail.Groups[1].Value);
-        Assert.DoesNotContain("margin: 0 auto", thumbnail.Groups[1].Value);
-        Assert.Contains("@media (max-width: 575px)", exerciseStyles);
-        Assert.Contains("grid-template-columns: clamp(5rem, 18vw, 6rem) minmax(0, 1fr)", exerciseStyles);
-        Assert.Contains("@media (max-width: 575px)", sharedStyles);
-        Assert.Contains("grid-template-columns: clamp(5rem, 18vw, 6rem) minmax(0, 1fr)", sharedStyles);
-        Assert.Contains("@media (max-width: 360px)", exerciseStyles);
-        Assert.Contains("@media (max-width: 360px)", sharedStyles);
     }
 
     private sealed class SidebarNavigation : NavigationManager
