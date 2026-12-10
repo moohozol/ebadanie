@@ -31,47 +31,61 @@ internal static class CommunicationTestContent
 public sealed class InterpersonalCommunicationPageTests
 {
     [Theory]
-    [InlineData("/")]
-    [InlineData("/mindcolors/interpersonal-communication/purchase")]
-    [InlineData("/mindcolors/introduction")]
-    [InlineData("/contact")]
-    public async Task MenuStartsCollapsedOnHomeAndChildPages(string path)
+    [InlineData("/", "pl")]
+    [InlineData("/", "en")]
+    [InlineData("/", "uk")]
+    [InlineData("/mindcolors/interpersonal-communication/purchase", "pl")]
+    [InlineData("/mindcolors/introduction", "pl")]
+    [InlineData("/contact", "pl")]
+    public async Task MenuStartsCollapsedOnHomeAndChildPages(string path, string language)
     {
-        await using var services = new ServiceCollection()
-            .AddLogging()
-            .AddLocalization()
-            .AddAuthorizationCore()
-            .AddRadzenComponents()
-            .AddRadzenCookieThemeService()
-            .AddHttpContextAccessor()
-            .AddSingleton<NavigationManager>(new SidebarNavigation(path))
-            .AddSingleton<IJSRuntime, SidebarJsRuntime>()
-            .BuildServiceProvider();
-        await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
-        var authentication = Task.FromResult(new AuthenticationState(new ClaimsPrincipal(new ClaimsIdentity())));
-        RenderFragment layout = builder =>
+        var previousCulture = CultureInfo.CurrentUICulture;
+        try
         {
-            builder.OpenComponent<MainLayout>(0);
-            builder.CloseComponent();
-        };
-        var parameters = ParameterView.FromDictionary(new Dictionary<string, object?>
-        {
-            ["Value"] = authentication,
-            ["ChildContent"] = layout
-        });
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+            await using var services = new ServiceCollection()
+                .AddLogging()
+                .AddLocalization()
+                .AddAuthorizationCore()
+                .AddRadzenComponents()
+                .AddRadzenCookieThemeService()
+                .AddHttpContextAccessor()
+                .AddSingleton<NavigationManager>(new SidebarNavigation(path))
+                .AddSingleton<IJSRuntime, SidebarJsRuntime>()
+                .BuildServiceProvider();
+            await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+            var authentication = Task.FromResult(new AuthenticationState(new ClaimsPrincipal(new ClaimsIdentity())));
+            RenderFragment layout = builder =>
+            {
+                builder.OpenComponent<MainLayout>(0);
+                builder.CloseComponent();
+            };
+            var parameters = ParameterView.FromDictionary(new Dictionary<string, object?>
+            {
+                ["Value"] = authentication,
+                ["ChildContent"] = layout
+            });
 
-        var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
-            (await renderer.RenderComponentAsync<CascadingValue<Task<AuthenticationState>>>(parameters)).ToHtmlString()));
-        var start = html.IndexOf("sidebar-navigation", StringComparison.Ordinal);
-        var end = html.IndexOf("sidebar-footer", start, StringComparison.Ordinal);
-        Assert.True(start >= 0 && end > start);
-        var menu = html[start..end];
-        Assert.Equal(4, Regex.Matches(menu, @"aria-expanded=""false""").Count);
-        Assert.Contains("Ocena 180/270/360", menu);
-        Assert.DoesNotContain("aria-expanded=\"true\"", menu);
-        Assert.DoesNotContain("mindcolors/interpersonal-communication", menu);
-        Assert.DoesNotContain("href=\"contact\"", menu);
-        Assert.DoesNotContain("href=\"mindcolors/introduction\"", menu);
+            var html = WebUtility.HtmlDecode(await renderer.Dispatcher.InvokeAsync(async () =>
+                (await renderer.RenderComponentAsync<CascadingValue<Task<AuthenticationState>>>(parameters)).ToHtmlString()));
+            var start = html.IndexOf("sidebar-navigation", StringComparison.Ordinal);
+            var end = html.IndexOf("sidebar-footer", start, StringComparison.Ordinal);
+            Assert.True(start >= 0 && end > start);
+            var menu = html[start..end];
+            Assert.Equal(4, Regex.Matches(menu, @"aria-expanded=""false""").Count);
+            var resources = new ResourceManager("Ebadanie.LocalizationResource", typeof(LocalizationResource).Assembly);
+            var eval360Label = resources.GetString("SidebarEval360", CultureInfo.CurrentUICulture);
+            Assert.False(string.IsNullOrEmpty(eval360Label));
+            Assert.Contains(eval360Label, menu);
+            Assert.DoesNotContain("aria-expanded=\"true\"", menu);
+            Assert.DoesNotContain("mindcolors/interpersonal-communication", menu);
+            Assert.DoesNotContain("href=\"contact\"", menu);
+            Assert.DoesNotContain("href=\"mindcolors/introduction\"", menu);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previousCulture;
+        }
     }
 
     [Theory]
