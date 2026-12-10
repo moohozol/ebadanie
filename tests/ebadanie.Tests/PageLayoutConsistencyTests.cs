@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
 using Xunit;
 
 namespace Ebadanie.Tests;
@@ -227,7 +228,9 @@ public sealed class PageLayoutConsistencyTests
         var layout = File.ReadAllText(Path.Combine(root, "Components", "Layout", "MainLayout.razor"));
 
         Assert.Contains("ebadanie.com v{ApplicationVersion.Current}", layout);
-        Assert.Equal("1.0.66", Ebadanie.ApplicationVersion.Current);
+        var project = XDocument.Load(Path.Combine(root, "ebadanie.csproj"));
+        var version = Assert.Single(project.Descendants("Version")).Value;
+        Assert.Equal(version, Ebadanie.ApplicationVersion.Current);
     }
 
     [Fact]

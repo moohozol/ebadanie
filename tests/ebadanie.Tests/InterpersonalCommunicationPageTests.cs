@@ -66,7 +66,8 @@ public sealed class InterpersonalCommunicationPageTests
         var end = html.IndexOf("sidebar-footer", start, StringComparison.Ordinal);
         Assert.True(start >= 0 && end > start);
         var menu = html[start..end];
-        Assert.Equal(3, Regex.Matches(menu, @"aria-expanded=""false""").Count);
+        Assert.Equal(4, Regex.Matches(menu, @"aria-expanded=""false""").Count);
+        Assert.Contains("Ocena 180/270/360", menu);
         Assert.DoesNotContain("aria-expanded=\"true\"", menu);
         Assert.DoesNotContain("mindcolors/interpersonal-communication", menu);
         Assert.DoesNotContain("href=\"contact\"", menu);

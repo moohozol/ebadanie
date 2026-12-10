@@ -9,6 +9,8 @@ using Ebadanie.Features.Eval360.RatingLevels;
 using Ebadanie.Features.Eval360.Relations;
 using Ebadanie.Features.Eval360.Reports;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using MiniExcelLibs;
@@ -181,20 +183,25 @@ public sealed class Eval360FoundationTests
         Assert.Equal(7, (await ratingService.GetAllAsync("pl")).Count);
     }
 
-    [Fact]
-    public void Eval360MenuEntryIsVisibleOnlyToAuthorizedUsers()
+    [Theory]
+    [InlineData("/eval360")]
+    [InlineData("/eval360/admin/rating-scales")]
+    [InlineData("/eval360/admin/competencies")]
+    [InlineData("/eval360/admin/departments")]
+    [InlineData("/eval360/admin/relations")]
+    [InlineData("/eval360/admin/participants")]
+    [InlineData("/eval360/admin/invitations")]
+    [InlineData("/eval360/admin/reports")]
+    [InlineData("/eval360/surveys")]
+    [InlineData("/eval360/surveys/{AccessCode:guid}")]
+    [InlineData("/eval360/surveys/{AccessCode:guid}/fill/{AssignmentId:guid}")]
+    public void Eval360DemoPagesArePublic(string route)
     {
-        var dir = new DirectoryInfo(AppContext.BaseDirectory);
-        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "ebadanie.csproj")))
-        {
-            dir = dir.Parent;
-        }
-        Assert.NotNull(dir);
-
-        var layout = File.ReadAllText(Path.Combine(dir!.FullName, "Components", "Layout", "MainLayout.razor"));
-        Assert.Contains("L[\"SidebarEval360\"]", layout);
-        Assert.DoesNotContain("SidebarEval360Languages", layout);
-        Assert.Matches(@"(?s)<AuthorizeView>\s*<Authorized>.*?SidebarEval360.*?</Authorized>\s*</AuthorizeView>", layout);
+        var page = Assert.Single(typeof(Eval360SessionDatabase).Assembly.GetTypes(),
+            type => type.GetCustomAttributes(typeof(RouteAttribute), false)
+                .Cast<RouteAttribute>()
+                .Any(attribute => string.Equals(attribute.Template, route, StringComparison.OrdinalIgnoreCase)));
+        Assert.True(Attribute.IsDefined(page, typeof(AllowAnonymousAttribute)));
     }
 
     [Fact]

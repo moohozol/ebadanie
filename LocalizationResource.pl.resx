@@ -344,15 +344,15 @@ Link jest ważny do 7 dni od wygenerowania. Ponowne wysłanie nie przedłuża je
   <data name="Eval360SummaryGuestUser" xml:space="preserve"><value>Gość (tryb demo)</value></data>
   <data name="Eval360SummaryDemoAccess" xml:space="preserve"><value>Pełny podgląd funkcji demo</value></data>
   <data name="SidebarEval360AdminSection" xml:space="preserve"><value>Panel administratora</value></data>
-  <data name="SidebarEval360RespondentSection" xml:space="preserve"><value>Respondent ankiety</value></data>
+  <data name="SidebarEval360RespondentSection" xml:space="preserve"><value>Respondent kwestionariusza</value></data>
   <data name="SidebarEval360RespondentPortal" xml:space="preserve"><value>Portal respondenta</value></data>
   <data name="Eval360AdminHeading" xml:space="preserve"><value>Panel administratora</value></data>
   <data name="Eval360AdminIntro" xml:space="preserve"><value>Konfiguracja badania, zarządzanie uczestnikami, wysyłka zaproszeń oraz generowanie raportów 180/270/360.</value></data>
-  <data name="Eval360RespondentHeading" xml:space="preserve"><value>Dla respondenta ankiety</value></data>
+  <data name="Eval360RespondentHeading" xml:space="preserve"><value>Dla respondenta kwestionariusza</value></data>
   <data name="Eval360RespondentIntro" xml:space="preserve"><value>Widok osoby oceniającej i wypełniającej kwestionariusze. Przejdź do portalu respondenta lub wybierz przykładowe konto demo, aby zobaczyć formularz oceny.</value></data>
   <data name="Eval360RespondentOpenPortal" xml:space="preserve"><value>Otwórz portal respondenta</value></data>
   <data name="Eval360PortalEntryTitle" xml:space="preserve"><value>Ocena 180/270/360 — Portal respondenta</value></data>
-  <data name="Eval360PortalEntryHeading" xml:space="preserve"><value>Portal respondenta ankiety</value></data>
+  <data name="Eval360PortalEntryHeading" xml:space="preserve"><value>Portal respondenta kwestionariusza</value></data>
   <data name="Eval360PortalEntryIntro" xml:space="preserve"><value>Miejsce dla osób wypełniających kwestionariusze oceny 180/270/360. Wpisz swój kod dostępu z zaproszenia e-mail lub wybierz przykładowego respondenta w trybie demo.</value></data>
   <data name="Eval360PortalEntryCodeHeading" xml:space="preserve"><value>Wejście za pomocą kodu dostępu</value></data>
   <data name="Eval360PortalEntryCodeDesc" xml:space="preserve"><value>Wklej swój unikalny kod dostępu (GUID) otrzymany w wiadomości z zaproszeniem do badania.</value></data>
@@ -363,7 +363,7 @@ Link jest ważny do 7 dni od wygenerowania. Ponowne wysłanie nie przedłuża je
   <data name="Eval360PortalEntryDemoDesc" xml:space="preserve"><value>Kliknij dowolną osobę z listy, aby od razu otworzyć jej portal respondenta i wypełnić lub podejrzeć przypisane kwestionariusze.</value></data>
   <data name="Eval360PortalEntryDemoProgress" xml:space="preserve"><value>{0}/{1} ukończonych</value></data>
   <data name="Eval360PortalEntryFillAllHintPrefix" xml:space="preserve"><value>Podpowiedź:</value></data>
-  <data name="Eval360PortalEntryFillAllHintBody" xml:space="preserve"><value>użyj czerwonego przycisku „Uzupełnij wszystkie”, aby wygenerować sztuczne odpowiedzi we wszystkich ankietach. Dzięki temu od razu podejrzysz raporty dla osób, które uzupełniły samoocenę.</value></data>
+  <data name="Eval360PortalEntryFillAllHintBody" xml:space="preserve"><value>użyj czerwonego przycisku „Uzupełnij wszystkie”, aby wygenerować sztuczne odpowiedzi we wszystkich kwestionariuszach. Dzięki temu od razu podejrzysz raporty dla osób, które uzupełniły samoocenę.</value></data>
   <data name="Eval360ResetDemoButton" xml:space="preserve"><value>Resetuj dane demo</value></data>
   <data name="Eval360ResetDemoConfirmText" xml:space="preserve"><value>Czy na pewno chcesz zresetować sesyjną bazę demo i przywrócić początkowe dane z plików JSON?</value></data>
   <data name="Eval360ResetDemoConfirmTitle" xml:space="preserve"><value>Resetuj dane demo</value></data>
@@ -410,7 +410,7 @@ Link jest ważny do 7 dni od wygenerowania. Ponowne wysłanie nie przedłuża je
   <data name="Eval360CompetencyDeleteTitle" xml:space="preserve"><value>Usuń kompetencję</value></data>
   <data name="Eval360DepartmentsTitle" xml:space="preserve"><value>Ocena 180/270/360 — Działy</value></data>
   <data name="Eval360DepartmentsHeading" xml:space="preserve"><value>Działy</value></data>
-  <data name="Eval360DepartmentsIntro" xml:space="preserve"><value>Słownik działów i zespołów w organizacji. Pozwala przypisywać uczestników do odpowiednich komórek oraz łączyć konkretne kompetencje z wybranymi działami, aby ankiety były dopasowane do roli.</value></data>
+  <data name="Eval360DepartmentsIntro" xml:space="preserve"><value>Słownik działów i zespołów w organizacji. Pozwala przypisywać uczestników do odpowiednich komórek oraz łączyć konkretne kompetencje z wybranymi działami, aby kwestionariusze były dopasowane do roli.</value></data>
   <data name="Eval360DepartmentEditHeading" xml:space="preserve"><value>Edycja działu „{0}”</value></data>
   <data name="Eval360DepartmentAddHeading" xml:space="preserve"><value>Dodaj nowy dział</value></data>
   <data name="Eval360DepartmentName" xml:space="preserve"><value>Nazwa działu</value></data>
@@ -459,7 +459,7 @@ Link jest ważny do 7 dni od wygenerowania. Ponowne wysłanie nie przedłuża je
   <data name="Eval360ParticipantDeleteTitle" xml:space="preserve"><value>Usuń osobę ocenianą</value></data>
   <data name="Eval360InvitationsTitle" xml:space="preserve"><value>Ocena 180/270/360 — Zaproszenia i wysyłka</value></data>
   <data name="Eval360InvitationsHeading" xml:space="preserve"><value>Zaproszenia i wysyłka e-mail</value></data>
-  <data name="Eval360InvitationsIntro" xml:space="preserve"><value>Moduł dystrybucji zaproszeń z unikalnymi kodami dostępu dla każdego oceniającego. Umożliwia podgląd treści wiadomości e-mail, wygenerowanie wersji papierowych PDF oraz symulację wysyłki i wypełnienia ankiet w trybie demo.</value></data>
+  <data name="Eval360InvitationsIntro" xml:space="preserve"><value>Moduł dystrybucji zaproszeń z unikalnymi kodami dostępu dla każdego oceniającego. Umożliwia podgląd treści wiadomości e-mail, wygenerowanie wersji papierowych PDF oraz symulację wysyłki i wypełnienia kwestionariuszy w trybie demo.</value></data>
   <data name="Eval360InvStatAllSurveys" xml:space="preserve"><value>Wszystkie kwestionariusze</value></data>
   <data name="Eval360InvStatForEvaluators" xml:space="preserve"><value>dla {0} osób oceniających</value></data>
   <data name="Eval360InvStatSent" xml:space="preserve"><value>Wysłane zaproszenia</value></data>
@@ -508,7 +508,7 @@ Link jest ważny do 7 dni od wygenerowania. Ponowne wysłanie nie przedłuża je
   <data name="Eval360PortalBtnReset" xml:space="preserve"><value>Wyczyść wynik</value></data>
   <data name="Eval360PortalBtnReportPreview" xml:space="preserve"><value>Podgląd raportu</value></data>
   <data name="Eval360PortalFillAllHintPrefix" xml:space="preserve"><value>Podpowiedź:</value></data>
-  <data name="Eval360PortalFillAllHintBody" xml:space="preserve"><value>użyj czerwonego przycisku „Uzupełnij wszystkie”, aby natychmiast wygenerować sztuczne odpowiedzi dla wszystkich ankiet przypisanych do tego respondenta.</value></data>
+  <data name="Eval360PortalFillAllHintBody" xml:space="preserve"><value>użyj czerwonego przycisku „Uzupełnij wszystkie”, aby natychmiast wygenerować sztuczne odpowiedzi dla wszystkich kwestionariuszy przypisanych do tego respondenta.</value></data>
   <data name="Eval360PortalActionView" xml:space="preserve"><value>Podgląd odpowiedzi</value></data>
   <data name="Eval360PortalActionContinue" xml:space="preserve"><value>Kontynuuj kwestionariusz</value></data>
   <data name="Eval360PortalActionFill" xml:space="preserve"><value>Wypełnij kwestionariusz</value></data>
