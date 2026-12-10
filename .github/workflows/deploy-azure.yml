@@ -25,10 +25,10 @@ jobs:
           - 1433:1433
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 11.0.x
 
@@ -56,7 +56,7 @@ jobs:
           zip -q -r "${{ runner.temp }}/ebadanie.zip" .
 
       - name: Upload deployment package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ebadanie-package
           path: ${{ runner.temp }}/ebadanie.zip
@@ -72,13 +72,13 @@ jobs:
       id-token: write
     steps:
       - name: Download deployment package
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ebadanie-package
           path: ./artifact
 
       - name: Sign in to Azure with OIDC
-        uses: azure/login@v2
+        uses: azure/login@v3
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
