@@ -1,5 +1,5 @@
 @page "/eval360"
-@attribute [Authorize]
+@attribute [AllowAnonymous]
 @using Ebadanie.Features.Eval360.Competencies
 @using Ebadanie.Features.Eval360.Departments
 @using Ebadanie.Features.Eval360.Invitations
@@ -22,10 +22,24 @@
 
 <main class="app-page eval360-page">
     <header class="eval360-header">
-        <h1>@L["Eval360OverviewHeading"]</h1>
-        <p class="eval360-intro">
-            @L["Eval360OverviewIntro"]
-        </p>
+        <div class="app-page-hero eval360-hero">
+            <div class="eval360-hero-content">
+                <h1>@L["Eval360OverviewHeading"]</h1>
+                <p class="eval360-hero-lead">
+                    @L["Eval360OverviewIntro"]
+                </p>
+                <div class="eval360-hero-offer">
+                    <p class="eval360-hero-offer-title">@L["Eval360OfferTitle"]</p>
+                    <ul class="eval360-hero-offer-list">
+                        <li>@L["Eval360OfferPointAccess"]</li>
+                        <li>@L["Eval360OfferPointWhiteLabel"]</li>
+                        <li>@L["Eval360OfferPointPricing"]</li>
+                        <li>@L["Eval360OfferPointGdpr"]</li>
+                    </ul>
+                </div>
+            </div>
+            <img class="eval360-hero-image" src="images/eval360-overview-hero.png" alt="" aria-hidden="true" />
+        </div>
         <div class="eval360-separator" aria-hidden="true"></div>
     </header>
 
@@ -58,10 +72,14 @@
                     <RadzenIcon Icon="account_circle" />
                 </span>
             </div>
-            <p class="eval360-card-value eval360-card-value-text">@(_user?.DisplayName ?? "—")</p>
+            <p class="eval360-card-value eval360-card-value-text">@(!string.IsNullOrWhiteSpace(_user?.DisplayName) ? _user.DisplayName : L["Eval360SummaryGuestUser"])</p>
             @if (!string.IsNullOrWhiteSpace(_user?.Email))
             {
                 <p class="eval360-card-meta">@_user.Email</p>
+            }
+            else
+            {
+                <p class="eval360-card-meta">@L["Eval360SummaryDemoAccess"]</p>
             }
         </article>
 
@@ -170,9 +188,14 @@
         </article>
     </section>
 
-    <section class="eval360-card app-glass-surface" aria-labelledby="eval360-admin-heading">
-        <h2 id="eval360-admin-heading" class="eval360-section-heading">@L["Eval360AdminHeading"]</h2>
-        <div class="eval360-actions">
+    <section class="eval360-card app-glass-surface eval360-role-card" aria-labelledby="eval360-admin-heading">
+        <div class="eval360-role-art">
+            <img class="eval360-role-image" src="images/eval360-departments-hero.png" alt="" aria-hidden="true" loading="lazy" />
+        </div>
+        <div class="eval360-role-content">
+            <h2 id="eval360-admin-heading" class="eval360-section-heading">@L["Eval360AdminHeading"]</h2>
+            <p class="eval360-section-intro">@L["Eval360AdminIntro"]</p>
+            <div class="eval360-actions">
             <a class="app-link-button" href="eval360/admin/rating-scales">
                 <RadzenIcon Icon="star_rate" aria-hidden="true" />
                 <span>@L["SidebarEval360RatingScales"]</span>
@@ -210,7 +233,34 @@
                     <RadzenIcon Icon="refresh" aria-hidden="true" />
                     <span>@L["Eval360ResetDemoButton"]</span>
                 </button>
-            }
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="eval360-card app-glass-surface eval360-role-card" aria-labelledby="eval360-respondent-heading">
+        <div class="eval360-role-art">
+            <img class="eval360-role-image" src="images/eval360-portal-hero.png" alt="" aria-hidden="true" loading="lazy" />
+        </div>
+        <div class="eval360-role-content">
+            <h2 id="eval360-respondent-heading" class="eval360-section-heading">@L["Eval360RespondentHeading"]</h2>
+            <p class="eval360-section-intro">@L["Eval360RespondentIntro"]</p>
+            <div class="eval360-actions">
+                <a class="app-link-button" href="eval360/surveys">
+                    <RadzenIcon Icon="fact_check" aria-hidden="true" />
+                    <span>@L["Eval360RespondentOpenPortal"]</span>
+                </a>
+                @if (DbFactory.IsDemoMode && _demoRespondents.Count > 0)
+                {
+                    @foreach (var respondent in _demoRespondents)
+                    {
+                        <a class="eval360-button eval360-button-secondary eval360-respondent-shortcut" href="@($"/eval360/surveys/{respondent.AccessCode}")">
+                            <RadzenIcon Icon="person" aria-hidden="true" />
+                            <span>@respondent.EvaluatorName (@respondent.SurveyCount)</span>
+                        </a>
+                    }
+                }
+            </div>
         </div>
     </section>
 </main>
@@ -229,6 +279,7 @@
     private int _evaluatorsCount;
     private int _invitationsCount;
     private int _sentInvitationsCount;
+    private IReadOnlyList<EvaluatorInvitationDto> _demoRespondents = [];
     private bool _busy;
     private string? _statusMessage;
 
@@ -258,6 +309,7 @@
         _evaluatorsCount = participants.Sum(x => x.Evaluators.Count);
         _invitationsCount = invitations.Count;
         _sentInvitationsCount = invitations.Count(x => x.SentCount > 0);
+        _demoRespondents = invitations.Take(3).ToArray();
     }
 
     private async Task ResetDemoAsync()

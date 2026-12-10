@@ -268,15 +268,42 @@ public sealed class EvaluationSurveyService(IEval360DbContextFactory dbFactory)
         return Result<bool>.Success(true);
     }
 
-    public async Task<int> FillAllIncompleteRandomAsync(CancellationToken cancellationToken = default)
+    public Task<int> FillAllIncompleteRandomAsync(CancellationToken cancellationToken = default)
+        => FillIncompleteRandomAsync(accessCode: null, cancellationToken);
+
+    public Task<int> FillPortalIncompleteRandomAsync(Guid accessCode, CancellationToken cancellationToken = default)
+        => FillIncompleteRandomAsync(accessCode, cancellationToken);
+
+    private async Task<int> FillIncompleteRandomAsync(Guid? accessCode, CancellationToken cancellationToken)
     {
         await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
+
+        string? targetIdentityKey = null;
+        if (accessCode is Guid code)
+        {
+            var invitation = await db.EvaluatorInvitations
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.AccessCode == code, cancellationToken);
+            if (invitation is null)
+            {
+                return 0;
+            }
+
+            targetIdentityKey = BuildIdentityKey(invitation.EvaluatorEmail, invitation.EvaluatorName);
+        }
 
         var incompleteAssignments = await db.ParticipantEvaluators
             .Include(e => e.AssessedParticipant)
             .Include(e => e.Answers)
             .Where(e => !e.AssessedParticipant.IsDeleted && e.Status != Eval360SurveyStatus.Completed)
             .ToListAsync(cancellationToken);
+
+        if (targetIdentityKey is not null)
+        {
+            incompleteAssignments = incompleteAssignments
+                .Where(e => BuildIdentityKey(e.EvaluatorEmail, e.EvaluatorName) == targetIdentityKey)
+                .ToList();
+        }
 
         if (incompleteAssignments.Count == 0)
         {

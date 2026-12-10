@@ -349,6 +349,31 @@ a:focus {
     line-height: var(--app-hero-heading-line-height);
 }
 
+.eval360-hero {
+    padding-bottom: 1.5rem;
+}
+
+.eval360-hero-content {
+    min-width: 0;
+}
+
+.eval360-hero-lead {
+    margin: 0;
+    font-size: clamp(1.1rem, 2vw, 1.25rem);
+    line-height: 1.55;
+}
+
+.eval360-hero-lead + .eval360-hero-lead {
+    margin-top: 0.75rem;
+}
+
+.eval360-hero-image {
+    display: block;
+    width: min(100%, 32rem);
+    height: auto;
+    margin: 0 auto;
+}
+
 .app-link-button {
     display: inline-flex;
     align-items: center;
@@ -583,32 +608,51 @@ a:focus {
     overflow-wrap: anywhere;
 }
 
-.rz-button:not(.rz-primary):not(.rz-danger):not(.rz-success):not(.rz-warning):not(.rz-info) {
+.rz-button:not(.rz-primary):not(.rz-danger):not(.rz-success):not(.rz-warning):not(.rz-info),
+.rz-dialog .rz-button:not(.rz-primary):not(.rz-danger):not(.rz-success):not(.rz-warning):not(.rz-info),
+.rz-button.rz-base,
+.rz-button.rz-secondary {
     border-color: var(--app-neutral-stroke-1);
     color: var(--app-neutral-foreground-1);
     background-color: var(--app-neutral-background-1);
 }
 
-.rz-button:not(.rz-primary):not(.rz-danger):not(.rz-success):not(.rz-warning):not(.rz-info):not(.rz-state-disabled):not(:disabled):hover {
+.rz-button:not(.rz-primary):not(.rz-danger):not(.rz-success):not(.rz-warning):not(.rz-info):not(.rz-state-disabled):not(:disabled):hover,
+.rz-dialog .rz-button:not(.rz-primary):not(.rz-danger):not(.rz-success):not(.rz-warning):not(.rz-info):not(.rz-state-disabled):not(:disabled):hover,
+.rz-button.rz-base:not(.rz-state-disabled):not(:disabled):hover,
+.rz-button.rz-secondary:not(.rz-state-disabled):not(:disabled):hover {
+    border-color: var(--app-brand-foreground);
     background-color: var(--app-neutral-background-3);
 }
 
-.rz-button.rz-primary {
+.rz-button.rz-primary,
+.rz-button.rz-primary.rz-variant-filled,
+.rz-button.rz-primary.rz-shade-default,
+.rz-dialog .rz-button.rz-primary {
     border-color: var(--app-brand-background);
     color: var(--app-brand-on-background);
     background-color: var(--app-brand-background);
+    font-weight: 700;
     box-shadow: 0 4px 14px rgb(0 120 212 / 18%);
 }
 
-.rz-button.rz-primary:not(.rz-state-disabled):not(:disabled):hover {
+.rz-button.rz-primary:not(.rz-state-disabled):not(:disabled):hover,
+.rz-button.rz-primary.rz-variant-filled:not(.rz-state-disabled):not(:disabled):hover,
+.rz-button.rz-primary.rz-shade-default:not(.rz-state-disabled):not(:disabled):hover,
+.rz-dialog .rz-button.rz-primary:not(.rz-state-disabled):not(:disabled):hover {
     border-color: var(--app-brand-hover);
+    color: var(--app-brand-on-background);
     background-color: var(--app-brand-hover);
     box-shadow: 0 6px 18px rgb(0 120 212 / 24%);
     transform: translateY(-1px);
 }
 
-.rz-button.rz-primary:not(.rz-state-disabled):not(:disabled):active {
+.rz-button.rz-primary:not(.rz-state-disabled):not(:disabled):active,
+.rz-button.rz-primary.rz-variant-filled:not(.rz-state-disabled):not(:disabled):active,
+.rz-button.rz-primary.rz-shade-default:not(.rz-state-disabled):not(:disabled):active,
+.rz-dialog .rz-button.rz-primary:not(.rz-state-disabled):not(:disabled):active {
     border-color: var(--app-brand-pressed);
+    color: var(--app-brand-on-background);
     background-color: var(--app-brand-pressed);
 }
 
@@ -835,6 +879,16 @@ textarea:focus-visible {
 
     .app-page-hero:not(.survey-hero) {
         align-items: start;
+    }
+
+    .eval360-hero-image {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .eval360-hero-content {
+        grid-column: 2;
+        grid-row: 1;
     }
 }
 

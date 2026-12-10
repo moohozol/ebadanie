@@ -80,12 +80,13 @@
                         </RadzenPanelMenuItem>
                     }
                 </RadzenPanelMenuItem>
-                <AuthorizeView>
-                    <Authorized>
-                        <RadzenPanelMenuItem Text="@(L["SidebarEval360"])" Icon="fact_check" @bind-Expanded="@Eval360Expanded">
-                            @if (Eval360Expanded)
+                <RadzenPanelMenuItem Text="@(L["SidebarEval360"])" Icon="fact_check" @bind-Expanded="@Eval360Expanded">
+                    @if (Eval360Expanded)
+                    {
+                        <RadzenPanelMenuItem Text="@(L["SidebarEval360Overview"])" Path="eval360" Icon="dashboard" Match="NavLinkMatch.All" />
+                        <RadzenPanelMenuItem Text="@(L["SidebarEval360AdminSection"])" Icon="admin_panel_settings" @bind-Expanded="@eval360AdminExpanded">
+                            @if (eval360AdminExpanded)
                             {
-                                <RadzenPanelMenuItem Text="@(L["SidebarEval360Overview"])" Path="eval360" Icon="dashboard" Match="NavLinkMatch.All" />
                                 <RadzenPanelMenuItem Text="@(L["SidebarEval360RatingScales"])" Path="eval360/admin/rating-scales" Icon="star_rate" Match="NavLinkMatch.All" />
                                 <RadzenPanelMenuItem Text="@(L["SidebarEval360Competencies"])" Path="eval360/admin/competencies" Icon="psychology" Match="NavLinkMatch.All" />
                                 <RadzenPanelMenuItem Text="@(L["SidebarEval360Departments"])" Path="eval360/admin/departments" Icon="apartment" Match="NavLinkMatch.All" />
@@ -95,8 +96,14 @@
                                 <RadzenPanelMenuItem Text="@(L["SidebarEval360Reports"])" Path="eval360/admin/reports" Icon="assessment" Match="NavLinkMatch.All" />
                             }
                         </RadzenPanelMenuItem>
-                    </Authorized>
-                </AuthorizeView>
+                        <RadzenPanelMenuItem Text="@(L["SidebarEval360RespondentSection"])" Icon="assignment_ind" @bind-Expanded="@eval360RespondentExpanded">
+                            @if (eval360RespondentExpanded)
+                            {
+                                <RadzenPanelMenuItem Text="@(L["SidebarEval360RespondentPortal"])" Path="eval360/surveys" Icon="fact_check" Match="NavLinkMatch.Prefix" />
+                            }
+                        </RadzenPanelMenuItem>
+                    }
+                </RadzenPanelMenuItem>
                 <RadzenPanelMenuItem Text="@(L["SidebarAbout"])" Icon="people" @bind-Expanded="@aboutExpanded">
                     @if (aboutExpanded)
                     {

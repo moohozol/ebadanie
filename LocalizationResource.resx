@@ -1,593 +1,1871 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
-  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
-  <resheader name="version"><value>2.0</value></resheader>
-  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="Home" xml:space="preserve"><value>Home</value></data>
-  <data name="HomeHeroTitle" xml:space="preserve"><value>A space for deeper understanding</value></data>
-  <data name="HomeHeroLead" xml:space="preserve"><value>These are reflective exercises, not psychometrically validated assessments.</value></data>
-  <data name="HomeHeroStory" xml:space="preserve"><value>Each of us sees reality from our own perspective. Take a moment to explore our tools and discover how different viewpoints can help you better understand yourself and others—and have more meaningful conversations.</value></data>
-  <data name="HomeQuestionnairesTitle" xml:space="preserve"><value>Questionnaires</value></data>
-  <data name="HomeSurveyTitle" xml:space="preserve"><value>Colors of the Mind</value></data>
-  <data name="HomeSurveyDescription" xml:space="preserve"><value>Discover which traits resonate with you, then put those insights to use in more thoughtful conversations with others.</value></data>
-  <data name="HomeSurveyLink" xml:space="preserve"><value>Go to the questionnaire</value></data>
-  <data name="SidebarDescription" xml:space="preserve"><value>Know yourself. Build stronger relationships.</value></data>
-  <data name="SidebarAiAttribution" xml:space="preserve"><value>The technical implementation of this project and its information were created with the help of AI.</value></data>
-  <data name="SidebarMitNotice" xml:space="preserve"><value>MIT-licensed content is free for private and commercial use; retain the license notice when redistributing it.</value></data>
-  <data name="SidebarLicense" xml:space="preserve"><value>License</value></data>
-  <data name="LicenseTitle" xml:space="preserve"><value>License</value></data>
-  <data name="LicenseIntro" xml:space="preserve"><value>We built this site for people. You are welcome to use its content—tools, exercise descriptions, tips, and other materials—to develop your own soft skills or support your clients, for personal or commercial purposes. This content is shared under the MIT License. The license does not cover the application code, which is not available for reuse.</value></data>
-  <data name="LicensePermissionsTitle" xml:space="preserve"><value>What the MIT License allows</value></data>
-  <data name="LicensePermissionUse" xml:space="preserve"><value>Use and copy the content covered by the license.</value></data>
-  <data name="LicensePermissionModify" xml:space="preserve"><value>Modify the content, combine it with other materials, and create derivative works.</value></data>
-  <data name="LicensePermissionDistribute" xml:space="preserve"><value>Publish and distribute the content, sublicense it, and sell copies.</value></data>
-  <data name="LicensePermissionCommercial" xml:space="preserve"><value>Use the content in commercial activities.</value></data>
-  <data name="LicenseConditionsTitle" xml:space="preserve"><value>Conditions and limitations</value></data>
-  <data name="LicenseNotice" xml:space="preserve"><value>When distributing copies or substantial portions of MIT-licensed materials, retain the accompanying copyright notices and license text.</value></data>
-  <data name="LicenseWarranty" xml:space="preserve"><value>The materials are provided “as is,” without warranty. The license limits the authors’ liability to the extent permitted by law.</value></data>
-  <data name="LicenseScope" xml:space="preserve"><value>The MIT License covers the site's content, not the application code. It does not automatically cover third-party resources, such as libraries, images, or fonts; those may have separate licenses and terms indicated with each resource.</value></data>
-  <data name="LicenseScopeTitle" xml:space="preserve"><value>License scope</value></data>
-  <data name="LicenseOfficialLink" xml:space="preserve"><value>Full text of the MIT License</value></data>
-  <data name="SidebarAbout" xml:space="preserve"><value>Meet the team</value></data>
-  <data name="SidebarAboutPage" xml:space="preserve"><value>People and pets</value></data>
-  <data name="ContactTitle" xml:space="preserve"><value>Contact</value></data>
-  <data name="ContactPhoneLead" xml:space="preserve"><value>Prefer to talk? Call us on:</value></data>
-  <data name="ContactFormTitle" xml:space="preserve"><value>Write to us</value></data>
-  <data name="ContactPrivacyWarning" xml:space="preserve"><value>Please do not send confidential information or health information through this form.</value></data>
-  <data name="ContactName" xml:space="preserve"><value>Name</value></data>
-  <data name="ContactEmail" xml:space="preserve"><value>Email address</value></data>
-  <data name="ContactMessage" xml:space="preserve"><value>Message</value></data>
-  <data name="ContactSend" xml:space="preserve"><value>Send message</value></data>
-  <data name="ContactSent" xml:space="preserve"><value>Your message was accepted for delivery. Thank you!</value></data>
-  <data name="ContactInvalid" xml:space="preserve"><value>Check the form and try again. The fields were not saved.</value></data>
-  <data name="ContactLimited" xml:space="preserve"><value>Too many attempts. Please wait at least 3 minutes between attempts and try again later. The fields were not saved.</value></data>
-  <data name="ContactFailed" xml:space="preserve"><value>We couldn't send your message. Please try again later or call us. The fields were not saved.</value></data>
-  <data name="AboutTitle" xml:space="preserve"><value>Let's get to know one another — simply, human to human</value></data>
-  <data name="AboutLead" xml:space="preserve"><value>This site grew out of years of training and working with people. Again and again, we saw people looking for ways to better understand themselves, one another, and what happens between them. We want to share tools that make room for curiosity, good conversations, and a little more kindness.</value></data>
-  <data name="AboutApproachTitle" xml:space="preserve"><value>Psychology that supports relationships</value></data>
-  <data name="AboutApproach" xml:space="preserve"><value>We don't promise a formula for a “better life,” and we don't pretend a questionnaire can describe a whole person. We draw on psychology and professional experience to create exercises for reflection and conversation—without labeling people. The person on the other side matters most to us.</value></data>
-  <data name="AboutTeamTitle" xml:space="preserve"><value>The people behind this project</value></data>
-  <data name="AboutTeamIntro" xml:space="preserve"><value>Each of us brings something different. What connects us is the belief that a little more understanding can change the tone of a whole conversation.</value></data>
-  <data name="AboutKrzysztofName" xml:space="preserve"><value>Krzysztof Wiśniewski</value></data>
-  <data name="AboutKrzysztofRole" xml:space="preserve"><value>Creator of the tool and its subject-matter content</value></data>
-  <data name="AboutKrzysztofDescription" xml:space="preserve"><value>A business psychologist, therapist, trainer, and lecturer. In this project he brings his experience to one question: how can we help people understand themselves and communicate with others?</value></data>
-  <data name="AboutDorotaName" xml:space="preserve"><value>Dorota Wiśniewska</value></data>
-  <data name="AboutDorotaRole" xml:space="preserve"><value>The boss of all bosses</value></data>
-  <data name="AboutDorotaDescription" xml:space="preserve"><value>Company owner and team coordinator, therapist, coach, and business adviser. She makes sure ideas meet real life—and that people remain at the heart of it all.</value></data>
-  <data name="AboutJakubName" xml:space="preserve"><value>Jakub Wiśniewski</value></data>
-  <data name="AboutJakubRole" xml:space="preserve"><value>QA and coaching champion</value></data>
-  <data name="AboutJakubDescription" xml:space="preserve"><value>A soft-skills trainer and operations coordinator. Soon to be a psychologist. He helps make sure our tools are thoughtful, clear, and useful—and that good questions make it into meaningful conversations.</value></data>
-  <data name="AboutJoannaName" xml:space="preserve"><value>Joanna Jankowicz-Wiśniewska</value></data>
-  <data name="AboutJoannaRole" xml:space="preserve"><value>Sensory assessment and therapy guru</value></data>
-  <data name="AboutJoannaDescription" xml:space="preserve"><value>She is a sensory integration therapist and adviser. Soon to be a psychologist. She supports children and families in understanding sensory needs through assessment and therapy.</value></data>
-  <data name="AboutPurposeTitle" xml:space="preserve"><value>Why this matters to us</value></data>
-  <data name="AboutPurpose" xml:space="preserve"><value>We didn't create this site for its commercial potential. We want to pass along something good: tools that may help someone pause, hear themselves and another person more clearly, or open up an important conversation. If you find even one small idea here that helps people connect, we're glad.</value></data>
-  <data name="AboutPetsTitle" xml:space="preserve"><value>This project wouldn't be the same without them</value></data>
-  <data name="AboutPetsDescription" xml:space="preserve"><value>At home, they remind us that a little affection, company, and play can brighten an ordinary day. Our cheerful crew includes:</value></data>
-  <data name="AboutPetsNames" xml:space="preserve"><value>Chrupka, Żelka, Delicja, Pina, Colada, Sofijka, Wafelek, Nutella, Krotka, Carmela, Drops, Oreos, Tina, and Tuptuś.</value></data>
-  <data name="AboutPetsImageAlt" xml:space="preserve"><value>Two dogs, two cats, and a hamster together</value></data>
-  <data name="AboutQuestionnaireLink" xml:space="preserve"><value>Explore Colors of the Mind</value></data>
-  <data name="WelcomeToYourNewApp" xml:space="preserve"><value>Welcome to your new app</value></data>
-  <data name="YourSuccessIsOurBiggestPriority" xml:space="preserve"><value>Your Success Is Our Biggest Priority</value></data>
-  <data name="AppDescription" xml:space="preserve"><value>With Radzen Blazor Studio, application development is just one-click away.</value></data>
-  <data name="EasyToSetup" xml:space="preserve"><value>Simple to setup, maintain and update.</value></data>
-  <data name="LearnFundamentals" xml:space="preserve"><value>Learn the Fundamentals</value></data>
-  <data name="Documentation" xml:space="preserve"><value>Docs</value></data>
-  <data name="Videos" xml:space="preserve"><value>Videos</value></data>
-  <data name="RadzenComponents" xml:space="preserve"><value>Radzen Blazor Components</value></data>
-  <data name="Demos" xml:space="preserve"><value>Demos</value></data>
-  <data name="RadzenCommunity" xml:space="preserve"><value>Radzen Community</value></data>
-  <data name="RadzenForums" xml:space="preserve"><value>Radzen Blazor Studio Forums</value></data>
-  <data name="Login" xml:space="preserve"><value>Login</value></data>
-  <data name="SignIn" xml:space="preserve"><value>Sign in</value></data>
-  <data name="UserName" xml:space="preserve"><value>Username</value></data>
-  <data name="UserNameRequired" xml:space="preserve"><value>Username is required</value></data>
-  <data name="Password" xml:space="preserve"><value>Password</value></data>
-  <data name="PasswordRequired" xml:space="preserve"><value>Password is required</value></data>
-  <data name="Email" xml:space="preserve"><value>Email</value></data>
-  <data name="EmailRequired" xml:space="preserve"><value>Email is required</value></data>
-  <data name="InvalidEmail" xml:space="preserve"><value>Enter a valid email address</value></data>
-  <data name="ConfirmPassword" xml:space="preserve"><value>Confirm password</value></data>
-  <data name="ConfirmPasswordRequired" xml:space="preserve"><value>Confirm password is required</value></data>
-  <data name="PasswordsMustMatch" xml:space="preserve"><value>Passwords must match</value></data>
-  <data name="Register" xml:space="preserve"><value>Register</value></data>
-  <data name="Registering" xml:space="preserve"><value>Registering ...</value></data>
-  <data name="RegistrationAccepted" xml:space="preserve"><value>Registration accepted. Please check your email for further instructions.</value></data>
-  <data name="NoAccountYet" xml:space="preserve"><value>Don't have an account yet?</value></data>
-  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
-  <data name="Save" xml:space="preserve"><value>Save</value></data>
-  <data name="Add" xml:space="preserve"><value>Add</value></data>
-  <data name="Users" xml:space="preserve"><value>Users</value></data>
-  <data name="Roles" xml:space="preserve"><value>Roles</value></data>
-  <data name="CannotDeleteUser" xml:space="preserve"><value>We couldn't delete the user.</value></data>
-  <data name="CannotDeleteRole" xml:space="preserve"><value>We couldn't delete the role.</value></data>
-  <data name="CannotCreateUser" xml:space="preserve"><value>We couldn't create the user.</value></data>
-  <data name="CannotCreateRole" xml:space="preserve"><value>We couldn't create the role.</value></data>
-  <data name="CannotUpdateUser" xml:space="preserve"><value>We couldn't update the user.</value></data>
-  <data name="Name" xml:space="preserve"><value>Name</value></data>
-  <data name="NameRequired" xml:space="preserve"><value>Name is required</value></data>
-  <data name="AddApplicationUser" xml:space="preserve"><value>Add Application User</value></data>
-  <data name="EditApplicationUser" xml:space="preserve"><value>Edit Application User</value></data>
-  <data name="AddApplicationRole" xml:space="preserve"><value>Add Application Role</value></data>
-  <data name="DeleteUserConfirmation" xml:space="preserve"><value>Are you sure you want to delete this user?</value></data>
-  <data name="DeleteRoleConfirmation" xml:space="preserve"><value>Are you sure you want to delete this role?</value></data>
-  <data name="ResetPassword" xml:space="preserve"><value>Reset password</value></data>
-  <data name="Reset" xml:space="preserve"><value>Reset</value></data>
-  <data name="Resetting" xml:space="preserve"><value>Resetting ...</value></data>
-  <data name="PasswordResetAccepted" xml:space="preserve"><value>Password reset successfully. Please check your email for further instructions.</value></data>
-  <data name="VerifyItIsYou" xml:space="preserve"><value>Verify it is you</value></data>
-  <data name="VerificationCodeSent" xml:space="preserve"><value>We sent a verification code to {0}. Enter the code from the email below.</value></data>
-  <data name="SecurityCodeSubmitFailed" xml:space="preserve"><value>We couldn't submit the verification code. Please try again.</value></data>
-  <data name="Unauthorized" xml:space="preserve"><value>Unauthorized</value></data>
-  <data name="NotAuthorizedMessage" xml:space="preserve"><value>You are not authorized to view this page.</value></data>
-  <data name="NotFound" xml:space="preserve"><value>Not found</value></data>
-  <data name="PageUnavailable" xml:space="preserve"><value>We couldn't find this page.</value></data>
-  <data name="PageNotFoundMessage" xml:space="preserve"><value>Check the address or head back to the homepage.</value></data>
-  <data name="GoToHomepage" xml:space="preserve"><value>Return to homepage</value></data>
-  <data name="Profile" xml:space="preserve"><value>Profile</value></data>
-  <data name="ChangePassword" xml:space="preserve"><value>Change password</value></data>
-  <data name="CannotChangePassword" xml:space="preserve"><value>We couldn't change the password.</value></data>
-  <data name="PasswordChanged" xml:space="preserve"><value>Your password has been changed.</value></data>
-  <data name="OldPassword" xml:space="preserve"><value>Old Password</value></data>
-  <data name="EnterCurrentPassword" xml:space="preserve"><value>Enter your current password</value></data>
-  <data name="NewPassword" xml:space="preserve"><value>New Password</value></data>
-  <data name="EnterNewPassword" xml:space="preserve"><value>Enter your new password</value></data>
-  <data name="ConfirmNewPassword" xml:space="preserve"><value>Confirm your new password</value></data>
-  <data name="PasswordsShouldMatch" xml:space="preserve"><value>Passwords should be the same</value></data>
-  <data name="Logout" xml:space="preserve"><value>Logout</value></data>
-  <data name="Welcome" xml:space="preserve"><value>Welcome!</value></data>
-  <data name="LoginInstruction" xml:space="preserve"><value>Sign in with your account details to continue.</value></data>
-  <data name="ApplicationLogo" xml:space="preserve"><value>Application logo</value></data>
-  <data name="InvalidUserOrPassword" xml:space="preserve"><value>We couldn't sign you in with those details. Please check them and try again.</value></data>
-  <data name="UserEmailNotConfirmed" xml:space="preserve"><value>User email not confirmed</value></data>
-  <data name="InvalidSecurityCode" xml:space="preserve"><value>That code didn't work. Check it and try again.</value></data>
-  <data name="RejoiningServer" xml:space="preserve"><value>We're reconnecting to the server...</value></data>
-  <data name="RejoinFailedPrefix" xml:space="preserve"><value>We'll try again in</value></data>
-  <data name="Seconds" xml:space="preserve"><value>seconds.</value></data>
-  <data name="FailedToRejoin" xml:space="preserve"><value>We couldn't reconnect to the server.</value></data>
-  <data name="RetryOrReload" xml:space="preserve"><value>You can try again or reload the page.</value></data>
-  <data name="Retry" xml:space="preserve"><value>Retry</value></data>
-  <data name="SessionPaused" xml:space="preserve"><value>The session has been paused by the server.</value></data>
-  <data name="Resume" xml:space="preserve"><value>Resume</value></data>
-  <data name="FailedToResumeSession" xml:space="preserve"><value>We couldn't resume your session.</value></data>
-  <data name="PleaseReloadPage" xml:space="preserve"><value>Reload the page to try again.</value></data>
-  <data name="SidebarSavedReport" xml:space="preserve"><value>Saved report</value></data>
-  <data name="SidebarMindColors" xml:space="preserve"><value>Colors of the mind</value></data>
-  <data name="SidebarQuestionnaires" xml:space="preserve"><value>Questionnaires</value></data>
-  <data name="SidebarExercisesAndWorkshops" xml:space="preserve"><value>Exercises and workshops</value></data>
-  <data name="SidebarColorDescription" xml:space="preserve"><value>Introduction</value></data>
-  <data name="SidebarQuestionnaire" xml:space="preserve"><value>Questionnaire</value></data>
-  <data name="ErrorTitle" xml:space="preserve"><value>Something went wrong</value></data>
-  <data name="ErrorMessage" xml:space="preserve"><value>We couldn't complete your request. Please try again later. Unsaved changes may be lost.</value></data>
-  <data name="RequestRejected" xml:space="preserve"><value>The request was rejected. Check the information provided and try again.</value></data>
-<data name="AdventTitle" xml:space="preserve"><value>Advent Calendar 2026</value></data>
-<data name="DailyWelcomeTitle" xml:space="preserve"><value>Cookies on the site? Gingerbread in the calendar!</value></data>
-<data name="DailyWelcomeIntro" xml:space="preserve"><value>If there are cookies on the site, there must be gingerbread too! Find them in the 2026 Advent Calendar — a new festive thought awaits each day.</value></data>
-<data name="DailyWelcomeCookieHeading" xml:space="preserve"><value>About cookies</value></data>
-<data name="DailyWelcomeCookieDetails" xml:space="preserve"><value>The service uses technical cookies.</value></data>
-<data name="DailyWelcomeStorageNotice" xml:space="preserve"><value>We store the date this window appeared in your browser's local storage so it appears at most once a day. This is not a cookie.</value></data>
-<data name="DailyWelcomeNoConsent" xml:space="preserve"><value>This explains cookies; it does not ask for consent. Choosing a navigation button does not record cookie consent.</value></data>
-<data name="DailyWelcomeNavigationLabel" xml:space="preserve"><value>Site navigation</value></data>
-<data name="DailyWelcomeCalendarLink" xml:space="preserve"><value>View the Advent Calendar</value></data>
-<data name="DailyWelcomeSurveyLink" xml:space="preserve"><value>Take the questionnaire</value></data>
-<data name="DailyWelcomeHomeLink" xml:space="preserve"><value>Home page</value></data>
-<data name="AdventEyebrow" xml:space="preserve"><value>December moments with Colors of the Mind</value></data>
-<data name="AdventIntro" xml:space="preserve"><value>24 short, festive thoughts from four Colors of the Mind perspectives — with a wink and without putting labels on anyone.</value></data>
-<data name="AdventCalendarHeading" xml:space="preserve"><value>Open a December window</value></data>
-<data name="AdventProgress" xml:space="preserve"><value>Days open: {0} of 24</value></data>
-<data name="AdventTimeZone" xml:space="preserve"><value>Dates follow Europe/Warsaw time</value></data>
-<data name="AdventColorsQuestionnaireLink" xml:space="preserve"><value>Discover Mind Colors and make sense of the calendar cards</value></data>
-<data name="AdventDaysLabel" xml:space="preserve"><value>Advent calendar days</value></data>
-<data name="AdventOpenCalendar" xml:space="preserve"><value>Open the calendar</value></data>
-<data name="AdventDayLabel" xml:space="preserve"><value>Day {0}, {1}</value></data>
-<data name="AdventOpensOn" xml:space="preserve"><value>Opens on {0}</value></data>
-<data name="AdventCardOpenLabel" xml:space="preserve"><value>Open calendar card: day {0}, {1}</value></data>
-<data name="AdventCardDialogTitle" xml:space="preserve"><value>Advent calendar card — {0}</value></data>
-<data name="AdventCardNumber" xml:space="preserve"><value>Card {0}</value></data>
-<data name="AdventCardClose" xml:space="preserve"><value>Close</value></data>
-<data name="AdventTemporaryNote" xml:space="preserve"><value>These are temporary suggestions that can be replaced later. The windows control what appears on this page; they do not make the text confidential, and it may be public in the repository.</value></data>
-<data name="AdventPerspectiveRed" xml:space="preserve"><value>Red · action</value></data>
-<data name="AdventPerspectiveBlue" xml:space="preserve"><value>Blue · details</value></data>
-<data name="AdventPerspectiveYellow" xml:space="preserve"><value>Yellow · possibilities</value></data>
-<data name="AdventPerspectiveGreen" xml:space="preserve"><value>Green · relationships</value></data>
-<data name="AdventMessage01" xml:space="preserve"><value>Red says: the first bauble is up — mission accomplished, Rudolph can move on to the next one!</value></data>
-<data name="AdventMessage02" xml:space="preserve"><value>Blue attention to detail asks: 2 teaspoons or 2 tablespoons? The cake would like the recipe to have the final say.</value></data>
-<data name="AdventMessage03" xml:space="preserve"><value>How do you make it to Christmas with a Yellow perspective in the duo? Even Rudolph doesn't know! Better rehearse a gingerbread karaoke.</value></data>
-<data name="AdventMessage04" xml:space="preserve"><value>Green reminds us: before the holiday rush, take a pause — tea and a quiet moment need no checklist.</value></data>
-<data name="AdventMessage05" xml:space="preserve"><value>Red's three-step plan: gift, paper, bow. If glitter gets involved, that's just an extra step!</value></data>
-<data name="AdventMessage06" xml:space="preserve"><value>Blue's eye for detail checks the shopping list — fewer trips back to the shop, more time for cake.</value></data>
-<data name="AdventMessage07" xml:space="preserve"><value>A Yellow spark of an idea: a contest for the silliest reindeer face, with gingerbread people as judges.</value></data>
-<data name="AdventMessage08" xml:space="preserve"><value>A Green moment of closeness: let’s ask whether someone would prefer a chat, a hug, a helping hand, or quiet company.</value></data>
-<data name="AdventMessage09" xml:space="preserve"><value>Red gets started: one present wrapped before lunch. Small goal done; the elves have one less job!</value></data>
-<data name="AdventMessage10" xml:space="preserve"><value>Blue's gingerbread quality check: one extra minute in the oven and we have holiday fossils!</value></data>
-<data name="AdventMessage11" xml:space="preserve"><value>Yellow imagination reports: the gift box is now a spaceship for elves.</value></data>
-<data name="AdventMessage12" xml:space="preserve"><value>Green calm belongs in the holidays too — put the list aside for five minutes; the cocoa won't disappear.</value></data>
-<data name="AdventMessage13" xml:space="preserve"><value>Red energy, holiday edition: hang the lights, flip the switch, collect a well-earned “ta-da!”</value></data>
-<data name="AdventMessage14" xml:space="preserve"><value>Blue detective asks: where are the scissors? The answer is usually hiding under the wrapping paper.</value></data>
-<data name="AdventMessage15" xml:space="preserve"><value>A Yellow flash: what if Santa left a voice note reviewing the cookies? Rudolph gives them five carrots.</value></data>
-<data name="AdventMessage16" xml:space="preserve"><value>Green makes room: at the table, in the conversation, and for seconds — everyone brings something of their own.</value></data>
-<data name="AdventMessage17" xml:space="preserve"><value>Red's goal for today: find the tape before the elves do. Ready… go! Asking for help is allowed too.</value></data>
-<data name="AdventMessage18" xml:space="preserve"><value>Blue quality control checks the festive sweater: all reindeer accounted for; tag, not so much.</value></data>
-<data name="AdventMessage19" xml:space="preserve"><value>A Yellow bedtime story: Santa lost the map and a gingerbread person became the navigator. What could go wrong?</value></data>
-<data name="AdventMessage20" xml:space="preserve"><value>A Green gesture of care: instead of guessing, let’s ask, “What would you need?” — no pressure.</value></data>
-<data name="AdventMessage21" xml:space="preserve"><value>A holiday story: how will a Red Santa make it through winter beside a partner as Green as a Christmas tree? Even Rudolph doesn't know — but a shared plan and cocoa are a good start. Let's explore the colors!</value></data>
-<data name="AdventMessage22" xml:space="preserve"><value>Blue's holiday audit: lights, plug, socket — all checked? Now enjoy the sparkle.</value></data>
-<data name="AdventMessage23" xml:space="preserve"><value>Yellow suggests a surprise gift: a walk together or a story with an absurd ending.</value></data>
-<data name="AdventMessage24" xml:space="preserve"><value>A Green wish: may there be room at the table for different perspectives, laughter, and seconds — or... maybe no one will come? I’ll hide under a blanket and watch the twinkling lights. Wishing you a peaceful Christmas.</value></data>
-  <data name="PlanningTitle" xml:space="preserve"><value>Survey planning</value></data>
-  <data name="PlanningLead" xml:space="preserve"><value>Plan MindColors surveys, send invitations and return to completed reports.</value></data>
-  <data name="PlanningAccess" xml:space="preserve"><value>All signed-in company employees can access this list and completed reports.</value></data>
-  <data name="PlanningNew" xml:space="preserve"><value>New invitation</value></data>
-  <data name="PlanningEdit" xml:space="preserve"><value>Edit invitation</value></data>
-  <data name="PlanningProject" xml:space="preserve"><value>Project</value></data>
-  <data name="PlanningEmail" xml:space="preserve"><value>Respondent email</value></data>
-  <data name="PlanningSave" xml:space="preserve"><value>Save</value></data>
-  <data name="PlanningCancel" xml:space="preserve"><value>Cancel</value></data>
-  <data name="PlanningInvitations" xml:space="preserve"><value>Invitations</value></data>
-  <data name="PlanningSearchInfo" xml:space="preserve"><value>Search includes UTC creation, completion and code expiry dates and the ID of an available report. The send date is not stored.</value></data>
-  <data name="PlanningStatus" xml:space="preserve"><value>Status</value></data>
-  <data name="PlanningSearch" xml:space="preserve"><value>Search</value></data>
-  <data name="PlanningSearchPlaceholder" xml:space="preserve"><value>Search records, dates or report ID</value></data>
-  <data name="PlanningAdministrator" xml:space="preserve"><value>Administrator</value></data>
-  <data name="PlanningCode" xml:space="preserve"><value>Survey code</value></data>
-  <data name="PlanningOperations" xml:space="preserve"><value>Actions</value></data>
-  <data name="PlanningSend" xml:space="preserve"><value>Send invitation</value></data>
-  <data name="PlanningCorrectionTitle" xml:space="preserve"><value>Retake questionnaire</value></data>
-  <data name="PlanningCorrectionConfirm" xml:space="preserve"><value>Send an invitation to retake the questionnaire? The current report remains available until the new questionnaire is completed and replaces it.</value></data>
-  <data name="PlanningOpenReport" xml:space="preserve"><value>Preview report</value></data>
-  <data name="PlanningEditAction" xml:space="preserve"><value>Edit</value></data>
-  <data name="PlanningDelete" xml:space="preserve"><value>Delete</value></data>
-  <data name="PlanningAll" xml:space="preserve"><value>All</value></data>
-  <data name="PlanningPending" xml:space="preserve"><value>Pending</value></data>
-  <data name="PlanningCompleted" xml:space="preserve"><value>Completed</value></data>
-  <data name="PlanningUsed" xml:space="preserve"><value>Used</value></data>
-  <data name="PlanningNotSent" xml:space="preserve"><value>Not sent</value></data>
-  <data name="PlanningExpired" xml:space="preserve"><value>Expired</value></data>
-  <data name="PlanningSavedEdit" xml:space="preserve"><value>Changes saved. The previous invitation link is no longer active.</value></data>
-  <data name="PlanningAdded" xml:space="preserve"><value>Invitation added.</value></data>
-  <data name="PlanningAddedFiltered" xml:space="preserve"><value>Invitation added, but it is hidden by active filters. Change the filters to see it.</value></data>
-  <data name="PlanningMailAccepted" xml:space="preserve"><value>The invitation was accepted for sending. Delivery depends on the mail service.</value></data>
-  <data name="PlanningDeleteConfirm" xml:space="preserve"><value>Deleting a completed invitation also deletes its associated report. Are you sure you want to continue?</value></data>
-  <data name="PlanningDeleteTitle" xml:space="preserve"><value>Confirm deletion</value></data>
-  <data name="PlanningDeleted" xml:space="preserve"><value>Invitation deleted.</value></data>
-  <data name="PlanningFailure" xml:space="preserve"><value>The operation could not be completed. Check the data and your session, or try again later. Reference: {0}.</value></data>
-  <data name="PlanningValidation" xml:space="preserve"><value>Enter a valid project name and respondent email address.</value></data>
-  <data name="PlanningRefreshFailed" xml:space="preserve"><value>The invitation was saved, but the list could not be refreshed. Do not add it again. Reference: {0}.</value></data>
-  <data name="PlanningMissingTable" xml:space="preserve"><value>The local database is missing the planning table. Check the connection profile and apply the migration to the correct local database.</value></data>
-  <data name="InvitationTitle" xml:space="preserve"><value>MindColors invitation</value></data>
-  <data name="InvitationChecking" xml:space="preserve"><value>Checking invitation...</value></data>
-  <data name="InvitationConsent" xml:space="preserve"><value>Completing the questionnaire will save your answers and report and link them to the invitation. All signed-in company employees will be able to access the report.</value></data>
-  <data name="InvitationRetention" xml:space="preserve"><value>Invitation data and the report are automatically deleted after one year; an administrator may delete them earlier. If you do not want to share your report, do not start the survey.</value></data>
-  <data name="InvitationStart" xml:space="preserve"><value>I understand and want to begin</value></data>
-  <data name="InvitationInvalid" xml:space="preserve"><value>The invitation is invalid, expired or has already been used.</value></data>
-  <data name="InvitationCheckFailed" xml:space="preserve"><value>Could not check the invitation. Please try again later.</value></data>
-  <data name="InvitationSurveyPrivacy" xml:space="preserve"><value>This survey is linked to an invitation. On completion, your answers and report will be saved and shared with signed-in company employees.</value></data>
-  <data name="InvitationSurveyCancel" xml:space="preserve"><value>Cancel invitation</value></data>
-  <data name="InvitationSurveyCancelConfirm" xml:space="preserve"><value>Are you sure you want to cancel the invitation? Your answers will not be saved.</value></data>
-  <data name="InvitationReportInvalid" xml:space="preserve"><value>The invitation is invalid, expired or already used. The report was not saved.</value></data>
-  <data name="InvitationReportSaveFailed" xml:space="preserve"><value>Could not save the report. Please try again.</value></data>
-  <data name="PlanningReportLoading" xml:space="preserve"><value>Loading report...</value></data>
-  <data name="PlanningReportPrint" xml:space="preserve"><value>You can print the report after downloading the PDF.</value></data>
-  <data name="InvitationMailSubject" xml:space="preserve"><value>Invitation to the MindColors questionnaire</value></data>
-  <data name="InvitationMailBody" xml:space="preserve"><value>You are invited to complete the MindColors questionnaire.
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="HomeHeroTitle" xml:space="preserve">
+    <value>A space for deeper understanding</value>
+  </data>
+  <data name="HomeHeroLead" xml:space="preserve">
+    <value>These are reflective exercises, not psychometrically validated assessments.</value>
+  </data>
+  <data name="HomeHeroStory" xml:space="preserve">
+    <value>Each of us sees reality from our own perspective. Take a moment to explore our tools and discover how different viewpoints can help you better understand yourself and others—and have more meaningful conversations.</value>
+  </data>
+  <data name="HomeQuestionnairesTitle" xml:space="preserve">
+    <value>Questionnaires</value>
+  </data>
+  <data name="HomeSurveyTitle" xml:space="preserve">
+    <value>Colors of the Mind</value>
+  </data>
+  <data name="HomeSurveyDescription" xml:space="preserve">
+    <value>Discover which traits resonate with you, then put those insights to use in more thoughtful conversations with others.</value>
+  </data>
+  <data name="HomeSurveyLink" xml:space="preserve">
+    <value>Go to the questionnaire</value>
+  </data>
+  <data name="SidebarDescription" xml:space="preserve">
+    <value>Know yourself. Build stronger relationships.</value>
+  </data>
+  <data name="SidebarAiAttribution" xml:space="preserve">
+    <value>The technical implementation of this project and its information were created with the help of AI.</value>
+  </data>
+  <data name="SidebarMitNotice" xml:space="preserve">
+    <value>MIT-licensed content is free for private and commercial use; retain the license notice when redistributing it.</value>
+  </data>
+  <data name="SidebarLicense" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="LicenseTitle" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="LicenseIntro" xml:space="preserve">
+    <value>We built this site for people. You are welcome to use its content—tools, exercise descriptions, tips, and other materials—to develop your own soft skills or support your clients, for personal or commercial purposes. This content is shared under the MIT License. The license does not cover the application code, which is not available for reuse.</value>
+  </data>
+  <data name="LicensePermissionsTitle" xml:space="preserve">
+    <value>What the MIT License allows</value>
+  </data>
+  <data name="LicensePermissionUse" xml:space="preserve">
+    <value>Use and copy the content covered by the license.</value>
+  </data>
+  <data name="LicensePermissionModify" xml:space="preserve">
+    <value>Modify the content, combine it with other materials, and create derivative works.</value>
+  </data>
+  <data name="LicensePermissionDistribute" xml:space="preserve">
+    <value>Publish and distribute the content, sublicense it, and sell copies.</value>
+  </data>
+  <data name="LicensePermissionCommercial" xml:space="preserve">
+    <value>Use the content in commercial activities.</value>
+  </data>
+  <data name="LicenseConditionsTitle" xml:space="preserve">
+    <value>Conditions and limitations</value>
+  </data>
+  <data name="LicenseNotice" xml:space="preserve">
+    <value>When distributing copies or substantial portions of MIT-licensed materials, retain the accompanying copyright notices and license text.</value>
+  </data>
+  <data name="LicenseWarranty" xml:space="preserve">
+    <value>The materials are provided “as is,” without warranty. The license limits the authors’ liability to the extent permitted by law.</value>
+  </data>
+  <data name="LicenseScope" xml:space="preserve">
+    <value>The MIT License covers the site's content, not the application code. It does not automatically cover third-party resources, such as libraries, images, or fonts; those may have separate licenses and terms indicated with each resource.</value>
+  </data>
+  <data name="LicenseScopeTitle" xml:space="preserve">
+    <value>License scope</value>
+  </data>
+  <data name="LicenseOfficialLink" xml:space="preserve">
+    <value>Full text of the MIT License</value>
+  </data>
+  <data name="SidebarAbout" xml:space="preserve">
+    <value>Meet the team</value>
+  </data>
+  <data name="SidebarAboutPage" xml:space="preserve">
+    <value>People and pets</value>
+  </data>
+  <data name="ContactTitle" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="ContactPhoneLead" xml:space="preserve">
+    <value>Prefer to talk? Call us on:</value>
+  </data>
+  <data name="ContactFormTitle" xml:space="preserve">
+    <value>Write to us</value>
+  </data>
+  <data name="ContactPrivacyWarning" xml:space="preserve">
+    <value>Please do not send confidential information or health information through this form.</value>
+  </data>
+  <data name="ContactName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="ContactEmail" xml:space="preserve">
+    <value>Email address</value>
+  </data>
+  <data name="ContactMessage" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="ContactSend" xml:space="preserve">
+    <value>Send message</value>
+  </data>
+  <data name="ContactSent" xml:space="preserve">
+    <value>Your message was accepted for delivery. Thank you!</value>
+  </data>
+  <data name="ContactInvalid" xml:space="preserve">
+    <value>Check the form and try again. The fields were not saved.</value>
+  </data>
+  <data name="ContactLimited" xml:space="preserve">
+    <value>Too many attempts. Please wait at least 3 minutes between attempts and try again later. The fields were not saved.</value>
+  </data>
+  <data name="ContactFailed" xml:space="preserve">
+    <value>We couldn't send your message. Please try again later or call us. The fields were not saved.</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Let's get to know one another — simply, human to human</value>
+  </data>
+  <data name="AboutLead" xml:space="preserve">
+    <value>This site grew out of years of training and working with people. Again and again, we saw people looking for ways to better understand themselves, one another, and what happens between them. We want to share tools that make room for curiosity, good conversations, and a little more kindness.</value>
+  </data>
+  <data name="AboutApproachTitle" xml:space="preserve">
+    <value>Psychology that supports relationships</value>
+  </data>
+  <data name="AboutApproach" xml:space="preserve">
+    <value>We don't promise a formula for a “better life,” and we don't pretend a questionnaire can describe a whole person. We draw on psychology and professional experience to create exercises for reflection and conversation—without labeling people. The person on the other side matters most to us.</value>
+  </data>
+  <data name="AboutTeamTitle" xml:space="preserve">
+    <value>The people behind this project</value>
+  </data>
+  <data name="AboutTeamIntro" xml:space="preserve">
+    <value>Each of us brings something different. What connects us is the belief that a little more understanding can change the tone of a whole conversation.</value>
+  </data>
+  <data name="AboutKrzysztofName" xml:space="preserve">
+    <value>Krzysztof Wiśniewski</value>
+  </data>
+  <data name="AboutKrzysztofRole" xml:space="preserve">
+    <value>Creator of the tool and its subject-matter content</value>
+  </data>
+  <data name="AboutKrzysztofDescription" xml:space="preserve">
+    <value>A business psychologist, therapist, trainer, and lecturer. In this project he brings his experience to one question: how can we help people understand themselves and communicate with others?</value>
+  </data>
+  <data name="AboutDorotaName" xml:space="preserve">
+    <value>Dorota Wiśniewska</value>
+  </data>
+  <data name="AboutDorotaRole" xml:space="preserve">
+    <value>The boss of all bosses</value>
+  </data>
+  <data name="AboutDorotaDescription" xml:space="preserve">
+    <value>Company owner and team coordinator, therapist, coach, and business adviser. She makes sure ideas meet real life—and that people remain at the heart of it all.</value>
+  </data>
+  <data name="AboutJakubName" xml:space="preserve">
+    <value>Jakub Wiśniewski</value>
+  </data>
+  <data name="AboutJakubRole" xml:space="preserve">
+    <value>QA and coaching champion</value>
+  </data>
+  <data name="AboutJakubDescription" xml:space="preserve">
+    <value>A soft-skills trainer and operations coordinator. Soon to be a psychologist. He helps make sure our tools are thoughtful, clear, and useful—and that good questions make it into meaningful conversations.</value>
+  </data>
+  <data name="AboutJoannaName" xml:space="preserve">
+    <value>Joanna Jankowicz-Wiśniewska</value>
+  </data>
+  <data name="AboutJoannaRole" xml:space="preserve">
+    <value>Sensory assessment and therapy guru</value>
+  </data>
+  <data name="AboutJoannaDescription" xml:space="preserve">
+    <value>She is a sensory integration therapist and adviser. Soon to be a psychologist. She supports children and families in understanding sensory needs through assessment and therapy.</value>
+  </data>
+  <data name="AboutPurposeTitle" xml:space="preserve">
+    <value>Why this matters to us</value>
+  </data>
+  <data name="AboutPurpose" xml:space="preserve">
+    <value>We didn't create this site for its commercial potential. We want to pass along something good: tools that may help someone pause, hear themselves and another person more clearly, or open up an important conversation. If you find even one small idea here that helps people connect, we're glad.</value>
+  </data>
+  <data name="AboutPetsTitle" xml:space="preserve">
+    <value>This project wouldn't be the same without them</value>
+  </data>
+  <data name="AboutPetsDescription" xml:space="preserve">
+    <value>At home, they remind us that a little affection, company, and play can brighten an ordinary day. Our cheerful crew includes:</value>
+  </data>
+  <data name="AboutPetsNames" xml:space="preserve">
+    <value>Chrupka, Żelka, Delicja, Pina, Colada, Sofijka, Wafelek, Nutella, Krotka, Carmela, Drops, Oreos, Tina, and Tuptuś.</value>
+  </data>
+  <data name="AboutPetsImageAlt" xml:space="preserve">
+    <value>Two dogs, two cats, and a hamster together</value>
+  </data>
+  <data name="AboutQuestionnaireLink" xml:space="preserve">
+    <value>Explore Colors of the Mind</value>
+  </data>
+  <data name="WelcomeToYourNewApp" xml:space="preserve">
+    <value>Welcome to your new app</value>
+  </data>
+  <data name="YourSuccessIsOurBiggestPriority" xml:space="preserve">
+    <value>Your Success Is Our Biggest Priority</value>
+  </data>
+  <data name="AppDescription" xml:space="preserve">
+    <value>With Radzen Blazor Studio, application development is just one-click away.</value>
+  </data>
+  <data name="EasyToSetup" xml:space="preserve">
+    <value>Simple to setup, maintain and update.</value>
+  </data>
+  <data name="LearnFundamentals" xml:space="preserve">
+    <value>Learn the Fundamentals</value>
+  </data>
+  <data name="Documentation" xml:space="preserve">
+    <value>Docs</value>
+  </data>
+  <data name="Videos" xml:space="preserve">
+    <value>Videos</value>
+  </data>
+  <data name="RadzenComponents" xml:space="preserve">
+    <value>Radzen Blazor Components</value>
+  </data>
+  <data name="Demos" xml:space="preserve">
+    <value>Demos</value>
+  </data>
+  <data name="RadzenCommunity" xml:space="preserve">
+    <value>Radzen Community</value>
+  </data>
+  <data name="RadzenForums" xml:space="preserve">
+    <value>Radzen Blazor Studio Forums</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="UserName" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="UserNameRequired" xml:space="preserve">
+    <value>Username is required</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="PasswordRequired" xml:space="preserve">
+    <value>Password is required</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="EmailRequired" xml:space="preserve">
+    <value>Email is required</value>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>Enter a valid email address</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="ConfirmPasswordRequired" xml:space="preserve">
+    <value>Confirm password is required</value>
+  </data>
+  <data name="PasswordsMustMatch" xml:space="preserve">
+    <value>Passwords must match</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="Registering" xml:space="preserve">
+    <value>Registering ...</value>
+  </data>
+  <data name="RegistrationAccepted" xml:space="preserve">
+    <value>Registration accepted. Please check your email for further instructions.</value>
+  </data>
+  <data name="NoAccountYet" xml:space="preserve">
+    <value>Don't have an account yet?</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="CannotDeleteUser" xml:space="preserve">
+    <value>We couldn't delete the user.</value>
+  </data>
+  <data name="CannotDeleteRole" xml:space="preserve">
+    <value>We couldn't delete the role.</value>
+  </data>
+  <data name="CannotCreateUser" xml:space="preserve">
+    <value>We couldn't create the user.</value>
+  </data>
+  <data name="CannotCreateRole" xml:space="preserve">
+    <value>We couldn't create the role.</value>
+  </data>
+  <data name="CannotUpdateUser" xml:space="preserve">
+    <value>We couldn't update the user.</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="NameRequired" xml:space="preserve">
+    <value>Name is required</value>
+  </data>
+  <data name="AddApplicationUser" xml:space="preserve">
+    <value>Add Application User</value>
+  </data>
+  <data name="EditApplicationUser" xml:space="preserve">
+    <value>Edit Application User</value>
+  </data>
+  <data name="AddApplicationRole" xml:space="preserve">
+    <value>Add Application Role</value>
+  </data>
+  <data name="DeleteUserConfirmation" xml:space="preserve">
+    <value>Are you sure you want to delete this user?</value>
+  </data>
+  <data name="DeleteRoleConfirmation" xml:space="preserve">
+    <value>Are you sure you want to delete this role?</value>
+  </data>
+  <data name="ResetPassword" xml:space="preserve">
+    <value>Reset password</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Resetting" xml:space="preserve">
+    <value>Resetting ...</value>
+  </data>
+  <data name="PasswordResetAccepted" xml:space="preserve">
+    <value>Password reset successfully. Please check your email for further instructions.</value>
+  </data>
+  <data name="VerifyItIsYou" xml:space="preserve">
+    <value>Verify it is you</value>
+  </data>
+  <data name="VerificationCodeSent" xml:space="preserve">
+    <value>We sent a verification code to {0}. Enter the code from the email below.</value>
+  </data>
+  <data name="SecurityCodeSubmitFailed" xml:space="preserve">
+    <value>We couldn't submit the verification code. Please try again.</value>
+  </data>
+  <data name="Unauthorized" xml:space="preserve">
+    <value>Unauthorized</value>
+  </data>
+  <data name="NotAuthorizedMessage" xml:space="preserve">
+    <value>You are not authorized to view this page.</value>
+  </data>
+  <data name="NotFound" xml:space="preserve">
+    <value>Not found</value>
+  </data>
+  <data name="PageUnavailable" xml:space="preserve">
+    <value>We couldn't find this page.</value>
+  </data>
+  <data name="PageNotFoundMessage" xml:space="preserve">
+    <value>Check the address or head back to the homepage.</value>
+  </data>
+  <data name="GoToHomepage" xml:space="preserve">
+    <value>Return to homepage</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="ChangePassword" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="CannotChangePassword" xml:space="preserve">
+    <value>We couldn't change the password.</value>
+  </data>
+  <data name="PasswordChanged" xml:space="preserve">
+    <value>Your password has been changed.</value>
+  </data>
+  <data name="OldPassword" xml:space="preserve">
+    <value>Old Password</value>
+  </data>
+  <data name="EnterCurrentPassword" xml:space="preserve">
+    <value>Enter your current password</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>New Password</value>
+  </data>
+  <data name="EnterNewPassword" xml:space="preserve">
+    <value>Enter your new password</value>
+  </data>
+  <data name="ConfirmNewPassword" xml:space="preserve">
+    <value>Confirm your new password</value>
+  </data>
+  <data name="PasswordsShouldMatch" xml:space="preserve">
+    <value>Passwords should be the same</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Welcome!</value>
+  </data>
+  <data name="LoginInstruction" xml:space="preserve">
+    <value>Sign in with your account details to continue.</value>
+  </data>
+  <data name="ApplicationLogo" xml:space="preserve">
+    <value>Application logo</value>
+  </data>
+  <data name="InvalidUserOrPassword" xml:space="preserve">
+    <value>We couldn't sign you in with those details. Please check them and try again.</value>
+  </data>
+  <data name="UserEmailNotConfirmed" xml:space="preserve">
+    <value>User email not confirmed</value>
+  </data>
+  <data name="InvalidSecurityCode" xml:space="preserve">
+    <value>That code didn't work. Check it and try again.</value>
+  </data>
+  <data name="RejoiningServer" xml:space="preserve">
+    <value>We're reconnecting to the server...</value>
+  </data>
+  <data name="RejoinFailedPrefix" xml:space="preserve">
+    <value>We'll try again in</value>
+  </data>
+  <data name="Seconds" xml:space="preserve">
+    <value>seconds.</value>
+  </data>
+  <data name="FailedToRejoin" xml:space="preserve">
+    <value>We couldn't reconnect to the server.</value>
+  </data>
+  <data name="RetryOrReload" xml:space="preserve">
+    <value>You can try again or reload the page.</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="SessionPaused" xml:space="preserve">
+    <value>The session has been paused by the server.</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>Resume</value>
+  </data>
+  <data name="FailedToResumeSession" xml:space="preserve">
+    <value>We couldn't resume your session.</value>
+  </data>
+  <data name="PleaseReloadPage" xml:space="preserve">
+    <value>Reload the page to try again.</value>
+  </data>
+  <data name="SidebarSavedReport" xml:space="preserve">
+    <value>Saved report</value>
+  </data>
+  <data name="SidebarMindColors" xml:space="preserve">
+    <value>Colors of the mind</value>
+  </data>
+  <data name="SidebarQuestionnaires" xml:space="preserve">
+    <value>Questionnaires</value>
+  </data>
+  <data name="SidebarExercisesAndWorkshops" xml:space="preserve">
+    <value>Exercises and workshops</value>
+  </data>
+  <data name="SidebarColorDescription" xml:space="preserve">
+    <value>Introduction</value>
+  </data>
+  <data name="SidebarQuestionnaire" xml:space="preserve">
+    <value>Questionnaire</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Something went wrong</value>
+  </data>
+  <data name="ErrorMessage" xml:space="preserve">
+    <value>We couldn't complete your request. Please try again later. Unsaved changes may be lost.</value>
+  </data>
+  <data name="RequestRejected" xml:space="preserve">
+    <value>The request was rejected. Check the information provided and try again.</value>
+  </data>
+  <data name="AdventTitle" xml:space="preserve">
+    <value>Advent Calendar 2026</value>
+  </data>
+  <data name="DailyWelcomeTitle" xml:space="preserve">
+    <value>Cookies on the site? Gingerbread in the calendar!</value>
+  </data>
+  <data name="DailyWelcomeIntro" xml:space="preserve">
+    <value>If there are cookies on the site, there must be gingerbread too! Find them in the 2026 Advent Calendar — a new festive thought awaits each day.</value>
+  </data>
+  <data name="DailyWelcomeCookieHeading" xml:space="preserve">
+    <value>About cookies</value>
+  </data>
+  <data name="DailyWelcomeCookieDetails" xml:space="preserve">
+    <value>The service uses technical cookies.</value>
+  </data>
+  <data name="DailyWelcomeStorageNotice" xml:space="preserve">
+    <value>We store the date this window appeared in your browser's local storage so it appears at most once a day. This is not a cookie.</value>
+  </data>
+  <data name="DailyWelcomeNoConsent" xml:space="preserve">
+    <value>This explains cookies; it does not ask for consent. Choosing a navigation button does not record cookie consent.</value>
+  </data>
+  <data name="DailyWelcomeNavigationLabel" xml:space="preserve">
+    <value>Site navigation</value>
+  </data>
+  <data name="DailyWelcomeCalendarLink" xml:space="preserve">
+    <value>View the Advent Calendar</value>
+  </data>
+  <data name="DailyWelcomeSurveyLink" xml:space="preserve">
+    <value>Take the questionnaire</value>
+  </data>
+  <data name="DailyWelcomeHomeLink" xml:space="preserve">
+    <value>Home page</value>
+  </data>
+  <data name="AdventEyebrow" xml:space="preserve">
+    <value>December moments with Colors of the Mind</value>
+  </data>
+  <data name="AdventIntro" xml:space="preserve">
+    <value>24 short, festive thoughts from four Colors of the Mind perspectives — with a wink and without putting labels on anyone.</value>
+  </data>
+  <data name="AdventCalendarHeading" xml:space="preserve">
+    <value>Open a December window</value>
+  </data>
+  <data name="AdventProgress" xml:space="preserve">
+    <value>Days open: {0} of 24</value>
+  </data>
+  <data name="AdventTimeZone" xml:space="preserve">
+    <value>Dates follow Europe/Warsaw time</value>
+  </data>
+  <data name="AdventColorsQuestionnaireLink" xml:space="preserve">
+    <value>Discover Mind Colors and make sense of the calendar cards</value>
+  </data>
+  <data name="AdventDaysLabel" xml:space="preserve">
+    <value>Advent calendar days</value>
+  </data>
+  <data name="AdventOpenCalendar" xml:space="preserve">
+    <value>Open the calendar</value>
+  </data>
+  <data name="AdventDayLabel" xml:space="preserve">
+    <value>Day {0}, {1}</value>
+  </data>
+  <data name="AdventOpensOn" xml:space="preserve">
+    <value>Opens on {0}</value>
+  </data>
+  <data name="AdventCardOpenLabel" xml:space="preserve">
+    <value>Open calendar card: day {0}, {1}</value>
+  </data>
+  <data name="AdventCardDialogTitle" xml:space="preserve">
+    <value>Advent calendar card — {0}</value>
+  </data>
+  <data name="AdventCardNumber" xml:space="preserve">
+    <value>Card {0}</value>
+  </data>
+  <data name="AdventCardClose" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="AdventTemporaryNote" xml:space="preserve">
+    <value>These are temporary suggestions that can be replaced later. The windows control what appears on this page; they do not make the text confidential, and it may be public in the repository.</value>
+  </data>
+  <data name="AdventPerspectiveRed" xml:space="preserve">
+    <value>Red · action</value>
+  </data>
+  <data name="AdventPerspectiveBlue" xml:space="preserve">
+    <value>Blue · details</value>
+  </data>
+  <data name="AdventPerspectiveYellow" xml:space="preserve">
+    <value>Yellow · possibilities</value>
+  </data>
+  <data name="AdventPerspectiveGreen" xml:space="preserve">
+    <value>Green · relationships</value>
+  </data>
+  <data name="AdventMessage01" xml:space="preserve">
+    <value>Red says: the first bauble is up — mission accomplished, Rudolph can move on to the next one!</value>
+  </data>
+  <data name="AdventMessage02" xml:space="preserve">
+    <value>Blue attention to detail asks: 2 teaspoons or 2 tablespoons? The cake would like the recipe to have the final say.</value>
+  </data>
+  <data name="AdventMessage03" xml:space="preserve">
+    <value>How do you make it to Christmas with a Yellow perspective in the duo? Even Rudolph doesn't know! Better rehearse a gingerbread karaoke.</value>
+  </data>
+  <data name="AdventMessage04" xml:space="preserve">
+    <value>Green reminds us: before the holiday rush, take a pause — tea and a quiet moment need no checklist.</value>
+  </data>
+  <data name="AdventMessage05" xml:space="preserve">
+    <value>Red's three-step plan: gift, paper, bow. If glitter gets involved, that's just an extra step!</value>
+  </data>
+  <data name="AdventMessage06" xml:space="preserve">
+    <value>Blue's eye for detail checks the shopping list — fewer trips back to the shop, more time for cake.</value>
+  </data>
+  <data name="AdventMessage07" xml:space="preserve">
+    <value>A Yellow spark of an idea: a contest for the silliest reindeer face, with gingerbread people as judges.</value>
+  </data>
+  <data name="AdventMessage08" xml:space="preserve">
+    <value>A Green moment of closeness: let’s ask whether someone would prefer a chat, a hug, a helping hand, or quiet company.</value>
+  </data>
+  <data name="AdventMessage09" xml:space="preserve">
+    <value>Red gets started: one present wrapped before lunch. Small goal done; the elves have one less job!</value>
+  </data>
+  <data name="AdventMessage10" xml:space="preserve">
+    <value>Blue's gingerbread quality check: one extra minute in the oven and we have holiday fossils!</value>
+  </data>
+  <data name="AdventMessage11" xml:space="preserve">
+    <value>Yellow imagination reports: the gift box is now a spaceship for elves.</value>
+  </data>
+  <data name="AdventMessage12" xml:space="preserve">
+    <value>Green calm belongs in the holidays too — put the list aside for five minutes; the cocoa won't disappear.</value>
+  </data>
+  <data name="AdventMessage13" xml:space="preserve">
+    <value>Red energy, holiday edition: hang the lights, flip the switch, collect a well-earned “ta-da!”</value>
+  </data>
+  <data name="AdventMessage14" xml:space="preserve">
+    <value>Blue detective asks: where are the scissors? The answer is usually hiding under the wrapping paper.</value>
+  </data>
+  <data name="AdventMessage15" xml:space="preserve">
+    <value>A Yellow flash: what if Santa left a voice note reviewing the cookies? Rudolph gives them five carrots.</value>
+  </data>
+  <data name="AdventMessage16" xml:space="preserve">
+    <value>Green makes room: at the table, in the conversation, and for seconds — everyone brings something of their own.</value>
+  </data>
+  <data name="AdventMessage17" xml:space="preserve">
+    <value>Red's goal for today: find the tape before the elves do. Ready… go! Asking for help is allowed too.</value>
+  </data>
+  <data name="AdventMessage18" xml:space="preserve">
+    <value>Blue quality control checks the festive sweater: all reindeer accounted for; tag, not so much.</value>
+  </data>
+  <data name="AdventMessage19" xml:space="preserve">
+    <value>A Yellow bedtime story: Santa lost the map and a gingerbread person became the navigator. What could go wrong?</value>
+  </data>
+  <data name="AdventMessage20" xml:space="preserve">
+    <value>A Green gesture of care: instead of guessing, let’s ask, “What would you need?” — no pressure.</value>
+  </data>
+  <data name="AdventMessage21" xml:space="preserve">
+    <value>A holiday story: how will a Red Santa make it through winter beside a partner as Green as a Christmas tree? Even Rudolph doesn't know — but a shared plan and cocoa are a good start. Let's explore the colors!</value>
+  </data>
+  <data name="AdventMessage22" xml:space="preserve">
+    <value>Blue's holiday audit: lights, plug, socket — all checked? Now enjoy the sparkle.</value>
+  </data>
+  <data name="AdventMessage23" xml:space="preserve">
+    <value>Yellow suggests a surprise gift: a walk together or a story with an absurd ending.</value>
+  </data>
+  <data name="AdventMessage24" xml:space="preserve">
+    <value>A Green wish: may there be room at the table for different perspectives, laughter, and seconds — or... maybe no one will come? I’ll hide under a blanket and watch the twinkling lights. Wishing you a peaceful Christmas.</value>
+  </data>
+  <data name="PlanningTitle" xml:space="preserve">
+    <value>Survey planning</value>
+  </data>
+  <data name="PlanningLead" xml:space="preserve">
+    <value>Plan MindColors surveys, send invitations and return to completed reports.</value>
+  </data>
+  <data name="PlanningAccess" xml:space="preserve">
+    <value>All signed-in company employees can access this list and completed reports.</value>
+  </data>
+  <data name="PlanningNew" xml:space="preserve">
+    <value>New invitation</value>
+  </data>
+  <data name="PlanningEdit" xml:space="preserve">
+    <value>Edit invitation</value>
+  </data>
+  <data name="PlanningProject" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="PlanningEmail" xml:space="preserve">
+    <value>Respondent email</value>
+  </data>
+  <data name="PlanningSave" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="PlanningCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="PlanningInvitations" xml:space="preserve">
+    <value>Invitations</value>
+  </data>
+  <data name="PlanningSearchInfo" xml:space="preserve">
+    <value>Search includes UTC creation, completion and code expiry dates and the ID of an available report. The send date is not stored.</value>
+  </data>
+  <data name="PlanningStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="PlanningSearch" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="PlanningSearchPlaceholder" xml:space="preserve">
+    <value>Search records, dates or report ID</value>
+  </data>
+  <data name="PlanningAdministrator" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="PlanningCode" xml:space="preserve">
+    <value>Survey code</value>
+  </data>
+  <data name="PlanningOperations" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="PlanningSend" xml:space="preserve">
+    <value>Send invitation</value>
+  </data>
+  <data name="PlanningCorrectionTitle" xml:space="preserve">
+    <value>Retake questionnaire</value>
+  </data>
+  <data name="PlanningCorrectionConfirm" xml:space="preserve">
+    <value>Send an invitation to retake the questionnaire? The current report remains available until the new questionnaire is completed and replaces it.</value>
+  </data>
+  <data name="PlanningOpenReport" xml:space="preserve">
+    <value>Preview report</value>
+  </data>
+  <data name="PlanningEditAction" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="PlanningDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="PlanningAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="PlanningPending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="PlanningCompleted" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="PlanningUsed" xml:space="preserve">
+    <value>Used</value>
+  </data>
+  <data name="PlanningNotSent" xml:space="preserve">
+    <value>Not sent</value>
+  </data>
+  <data name="PlanningExpired" xml:space="preserve">
+    <value>Expired</value>
+  </data>
+  <data name="PlanningSavedEdit" xml:space="preserve">
+    <value>Changes saved. The previous invitation link is no longer active.</value>
+  </data>
+  <data name="PlanningAdded" xml:space="preserve">
+    <value>Invitation added.</value>
+  </data>
+  <data name="PlanningAddedFiltered" xml:space="preserve">
+    <value>Invitation added, but it is hidden by active filters. Change the filters to see it.</value>
+  </data>
+  <data name="PlanningMailAccepted" xml:space="preserve">
+    <value>The invitation was accepted for sending. Delivery depends on the mail service.</value>
+  </data>
+  <data name="PlanningDeleteConfirm" xml:space="preserve">
+    <value>Deleting a completed invitation also deletes its associated report. Are you sure you want to continue?</value>
+  </data>
+  <data name="PlanningDeleteTitle" xml:space="preserve">
+    <value>Confirm deletion</value>
+  </data>
+  <data name="PlanningDeleted" xml:space="preserve">
+    <value>Invitation deleted.</value>
+  </data>
+  <data name="PlanningFailure" xml:space="preserve">
+    <value>The operation could not be completed. Check the data and your session, or try again later. Reference: {0}.</value>
+  </data>
+  <data name="PlanningValidation" xml:space="preserve">
+    <value>Enter a valid project name and respondent email address.</value>
+  </data>
+  <data name="PlanningRefreshFailed" xml:space="preserve">
+    <value>The invitation was saved, but the list could not be refreshed. Do not add it again. Reference: {0}.</value>
+  </data>
+  <data name="PlanningMissingTable" xml:space="preserve">
+    <value>The local database is missing the planning table. Check the connection profile and apply the migration to the correct local database.</value>
+  </data>
+  <data name="InvitationTitle" xml:space="preserve">
+    <value>MindColors invitation</value>
+  </data>
+  <data name="InvitationChecking" xml:space="preserve">
+    <value>Checking invitation...</value>
+  </data>
+  <data name="InvitationConsent" xml:space="preserve">
+    <value>Completing the questionnaire will save your answers and report and link them to the invitation. All signed-in company employees will be able to access the report.</value>
+  </data>
+  <data name="InvitationRetention" xml:space="preserve">
+    <value>Invitation data and the report are automatically deleted after one year; an administrator may delete them earlier. If you do not want to share your report, do not start the survey.</value>
+  </data>
+  <data name="InvitationStart" xml:space="preserve">
+    <value>I understand and want to begin</value>
+  </data>
+  <data name="InvitationInvalid" xml:space="preserve">
+    <value>The invitation is invalid, expired or has already been used.</value>
+  </data>
+  <data name="InvitationCheckFailed" xml:space="preserve">
+    <value>Could not check the invitation. Please try again later.</value>
+  </data>
+  <data name="InvitationSurveyPrivacy" xml:space="preserve">
+    <value>This survey is linked to an invitation. On completion, your answers and report will be saved and shared with signed-in company employees.</value>
+  </data>
+  <data name="InvitationSurveyCancel" xml:space="preserve">
+    <value>Cancel invitation</value>
+  </data>
+  <data name="InvitationSurveyCancelConfirm" xml:space="preserve">
+    <value>Are you sure you want to cancel the invitation? Your answers will not be saved.</value>
+  </data>
+  <data name="InvitationReportInvalid" xml:space="preserve">
+    <value>The invitation is invalid, expired or already used. The report was not saved.</value>
+  </data>
+  <data name="InvitationReportSaveFailed" xml:space="preserve">
+    <value>Could not save the report. Please try again.</value>
+  </data>
+  <data name="PlanningReportLoading" xml:space="preserve">
+    <value>Loading report...</value>
+  </data>
+  <data name="PlanningReportPrint" xml:space="preserve">
+    <value>You can print the report after downloading the PDF.</value>
+  </data>
+  <data name="InvitationMailSubject" xml:space="preserve">
+    <value>Invitation to the MindColors questionnaire</value>
+  </data>
+  <data name="InvitationMailBody" xml:space="preserve">
+    <value>You are invited to complete the MindColors questionnaire.
 
 Open the link, read the information about sharing your report, and follow the instructions on the page:
 {0}
 
-The link is valid for up to 7 days after it is generated. Resending does not extend its validity. Once completed, the report will be available to signed-in company employees.</value></data>
-  <data name="SidebarInterpersonalCommunication" xml:space="preserve"><value>Communication</value></data>
-  <data name="SidebarCommunicationGoals" xml:space="preserve"><value>Training goals</value></data>
-  <data name="SidebarCommunicationProgram" xml:space="preserve"><value>Workshop programme</value></data>
-  <data name="SidebarCommunicationHandbook" xml:space="preserve"><value>Handbook</value></data>
-  <data name="SidebarCommunicationWorkshop" xml:space="preserve"><value>Workshop</value></data>
-  <data name="SidebarCommunicationPurchase" xml:space="preserve"><value>Book a workshop</value></data>
-  <data name="SidebarEval360" xml:space="preserve"><value>180/270/360 Evaluation</value></data>
-  <data name="SidebarEval360Overview" xml:space="preserve"><value>Overview</value></data>
-  <data name="SidebarEval360RatingScales" xml:space="preserve"><value>Rating scales</value></data>
-  <data name="SidebarEval360Competencies" xml:space="preserve"><value>Competencies &amp; behaviors</value></data>
-  <data name="SidebarEval360Relations" xml:space="preserve"><value>Relations</value></data>
-  <data name="Eval360RelationFlagBoss" xml:space="preserve"><value>Supervisor</value></data>
-  <data name="Eval360RelationFlagSelfEsteem" xml:space="preserve"><value>Self-assessment</value></data>
-  <data name="Eval360RelationFlagStandard" xml:space="preserve"><value>Standard</value></data>
-  <data name="SidebarEval360Participants" xml:space="preserve"><value>Assessment participants</value></data>
-  <data name="SidebarEval360Departments" xml:space="preserve"><value>Departments</value></data>
-  <data name="SidebarEval360Invitations" xml:space="preserve"><value>Invitations &amp; sending</value></data>
-  <data name="Eval360BackToOverview" xml:space="preserve"><value>Back to 180/270/360 Assessment overview</value></data>
-  <data name="Eval360CloseNotice" xml:space="preserve"><value>Close notice</value></data>
-  <data name="Eval360Save" xml:space="preserve"><value>Save</value></data>
-  <data name="Eval360Cancel" xml:space="preserve"><value>Cancel</value></data>
-  <data name="Eval360Edit" xml:space="preserve"><value>Edit</value></data>
-  <data name="Eval360Delete" xml:space="preserve"><value>Delete</value></data>
-  <data name="Eval360Actions" xml:space="preserve"><value>Actions</value></data>
-  <data name="Eval360Order" xml:space="preserve"><value>Order</value></data>
-  <data name="Eval360Language" xml:space="preserve"><value>Language</value></data>
-  <data name="Eval360Description" xml:space="preserve"><value>Description</value></data>
-  <data name="Eval360SearchPhrase" xml:space="preserve"><value>Enter search phrase...</value></data>
-  <data name="Eval360Email" xml:space="preserve"><value>Email</value></data>
-  <data name="Eval360EmailOptional" xml:space="preserve"><value>Email (optional)</value></data>
-  <data name="Eval360FullName" xml:space="preserve"><value>Full name</value></data>
-  <data name="Eval360NoEmailPaper" xml:space="preserve"><value>No email (paper version)</value></data>
-  <data name="Eval360StatusCompleted" xml:space="preserve"><value>Completed</value></data>
-  <data name="Eval360StatusInProgress" xml:space="preserve"><value>In progress</value></data>
-  <data name="Eval360StatusPending" xml:space="preserve"><value>Pending</value></data>
-  <data name="Eval360OverviewTitle" xml:space="preserve"><value>180/270/360 Assessment — Overview</value></data>
-  <data name="Eval360OverviewHeading" xml:space="preserve"><value>180/270/360 Assessment</value></data>
-  <data name="Eval360OverviewIntro" xml:space="preserve"><value>Employee competencies and behaviors assessment module (180/270/360).</value></data>
-  <data name="Eval360DemoNoticePrefix" xml:space="preserve"><value>Demo mode (in-memory session database):</value></data>
-  <data name="Eval360DemoNoticeBody" xml:space="preserve"><value>all changes are stored only in the current session memory and will be discarded when it ends. Production data remains untouched.</value></data>
-  <data name="Eval360SummaryLoggedUser" xml:space="preserve"><value>Signed-in user</value></data>
-  <data name="Eval360SummaryLanguages" xml:space="preserve"><value>Supported languages</value></data>
-  <data name="Eval360SummaryRatingScales" xml:space="preserve"><value>Rating scale levels</value></data>
-  <data name="Eval360SummaryManageRatingScales" xml:space="preserve"><value>Manage rating scale</value></data>
-  <data name="Eval360SummaryCompetencies" xml:space="preserve"><value>Competencies &amp; behaviors</value></data>
-  <data name="Eval360SummaryBehaviorsCount" xml:space="preserve"><value>{0} behaviors</value></data>
-  <data name="Eval360SummaryManageCatalog" xml:space="preserve"><value>Manage catalog</value></data>
-  <data name="Eval360SummaryRelations" xml:space="preserve"><value>Evaluator relations</value></data>
-  <data name="Eval360SummaryManageRelations" xml:space="preserve"><value>Manage relations</value></data>
-  <data name="Eval360SummaryParticipants" xml:space="preserve"><value>Assessment participants</value></data>
-  <data name="Eval360SummaryAssignmentsCount" xml:space="preserve"><value>{0} assignments</value></data>
-  <data name="Eval360SummaryManageParticipants" xml:space="preserve"><value>Manage participants</value></data>
-  <data name="Eval360SummaryDepartments" xml:space="preserve"><value>Departments</value></data>
-  <data name="Eval360SummaryManageDepartments" xml:space="preserve"><value>Manage departments</value></data>
-  <data name="Eval360SummaryInvitations" xml:space="preserve"><value>Invitations &amp; sending</value></data>
-  <data name="Eval360SummarySentCount" xml:space="preserve"><value>{0} sent</value></data>
-  <data name="Eval360SummaryManageInvitations" xml:space="preserve"><value>Manage sending</value></data>
-  <data name="Eval360AdminHeading" xml:space="preserve"><value>Administration</value></data>
-  <data name="Eval360ResetDemoButton" xml:space="preserve"><value>Reset demo data</value></data>
-  <data name="Eval360ResetDemoConfirmText" xml:space="preserve"><value>Are you sure you want to reset the session demo database and restore initial JSON seed data?</value></data>
-  <data name="Eval360ResetDemoConfirmTitle" xml:space="preserve"><value>Reset demo data</value></data>
-  <data name="Eval360ResetDemoConfirmOk" xml:space="preserve"><value>Reset</value></data>
-  <data name="Eval360ResetDemoDone" xml:space="preserve"><value>Demo data has been restored to its initial state.</value></data>
-  <data name="Eval360RatingScalesTitle" xml:space="preserve"><value>180/270/360 Assessment — Rating scales</value></data>
-  <data name="Eval360RatingScalesHeading" xml:space="preserve"><value>Rating scales</value></data>
-  <data name="Eval360RatingScalesIntro" xml:space="preserve"><value>Definition of rating levels used in 180/270/360 assessment forms.</value></data>
-  <data name="Eval360RatingScaleEditHeading" xml:space="preserve"><value>Edit level ({0})</value></data>
-  <data name="Eval360RatingScaleAddHeading" xml:space="preserve"><value>Add new scale level</value></data>
-  <data name="Eval360RatingScaleValue" xml:space="preserve"><value>Value</value></data>
-  <data name="Eval360RatingScaleLangDesc" xml:space="preserve"><value>Description language</value></data>
-  <data name="Eval360RatingScaleKind" xml:space="preserve"><value>Level kind</value></data>
-  <data name="Eval360RatingScaleLabel" xml:space="preserve"><value>Label</value></data>
-  <data name="Eval360RatingScaleGridAria" xml:space="preserve"><value>Rating scale levels list</value></data>
-  <data name="Eval360RatingScaleColKind" xml:space="preserve"><value>Kind</value></data>
-  <data name="Eval360RatingScaleColLabel" xml:space="preserve"><value>Label (PL)</value></data>
-  <data name="Eval360CompetenciesTitle" xml:space="preserve"><value>180/270/360 Assessment — Competencies &amp; behaviors</value></data>
-  <data name="Eval360CompetenciesHeading" xml:space="preserve"><value>Competencies &amp; behaviors</value></data>
-  <data name="Eval360CompetenciesIntro" xml:space="preserve"><value>Catalog of competencies, their types, and observable behaviors used in 180/270/360 assessments.</value></data>
-  <data name="Eval360CompetencyEditHeading" xml:space="preserve"><value>Edit competency “{0}”</value></data>
-  <data name="Eval360CompetencyAddHeading" xml:space="preserve"><value>Add new competency</value></data>
-  <data name="Eval360CompetencyName" xml:space="preserve"><value>Competency name</value></data>
-  <data name="Eval360CompetencyType" xml:space="preserve"><value>Competency type</value></data>
-  <data name="Eval360CompetencyDepts" xml:space="preserve"><value>Departments (competency profile)</value></data>
-  <data name="Eval360CompetencyDeptsPlaceholder" xml:space="preserve"><value>Select departments...</value></data>
-  <data name="Eval360CompetencySearchLabel" xml:space="preserve"><value>Search competency or behavior</value></data>
-  <data name="Eval360CompetencyGridAria" xml:space="preserve"><value>Competencies and behaviors list</value></data>
-  <data name="Eval360CompetencyBehaviorsHeading" xml:space="preserve"><value>Behaviors — {0}</value></data>
-  <data name="Eval360CompetencyAddBehavior" xml:space="preserve"><value>Add behavior</value></data>
-  <data name="Eval360BehaviorEditHeading" xml:space="preserve"><value>Edit behavior</value></data>
-  <data name="Eval360BehaviorNewHeading" xml:space="preserve"><value>New behavior</value></data>
-  <data name="Eval360BehaviorDesc" xml:space="preserve"><value>Behavior description</value></data>
-  <data name="Eval360BehaviorEmpty" xml:space="preserve"><value>No behaviors assigned to this competency.</value></data>
-  <data name="Eval360BehaviorColTitle" xml:space="preserve"><value>Behavior (PL)</value></data>
-  <data name="Eval360BehaviorEditTitle" xml:space="preserve"><value>Edit behavior</value></data>
-  <data name="Eval360BehaviorDeleteTitle" xml:space="preserve"><value>Delete behavior</value></data>
-  <data name="Eval360CompetencyColTitle" xml:space="preserve"><value>Competency (PL)</value></data>
-  <data name="Eval360CompetencyColBehaviors" xml:space="preserve"><value>Behaviors</value></data>
-  <data name="Eval360CompetencyColDepts" xml:space="preserve"><value>Departments</value></data>
-  <data name="Eval360CompetencyNoDepts" xml:space="preserve"><value>Unassigned</value></data>
-  <data name="Eval360CompetencyEditTitle" xml:space="preserve"><value>Edit competency</value></data>
-  <data name="Eval360CompetencyDeleteBlocked" xml:space="preserve"><value>Remove this competency's behaviors first</value></data>
-  <data name="Eval360CompetencyDeleteTitle" xml:space="preserve"><value>Delete competency</value></data>
-  <data name="Eval360DepartmentsTitle" xml:space="preserve"><value>180/270/360 Assessment — Departments</value></data>
-  <data name="Eval360DepartmentsHeading" xml:space="preserve"><value>Departments</value></data>
-  <data name="Eval360DepartmentsIntro" xml:space="preserve"><value>Organization departments dictionary used for building competency profiles.</value></data>
-  <data name="Eval360DepartmentEditHeading" xml:space="preserve"><value>Edit department “{0}”</value></data>
-  <data name="Eval360DepartmentAddHeading" xml:space="preserve"><value>Add new department</value></data>
-  <data name="Eval360DepartmentName" xml:space="preserve"><value>Department name</value></data>
-  <data name="Eval360DepartmentGridAria" xml:space="preserve"><value>Departments list</value></data>
-  <data name="Eval360DepartmentColAssigned" xml:space="preserve"><value>Assigned competencies</value></data>
-  <data name="Eval360DepartmentEditTitle" xml:space="preserve"><value>Edit department</value></data>
-  <data name="Eval360DepartmentDeleteBlocked" xml:space="preserve"><value>Remove competency links for this department first</value></data>
-  <data name="Eval360DepartmentDeleteTitle" xml:space="preserve"><value>Delete department</value></data>
-  <data name="Eval360DepartmentSaved" xml:space="preserve"><value>Department has been saved.</value></data>
-  <data name="Eval360RelationsTitle" xml:space="preserve"><value>180/270/360 Assessment — Relations</value></data>
-  <data name="Eval360RelationsHeading" xml:space="preserve"><value>Evaluator relations</value></data>
-  <data name="Eval360RelationsIntro" xml:space="preserve"><value>Dictionary of evaluator relations in 180/270/360 assessment surveys.</value></data>
-  <data name="Eval360RelationEditHeading" xml:space="preserve"><value>Edit relation “{0}”</value></data>
-  <data name="Eval360RelationAddHeading" xml:space="preserve"><value>Add new relation</value></data>
-  <data name="Eval360RelationName" xml:space="preserve"><value>Relation name</value></data>
-  <data name="Eval360RelationGridAria" xml:space="preserve"><value>Relations list</value></data>
-  <data name="Eval360RelationColName" xml:space="preserve"><value>Relation (PL)</value></data>
-  <data name="Eval360RelationColFlags" xml:space="preserve"><value>Flags</value></data>
-  <data name="Eval360ParticipantsTitle" xml:space="preserve"><value>180/270/360 Assessment — Participants</value></data>
-  <data name="Eval360ParticipantsHeading" xml:space="preserve"><value>Assessment participants</value></data>
-  <data name="Eval360ParticipantsIntro" xml:space="preserve"><value>List of assessed employees and their assigned evaluators (self-assessment, manager, and additional relations).</value></data>
-  <data name="Eval360ImportErrorsHeading" xml:space="preserve"><value>Excel import validation errors:</value></data>
-  <data name="Eval360ParticipantEditHeading" xml:space="preserve"><value>Edit assessed person “{0}”</value></data>
-  <data name="Eval360ParticipantAddHeading" xml:space="preserve"><value>Add assessed person</value></data>
-  <data name="Eval360ParticipantDept" xml:space="preserve"><value>Department</value></data>
-  <data name="Eval360ParticipantPos" xml:space="preserve"><value>Position</value></data>
-  <data name="Eval360ParticipantSearchLabel" xml:space="preserve"><value>Search assessed person or evaluator</value></data>
-  <data name="Eval360ParticipantSearchPlaceholder" xml:space="preserve"><value>Enter name, email, or department...</value></data>
-  <data name="Eval360ParticipantImportExcel" xml:space="preserve"><value>Import from Excel</value></data>
-  <data name="Eval360ParticipantDownloadTemplate" xml:space="preserve"><value>Download Excel template</value></data>
-  <data name="Eval360ParticipantSummary" xml:space="preserve"><value>Assessed: {0} · Evaluator assignments: {1}</value></data>
-  <data name="Eval360ParticipantGridAria" xml:space="preserve"><value>Assessed participants and evaluators list</value></data>
-  <data name="Eval360ParticipantEvaluatorsHeading" xml:space="preserve"><value>Evaluators — {0}</value></data>
-  <data name="Eval360ParticipantAddEvaluator" xml:space="preserve"><value>Add evaluator</value></data>
-  <data name="Eval360EvaluatorEditHeading" xml:space="preserve"><value>Edit evaluator</value></data>
-  <data name="Eval360EvaluatorNewHeading" xml:space="preserve"><value>New evaluator</value></data>
-  <data name="Eval360EvaluatorRelation" xml:space="preserve"><value>Relation</value></data>
-  <data name="Eval360EvaluatorEmpty" xml:space="preserve"><value>No evaluators assigned.</value></data>
-  <data name="Eval360EvaluatorColEmailMode" xml:space="preserve"><value>Email / mode</value></data>
-  <data name="Eval360EvaluatorEditTitle" xml:space="preserve"><value>Edit evaluator</value></data>
-  <data name="Eval360EvaluatorDeleteTitle" xml:space="preserve"><value>Delete evaluator</value></data>
-  <data name="Eval360ParticipantColName" xml:space="preserve"><value>Assessed person</value></data>
-  <data name="Eval360ParticipantColEvaluators" xml:space="preserve"><value>Evaluators</value></data>
-  <data name="Eval360ParticipantEditTitle" xml:space="preserve"><value>Edit assessed person</value></data>
-  <data name="Eval360ParticipantDeleteBlocked" xml:space="preserve"><value>Remove assigned evaluators first</value></data>
-  <data name="Eval360ParticipantDeleteTitle" xml:space="preserve"><value>Delete assessed person</value></data>
-  <data name="Eval360InvitationsTitle" xml:space="preserve"><value>180/270/360 Assessment — Invitations &amp; sending</value></data>
-  <data name="Eval360InvitationsHeading" xml:space="preserve"><value>Invitations &amp; email sending</value></data>
-  <data name="Eval360InvitationsIntro" xml:space="preserve"><value>List of evaluators with access codes, message previews, and simulated sending of survey portal invitations.</value></data>
-  <data name="Eval360InvStatAllSurveys" xml:space="preserve"><value>All surveys</value></data>
-  <data name="Eval360InvStatForEvaluators" xml:space="preserve"><value>for {0} evaluators</value></data>
-  <data name="Eval360InvStatSent" xml:space="preserve"><value>Sent invitations</value></data>
-  <data name="Eval360InvStatOutOfList" xml:space="preserve"><value>out of {0} on list</value></data>
-  <data name="Eval360InvStatCompleted" xml:space="preserve"><value>Completed surveys</value></data>
-  <data name="Eval360InvStatPercentOfAll" xml:space="preserve"><value>{0}% of all surveys</value></data>
-  <data name="Eval360InvSearchLabel" xml:space="preserve"><value>Search evaluator or access code</value></data>
-  <data name="Eval360InvSearchPlaceholder" xml:space="preserve"><value>Enter name, email, or GUID...</value></data>
-  <data name="Eval360InvSummaryPill" xml:space="preserve"><value>Evaluators: {0} · Total surveys: {1}</value></data>
-  <data name="Eval360InvSimulateAll" xml:space="preserve"><value>Simulate send to incomplete ({0})</value></data>
-  <data name="Eval360InvSimulateAllDoneNone" xml:space="preserve"><value>No evaluators with an email address have incomplete surveys.</value></data>
-  <data name="Eval360InvSimulateAllConfirm" xml:space="preserve"><value>Do you want to simulate sending email invitations / reminders to {0} evaluators who have an email address and have not yet completed all their surveys?</value></data>
-  <data name="Eval360InvSimulateAllConfirmTitle" xml:space="preserve"><value>Simulate sending to incomplete</value></data>
-  <data name="Eval360InvSimulateAllConfirmOk" xml:space="preserve"><value>Simulate send</value></data>
-  <data name="Eval360InvSimulateAllDone" xml:space="preserve"><value>Simulated sending email invitations to {0} evaluators with incomplete surveys.</value></data>
-  <data name="Eval360InvColEvaluator" xml:space="preserve"><value>Evaluator</value></data>
-  <data name="Eval360InvColAccessCode" xml:space="preserve"><value>Access code</value></data>
-  <data name="Eval360InvColSurveys" xml:space="preserve"><value>Surveys</value></data>
-  <data name="Eval360InvColProgress" xml:space="preserve"><value>Progress</value></data>
-  <data name="Eval360InvColSendStatus" xml:space="preserve"><value>Send status</value></data>
-  <data name="Eval360InvProgressCompleted" xml:space="preserve"><value>Completed ({0}/{1})</value></data>
-  <data name="Eval360InvProgressInProgress" xml:space="preserve"><value>In progress ({0}/{1})</value></data>
-  <data name="Eval360InvProgressPending" xml:space="preserve"><value>Pending (0/{0})</value></data>
-  <data name="Eval360InvStatusSent" xml:space="preserve"><value>Sent ({0})</value></data>
-  <data name="Eval360InvStatusPending" xml:space="preserve"><value>To send</value></data>
-  <data name="Eval360InvBtnSend" xml:space="preserve"><value>Send email</value></data>
-  <data name="Eval360InvBtnPreview" xml:space="preserve"><value>Preview email</value></data>
-  <data name="Eval360InvBtnPdf" xml:space="preserve"><value>Download PDF</value></data>
-  <data name="Eval360InvSentSingle" xml:space="preserve"><value>Recorded sending invitation to: {0} ({1}).</value></data>
-  <data name="Eval360InvModalTo" xml:space="preserve"><value>To:</value></data>
-  <data name="Eval360InvModalSubject" xml:space="preserve"><value>Subject:</value></data>
-  <data name="Eval360InvModalAccessCode" xml:space="preserve"><value>Access code:</value></data>
-  <data name="Eval360InvModalOpenPortal" xml:space="preserve"><value>Open survey list</value></data>
-  <data name="Eval360InvModalSendSim" xml:space="preserve"><value>Send invitation (simulation)</value></data>
-  <data name="Eval360InvModalClose" xml:space="preserve"><value>Close</value></data>
-  <data name="Eval360PortalTitle" xml:space="preserve"><value>180/270/360 Assessment — Your surveys</value></data>
-  <data name="Eval360PortalHeading" xml:space="preserve"><value>Your 180/270/360 assessment surveys</value></data>
-  <data name="Eval360PortalIntro" xml:space="preserve"><value>Your personal list of competency and behavior assessment surveys assigned to this access code.</value></data>
-  <data name="Eval360PortalLoading" xml:space="preserve"><value>Loading assigned surveys...</value></data>
-  <data name="Eval360PortalInvalidCode" xml:space="preserve"><value>The provided access code is invalid or does not exist in the current session.</value></data>
-  <data name="Eval360PortalProgressSummary" xml:space="preserve"><value>Completed surveys: {0} of {1}</value></data>
-  <data name="Eval360PortalEmpty" xml:space="preserve"><value>No surveys assigned for this access code.</value></data>
-  <data name="Eval360PortalAssessedProgress" xml:space="preserve"><value>Completed {0} of {1} behaviors</value></data>
-  <data name="Eval360PortalBtnReset" xml:space="preserve"><value>Clear result</value></data>
-  <data name="Eval360PortalActionView" xml:space="preserve"><value>View answers</value></data>
-  <data name="Eval360PortalActionContinue" xml:space="preserve"><value>Continue survey</value></data>
-  <data name="Eval360PortalActionFill" xml:space="preserve"><value>Fill survey</value></data>
-  <data name="Eval360PortalResetConfirm" xml:space="preserve"><value>Are you sure you want to clear the answers for “{0}”? The survey will return to pending status and can be submitted again.</value></data>
-  <data name="Eval360PortalResetTitle" xml:space="preserve"><value>Clear survey result</value></data>
-  <data name="Eval360FormTitleDefault" xml:space="preserve"><value>180/270/360 Assessment survey</value></data>
-  <data name="Eval360FormTitleFormat" xml:space="preserve"><value>Assessment: {0}</value></data>
-  <data name="Eval360FormBackToList" xml:space="preserve"><value>Back to survey list</value></data>
-  <data name="Eval360FormEvaluatorLabel" xml:space="preserve"><value>Evaluator:</value></data>
-  <data name="Eval360FormUnavailableHeading" xml:space="preserve"><value>Survey unavailable</value></data>
-  <data name="Eval360FormUnavailableIntro" xml:space="preserve"><value>No survey was found for the provided link.</value></data>
-  <data name="Eval360FormLoading" xml:space="preserve"><value>Loading assessment form...</value></data>
-  <data name="Eval360FormInvalidLink" xml:space="preserve"><value>The requested survey does not exist or does not belong to this access code.</value></data>
-  <data name="Eval360FormCompletedNotice" xml:space="preserve"><value>This survey has already been completed and submitted. You can review the submitted answers below.</value></data>
-  <data name="Eval360FormProgress" xml:space="preserve"><value>Progress: {0} of {1} behaviors</value></data>
-  <data name="Eval360FormFillRandom" xml:space="preserve"><value>Fill with random data</value></data>
-  <data name="Eval360FormQualitativeHeading" xml:space="preserve"><value>Qualitative feedback</value></data>
-  <data name="Eval360FormQualitativeIntro" xml:space="preserve"><value>Optional written comments supporting constructive feedback.</value></data>
-  <data name="Eval360FormStrengthsLabel" xml:space="preserve"><value>Strengths</value></data>
-  <data name="Eval360FormStrengthsPlaceholder" xml:space="preserve"><value>Which strengths and positive behaviors deserve special recognition?</value></data>
-  <data name="Eval360FormDevAreasLabel" xml:space="preserve"><value>Development areas</value></data>
-  <data name="Eval360FormDevAreasPlaceholder" xml:space="preserve"><value>Which areas or habits are worth developing in the upcoming period?</value></data>
-  <data name="Eval360FormSaveDraft" xml:space="preserve"><value>Save draft</value></data>
-  <data name="Eval360FormSubmit" xml:space="preserve"><value>Finish &amp; submit assessment</value></data>
-  <data name="Eval360FormDraftSaved" xml:space="preserve"><value>Your draft answers have been saved. You can return to the survey at any time.</value></data>
-  <data name="Eval360FormResetDone" xml:space="preserve"><value>The survey result has been cleared. You can fill in and submit the survey again.</value></data>
-  <data name="Eval360EmailSubject" xml:space="preserve"><value>Invitation to competencies and behaviors assessment (180/270/360)</value></data>
-  <data name="Eval360EmailSubjectReminder" xml:space="preserve"><value>Reminder: Invitation to competencies and behaviors assessment (180/270/360)</value></data>
-  <data name="Eval360EmailNoEmailTag" xml:space="preserve"><value>{0} (no email address — paper version)</value></data>
-  <data name="Eval360EmailSurveyWordOne" xml:space="preserve"><value>survey</value></data>
-  <data name="Eval360EmailSurveyWordFew" xml:space="preserve"><value>surveys</value></data>
-  <data name="Eval360EmailSurveyWordMany" xml:space="preserve"><value>surveys</value></data>
-  <data name="Eval360EmailIntro" xml:space="preserve"><value>Hello {0}, you are invited to participate in the employee competencies and behaviors assessment. You have {1} {2} assigned to complete.</value></data>
-  <data name="Eval360EmailInstruction" xml:space="preserve"><value>Click the link below to open your personal survey list with current completion status. This link is assigned exclusively to you:</value></data>
-  <data name="Eval360EmailClosing" xml:space="preserve"><value>Thank you for your thoughtful feedback supporting the development of the team and organization.</value></data>
-  <data name="Eval360RatingKindStandard" xml:space="preserve"><value>Standard rating</value></data>
-  <data name="Eval360RatingKindRefusal" xml:space="preserve"><value>Refusal to answer</value></data>
-  <data name="Eval360RatingKindUnable" xml:space="preserve"><value>Unable to observe</value></data>
-  <data name="Eval360CompetencyTypeSoft" xml:space="preserve"><value>Soft skills</value></data>
-  <data name="Eval360CompetencyTypeTechnical" xml:space="preserve"><value>Technical skills</value></data>
-  <data name="Eval360CompetencyTypeOther" xml:space="preserve"><value>Other</value></data>
-  <data name="Eval360PdfDocTitleSingle" xml:space="preserve"><value>180/270/360 Assessment survey — {0}</value></data>
-  <data name="Eval360PdfDocTitleMulti" xml:space="preserve"><value>180/270/360 Assessment surveys — paper version</value></data>
-  <data name="Eval360PdfHeaderTitle" xml:space="preserve"><value>180/270/360 Assessment survey — paper version</value></data>
-  <data name="Eval360PdfAssessedLabel" xml:space="preserve"><value>Assessed person: </value></data>
-  <data name="Eval360PdfRelationLabel" xml:space="preserve"><value>Relation with evaluator: </value></data>
-  <data name="Eval360PdfScaleLegend" xml:space="preserve"><value>Rating scale (mark one X box per row): </value></data>
-  <data name="Eval360PdfColNo" xml:space="preserve"><value>No.</value></data>
-  <data name="Eval360PdfColBehavior" xml:space="preserve"><value>Behavior</value></data>
-  <data name="Eval360InvFillAll" xml:space="preserve"><value>Fill all</value></data>
-  <data name="Eval360InvFillAllConfirm" xml:space="preserve"><value>Do you want to generate synthetic answers (random ratings 3–5 and sample qualitative feedback) for all {0} incomplete surveys?</value></data>
-  <data name="Eval360InvFillAllConfirmTitle" xml:space="preserve"><value>Fill all surveys</value></data>
-  <data name="Eval360InvFillAllConfirmOk" xml:space="preserve"><value>Generate data</value></data>
-  <data name="Eval360InvFillAllDone" xml:space="preserve"><value>Generated synthetic answers and completed {0} surveys.</value></data>
-  <data name="Eval360InvFillAllDoneNone" xml:space="preserve"><value>All surveys are already completed.</value></data>
-  <data name="SidebarEval360Reports" xml:space="preserve"><value>Reports</value></data>
-  <data name="Eval360ReportTitle" xml:space="preserve"><value>180/270/360 Assessment — Reports</value></data>
-  <data name="Eval360ReportHeading" xml:space="preserve"><value>180/270/360 Assessment Reports</value></data>
-  <data name="Eval360ReportIntro" xml:space="preserve"><value>Select one person (individual report) or multiple people (group / team report) to aggregate results from completed surveys.</value></data>
-  <data name="Eval360ReportCandidatesAria" xml:space="preserve"><value>Report candidates list</value></data>
-  <data name="Eval360ReportSearchLabel" xml:space="preserve"><value>Search person, email, or department</value></data>
-  <data name="Eval360ReportSearchPlaceholder" xml:space="preserve"><value>Enter name, email, or department...</value></data>
-  <data name="Eval360ReportDeptFilterLabel" xml:space="preserve"><value>Filter by department</value></data>
-  <data name="Eval360ReportDeptFilterAll" xml:space="preserve"><value>All departments</value></data>
-  <data name="Eval360ReportSelectVisible" xml:space="preserve"><value>Select visible ({0})</value></data>
-  <data name="Eval360ReportClearSelection" xml:space="preserve"><value>Clear selection</value></data>
-  <data name="Eval360ReportGenerateBtn" xml:space="preserve"><value>Generate report ({0})</value></data>
-  <data name="Eval360ReportColSelect" xml:space="preserve"><value>Select</value></data>
-  <data name="Eval360ReportSelectAllAria" xml:space="preserve"><value>Select all visible</value></data>
-  <data name="Eval360ReportNoEmail" xml:space="preserve"><value>No email</value></data>
-  <data name="Eval360ReportColSelf" xml:space="preserve"><value>Self-assessment</value></data>
-  <data name="Eval360ReportColCompleted" xml:space="preserve"><value>Completed surveys</value></data>
-  <data name="Eval360ReportStatusPendingShort" xml:space="preserve"><value>Pending</value></data>
-  <data name="Eval360ReportBadgeGroup" xml:space="preserve"><value>Group report ({0} people)</value></data>
-  <data name="Eval360ReportBadgeSingle" xml:space="preserve"><value>Individual report</value></data>
-  <data name="Eval360ReportGroupTitle" xml:space="preserve"><value>Aggregated summary — {0} people</value></data>
-  <data name="Eval360ReportStatEnv" xml:space="preserve"><value>Environment average</value></data>
-  <data name="Eval360ReportStatEnvMeta" xml:space="preserve"><value>{0} ratings (excluding self)</value></data>
-  <data name="Eval360ReportStatSelfMeta" xml:space="preserve"><value>{0} self-ratings</value></data>
-  <data name="Eval360ReportStatGap" xml:space="preserve"><value>Difference (Environment − Self)</value></data>
-  <data name="Eval360ReportStatGapMeta" xml:space="preserve"><value>perspective comparison</value></data>
-  <data name="Eval360ReportStatCompleted" xml:space="preserve"><value>Completed surveys</value></data>
-  <data name="Eval360ReportStatCompletedMeta" xml:space="preserve"><value>all assignments for selected people</value></data>
-  <data name="Eval360ReportStatSpecial" xml:space="preserve"><value>Refusals / Unable to observe</value></data>
-  <data name="Eval360ReportStatSpecialMeta" xml:space="preserve"><value>excluded from averages</value></data>
-  <data name="Eval360ReportEmptyNotice" xml:space="preserve"><value>The selected people do not have any completed surveys yet. Complete surveys or use the “Fill all” button on the invitations page to see numeric results.</value></data>
-  <data name="Eval360ReportComparisonHeading" xml:space="preserve"><value>Comparison: Environment average vs Self-assessment</value></data>
-  <data name="Eval360ReportComparisonSubtitle" xml:space="preserve"><value>Environment average includes all relations except self-assessment (scale 1–{0}).</value></data>
-  <data name="Eval360ReportChartTotalAll" xml:space="preserve"><value>Overall (all competencies)</value></data>
-  <data name="Eval360ReportChartEnvLabel" xml:space="preserve"><value>Environment</value></data>
-  <data name="Eval360ReportPositionsHeading" xml:space="preserve"><value>Summary by perceptual positions</value></data>
-  <data name="Eval360ReportPositionsColRel" xml:space="preserve"><value>Perceptual position (relation)</value></data>
-  <data name="Eval360ReportPositionsColDone" xml:space="preserve"><value>Completed</value></data>
-  <data name="Eval360ReportPositionsColAvg" xml:space="preserve"><value>Average score</value></data>
-  <data name="Eval360ReportPositionsColStd" xml:space="preserve"><value>Standard ratings</value></data>
-  <data name="Eval360ReportPositionsColRef" xml:space="preserve"><value>Refusals</value></data>
-  <data name="Eval360ReportPositionsColUnable" xml:space="preserve"><value>Unable to observe</value></data>
-  <data name="Eval360ReportPositionsChartHeading" xml:space="preserve"><value>Average scores chart by perceptual position</value></data>
-  <data name="Eval360ReportPositionsChartTotal" xml:space="preserve"><value>Overall (perceptual positions)</value></data>
-  <data name="Eval360ReportCompResultsHeading" xml:space="preserve"><value>Competencies and behaviors results</value></data>
-  <data name="Eval360ReportCompColName" xml:space="preserve"><value>Competency</value></data>
-  <data name="Eval360ReportCompColEnv" xml:space="preserve"><value>Environment/Manager</value></data>
-  <data name="Eval360ReportQualitativeEmpty" xml:space="preserve"><value>No entries in this category.</value></data>
-  <data name="Eval360ReportPdfTitleGroup" xml:space="preserve"><value>180/270/360 Group assessment report ({0} people)</value></data>
-  <data name="Eval360ReportPdfTitleSingle" xml:space="preserve"><value>180/270/360 Individual assessment report — {0}</value></data>
-  <data name="Eval360ReportPdfScopeLabel" xml:space="preserve"><value>Report scope: </value></data>
-  <data name="Eval360ReportPdfKpiEnv" xml:space="preserve"><value>ENVIRONMENT AVG</value></data>
-  <data name="Eval360ReportPdfKpiEnvSub" xml:space="preserve"><value>excluding self</value></data>
-  <data name="Eval360ReportPdfKpiSelf" xml:space="preserve"><value>SELF-ASSESSMENT</value></data>
-  <data name="Eval360ReportPdfKpiSelfSub" xml:space="preserve"><value>self-ratings</value></data>
-  <data name="Eval360ReportPdfKpiGap" xml:space="preserve"><value>DIFFERENCE</value></data>
-  <data name="Eval360ReportPdfKpiGapSub" xml:space="preserve"><value>Environment − Self</value></data>
-  <data name="Eval360ReportPdfKpiDone" xml:space="preserve"><value>COMPLETED</value></data>
-  <data name="Eval360ReportPdfKpiDoneSub" xml:space="preserve"><value>surveys</value></data>
-  <data name="Eval360ReportPdfKpiSpec" xml:space="preserve"><value>REFUSALS / UNABLE</value></data>
-  <data name="Eval360ReportPdfCompBehaviors" xml:space="preserve"><value>{0} — behaviors</value></data>
+The link is valid for up to 7 days after it is generated. Resending does not extend its validity. Once completed, the report will be available to signed-in company employees.</value>
+  </data>
+  <data name="SidebarInterpersonalCommunication" xml:space="preserve">
+    <value>Communication</value>
+  </data>
+  <data name="SidebarCommunicationGoals" xml:space="preserve">
+    <value>Training goals</value>
+  </data>
+  <data name="SidebarCommunicationProgram" xml:space="preserve">
+    <value>Workshop programme</value>
+  </data>
+  <data name="SidebarCommunicationHandbook" xml:space="preserve">
+    <value>Handbook</value>
+  </data>
+  <data name="SidebarCommunicationWorkshop" xml:space="preserve">
+    <value>Workshop</value>
+  </data>
+  <data name="SidebarCommunicationPurchase" xml:space="preserve">
+    <value>Book a workshop</value>
+  </data>
+  <data name="SidebarEval360" xml:space="preserve">
+    <value>180/270/360 Evaluation</value>
+  </data>
+  <data name="SidebarEval360Overview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="SidebarEval360RatingScales" xml:space="preserve">
+    <value>Rating scales</value>
+  </data>
+  <data name="SidebarEval360Competencies" xml:space="preserve">
+    <value>Competencies &amp; behaviors</value>
+  </data>
+  <data name="SidebarEval360Relations" xml:space="preserve">
+    <value>Relations</value>
+  </data>
+  <data name="Eval360RelationFlagBoss" xml:space="preserve">
+    <value>Supervisor</value>
+  </data>
+  <data name="Eval360RelationFlagSelfEsteem" xml:space="preserve">
+    <value>Self-assessment</value>
+  </data>
+  <data name="Eval360RelationFlagStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="SidebarEval360Participants" xml:space="preserve">
+    <value>Assessment participants</value>
+  </data>
+  <data name="SidebarEval360Departments" xml:space="preserve">
+    <value>Departments</value>
+  </data>
+  <data name="SidebarEval360Invitations" xml:space="preserve">
+    <value>Invitations &amp; sending</value>
+  </data>
+  <data name="Eval360BackToOverview" xml:space="preserve">
+    <value>Back to 180/270/360 Assessment overview</value>
+  </data>
+  <data name="Eval360CloseNotice" xml:space="preserve">
+    <value>Close notice</value>
+  </data>
+  <data name="Eval360Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Eval360Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Eval360Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Eval360Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Eval360Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Eval360Order" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="Eval360Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Eval360Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Eval360SearchPhrase" xml:space="preserve">
+    <value>Enter search phrase...</value>
+  </data>
+  <data name="Eval360Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Eval360EmailOptional" xml:space="preserve">
+    <value>Email (optional)</value>
+  </data>
+  <data name="Eval360FullName" xml:space="preserve">
+    <value>Full name</value>
+  </data>
+  <data name="Eval360NoEmailPaper" xml:space="preserve">
+    <value>No email (paper version)</value>
+  </data>
+  <data name="Eval360StatusCompleted" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Eval360StatusInProgress" xml:space="preserve">
+    <value>In progress</value>
+  </data>
+  <data name="Eval360StatusPending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Eval360OverviewTitle" xml:space="preserve">
+    <value>180/270/360 Assessment — Overview</value>
+  </data>
+  <data name="Eval360OverviewHeading" xml:space="preserve">
+    <value>180/270/360 Assessment</value>
+  </data>
+  <data name="Eval360OverviewIntro" xml:space="preserve">
+    <value>Command center for managing 180°, 270°, or 360° competency and behavior evaluations. Track progress, configure rating scales, competencies, and participants, and generate ready-to-share reports in one place.</value>
+  </data>
+  <data name="Eval360DemoNoticePrefix" xml:space="preserve">
+    <value>Demo mode (in-memory session database):</value>
+  </data>
+  <data name="Eval360DemoNoticeBody" xml:space="preserve">
+    <value>all changes are stored only in the current session memory and will be discarded when it ends. Production data remains untouched.</value>
+  </data>
+  <data name="Eval360SummaryLoggedUser" xml:space="preserve">
+    <value>Signed-in user</value>
+  </data>
+  <data name="Eval360SummaryLanguages" xml:space="preserve">
+    <value>Supported languages</value>
+  </data>
+  <data name="Eval360SummaryRatingScales" xml:space="preserve">
+    <value>Rating scale levels</value>
+  </data>
+  <data name="Eval360SummaryManageRatingScales" xml:space="preserve">
+    <value>Manage rating scale</value>
+  </data>
+  <data name="Eval360SummaryCompetencies" xml:space="preserve">
+    <value>Competencies &amp; behaviors</value>
+  </data>
+  <data name="Eval360SummaryBehaviorsCount" xml:space="preserve">
+    <value>{0} behaviors</value>
+  </data>
+  <data name="Eval360SummaryManageCatalog" xml:space="preserve">
+    <value>Manage catalog</value>
+  </data>
+  <data name="Eval360SummaryRelations" xml:space="preserve">
+    <value>Evaluator relations</value>
+  </data>
+  <data name="Eval360SummaryManageRelations" xml:space="preserve">
+    <value>Manage relations</value>
+  </data>
+  <data name="Eval360SummaryParticipants" xml:space="preserve">
+    <value>Assessment participants</value>
+  </data>
+  <data name="Eval360SummaryAssignmentsCount" xml:space="preserve">
+    <value>{0} assignments</value>
+  </data>
+  <data name="Eval360SummaryManageParticipants" xml:space="preserve">
+    <value>Manage participants</value>
+  </data>
+  <data name="Eval360SummaryDepartments" xml:space="preserve">
+    <value>Departments</value>
+  </data>
+  <data name="Eval360SummaryManageDepartments" xml:space="preserve">
+    <value>Manage departments</value>
+  </data>
+  <data name="Eval360SummaryInvitations" xml:space="preserve">
+    <value>Invitations &amp; sending</value>
+  </data>
+  <data name="Eval360SummarySentCount" xml:space="preserve">
+    <value>{0} sent</value>
+  </data>
+  <data name="Eval360SummaryManageInvitations" xml:space="preserve">
+    <value>Manage sending</value>
+  </data>
+  <data name="Eval360AdminHeading" xml:space="preserve">
+    <value>Administrator panel</value>
+  </data>
+  <data name="Eval360ResetDemoButton" xml:space="preserve">
+    <value>Reset demo data</value>
+  </data>
+  <data name="Eval360ResetDemoConfirmText" xml:space="preserve">
+    <value>Are you sure you want to reset the session demo database and restore initial JSON seed data?</value>
+  </data>
+  <data name="Eval360ResetDemoConfirmTitle" xml:space="preserve">
+    <value>Reset demo data</value>
+  </data>
+  <data name="Eval360ResetDemoConfirmOk" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Eval360ResetDemoDone" xml:space="preserve">
+    <value>Demo data has been restored to its initial state.</value>
+  </data>
+  <data name="Eval360RatingScalesTitle" xml:space="preserve">
+    <value>180/270/360 Assessment — Rating scales</value>
+  </data>
+  <data name="Eval360RatingScalesHeading" xml:space="preserve">
+    <value>Rating scales</value>
+  </data>
+  <data name="Eval360RatingScalesIntro" xml:space="preserve">
+    <value>Define rating scale levels (e.g., 1 to 5) as well as special options such as unable to observe or decline to answer. A clear scale keeps every form in the survey consistent.</value>
+  </data>
+  <data name="Eval360RatingScaleEditHeading" xml:space="preserve">
+    <value>Edit level ({0})</value>
+  </data>
+  <data name="Eval360RatingScaleAddHeading" xml:space="preserve">
+    <value>Add new scale level</value>
+  </data>
+  <data name="Eval360RatingScaleValue" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Eval360RatingScaleLangDesc" xml:space="preserve">
+    <value>Description language</value>
+  </data>
+  <data name="Eval360RatingScaleKind" xml:space="preserve">
+    <value>Level kind</value>
+  </data>
+  <data name="Eval360RatingScaleLabel" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="Eval360RatingScaleGridAria" xml:space="preserve">
+    <value>Rating scale levels list</value>
+  </data>
+  <data name="Eval360RatingScaleColKind" xml:space="preserve">
+    <value>Kind</value>
+  </data>
+  <data name="Eval360RatingScaleColLabel" xml:space="preserve">
+    <value>Label (PL)</value>
+  </data>
+  <data name="Eval360CompetenciesTitle" xml:space="preserve">
+    <value>180/270/360 Assessment — Competencies &amp; behaviors</value>
+  </data>
+  <data name="Eval360CompetenciesHeading" xml:space="preserve">
+    <value>Competencies &amp; behaviors</value>
+  </data>
+  <data name="Eval360CompetenciesIntro" xml:space="preserve">
+    <value>Catalog of competencies and observable behaviors evaluated in the questionnaires. Define both company-wide competencies and department-specific profiles.</value>
+  </data>
+  <data name="Eval360CompetencyEditHeading" xml:space="preserve">
+    <value>Edit competency “{0}”</value>
+  </data>
+  <data name="Eval360CompetencyAddHeading" xml:space="preserve">
+    <value>Add new competency</value>
+  </data>
+  <data name="Eval360CompetencyName" xml:space="preserve">
+    <value>Competency name</value>
+  </data>
+  <data name="Eval360CompetencyType" xml:space="preserve">
+    <value>Competency type</value>
+  </data>
+  <data name="Eval360CompetencyDepts" xml:space="preserve">
+    <value>Departments (competency profile)</value>
+  </data>
+  <data name="Eval360CompetencyDeptsPlaceholder" xml:space="preserve">
+    <value>Select departments...</value>
+  </data>
+  <data name="Eval360CompetencySearchLabel" xml:space="preserve">
+    <value>Search competency or behavior</value>
+  </data>
+  <data name="Eval360CompetencyGridAria" xml:space="preserve">
+    <value>Competencies and behaviors list</value>
+  </data>
+  <data name="Eval360CompetencyBehaviorsHeading" xml:space="preserve">
+    <value>Behaviors — {0}</value>
+  </data>
+  <data name="Eval360CompetencyAddBehavior" xml:space="preserve">
+    <value>Add behavior</value>
+  </data>
+  <data name="Eval360BehaviorEditHeading" xml:space="preserve">
+    <value>Edit behavior</value>
+  </data>
+  <data name="Eval360BehaviorNewHeading" xml:space="preserve">
+    <value>New behavior</value>
+  </data>
+  <data name="Eval360BehaviorDesc" xml:space="preserve">
+    <value>Behavior description</value>
+  </data>
+  <data name="Eval360BehaviorEmpty" xml:space="preserve">
+    <value>No behaviors assigned to this competency.</value>
+  </data>
+  <data name="Eval360BehaviorColTitle" xml:space="preserve">
+    <value>Behavior (PL)</value>
+  </data>
+  <data name="Eval360BehaviorEditTitle" xml:space="preserve">
+    <value>Edit behavior</value>
+  </data>
+  <data name="Eval360BehaviorDeleteTitle" xml:space="preserve">
+    <value>Delete behavior</value>
+  </data>
+  <data name="Eval360CompetencyColTitle" xml:space="preserve">
+    <value>Competency (PL)</value>
+  </data>
+  <data name="Eval360CompetencyColBehaviors" xml:space="preserve">
+    <value>Behaviors</value>
+  </data>
+  <data name="Eval360CompetencyColDepts" xml:space="preserve">
+    <value>Departments</value>
+  </data>
+  <data name="Eval360CompetencyNoDepts" xml:space="preserve">
+    <value>Unassigned</value>
+  </data>
+  <data name="Eval360CompetencyEditTitle" xml:space="preserve">
+    <value>Edit competency</value>
+  </data>
+  <data name="Eval360CompetencyDeleteBlocked" xml:space="preserve">
+    <value>Remove this competency's behaviors first</value>
+  </data>
+  <data name="Eval360CompetencyDeleteTitle" xml:space="preserve">
+    <value>Delete competency</value>
+  </data>
+  <data name="Eval360DepartmentsTitle" xml:space="preserve">
+    <value>180/270/360 Assessment — Departments</value>
+  </data>
+  <data name="Eval360DepartmentsHeading" xml:space="preserve">
+    <value>Departments</value>
+  </data>
+  <data name="Eval360DepartmentsIntro" xml:space="preserve">
+    <value>Dictionary of organization departments and teams. Assign participants to organizational units and link specific competencies to selected departments so forms match each role.</value>
+  </data>
+  <data name="Eval360DepartmentEditHeading" xml:space="preserve">
+    <value>Edit department “{0}”</value>
+  </data>
+  <data name="Eval360DepartmentAddHeading" xml:space="preserve">
+    <value>Add new department</value>
+  </data>
+  <data name="Eval360DepartmentName" xml:space="preserve">
+    <value>Department name</value>
+  </data>
+  <data name="Eval360DepartmentGridAria" xml:space="preserve">
+    <value>Departments list</value>
+  </data>
+  <data name="Eval360DepartmentColAssigned" xml:space="preserve">
+    <value>Assigned competencies</value>
+  </data>
+  <data name="Eval360DepartmentEditTitle" xml:space="preserve">
+    <value>Edit department</value>
+  </data>
+  <data name="Eval360DepartmentDeleteBlocked" xml:space="preserve">
+    <value>Remove competency links for this department first</value>
+  </data>
+  <data name="Eval360DepartmentDeleteTitle" xml:space="preserve">
+    <value>Delete department</value>
+  </data>
+  <data name="Eval360DepartmentSaved" xml:space="preserve">
+    <value>Department has been saved.</value>
+  </data>
+  <data name="Eval360RelationsTitle" xml:space="preserve">
+    <value>180/270/360 Assessment — Relations</value>
+  </data>
+  <data name="Eval360RelationsHeading" xml:space="preserve">
+    <value>Evaluator relations</value>
+  </data>
+  <data name="Eval360RelationsIntro" xml:space="preserve">
+    <value>Configure evaluator perspectives (such as manager, peer, direct report, self-assessment). Define participant roles and how their responses are grouped in reports.</value>
+  </data>
+  <data name="Eval360RelationEditHeading" xml:space="preserve">
+    <value>Edit relation “{0}”</value>
+  </data>
+  <data name="Eval360RelationAddHeading" xml:space="preserve">
+    <value>Add new relation</value>
+  </data>
+  <data name="Eval360RelationName" xml:space="preserve">
+    <value>Relation name</value>
+  </data>
+  <data name="Eval360RelationGridAria" xml:space="preserve">
+    <value>Relations list</value>
+  </data>
+  <data name="Eval360RelationColName" xml:space="preserve">
+    <value>Relation (PL)</value>
+  </data>
+  <data name="Eval360RelationColFlags" xml:space="preserve">
+    <value>Flags</value>
+  </data>
+  <data name="Eval360ParticipantsTitle" xml:space="preserve">
+    <value>180/270/360 Assessment — Participants</value>
+  </data>
+  <data name="Eval360ParticipantsHeading" xml:space="preserve">
+    <value>Assessment participants</value>
+  </data>
+  <data name="Eval360ParticipantsIntro" xml:space="preserve">
+    <value>Manage the list of assessed employees and assign evaluators across selected relations. Add participants manually or import the entire survey structure from an Excel file.</value>
+  </data>
+  <data name="Eval360ImportErrorsHeading" xml:space="preserve">
+    <value>Excel import validation errors:</value>
+  </data>
+  <data name="Eval360ParticipantEditHeading" xml:space="preserve">
+    <value>Edit assessed person “{0}”</value>
+  </data>
+  <data name="Eval360ParticipantAddHeading" xml:space="preserve">
+    <value>Add assessed person</value>
+  </data>
+  <data name="Eval360ParticipantDept" xml:space="preserve">
+    <value>Department</value>
+  </data>
+  <data name="Eval360ParticipantPos" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Eval360ParticipantSearchLabel" xml:space="preserve">
+    <value>Search assessed person or evaluator</value>
+  </data>
+  <data name="Eval360ParticipantSearchPlaceholder" xml:space="preserve">
+    <value>Enter name, email, or department...</value>
+  </data>
+  <data name="Eval360ParticipantImportExcel" xml:space="preserve">
+    <value>Import from Excel</value>
+  </data>
+  <data name="Eval360ParticipantDownloadTemplate" xml:space="preserve">
+    <value>Download Excel template</value>
+  </data>
+  <data name="Eval360ParticipantSummary" xml:space="preserve">
+    <value>Assessed: {0} · Evaluator assignments: {1}</value>
+  </data>
+  <data name="Eval360ParticipantGridAria" xml:space="preserve">
+    <value>Assessed participants and evaluators list</value>
+  </data>
+  <data name="Eval360ParticipantEvaluatorsHeading" xml:space="preserve">
+    <value>Evaluators — {0}</value>
+  </data>
+  <data name="Eval360ParticipantAddEvaluator" xml:space="preserve">
+    <value>Add evaluator</value>
+  </data>
+  <data name="Eval360EvaluatorEditHeading" xml:space="preserve">
+    <value>Edit evaluator</value>
+  </data>
+  <data name="Eval360EvaluatorNewHeading" xml:space="preserve">
+    <value>New evaluator</value>
+  </data>
+  <data name="Eval360EvaluatorRelation" xml:space="preserve">
+    <value>Relation</value>
+  </data>
+  <data name="Eval360EvaluatorEmpty" xml:space="preserve">
+    <value>No evaluators assigned.</value>
+  </data>
+  <data name="Eval360EvaluatorColEmailMode" xml:space="preserve">
+    <value>Email / mode</value>
+  </data>
+  <data name="Eval360EvaluatorEditTitle" xml:space="preserve">
+    <value>Edit evaluator</value>
+  </data>
+  <data name="Eval360EvaluatorDeleteTitle" xml:space="preserve">
+    <value>Delete evaluator</value>
+  </data>
+  <data name="Eval360ParticipantColName" xml:space="preserve">
+    <value>Assessed person</value>
+  </data>
+  <data name="Eval360ParticipantColEvaluators" xml:space="preserve">
+    <value>Evaluators</value>
+  </data>
+  <data name="Eval360ParticipantEditTitle" xml:space="preserve">
+    <value>Edit assessed person</value>
+  </data>
+  <data name="Eval360ParticipantDeleteBlocked" xml:space="preserve">
+    <value>Remove assigned evaluators first</value>
+  </data>
+  <data name="Eval360ParticipantDeleteTitle" xml:space="preserve">
+    <value>Delete assessed person</value>
+  </data>
+  <data name="Eval360InvitationsTitle" xml:space="preserve">
+    <value>180/270/360 Assessment — Invitations &amp; sending</value>
+  </data>
+  <data name="Eval360InvitationsHeading" xml:space="preserve">
+    <value>Invitations &amp; email sending</value>
+  </data>
+  <data name="Eval360InvitationsIntro" xml:space="preserve">
+    <value>Invitation dispatch module with unique access codes for every evaluator. Preview email messages, download printable PDF forms, and simulate dispatch or responses in demo mode.</value>
+  </data>
+  <data name="Eval360InvStatAllSurveys" xml:space="preserve">
+    <value>All surveys</value>
+  </data>
+  <data name="Eval360InvStatForEvaluators" xml:space="preserve">
+    <value>for {0} evaluators</value>
+  </data>
+  <data name="Eval360InvStatSent" xml:space="preserve">
+    <value>Sent invitations</value>
+  </data>
+  <data name="Eval360InvStatOutOfList" xml:space="preserve">
+    <value>out of {0} on list</value>
+  </data>
+  <data name="Eval360InvStatCompleted" xml:space="preserve">
+    <value>Completed surveys</value>
+  </data>
+  <data name="Eval360InvStatPercentOfAll" xml:space="preserve">
+    <value>{0}% of all surveys</value>
+  </data>
+  <data name="Eval360InvSearchLabel" xml:space="preserve">
+    <value>Search evaluator or access code</value>
+  </data>
+  <data name="Eval360InvSearchPlaceholder" xml:space="preserve">
+    <value>Enter name, email, or GUID...</value>
+  </data>
+  <data name="Eval360InvSummaryPill" xml:space="preserve">
+    <value>Evaluators: {0} · Total surveys: {1}</value>
+  </data>
+  <data name="Eval360InvSimulateAll" xml:space="preserve">
+    <value>Simulate send to incomplete ({0})</value>
+  </data>
+  <data name="Eval360InvSimulateAllDoneNone" xml:space="preserve">
+    <value>No evaluators with an email address have incomplete surveys.</value>
+  </data>
+  <data name="Eval360InvSimulateAllConfirm" xml:space="preserve">
+    <value>Do you want to simulate sending email invitations / reminders to {0} evaluators who have an email address and have not yet completed all their surveys?</value>
+  </data>
+  <data name="Eval360InvSimulateAllConfirmTitle" xml:space="preserve">
+    <value>Simulate sending to incomplete</value>
+  </data>
+  <data name="Eval360InvSimulateAllConfirmOk" xml:space="preserve">
+    <value>Simulate send</value>
+  </data>
+  <data name="Eval360InvSimulateAllDone" xml:space="preserve">
+    <value>Simulated sending email invitations to {0} evaluators with incomplete surveys.</value>
+  </data>
+  <data name="Eval360InvColEvaluator" xml:space="preserve">
+    <value>Evaluator</value>
+  </data>
+  <data name="Eval360InvColAccessCode" xml:space="preserve">
+    <value>Access code</value>
+  </data>
+  <data name="Eval360InvColSurveys" xml:space="preserve">
+    <value>Surveys</value>
+  </data>
+  <data name="Eval360InvColProgress" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="Eval360InvColSendStatus" xml:space="preserve">
+    <value>Send status</value>
+  </data>
+  <data name="Eval360InvProgressCompleted" xml:space="preserve">
+    <value>Completed ({0}/{1})</value>
+  </data>
+  <data name="Eval360InvProgressInProgress" xml:space="preserve">
+    <value>In progress ({0}/{1})</value>
+  </data>
+  <data name="Eval360InvProgressPending" xml:space="preserve">
+    <value>Pending (0/{0})</value>
+  </data>
+  <data name="Eval360InvStatusSent" xml:space="preserve">
+    <value>Sent ({0})</value>
+  </data>
+  <data name="Eval360InvStatusPending" xml:space="preserve">
+    <value>To send</value>
+  </data>
+  <data name="Eval360InvBtnSend" xml:space="preserve">
+    <value>Send email</value>
+  </data>
+  <data name="Eval360InvBtnPreview" xml:space="preserve">
+    <value>Preview email</value>
+  </data>
+  <data name="Eval360InvBtnPdf" xml:space="preserve">
+    <value>Download PDF</value>
+  </data>
+  <data name="Eval360InvSentSingle" xml:space="preserve">
+    <value>Recorded sending invitation to: {0} ({1}).</value>
+  </data>
+  <data name="Eval360InvModalTo" xml:space="preserve">
+    <value>To:</value>
+  </data>
+  <data name="Eval360InvModalSubject" xml:space="preserve">
+    <value>Subject:</value>
+  </data>
+  <data name="Eval360InvModalAccessCode" xml:space="preserve">
+    <value>Access code:</value>
+  </data>
+  <data name="Eval360InvModalOpenPortal" xml:space="preserve">
+    <value>Open survey list</value>
+  </data>
+  <data name="Eval360InvModalSendSim" xml:space="preserve">
+    <value>Send invitation (simulation)</value>
+  </data>
+  <data name="Eval360InvModalClose" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Eval360PortalTitle" xml:space="preserve">
+    <value>180/270/360 Assessment — Your surveys</value>
+  </data>
+  <data name="Eval360PortalHeading" xml:space="preserve">
+    <value>Your 180/270/360 assessment surveys</value>
+  </data>
+  <data name="Eval360PortalIntro" xml:space="preserve">
+    <value>Your personal evaluator portal linked to your access code. View all questionnaires assigned to you, check their status, fill them online, or download a PDF copy.</value>
+  </data>
+  <data name="Eval360PortalLoading" xml:space="preserve">
+    <value>Loading assigned surveys...</value>
+  </data>
+  <data name="Eval360PortalInvalidCode" xml:space="preserve">
+    <value>The provided access code is invalid or does not exist in the current session.</value>
+  </data>
+  <data name="Eval360PortalProgressSummary" xml:space="preserve">
+    <value>Completed surveys: {0} of {1}</value>
+  </data>
+  <data name="Eval360PortalEmpty" xml:space="preserve">
+    <value>No surveys assigned for this access code.</value>
+  </data>
+  <data name="Eval360PortalAssessedProgress" xml:space="preserve">
+    <value>Completed {0} of {1} behaviors</value>
+  </data>
+  <data name="Eval360PortalBtnReset" xml:space="preserve">
+    <value>Clear result</value>
+  </data>
+  <data name="Eval360PortalActionView" xml:space="preserve">
+    <value>View answers</value>
+  </data>
+  <data name="Eval360PortalActionContinue" xml:space="preserve">
+    <value>Continue survey</value>
+  </data>
+  <data name="Eval360PortalActionFill" xml:space="preserve">
+    <value>Fill survey</value>
+  </data>
+  <data name="Eval360PortalResetConfirm" xml:space="preserve">
+    <value>Are you sure you want to clear the answers for “{0}”? The survey will return to pending status and can be submitted again.</value>
+  </data>
+  <data name="Eval360PortalResetTitle" xml:space="preserve">
+    <value>Clear survey result</value>
+  </data>
+  <data name="Eval360FormTitleDefault" xml:space="preserve">
+    <value>180/270/360 Assessment survey</value>
+  </data>
+  <data name="Eval360FormTitleFormat" xml:space="preserve">
+    <value>Assessment: {0}</value>
+  </data>
+  <data name="Eval360FormBackToList" xml:space="preserve">
+    <value>Back to survey list</value>
+  </data>
+  <data name="Eval360FormEvaluatorLabel" xml:space="preserve">
+    <value>Evaluator:</value>
+  </data>
+  <data name="Eval360FormUnavailableHeading" xml:space="preserve">
+    <value>Survey unavailable</value>
+  </data>
+  <data name="Eval360FormUnavailableIntro" xml:space="preserve">
+    <value>No survey was found for the provided link.</value>
+  </data>
+  <data name="Eval360FormLoading" xml:space="preserve">
+    <value>Loading assessment form...</value>
+  </data>
+  <data name="Eval360FormInvalidLink" xml:space="preserve">
+    <value>The requested survey does not exist or does not belong to this access code.</value>
+  </data>
+  <data name="Eval360FormCompletedNotice" xml:space="preserve">
+    <value>This survey has already been completed and submitted. You can review the submitted answers below.</value>
+  </data>
+  <data name="Eval360FormProgress" xml:space="preserve">
+    <value>Progress: {0} of {1} behaviors</value>
+  </data>
+  <data name="Eval360FormFillRandom" xml:space="preserve">
+    <value>Fill with random data</value>
+  </data>
+  <data name="Eval360FormQualitativeHeading" xml:space="preserve">
+    <value>Qualitative feedback</value>
+  </data>
+  <data name="Eval360FormQualitativeIntro" xml:space="preserve">
+    <value>Optional written comments supporting constructive feedback.</value>
+  </data>
+  <data name="Eval360FormStrengthsLabel" xml:space="preserve">
+    <value>Strengths</value>
+  </data>
+  <data name="Eval360FormStrengthsPlaceholder" xml:space="preserve">
+    <value>Which strengths and positive behaviors deserve special recognition?</value>
+  </data>
+  <data name="Eval360FormDevAreasLabel" xml:space="preserve">
+    <value>Development areas</value>
+  </data>
+  <data name="Eval360FormDevAreasPlaceholder" xml:space="preserve">
+    <value>Which areas or habits are worth developing in the upcoming period?</value>
+  </data>
+  <data name="Eval360FormSaveDraft" xml:space="preserve">
+    <value>Save draft</value>
+  </data>
+  <data name="Eval360FormSubmit" xml:space="preserve">
+    <value>Finish &amp; submit assessment</value>
+  </data>
+  <data name="Eval360FormDraftSaved" xml:space="preserve">
+    <value>Your draft answers have been saved. You can return to the survey at any time.</value>
+  </data>
+  <data name="Eval360FormResetDone" xml:space="preserve">
+    <value>The survey result has been cleared. You can fill in and submit the survey again.</value>
+  </data>
+  <data name="Eval360EmailSubject" xml:space="preserve">
+    <value>Invitation to competencies and behaviors assessment (180/270/360)</value>
+  </data>
+  <data name="Eval360EmailSubjectReminder" xml:space="preserve">
+    <value>Reminder: Invitation to competencies and behaviors assessment (180/270/360)</value>
+  </data>
+  <data name="Eval360EmailNoEmailTag" xml:space="preserve">
+    <value>{0} (no email address — paper version)</value>
+  </data>
+  <data name="Eval360EmailSurveyWordOne" xml:space="preserve">
+    <value>survey</value>
+  </data>
+  <data name="Eval360EmailSurveyWordFew" xml:space="preserve">
+    <value>surveys</value>
+  </data>
+  <data name="Eval360EmailSurveyWordMany" xml:space="preserve">
+    <value>surveys</value>
+  </data>
+  <data name="Eval360EmailIntro" xml:space="preserve">
+    <value>Hello {0}, you are invited to participate in the employee competencies and behaviors assessment. You have {1} {2} assigned to complete.</value>
+  </data>
+  <data name="Eval360EmailInstruction" xml:space="preserve">
+    <value>Click the link below to open your personal survey list with current completion status. This link is assigned exclusively to you:</value>
+  </data>
+  <data name="Eval360EmailClosing" xml:space="preserve">
+    <value>Thank you for your thoughtful feedback supporting the development of the team and organization.</value>
+  </data>
+  <data name="Eval360RatingKindStandard" xml:space="preserve">
+    <value>Standard rating</value>
+  </data>
+  <data name="Eval360RatingKindRefusal" xml:space="preserve">
+    <value>Refusal to answer</value>
+  </data>
+  <data name="Eval360RatingKindUnable" xml:space="preserve">
+    <value>Unable to observe</value>
+  </data>
+  <data name="Eval360CompetencyTypeSoft" xml:space="preserve">
+    <value>Soft skills</value>
+  </data>
+  <data name="Eval360CompetencyTypeTechnical" xml:space="preserve">
+    <value>Technical skills</value>
+  </data>
+  <data name="Eval360CompetencyTypeOther" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Eval360PdfDocTitleSingle" xml:space="preserve">
+    <value>180/270/360 Assessment survey — {0}</value>
+  </data>
+  <data name="Eval360PdfDocTitleMulti" xml:space="preserve">
+    <value>180/270/360 Assessment surveys — paper version</value>
+  </data>
+  <data name="Eval360PdfHeaderTitle" xml:space="preserve">
+    <value>180/270/360 Assessment survey — paper version</value>
+  </data>
+  <data name="Eval360PdfAssessedLabel" xml:space="preserve">
+    <value>Assessed person: </value>
+  </data>
+  <data name="Eval360PdfRelationLabel" xml:space="preserve">
+    <value>Relation with evaluator: </value>
+  </data>
+  <data name="Eval360PdfScaleLegend" xml:space="preserve">
+    <value>Rating scale (mark one X box per row): </value>
+  </data>
+  <data name="Eval360PdfColNo" xml:space="preserve">
+    <value>No.</value>
+  </data>
+  <data name="Eval360PdfColBehavior" xml:space="preserve">
+    <value>Behavior</value>
+  </data>
+  <data name="Eval360InvFillAll" xml:space="preserve">
+    <value>Fill all</value>
+  </data>
+  <data name="Eval360InvFillAllConfirm" xml:space="preserve">
+    <value>Do you want to generate synthetic answers (random ratings 3–5 and sample qualitative feedback) for all {0} incomplete surveys?</value>
+  </data>
+  <data name="Eval360InvFillAllConfirmTitle" xml:space="preserve">
+    <value>Fill all surveys</value>
+  </data>
+  <data name="Eval360InvFillAllConfirmOk" xml:space="preserve">
+    <value>Generate data</value>
+  </data>
+  <data name="Eval360InvFillAllDone" xml:space="preserve">
+    <value>Generated synthetic answers and completed {0} surveys.</value>
+  </data>
+  <data name="Eval360InvFillAllDoneNone" xml:space="preserve">
+    <value>All surveys are already completed.</value>
+  </data>
+  <data name="SidebarEval360Reports" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+  <data name="Eval360ReportTitle" xml:space="preserve">
+    <value>180/270/360 Assessment — Reports</value>
+  </data>
+  <data name="Eval360ReportHeading" xml:space="preserve">
+    <value>180/270/360 Assessment Reports</value>
+  </data>
+  <data name="Eval360ReportIntro" xml:space="preserve">
+    <value>Analytics center comparing self-assessment against environment ratings across perceptual positions, competencies, and individual behaviors. Select one person for an individual report or a whole team for a group report and export as PDF.</value>
+  </data>
+  <data name="Eval360ReportCandidatesAria" xml:space="preserve">
+    <value>Report candidates list</value>
+  </data>
+  <data name="Eval360ReportSearchLabel" xml:space="preserve">
+    <value>Search person, email, or department</value>
+  </data>
+  <data name="Eval360ReportSearchPlaceholder" xml:space="preserve">
+    <value>Enter name, email, or department...</value>
+  </data>
+  <data name="Eval360ReportDeptFilterLabel" xml:space="preserve">
+    <value>Filter by department</value>
+  </data>
+  <data name="Eval360ReportDeptFilterAll" xml:space="preserve">
+    <value>All departments</value>
+  </data>
+  <data name="Eval360ReportSelectVisible" xml:space="preserve">
+    <value>Select visible ({0})</value>
+  </data>
+  <data name="Eval360ReportClearSelection" xml:space="preserve">
+    <value>Clear selection</value>
+  </data>
+  <data name="Eval360ReportGenerateBtn" xml:space="preserve">
+    <value>Generate report ({0})</value>
+  </data>
+  <data name="Eval360ReportColSelect" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="Eval360ReportSelectAllAria" xml:space="preserve">
+    <value>Select all visible</value>
+  </data>
+  <data name="Eval360ReportNoEmail" xml:space="preserve">
+    <value>No email</value>
+  </data>
+  <data name="Eval360ReportColSelf" xml:space="preserve">
+    <value>Self-assessment</value>
+  </data>
+  <data name="Eval360ReportColCompleted" xml:space="preserve">
+    <value>Completed surveys</value>
+  </data>
+  <data name="Eval360ReportStatusPendingShort" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Eval360ReportBadgeGroup" xml:space="preserve">
+    <value>Group report ({0} people)</value>
+  </data>
+  <data name="Eval360ReportBadgeSingle" xml:space="preserve">
+    <value>Individual report</value>
+  </data>
+  <data name="Eval360ReportGroupTitle" xml:space="preserve">
+    <value>Aggregated summary — {0} people</value>
+  </data>
+  <data name="Eval360ReportStatEnv" xml:space="preserve">
+    <value>Environment average</value>
+  </data>
+  <data name="Eval360ReportStatEnvMeta" xml:space="preserve">
+    <value>{0} ratings (excluding self)</value>
+  </data>
+  <data name="Eval360ReportStatSelfMeta" xml:space="preserve">
+    <value>{0} self-ratings</value>
+  </data>
+  <data name="Eval360ReportStatGap" xml:space="preserve">
+    <value>Difference (Environment − Self)</value>
+  </data>
+  <data name="Eval360ReportStatGapMeta" xml:space="preserve">
+    <value>perspective comparison</value>
+  </data>
+  <data name="Eval360ReportStatCompleted" xml:space="preserve">
+    <value>Completed surveys</value>
+  </data>
+  <data name="Eval360ReportStatCompletedMeta" xml:space="preserve">
+    <value>all assignments for selected people</value>
+  </data>
+  <data name="Eval360ReportStatSpecial" xml:space="preserve">
+    <value>Refusals / Unable to observe</value>
+  </data>
+  <data name="Eval360ReportStatSpecialMeta" xml:space="preserve">
+    <value>excluded from averages</value>
+  </data>
+  <data name="Eval360ReportEmptyNotice" xml:space="preserve">
+    <value>The selected people do not have any completed surveys yet. Complete surveys or use the “Fill all” button on the invitations page to see numeric results.</value>
+  </data>
+  <data name="Eval360ReportComparisonHeading" xml:space="preserve">
+    <value>Comparison: Environment average vs Self-assessment</value>
+  </data>
+  <data name="Eval360ReportComparisonSubtitle" xml:space="preserve">
+    <value>Environment average includes all relations except self-assessment (scale 1–{0}).</value>
+  </data>
+  <data name="Eval360ReportChartTotalAll" xml:space="preserve">
+    <value>Overall (all competencies)</value>
+  </data>
+  <data name="Eval360ReportChartEnvLabel" xml:space="preserve">
+    <value>Environment</value>
+  </data>
+  <data name="Eval360ReportPositionsHeading" xml:space="preserve">
+    <value>Summary by perceptual positions</value>
+  </data>
+  <data name="Eval360ReportPositionsColRel" xml:space="preserve">
+    <value>Perceptual position (relation)</value>
+  </data>
+  <data name="Eval360ReportPositionsColDone" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Eval360ReportPositionsColAvg" xml:space="preserve">
+    <value>Average score</value>
+  </data>
+  <data name="Eval360ReportPositionsColStd" xml:space="preserve">
+    <value>Standard ratings</value>
+  </data>
+  <data name="Eval360ReportPositionsColRef" xml:space="preserve">
+    <value>Refusals</value>
+  </data>
+  <data name="Eval360ReportPositionsColUnable" xml:space="preserve">
+    <value>Unable to observe</value>
+  </data>
+  <data name="Eval360ReportPositionsChartHeading" xml:space="preserve">
+    <value>Average scores chart by perceptual position</value>
+  </data>
+  <data name="Eval360ReportPositionsChartTotal" xml:space="preserve">
+    <value>Overall (perceptual positions)</value>
+  </data>
+  <data name="Eval360ReportCompResultsHeading" xml:space="preserve">
+    <value>Competencies and behaviors results</value>
+  </data>
+  <data name="Eval360ReportCompColName" xml:space="preserve">
+    <value>Competency</value>
+  </data>
+  <data name="Eval360ReportCompColEnv" xml:space="preserve">
+    <value>Environment/Manager</value>
+  </data>
+  <data name="Eval360ReportQualitativeEmpty" xml:space="preserve">
+    <value>No entries in this category.</value>
+  </data>
+  <data name="Eval360ReportPdfTitleGroup" xml:space="preserve">
+    <value>180/270/360 Group assessment report ({0} people)</value>
+  </data>
+  <data name="Eval360ReportPdfTitleSingle" xml:space="preserve">
+    <value>180/270/360 Individual assessment report — {0}</value>
+  </data>
+  <data name="Eval360ReportPdfScopeLabel" xml:space="preserve">
+    <value>Report scope: </value>
+  </data>
+  <data name="Eval360ReportPdfKpiEnv" xml:space="preserve">
+    <value>ENVIRONMENT AVG</value>
+  </data>
+  <data name="Eval360ReportPdfKpiEnvSub" xml:space="preserve">
+    <value>excluding self</value>
+  </data>
+  <data name="Eval360ReportPdfKpiSelf" xml:space="preserve">
+    <value>SELF-ASSESSMENT</value>
+  </data>
+  <data name="Eval360ReportPdfKpiSelfSub" xml:space="preserve">
+    <value>self-ratings</value>
+  </data>
+  <data name="Eval360ReportPdfKpiGap" xml:space="preserve">
+    <value>DIFFERENCE</value>
+  </data>
+  <data name="Eval360ReportPdfKpiGapSub" xml:space="preserve">
+    <value>Environment − Self</value>
+  </data>
+  <data name="Eval360ReportPdfKpiDone" xml:space="preserve">
+    <value>COMPLETED</value>
+  </data>
+  <data name="Eval360ReportPdfKpiDoneSub" xml:space="preserve">
+    <value>surveys</value>
+  </data>
+  <data name="Eval360ReportPdfKpiSpec" xml:space="preserve">
+    <value>REFUSALS / UNABLE</value>
+  </data>
+  <data name="Eval360ReportPdfCompBehaviors" xml:space="preserve">
+    <value>{0} — behaviors</value>
+  </data>
+  <data name="HomeEval360Title" xml:space="preserve">
+    <value>Multi-source evaluation 180/270/360</value>
+  </data>
+  <data name="HomeEval360Description" xml:space="preserve">
+    <value>A complete employee competency and behavior evaluation module covering manager, peer, direct-report, and self-assessment perspectives. Try the full demo with the respondent portal, reports, and PDF export.</value>
+  </data>
+  <data name="HomeEval360Link" xml:space="preserve">
+    <value>Open 360° evaluation</value>
+  </data>
+  <data name="Eval360OfferTitle" xml:space="preserve">
+    <value>Although this is a demo version, we can:</value>
+  </data>
+  <data name="Eval360OfferPointAccess" xml:space="preserve">
+    <value>provide login credentials to a fully operational production version of the tool so you can see the exact system we deliver to clients;</value>
+  </data>
+  <data name="Eval360OfferPointWhiteLabel" xml:space="preserve">
+    <value>add your company logo and link so your brand appears as the sole product owner — with zero trace of a subcontractor;</value>
+  </data>
+  <data name="Eval360OfferPointPricing" xml:space="preserve">
+    <value>deploy the system for an estimated one-time fee of around 5,000 PLN net (depending on the volume of data to import), including full source code handover for your own modifications; on request, we can also provide ongoing management and delivery of employee evaluation projects on individually negotiated terms;</value>
+  </data>
+  <data name="Eval360OfferPointGdpr" xml:space="preserve">
+    <value>install the tool together with its database directly on the target client's server, which is our preferred approach for GDPR compliance and data security.</value>
+  </data>
+  <data name="Eval360SummaryGuestUser" xml:space="preserve">
+    <value>Guest (demo mode)</value>
+  </data>
+  <data name="Eval360SummaryDemoAccess" xml:space="preserve">
+    <value>Full preview of demo features</value>
+  </data>
+  <data name="SidebarEval360AdminSection" xml:space="preserve">
+    <value>Administrator panel</value>
+  </data>
+  <data name="SidebarEval360RespondentSection" xml:space="preserve">
+    <value>Survey respondent</value>
+  </data>
+  <data name="SidebarEval360RespondentPortal" xml:space="preserve">
+    <value>Respondent portal</value>
+  </data>
+  <data name="Eval360AdminIntro" xml:space="preserve">
+    <value>Survey configuration, participant management, invitation dispatch, and 180/270/360 report generation.</value>
+  </data>
+  <data name="Eval360RespondentHeading" xml:space="preserve">
+    <value>For the survey respondent</value>
+  </data>
+  <data name="Eval360RespondentIntro" xml:space="preserve">
+    <value>View for evaluators filling out questionnaires. Open the respondent portal or pick a sample demo account to see the evaluation form.</value>
+  </data>
+  <data name="Eval360RespondentOpenPortal" xml:space="preserve">
+    <value>Open respondent portal</value>
+  </data>
+  <data name="Eval360InvFillAllHintPrefix" xml:space="preserve">
+    <value>Tip:</value>
+  </data>
+  <data name="Eval360InvFillAllHintBody" xml:space="preserve">
+    <value>you can click the red "Fill all" button above the table (on the right) to generate synthetic respondent answers. This makes it easy to explore the reports.</value>
+  </data>
+  <data name="Eval360PortalBtnReportPreview" xml:space="preserve">
+    <value>Preview report</value>
+  </data>
+  <data name="Eval360PortalFillAllHintPrefix" xml:space="preserve">
+    <value>Tip:</value>
+  </data>
+  <data name="Eval360PortalFillAllHintBody" xml:space="preserve">
+    <value>use the red "Fill all" button to immediately generate synthetic answers for all questionnaires assigned to this respondent.</value>
+  </data>
+  <data name="Eval360FormIntro" xml:space="preserve">
+    <value>Rate each observable behavior using the scale at the top of the form and optionally add qualitative comments. Your answers are saved and support constructive feedback.</value>
+  </data>
+  <data name="Eval360PortalEntryTitle" xml:space="preserve">
+    <value>180/270/360 Evaluation — Respondent portal</value>
+  </data>
+  <data name="Eval360PortalEntryHeading" xml:space="preserve">
+    <value>Survey respondent portal</value>
+  </data>
+  <data name="Eval360PortalEntryIntro" xml:space="preserve">
+    <value>Entry point for evaluators completing 180/270/360 questionnaires. Enter your access code from the email invitation or choose a sample respondent in demo mode.</value>
+  </data>
+  <data name="Eval360PortalEntryCodeHeading" xml:space="preserve">
+    <value>Sign in with an access code</value>
+  </data>
+  <data name="Eval360PortalEntryCodeDesc" xml:space="preserve">
+    <value>Paste your unique access code (GUID) received in the survey invitation email.</value>
+  </data>
+  <data name="Eval360PortalEntryCodePlaceholder" xml:space="preserve">
+    <value>e.g. 3fa85f64-5717-4562-b3fc-2c963f66afa6</value>
+  </data>
+  <data name="Eval360PortalEntryOpenButton" xml:space="preserve">
+    <value>Open questionnaires</value>
+  </data>
+  <data name="Eval360PortalEntryInvalidCode" xml:space="preserve">
+    <value>Please enter a valid access code in GUID format.</value>
+  </data>
+  <data name="Eval360PortalEntryDemoHeading" xml:space="preserve">
+    <value>Sample respondents in demo mode</value>
+  </data>
+  <data name="Eval360PortalEntryDemoDesc" xml:space="preserve">
+    <value>Click any person below to open their respondent portal right away and fill in or preview assigned questionnaires.</value>
+  </data>
+  <data name="Eval360PortalEntryDemoProgress" xml:space="preserve">
+    <value>{0}/{1} completed</value>
+  </data>
+  <data name="Eval360PortalEntryFillAllHintPrefix" xml:space="preserve">
+    <value>Tip:</value>
+  </data>
+  <data name="Eval360PortalEntryFillAllHintBody" xml:space="preserve">
+    <value>use the red "Fill all" button to generate synthetic answers across all questionnaires. This lets you immediately preview reports for people who completed their self-assessment.</value>
+  </data>
 </root>

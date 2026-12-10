@@ -74,6 +74,14 @@
     color: var(--app-status-success, #0e700e);
 }
 
+.eval360-notice-hint {
+    border-inline-start: 4px solid var(--app-status-danger, #c50f1f);
+}
+
+.eval360-notice-hint ::deep .rz-icon {
+    color: var(--app-status-danger, #c50f1f);
+}
+
 .eval360-notice-close {
     flex: 0 0 auto;
     display: inline-grid;
@@ -231,15 +239,19 @@
 }
 
 .eval360-dev-button {
-    border: 1px dashed var(--app-neutral-stroke-1, #d1d1d1);
-    color: var(--rz-text-secondary-color, #59636e);
-    background: var(--app-neutral-background-2, #fafafa);
+    border-color: var(--app-status-danger, #c50f1f);
+    color: #fff;
+    background: var(--app-status-danger, #c50f1f);
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgb(197 15 31 / 22%);
 }
 
 .eval360-dev-button:not(:disabled):hover {
-    border-color: var(--app-brand-foreground, var(--rz-primary));
-    color: var(--rz-text-color, #1f2328);
-    background: var(--app-neutral-background-3, #f5f5f5);
+    border-color: #a40c1a;
+    color: #fff;
+    background: #a40c1a;
+    box-shadow: 0 6px 18px rgb(197 15 31 / 30%);
+    transform: translateY(-1px);
 }
 
 .eval360-button:focus-visible {

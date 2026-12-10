@@ -1,5 +1,5 @@
 @page "/eval360/admin/invitations"
-@attribute [Authorize]
+@attribute [AllowAnonymous]
 @using System.Globalization
 @using Ebadanie.Features.Eval360.Portal
 @using Microsoft.JSInterop
@@ -14,12 +14,17 @@
 
 <main class="app-page eval360-page">
     <header class="eval360-header">
-        <a class="eval360-back-link" href="eval360">
-            <RadzenIcon Icon="arrow_back" aria-hidden="true" />
-            <span>@L["Eval360BackToOverview"]</span>
-        </a>
-        <h1>@L["Eval360InvitationsHeading"]</h1>
-        <p class="eval360-intro">@L["Eval360InvitationsIntro"]</p>
+        <div class="app-page-hero eval360-hero">
+            <div class="eval360-hero-content">
+                <a class="eval360-back-link" href="eval360">
+                    <RadzenIcon Icon="arrow_back" aria-hidden="true" />
+                    <span>@L["Eval360BackToOverview"]</span>
+                </a>
+                <h1>@L["Eval360InvitationsHeading"]</h1>
+                <p class="eval360-hero-lead">@L["Eval360InvitationsIntro"]</p>
+            </div>
+            <img class="eval360-hero-image" src="images/eval360-invitations-hero.png" alt="" aria-hidden="true" />
+        </div>
         <div class="eval360-separator" aria-hidden="true"></div>
     </header>
 
@@ -51,6 +56,13 @@
             <span class="eval360-stat-meta">@string.Format(L["Eval360InvStatPercentOfAll"], CompletedPercent)</span>
         </article>
     </section>
+
+    <p class="eval360-notice eval360-notice-hint">
+        <RadzenIcon Icon="lightbulb" aria-hidden="true" />
+        <span>
+            <strong>@L["Eval360InvFillAllHintPrefix"]</strong> @L["Eval360InvFillAllHintBody"]
+        </span>
+    </p>
 
     <section class="eval360-card app-glass-surface eval360-grid-card" aria-label="@L["Eval360InvitationsHeading"]">
         <div class="eval360-toolbar">

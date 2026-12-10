@@ -1,5 +1,5 @@
 @page "/Eval360/admin/departments"
-@attribute [Authorize]
+@attribute [AllowAnonymous]
 @inject DepartmentService DepartmentService
 @inject DialogService Dialog
 
@@ -7,12 +7,17 @@
 
 <main class="app-page eval360-page">
     <header class="eval360-header">
-        <a class="eval360-back-link" href="Eval360">
-            <RadzenIcon Icon="arrow_back" aria-hidden="true" />
-            <span>@L["Eval360BackToOverview"]</span>
-        </a>
-        <h1>@L["Eval360DepartmentsHeading"]</h1>
-        <p class="eval360-intro">@L["Eval360DepartmentsIntro"]</p>
+        <div class="app-page-hero eval360-hero">
+            <div class="eval360-hero-content">
+                <a class="eval360-back-link" href="Eval360">
+                    <RadzenIcon Icon="arrow_back" aria-hidden="true" />
+                    <span>@L["Eval360BackToOverview"]</span>
+                </a>
+                <h1>@L["Eval360DepartmentsHeading"]</h1>
+                <p class="eval360-hero-lead">@L["Eval360DepartmentsIntro"]</p>
+            </div>
+            <img class="eval360-hero-image" src="images/eval360-departments-hero.png" alt="" aria-hidden="true" />
+        </div>
         <div class="eval360-separator" aria-hidden="true"></div>
     </header>
 

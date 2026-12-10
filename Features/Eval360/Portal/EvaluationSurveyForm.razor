@@ -10,34 +10,40 @@
 
 <main class="app-page eval360-page">
     <header class="eval360-header">
-        @if (!IsReadOnly)
-        {
-            <a class="eval360-back-link" href="@($"/eval360/surveys/{AccessCode}")">
-                <RadzenIcon Icon="arrow_back" aria-hidden="true" />
-                <span>@L["Eval360FormBackToList"]</span>
-            </a>
-        }
-
-        @if (_survey is not null)
-        {
-            <div class="eval360-survey-badges">
-                <span class="eval360-badge @RelationBadgeClass(_survey)">@_survey.RelationName</span>
-                <span class="eval360-badge @StatusBadgeClass(_survey.Status)">@StatusLabel(_survey.Status)</span>
-            </div>
-            <h1>@_survey.AssessedFullName</h1>
-            <p class="eval360-intro">
-                @if (!string.IsNullOrWhiteSpace(_survey.Department) || !string.IsNullOrWhiteSpace(_survey.Position))
+        <div class="app-page-hero eval360-hero">
+            <div class="eval360-hero-content">
+                @if (!IsReadOnly)
                 {
-                    <span>@string.Join(" · ", new[] { _survey.Department, _survey.Position }.Where(s => !string.IsNullOrWhiteSpace(s))) · </span>
+                    <a class="eval360-back-link" href="@($"/eval360/surveys/{AccessCode}")">
+                        <RadzenIcon Icon="arrow_back" aria-hidden="true" />
+                        <span>@L["Eval360FormBackToList"]</span>
+                    </a>
                 }
-                <span>@L["Eval360FormEvaluatorLabel"] <strong>@_survey.EvaluatorName</strong></span>
-            </p>
-        }
-        else if (!_loading)
-        {
-            <h1>@L["Eval360FormUnavailableHeading"]</h1>
-            <p class="eval360-intro">@L["Eval360FormUnavailableIntro"]</p>
-        }
+
+                @if (_survey is not null)
+                {
+                    <div class="eval360-survey-badges">
+                        <span class="eval360-badge @RelationBadgeClass(_survey)">@_survey.RelationName</span>
+                        <span class="eval360-badge @StatusBadgeClass(_survey.Status)">@StatusLabel(_survey.Status)</span>
+                    </div>
+                    <h1>@_survey.AssessedFullName</h1>
+                    <p class="eval360-hero-lead">
+                        @if (!string.IsNullOrWhiteSpace(_survey.Department) || !string.IsNullOrWhiteSpace(_survey.Position))
+                        {
+                            <span>@string.Join(" · ", new[] { _survey.Department, _survey.Position }.Where(s => !string.IsNullOrWhiteSpace(s))) · </span>
+                        }
+                        <span>@L["Eval360FormEvaluatorLabel"] <strong>@_survey.EvaluatorName</strong></span>
+                    </p>
+                    <p class="eval360-hero-lead">@L["Eval360FormIntro"]</p>
+                }
+                else if (!_loading)
+                {
+                    <h1>@L["Eval360FormUnavailableHeading"]</h1>
+                    <p class="eval360-hero-lead">@L["Eval360FormUnavailableIntro"]</p>
+                }
+            </div>
+            <img class="eval360-hero-image" src="images/eval360-survey-form-hero.png" alt="" aria-hidden="true" />
+        </div>
 
         <div class="eval360-separator" aria-hidden="true"></div>
     </header>

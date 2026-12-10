@@ -41,6 +41,8 @@ namespace Ebadanie.Components.Layout
         private bool exercisesAndWorkshopsExpanded;
         private bool communicationExpanded;
         private bool Eval360Expanded;
+        private bool eval360AdminExpanded;
+        private bool eval360RespondentExpanded;
         private bool aboutExpanded;
 
         void SidebarToggleClick()

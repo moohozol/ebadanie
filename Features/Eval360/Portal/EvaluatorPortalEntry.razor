@@ -1,0 +1,159 @@
+@page "/eval360/surveys"
+@attribute [AllowAnonymous]
+@using Ebadanie.Features.Eval360.Invitations
+@inject InvitationService InvitationService
+@inject EvaluationSurveyService SurveyService
+@inject IEval360DbContextFactory DbFactory
+@inject NavigationManager Navigation
+
+<PageTitle>@L["Eval360PortalEntryTitle"]</PageTitle>
+
+<main class="app-page eval360-page">
+    <header class="eval360-header">
+        <div class="app-page-hero eval360-hero">
+            <div class="eval360-hero-content">
+                <a class="eval360-back-link" href="eval360">
+                    <RadzenIcon Icon="arrow_back" aria-hidden="true" />
+                    <span>@L["Eval360BackToOverview"]</span>
+                </a>
+                <h1>@L["Eval360PortalEntryHeading"]</h1>
+                <p class="eval360-hero-lead">@L["Eval360PortalEntryIntro"]</p>
+            </div>
+            <img class="eval360-hero-image" src="images/eval360-portal-hero.png" alt="" aria-hidden="true" />
+        </div>
+        <div class="eval360-separator" aria-hidden="true"></div>
+    </header>
+
+    <section class="eval360-card app-glass-surface eval360-entry-card" aria-labelledby="eval360-portal-code-heading">
+        <h2 id="eval360-portal-code-heading" class="eval360-section-heading">@L["Eval360PortalEntryCodeHeading"]</h2>
+        <p class="eval360-entry-desc">@L["Eval360PortalEntryCodeDesc"]</p>
+
+        <div class="eval360-entry-form">
+            <RadzenTextBox @bind-Value="_accessCodeInput"
+                           Placeholder="@L["Eval360PortalEntryCodePlaceholder"]"
+                           Style="flex: 1 1 20rem;" />
+            <button type="button" class="eval360-button eval360-button-primary" @onclick="OpenByCode">
+                <RadzenIcon Icon="login" aria-hidden="true" />
+                <span>@L["Eval360PortalEntryOpenButton"]</span>
+            </button>
+        </div>
+
+        @if (_codeError is not null)
+        {
+            <p class="eval360-entry-error" role="alert">@_codeError</p>
+        }
+    </section>
+
+    @if (DbFactory.IsDemoMode && _invitations.Count > 0)
+    {
+        var hasIncomplete = _invitations.Any(x => x.CompletedCount < x.SurveyCount);
+
+        <section class="eval360-card app-glass-surface eval360-entry-card" aria-labelledby="eval360-portal-demo-heading">
+            <div class="eval360-demo-header">
+                <div>
+                    <h2 id="eval360-portal-demo-heading" class="eval360-section-heading">@L["Eval360PortalEntryDemoHeading"]</h2>
+                    <p class="eval360-entry-desc">@L["Eval360PortalEntryDemoDesc"]</p>
+                </div>
+                <button type="button"
+                        class="eval360-button eval360-dev-button"
+                        disabled="@(_fillingAll || !hasIncomplete)"
+                        @onclick="FillAllSurveysAsync">
+                    <RadzenIcon Icon="casino" aria-hidden="true" />
+                    <span>@L["Eval360InvFillAll"]</span>
+                </button>
+            </div>
+
+            <p class="eval360-notice eval360-notice-hint">
+                <RadzenIcon Icon="lightbulb" aria-hidden="true" />
+                <span>
+                    <strong>@L["Eval360PortalEntryFillAllHintPrefix"]</strong> @L["Eval360PortalEntryFillAllHintBody"]
+                </span>
+            </p>
+
+            @if (_statusMessage is not null)
+            {
+                <div class="eval360-notice eval360-notice-success" role="status">
+                    <RadzenIcon Icon="check_circle" aria-hidden="true" />
+                    <span>@_statusMessage</span>
+                </div>
+            }
+
+            <div class="eval360-demo-respondents">
+                @foreach (var item in _invitations)
+                {
+                    <div class="eval360-respondent-tile">
+                        <a class="eval360-respondent-link" href="@($"/eval360/surveys/{item.AccessCode}")">
+                            <strong>@item.EvaluatorName</strong>
+                            <span>@(!string.IsNullOrWhiteSpace(item.EvaluatorEmail) ? item.EvaluatorEmail : L["Eval360NoEmailPaper"])</span>
+                            @if (!string.IsNullOrWhiteSpace(item.RelationSummary))
+                            {
+                                <span class="eval360-respondent-relation">@item.RelationSummary</span>
+                            }
+                        </a>
+                        <div class="eval360-respondent-actions">
+                            <a class="eval360-respondent-meta" href="@($"/eval360/surveys/{item.AccessCode}")">
+                                @string.Format(L["Eval360PortalEntryDemoProgress"], item.CompletedCount, item.SurveyCount)
+                                <span aria-hidden="true">→</span>
+                            </a>
+                            @if (item.ReportParticipantId is Guid reportPid)
+                            {
+                                <a class="eval360-button eval360-button-primary eval360-button-sm eval360-report-link"
+                                   href="@($"/eval360/admin/reports?participantId={reportPid}")">
+                                    <RadzenIcon Icon="assessment" aria-hidden="true" />
+                                    <span>@L["Eval360PortalBtnReportPreview"]</span>
+                                </a>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+</main>
+
+@code {
+#nullable enable
+    private string _accessCodeInput = string.Empty;
+    private string? _codeError;
+    private string? _statusMessage;
+    private bool _fillingAll;
+    private IReadOnlyList<EvaluatorInvitationDto> _invitations = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (DbFactory.IsDemoMode)
+        {
+            _invitations = await InvitationService.GetAllAsync();
+        }
+    }
+
+    private async Task FillAllSurveysAsync()
+    {
+        _fillingAll = true;
+        try
+        {
+            var filledCount = await SurveyService.FillAllIncompleteRandomAsync();
+            _invitations = await InvitationService.GetAllAsync();
+            _statusMessage = filledCount > 0
+                ? string.Format(L["Eval360InvFillAllDone"], filledCount)
+                : L["Eval360InvFillAllDoneNone"];
+        }
+        finally
+        {
+            _fillingAll = false;
+        }
+    }
+
+    private void OpenByCode()
+    {
+        _codeError = null;
+        var raw = _accessCodeInput.Trim();
+        if (Guid.TryParse(raw, out var accessCode))
+        {
+            Navigation.NavigateTo($"/eval360/surveys/{accessCode}");
+            return;
+        }
+
+        _codeError = L["Eval360PortalEntryInvalidCode"];
+    }
+}

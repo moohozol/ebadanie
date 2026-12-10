@@ -26,6 +26,29 @@
     background: var(--eval360-accent-bar);
 }
 
+.eval360-hero-offer {
+    margin-top: 1.1rem;
+    padding: 0.85rem 1.05rem;
+    border-inline-start: 3px solid var(--app-brand-foreground, #34528c);
+    border-radius: 0 var(--app-radius-large, 12px) var(--app-radius-large, 12px) 0;
+    background: var(--app-brand-subtle, #f2f5ff);
+    font-size: 0.93rem;
+    line-height: 1.5;
+}
+
+.eval360-hero-offer-title {
+    margin: 0 0 0.45rem;
+    color: var(--app-brand-foreground, #34528c);
+    font-weight: 700;
+}
+
+.eval360-hero-offer-list {
+    margin: 0;
+    padding-inline-start: 1.15rem;
+    display: grid;
+    gap: 0.35rem;
+}
+
 .eval360-notice {
     display: flex;
     align-items: flex-start;
@@ -168,9 +191,52 @@
     text-decoration: underline;
 }
 
+.eval360-role-card {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+.eval360-role-card + .eval360-role-card {
+    margin-top: 1.25rem;
+}
+
+.eval360-role-art {
+    min-width: 0;
+}
+
+.eval360-role-image {
+    display: block;
+    width: min(100%, 13rem);
+    height: auto;
+    margin: 0 auto;
+}
+
+.eval360-role-content {
+    min-width: 0;
+}
+
+@media (min-width: 640px) {
+    .eval360-role-card {
+        grid-template-columns: 13rem minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+}
+
 .eval360-section-heading {
-    margin: 0 0 1rem;
+    margin: 0 0 0.45rem;
     font-size: 1.25rem;
+}
+
+.eval360-section-intro {
+    margin: 0 0 1rem;
+    color: var(--rz-text-secondary-color, #59636e);
+    line-height: 1.55;
+}
+
+.eval360-respondent-shortcut {
+    text-decoration: none;
 }
 
 .eval360-actions {

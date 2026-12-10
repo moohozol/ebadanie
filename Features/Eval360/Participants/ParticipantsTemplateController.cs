@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Ebadanie.Features.Eval360.Participants;
 
-[Authorize]
+[AllowAnonymous]
 public sealed class ParticipantsTemplateController : ControllerBase
 {
     [HttpGet("/Eval360/admin/participants/template.xlsx")]

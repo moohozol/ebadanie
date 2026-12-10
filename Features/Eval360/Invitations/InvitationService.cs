@@ -18,10 +18,13 @@ public sealed record EvaluatorInvitationDto(
     int InProgressCount,
     int CompletedCount,
     DateTimeOffset? LastSentUtc,
-    int SentCount);
+    int SentCount,
+    string RelationSummary = "",
+    Guid? ReportParticipantId = null);
 
 public sealed record EvaluatorSurveyItemDto(
     Guid AssignmentId,
+    Guid AssessedParticipantId,
     string AssessedFullName,
     string? Department,
     string? Position,
@@ -54,8 +57,21 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
         await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
 
         var activeEvaluators = await db.ParticipantEvaluators
+            .Include(e => e.Relation)
+                .ThenInclude(r => r.Translations)
             .Where(e => !e.AssessedParticipant.IsDeleted)
             .ToListAsync(cancellationToken);
+
+        var envCompletedParticipantIds = activeEvaluators
+            .Where(e => !e.Relation.IsSelfEsteem && e.Status == Eval360SurveyStatus.Completed)
+            .Select(e => e.AssessedParticipantId)
+            .ToHashSet();
+
+        var lang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        if (string.IsNullOrWhiteSpace(lang))
+        {
+            lang = "pl";
+        }
 
         var existingInvitations = await db.EvaluatorInvitations.ToListAsync(cancellationToken);
 
@@ -100,6 +116,22 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
             .Select(group =>
             {
                 var invitation = invitationByKey[group.Key];
+                var relationNames = group
+                    .Select(x =>
+                    {
+                        var tr = x.Relation.Translations.FirstOrDefault(t => string.Equals(t.LanguageCode, lang, StringComparison.OrdinalIgnoreCase))
+                              ?? x.Relation.Translations.FirstOrDefault(t => string.Equals(t.LanguageCode, "pl", StringComparison.OrdinalIgnoreCase))
+                              ?? x.Relation.Translations.FirstOrDefault();
+                        return tr?.Name;
+                    })
+                    .Where(n => !string.IsNullOrWhiteSpace(n))
+                    .Distinct(StringComparer.CurrentCultureIgnoreCase)
+                    .ToList();
+                var completedSelf = group.FirstOrDefault(x =>
+                    x.Relation.IsSelfEsteem
+                    && x.Status == Eval360SurveyStatus.Completed
+                    && envCompletedParticipantIds.Contains(x.AssessedParticipantId));
+
                 return new EvaluatorInvitationDto(
                     invitation.Id,
                     invitation.AccessCode,
@@ -109,7 +141,9 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
                     group.Count(x => x.Status == Eval360SurveyStatus.InProgress),
                     group.Count(x => x.Status == Eval360SurveyStatus.Completed),
                     invitation.LastSentUtc,
-                    invitation.SentCount);
+                    invitation.SentCount,
+                    string.Join(", ", relationNames),
+                    completedSelf?.AssessedParticipantId);
             })
             .OrderBy(x => x.EvaluatorName, StringComparer.CurrentCultureIgnoreCase)
             .ToList();
@@ -259,6 +293,7 @@ public sealed class InvitationService(IEval360DbContextFactory dbFactory)
 
             return new EvaluatorSurveyItemDto(
                 a.Id,
+                a.AssessedParticipantId,
                 a.AssessedParticipant.FullName,
                 a.AssessedParticipant.Department,
                 a.AssessedParticipant.Position,

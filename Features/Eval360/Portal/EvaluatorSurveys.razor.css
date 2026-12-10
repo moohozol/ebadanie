@@ -150,6 +150,50 @@
     gap: 0.5rem;
 }
 
+.eval360-portal-demo-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.eval360-portal-demo-bar .eval360-notice {
+    flex: 1 1 20rem;
+    margin-bottom: 0;
+}
+
+.eval360-notice-hint {
+    border-inline-start: 4px solid var(--app-status-danger, #c50f1f);
+}
+
+.eval360-notice-hint ::deep .rz-icon {
+    color: var(--app-status-danger, #c50f1f);
+}
+
+.eval360-button-sm {
+    min-height: 2.25rem;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+}
+
+.eval360-dev-button {
+    border-color: var(--app-status-danger, #c50f1f);
+    color: #fff;
+    background: var(--app-status-danger, #c50f1f);
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgb(197 15 31 / 22%);
+}
+
+.eval360-dev-button:not(:disabled):hover {
+    border-color: #a40c1a;
+    color: #fff;
+    background: #a40c1a;
+    box-shadow: 0 6px 18px rgb(197 15 31 / 30%);
+    transform: translateY(-1px);
+}
+
 .eval360-badge {
     display: inline-flex;
     align-items: center;

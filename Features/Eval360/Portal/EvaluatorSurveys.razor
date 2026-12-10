@@ -13,19 +13,24 @@
 
 <main class="app-page eval360-page">
     <header class="eval360-header">
-        <h1>@L["Eval360PortalHeading"]</h1>
-        @if (_portal is not null)
-        {
-            <p class="eval360-intro">
-                @L["Eval360PortalIntro"] (<strong>@_portal.EvaluatorName</strong>)
-            </p>
-        }
-        else if (!_loading)
-        {
-            <p class="eval360-intro">
-                @L["Eval360PortalInvalidCode"]
-            </p>
-        }
+        <div class="app-page-hero eval360-hero">
+            <div class="eval360-hero-content">
+                <h1>@L["Eval360PortalHeading"]</h1>
+                @if (_portal is not null)
+                {
+                    <p class="eval360-hero-lead">
+                        @L["Eval360PortalIntro"] (<strong>@_portal.EvaluatorName</strong>)
+                    </p>
+                }
+                else if (!_loading)
+                {
+                    <p class="eval360-hero-lead">
+                        @L["Eval360PortalInvalidCode"]
+                    </p>
+                }
+            </div>
+            <img class="eval360-hero-image" src="images/eval360-portal-hero.png" alt="" aria-hidden="true" />
+        </div>
         <div class="eval360-separator" aria-hidden="true"></div>
     </header>
 
@@ -46,11 +51,31 @@
     else
     {
         var completedCount = _portal.Surveys.Count(x => x.Status == Eval360SurveyStatus.Completed);
+        var hasIncomplete = completedCount < _portal.Surveys.Count;
 
         <section class="eval360-progress" aria-live="polite">
             <span>@string.Format(L["Eval360PortalProgressSummary"], completedCount, _portal.Surveys.Count)</span>
             <progress value="@completedCount" max="@Math.Max(1, _portal.Surveys.Count)" aria-label="@L["Eval360PortalHeading"]"></progress>
         </section>
+
+        @if (_portal.Surveys.Count > 0)
+        {
+            <section class="eval360-portal-demo-bar" aria-label="@L["Eval360InvFillAll"]">
+                <p class="eval360-notice eval360-notice-hint">
+                    <RadzenIcon Icon="lightbulb" aria-hidden="true" />
+                    <span>
+                        <strong>@L["Eval360PortalFillAllHintPrefix"]</strong> @L["Eval360PortalFillAllHintBody"]
+                    </span>
+                </p>
+                <button type="button"
+                        class="eval360-button eval360-dev-button eval360-button-sm"
+                        disabled="@(_fillingAll || !hasIncomplete)"
+                        @onclick="FillPortalSurveysRandomAsync">
+                    <RadzenIcon Icon="casino" aria-hidden="true" />
+                    <span>@L["Eval360InvFillAll"]</span>
+                </button>
+            </section>
+        }
 
         @if (_portal.Surveys.Count == 0)
         {
@@ -104,6 +129,14 @@
                                 <RadzenIcon Icon="@(survey.Status == Eval360SurveyStatus.Completed ? "visibility" : "edit_note")" aria-hidden="true" />
                                 <span>@ActionLabel(survey.Status)</span>
                             </a>
+                            @if (survey.IsSelfEsteem && survey.Status == Eval360SurveyStatus.Completed)
+                            {
+                                <a class="eval360-button eval360-button-primary"
+                                   href="@($"/eval360/admin/reports?participantId={survey.AssessedParticipantId}")">
+                                    <RadzenIcon Icon="assessment" aria-hidden="true" />
+                                    <span>@L["Eval360PortalBtnReportPreview"]</span>
+                                </a>
+                            }
                         </div>
                     </article>
                 }
@@ -120,6 +153,7 @@
     private bool _loading = true;
     private bool _downloading;
     private bool _resetting;
+    private bool _fillingAll;
 
     protected override async Task OnParametersSetAsync()
     {
@@ -132,6 +166,20 @@
         finally
         {
             _loading = false;
+        }
+    }
+
+    private async Task FillPortalSurveysRandomAsync()
+    {
+        _fillingAll = true;
+        try
+        {
+            await SurveyService.FillPortalIncompleteRandomAsync(AccessCode);
+            _portal = await InvitationService.GetPortalAsync(AccessCode, CurrentLanguageCode());
+        }
+        finally
+        {
+            _fillingAll = false;
         }
     }
 
